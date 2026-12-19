@@ -42,6 +42,8 @@ assert.deepEqual(scene.player.collisionRadius, { far: 5, near: 8 });
 assert.ok(scene.props.some(prop => prop.id === 'mast-at-cross-trees' && prop.solidPolygon), 'the mainmast must block crossing between the cross-trees');
 assert.ok(scene.props.some(prop => prop.id === 'front-cross-tree-occlusion' && !prop.solidPolygon), 'the near spar should occlude actors behind it without becoming a collision wall');
 assert.deepEqual(scene.spawns['from-pequod-deck'], scene.player.start);
+assert.equal(scene.animationLayers.water.type, 'water-shimmer');
+assert.equal(scene.animationLayers.water.enabled, true);
 assert.equal(scene.animationLayers.water.maskFile, 'pequod-masthead-watch-water-mask.png');
 assert.deepEqual(scene.animationLayers.water.bounds, { x: 0, y: 325, width: 1365, height: 285 });
 assert.equal(scene.background.width, 1365);

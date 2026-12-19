@@ -205,14 +205,19 @@
   ],
   "animationLayers": {
     "water": {
+      "type": "water-shimmer",
+      "enabled": true,
       "maskFile": "pequod-masthead-watch-water-mask.png",
+      "speed": 0.22,
+      "driftPxPerSecond": 5.5,
+      "rowGapPx": 22,
+      "segmentGapPx": 93,
       "bounds": {
         "x": 0,
         "y": 325,
         "width": 1365,
         "height": 285
       },
-      "futureOnly": true,
       "keepStatic": [
         "horizon",
         "mainmast",

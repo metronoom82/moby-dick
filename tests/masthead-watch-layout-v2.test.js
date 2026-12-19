@@ -31,6 +31,8 @@ assert.deepEqual(plan.coordinateSystem.canvas, { width: 1365, height: 768 });
 assert.deepEqual(scene.ground.walkablePolygon, plan.ground.walkablePolygon, 'the draft scene must use the book-led planned walk band');
 assert.deepEqual(scene.player.start, plan.player.start);
 assert.equal(scene.background.file, 'pequod-masthead-watch-cross-trees.png');
+assert.equal(scene.animationLayers.water.type, 'water-shimmer');
+assert.equal(scene.animationLayers.water.enabled, true);
 assert.equal(scene.animationLayers.water.maskFile, 'pequod-masthead-watch-water-mask.png');
 assert.ok(scene.props.some(prop => prop.id === 'front-cross-tree-occlusion'));
 assert.equal(plan.assumedGeometry.beamThicknessPx, 18);

@@ -20,6 +20,8 @@ class HarborAdventure {
     this.journalEntries = new Map();
     this.journalOpen = false;
     this.imageCache = new Map();
+    this.animationLayers = new Map();
+    this.animationTime = 0;
     this.ui = this.collectUI();
     this.player = { x: 0, y: 0, facing: 'down', moving: false, running: false, pose: 0, poseClock: 0 };
     this.background.addEventListener('load', () => this.draw());
@@ -72,6 +74,7 @@ class HarborAdventure {
       });
       this.scene = nextScene;
       this.background = image;
+      this.animationLayers = this.loadAnimationLayers(nextScene);
       this.assetError = null;
       this.canvas.width = nextScene.background.width;
       this.canvas.height = nextScene.background.height;
@@ -94,6 +97,22 @@ class HarborAdventure {
       console.error('Could not load scene:', error);
       this.showAssetError('Deze scène kon niet worden geladen.');
     }
+  }
+
+  loadAnimationLayers(scene) {
+    const layers = new Map();
+    for (const [id, config] of Object.entries(scene.animationLayers || {})) {
+      if (!config.enabled || !config.maskFile || config.type !== 'water-shimmer') continue;
+      const mask = new Image();
+      mask.addEventListener('load', () => this.draw());
+      mask.addEventListener('error', () => console.error(`Could not load animation mask: ${config.maskFile}`));
+      mask.src = `assets/${config.maskFile}`;
+      const canvas = document.createElement('canvas');
+      canvas.width = scene.background.width;
+      canvas.height = scene.background.height;
+      layers.set(id, { config, mask, canvas });
+    }
+    return layers;
   }
 
   bindUI() {
@@ -138,6 +157,7 @@ class HarborAdventure {
     requestAnimationFrame(next => this.animate(next));
     const delta = Math.min((time - (this.lastFrame || time)) / 1000, 0.05);
     this.lastFrame = time;
+    this.animationTime += delta;
     if (this.scene && this.mode === 'play' && !this.dialogueOpen && !this.journalOpen) this.updatePlayer(delta);
     this.draw();
   }
@@ -232,6 +252,7 @@ class HarborAdventure {
     }
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(this.background, 0, 0, this.scene.background.width, this.scene.background.height);
+    this.drawAnimationLayers(ctx, this.animationTime);
     if (this.mode !== 'play') return;
     const actors = this.visibleNpcs().map(npc => ({ y: npc.anchor.y, occlusionPropIds: npc.occlusionPropIds, draw: () => this.drawNpc(ctx, npc) }));
     actors.push({ y: this.player.y, draw: () => this.drawIshmael(ctx) });
@@ -239,6 +260,51 @@ class HarborAdventure {
     for (const actor of actors) {
       actor.draw();
       this.drawForegroundProps(ctx, actor.y, actor.occlusionPropIds);
+    }
+  }
+
+  drawAnimationLayers(ctx, timeSeconds = 0) {
+    if (!this.animationLayers?.size) return;
+    const width = this.scene.background.width;
+    const height = this.scene.background.height;
+    for (const layer of this.animationLayers.values()) {
+      const { config, mask, canvas } = layer;
+      if (!mask.complete || mask.naturalWidth === 0) continue;
+      const bounds = config.bounds || { x: 0, y: 0, width, height };
+      const layerCtx = canvas.getContext('2d');
+      layerCtx.clearRect(0, 0, width, height);
+      layerCtx.save();
+      layerCtx.beginPath();
+      layerCtx.rect(bounds.x, bounds.y, bounds.width, bounds.height);
+      layerCtx.clip();
+
+      // Low-contrast, short wavelets drift slowly over the sea; the alpha matte keeps
+      // the horizon, mast, rigging, and cross-trees from moving with them.
+      const phase = timeSeconds * (config.speed || 0.22);
+      const drift = phase * (config.driftPxPerSecond || 5.5);
+      const rowGap = config.rowGapPx || 22;
+      const segmentGap = config.segmentGapPx || 93;
+      for (let row = 0, y = bounds.y + 12; y < bounds.y + bounds.height - 4; row++, y += rowGap) {
+        for (let segment = -2; segment < Math.ceil(bounds.width / segmentGap) + 2; segment++) {
+          const rawX = segment * segmentGap - drift + 2 * segmentGap;
+          const x = ((rawX % (bounds.width + 2 * segmentGap)) + bounds.width + 2 * segmentGap) % (bounds.width + 2 * segmentGap) - segmentGap;
+          const seed = (row * 37 + segment * 19 + 10000) % 47;
+          const length = 20 + seed * 1.05;
+          const waveY = y + Math.sin((x + phase * 9) / 64 + row) * 1.25;
+          layerCtx.beginPath();
+          layerCtx.moveTo(x, waveY);
+          layerCtx.quadraticCurveTo(x + length * 0.48, waveY - 1.4, x + length, waveY + 0.3);
+          layerCtx.strokeStyle = row % 3 === 0 ? 'rgba(213,231,227,0.065)' : 'rgba(164,197,197,0.045)';
+          layerCtx.lineWidth = row % 4 === 0 ? 1.4 : 1;
+          layerCtx.stroke();
+        }
+      }
+      layerCtx.restore();
+      layerCtx.save();
+      layerCtx.globalCompositeOperation = 'destination-in';
+      layerCtx.drawImage(mask, 0, 0, width, height);
+      layerCtx.restore();
+      ctx.drawImage(canvas, 0, 0, width, height);
     }
   }
 

@@ -1,6 +1,6 @@
 # Preproductie — Pequod masthead watch
 
-**Status:** layout v1 met brede vloer is achterhaald door Melvilles masttopbeschrijving. Boekgetrouwe layout v2 met twee smalle t'gallant cross-trees is op de unlinked draft-scène en art toegepast; de scène blijft buiten de canonieke flow. De sparmaat en spacing zijn expliciete pixel-aannames, geen maten uit de roman.
+**Status:** layout v1 met brede vloer is achterhaald door Melvilles masttopbeschrijving. Boekgetrouwe layout v2 met twee smalle t'gallant cross-trees is door de gebruiker visueel gecontroleerd en goedgekeurd als draft-art. De scène blijft buiten de canonieke flow. De sparmaat en spacing zijn expliciete pixel-aannames, geen maten uit de roman. Subtiele gemaskeerde zee-shimmer is in de runtime geïmplementeerd; visuele browser-QA van de beweging blijft open.
 
 ## 1. Verhaal en route
 
@@ -24,11 +24,11 @@ Melville beschrijft in **“The Mast-Head”** Ishmaels plek als het uiteinde va
 | Collision | ground-band omsluit alleen de twee smalle spars; radius far 5 / near 8 px; mast footprint x=667–699 blokkeert oversteken door de mast | **Afgeleid/aanname**; cirkel van Ishmael past op een 18 px spar en kan niet door het hout of open water lopen |
 | Occlusion | de mast-masker ligt boven de actor bij overlap; de voorste spar occludeert alleen een actor die erachter staat; geen collision op de occlusion-only spar | **Afgeleid** uit dieptevolgorde; runtime-test controleert beide lagen |
 | Interacties | focus → verslag/logboek → afdalen naar dek; alle drie ankers `(525,680)`, radius 42 px, met bestaande flags en gating | **Afgeleid** uit de gevaarlijk smalle standplaats; geen heen-en-weer lopen over een brede vloer of nieuw systeem |
-| Animatiezones | watermasker `assets/pequod-masthead-watch-water-mask.png`, bounds x=0–1365/y=325–610; mast, horizon, vier wantlijnen en verticale halyard als cut-outs | **Afgeleid** om later shimmer/drift alleen op de zee te beperken; mask is voorbereid, animatie niet geïmplementeerd |
+| Animatiezones | watermasker `assets/pequod-masthead-watch-water-mask.png`, bounds x=0–1365/y=325–610; mast, horizon, vier wantlijnen en verticale halyard als cut-outs | **Afgeleid**; runtime tekent nu subtiele, langzaam drijvende wavelets uitsluitend binnen het alpha-masker |
 
 De bands zijn smalle houten staven, geen platform: het kleine gat ertussen blijft zichtbaar; de runtime-collision bevat alleen het smalle omsluitende loopvlak waar de speler-radius door beide spars gedragen wordt. Alle drie safe interactions delen dezelfde standplek. Geen crow’s nest, reling, walvis, spuit of zichtbare bemanning. Dit plan vervangt de oude safe zones `(790,690)` en `(410,700)`; de exit gebeurt interactief vanaf de wachtplek.
 
-**Pre-art QA v2 afgerond vóór beeldgeneratie:** overlay op 1365×768 met mast, twee exacte bands, veilige stand en interaction radius gecontroleerd; `node tests/masthead-watch-layout-v2.test.js` bevestigt veilige stand, mast-solid, bereikbaarheid van de sequentiële hotspots en blokkade door de mast. Runtime-QA test de mast- en voorste-spar-occlusion; `tests/masthead-water-mask.test.js` controleert dat zee alpha krijgt maar horizon, mast, wantlijnen, halyard en sparren uitgesloten blijven. De 1:1 art is in `assets/pequod-masthead-watch-cross-trees.png` gezet; de scene-sidecar gebruikt de smalle collisionband, co-located focus/report/exit en watermasker. De draft blijft ongekoppeld aan de canonieke flow.
+**QA v2:** `node tests/masthead-watch-layout-v2.test.js` bevestigt veilige stand, mast-solid, bereikbaarheid van de sequentiële hotspots en blokkade door de mast. Runtime-QA test mast- en voorste-spar-occlusion; `tests/masthead-water-mask.test.js` controleert dat horizon, mast, wantlijnen, halyard en sparren statisch blijven. `tests/water-animation-runtime.test.js` controleert dat de runtime laagmetadata laadt, wavelets over tijd verschuift, de sea-bounds volgt en het alpha-masker toepast. De 1:1 art is in `assets/pequod-masthead-watch-cross-trees.png` gezet; de scene-sidecar gebruikt de smalle collisionband en co-located focus/report/exit. De draft blijft ongekoppeld aan de canonieke flow.
 
 ## Historisch plan v1 — Canvas, schaal en ruimte (vervangen door boekplan v2)
 
@@ -88,17 +88,17 @@ Een integer/pixel-point-in-polygon check plus 1.001 samples per rechte route is 
 | Ishmael anchor | `(525,690)` | Separate sprite, rug naar camera/horizon (`up`); nooit in de achtergrond schilderen. | Aanname |
 | Focus/return hotspots | tabel hierboven | Gameplayankers liggen op de houten kruisbalk; niet op water, horizon of rigging. | Aanname |
 
-## 4. Animatiecontract (later; ongeacht layout v2)
+## 4. Animatiecontract
 
-De achtergrond blijft statisch en bevat geen tekst, karakter, spuit, particle, glow of bewegende zeilen. De plan-coördinaten reserveren ruimte voor aparte, optionele lagen:
+De achtergrondplaat blijft statisch en bevat geen tekst, karakter, spuit, particle, glow of bewegende zeilen. De runtime tekent de wateranimatie als aparte alpha-gemaskerde overlay:
 
-- **Water:** masker x 0–1365, y 325–610; later een subtiele, naadloze horizontale shimmer/drift. Houd horizon en mastreferentie stil; geen hele achtergrond scrollen.
-- **Lucht/wind:** masker x 0–1365, y 0–330; later enkele transparante wolk-/haze-schaduwen die langzaam dwars bewegen. Wind-effect mag de rigging niet vervormen of de actor verbergen.
-- **Licht:** zachte, zeer langzame reflectie-/cloud-shadow over het water, hoofdzakelijk in x 450–1250, y 330–590. Geen flikkering, harde spotlight of bewegende structurele schaduw die op een gameplaycue lijkt.
-- **Spirit-spout (latere eventlaag):** afzonderlijke tijdelijke effectlaag rond center `(1070,320)`, start aan de horizon, fade-in/out; moet van de rustige wateranimatie te onderscheiden zijn. Niet in de basisachtergrond tekenen.
-- **Statisch:** mast, cross-trees, ropes, speleranker en hotspots blijven pixelvast; hun bounds/collision mogen nooit meebewegen met ambience.
+- **Water — geïmplementeerd:** masker x 0–1365, y 325–610; subtiele korte wavelets drijven langzaam horizontaal. De horizon, mast, wantlijnen, halyard en cross-trees blijven stil. Geen hele achtergrond scrollt.
+- **Lucht/wind — later:** optionele wolk-/haze-schaduwen in x 0–1365, y 0–330; rigging mag niet vervormen en Ishmael mag niet worden verborgen.
+- **Licht — later:** zachte reflectie-/cloud-shadow, zonder flikkering of bewegende structurele schaduwen die op gameplaycues lijken.
+- **Spirit-spout — later:** afzonderlijke tijdelijke effectlaag rond de horizon, duidelijk te onderscheiden van de rustige wateranimatie; niet in de basisachtergrond tekenen.
+- **Statisch:** mast, cross-trees, ropes, speleranker, hotspots en collision blijven pixelvast.
 
-Deze effectzones zijn alleen een animatiecontract; de huidige runtime heeft de effecten nog niet geïmplementeerd.
+De code-/masktests zijn toegevoegd; de resterende QA is visueel in de browser beoordelen en zo nodig de sterkte/snelheid van de shimmer bijstellen.
 
 ## Historisch plan v1 — Collision, occlusie en reachability
 
