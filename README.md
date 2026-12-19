@@ -37,6 +37,18 @@ Alle scènecoördinaten gebruiken de beeldpixels van een 1365 × 768 canvas.
 
 De JSON’s bevatten gemeten-naar-beeld pixelposities voor de loopvlakken, hotspots, personages, props, collision en occlusie. De nieuwe Inn-posities zijn eerste waarden op basis van de gegenereerde achtergronden; controleer ze in de browserpreview en verfijn ze na het spelen.
 
+## Godot-port
+
+Naast de browsergame bevat deze repository nu een Godot 4-project in `project.godot`, met `godot/main.tscn` als startscène. De port leest dezelfde scene-sidecars, achtergronden, spritesheetmetingen, hotspots, collision-/occlusionpolygonen en logboekdata uit `assets/`; er zijn geen parallelle scene-coördinaten of nieuwe verhaalbeats toegevoegd. Het startscherm is New Bedford, net als de browserroute. De losse eerste-ochtend- en masttopwacht-scènes zijn niet aan de canonieke route gekoppeld.
+
+Open `project.godot` met Godot 4 of start het project vanuit de repositorymap:
+
+```bash
+godot --path .
+```
+
+Besturing: `WASD` of pijltjestoetsen om te bewegen, `Shift` om te rennen, `E`/`Spatie` om te interacteren of een dialoog te sluiten, `1`–`9` om een dialoogkeuze te maken, `J` voor het logboek en `F3` voor de loop-/collisiondebugweergave. Voortgang wordt afzonderlijk opgeslagen onder Godots `user://`-map. De port is op sidecar-/code-integriteit gecontroleerd, maar er is nog geen visuele Godot-engine-playtest uitgevoerd.
+
 ## Starten
 
 Start vanuit deze map een statische server:
