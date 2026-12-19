@@ -3,7 +3,7 @@
   "sceneId": "pequod-deck",
   "title": "Pequod — het dek",
   "heading": "AAN BOORD · DE PEQUOD",
-  "objective": "Kijk uit over zee vanaf de reling.",
+  "objective": "Volg de gebeurtenissen aan boord tot de eerste walvismelding.",
   "coordinateSystem": {
     "origin": "top-left",
     "xAxis": "right",
@@ -153,6 +153,30 @@
       ],
       "measurementReference": "starboardRail",
       "journalEntry": "first-sight-at-sea"
+    },
+    {
+      "id": "continue-voyage",
+      "type": "exit",
+      "label": "Volg de reis",
+      "anchor": {
+        "x": 400,
+        "y": 700
+      },
+      "interactionRadius": 68,
+      "prompt": "Volg de gebeurtenissen aan boord",
+      "dialogueKicker": "AAN BOORD · DE PEQUOD",
+      "dialogue": "Queequeg en ik zijn aan boord. De reis begint; de komende dagen zullen ons laten zien wie het bevel voert en wat voor onderneming de Pequod werkelijk is.",
+      "bounds": {
+        "x": 340,
+        "y": 630,
+        "width": 120,
+        "height": 138
+      },
+      "measurementReference": "deckAisle",
+      "transition": {
+        "sceneId": "pequod-voyage-bridge",
+        "spawnId": "from-arrival-deck"
+      }
     }
   ],
   "npcs": [

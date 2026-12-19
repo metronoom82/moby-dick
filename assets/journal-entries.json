@@ -54,6 +54,36 @@
       "category": "Waarneming · Pequod",
       "title": "Mijn eerste masttopwacht",
       "summary": "Vanaf de kruisbalk richtte ik mijn aandacht op de horizon, het water of de wind. Ik zag geen walvis of spuit; ik meldde alleen wat ik werkelijk kon waarnemen."
+    },
+    {
+      "id": "elijah-warning",
+      "category": "Waarschuwing · Nantucket",
+      "title": "Elijahs waarschuwing",
+      "summary": "Een haveloze zeeman noemde Ahab “Old Thunder” en vertelde tegenstrijdige verhalen over diens verloren been. Ik weet niet wat waar is, maar zijn woorden blijven hangen."
+    },
+    {
+      "id": "pequod-departure",
+      "category": "Gebeurtenis · Pequod",
+      "title": "De Pequod verlaat Nantucket",
+      "summary": "Op kerstdag verliet de Pequod de kade. Ahab bleef uit zicht terwijl Starbuck het vertrek leidde; het land verdween achter ons."
+    },
+    {
+      "id": "ahab-first-sighting",
+      "category": "Persoon · Pequod",
+      "title": "De kapitein verschijnt",
+      "summary": "Na dagen op zee zag ik Ahab voor het eerst aan dek. Zijn ivoren been en zwijgende aanwezigheid maakten de verhalen over hem tastbaar."
+    },
+    {
+      "id": "quarter-deck-reveal",
+      "category": "Gebeurtenis · Pequod",
+      "title": "De gouden munt",
+      "summary": "Ahab maakte bekend dat hij Moby Dick achtervolgde en loofde een gouden munt uit. Starbuck waarschuwde dat de bemanning niet voor persoonlijke wraak had aangemonsterd."
+    },
+    {
+      "id": "first-whale-sighting",
+      "category": "Waarneming · Pequod",
+      "title": "Een walvis vooruit",
+      "summary": "Tijdens de wacht kwam de eerste echte walvismelding. De bemanning maakt zich klaar; de sloepgameplay begint hier zodra die is ontworpen."
     }
   ]
 }

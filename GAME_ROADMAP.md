@@ -1,6 +1,6 @@
 # The Pequod — ontwikkelplan
 
-**Status:** de New Bedford-straat, drie Spouter Inn-schermen, een regenstraatroute naar Whaleman’s Chapel, de Chapel, de maandagse packet-overtocht, Nantucket-kade en het eerste Pequod-dekscherm bestaan als speelbare route-drafts. De eerste-ochtend-scène blijft een losse art-/scene-draft zonder overgang. Loopvlakken en hotspots vragen visuele browser-QA. De Act I-volgorde is bevestigd. Een klein logboek met entries (zonder hints in v1) is gekozen. Ishmael blijft voorlopig de enige speelbare persoon; Queequeg is een belangrijke NPC.
+**Status:** de speelbare route loopt van New Bedford via Nantucket en het Pequod-dek tot aan een eerste walvismelding. Die compacte zeebrug bevat Elijah, vertrek op kerstdag, Ahabs eerste verschijning en de Quarter-Deck-toespraak; de sloepgameplay wacht op het gameplayvoorstel van de gebruiker. `pequod-first-morning` en de masttopwacht blijven losse drafts buiten de route. Loopvlakken en hotspots van de bestaande route blijven browser-QA-onderwerpen. Een klein logboek met entries (zonder hints in v1) is geïmplementeerd; Ishmael blijft voorlopig de enige speelbare persoon en Queequeg een belangrijke NPC.
 **Richting:** volwassen 2D/2.5D adventure naar Melville, met vaste geschilderde schermen en Ishmael als hoofdpersonage.
 **Belangrijk:** aantal/voorwaarden van vertakkingen en eindes zijn nog open. Bouw nieuwe scènes/systemen pas na akkoord op de betreffende fase.
 
@@ -124,7 +124,7 @@ Deze waarden moeten met spelers getest worden; het zijn startpunten, geen harde 
 ### Fase 3 — Act I: van New Bedford tot vertrek
 
 - De Spouter Inn is nu een draft met drie vaste schermen: avondruimte met Peter Coffin, slaapkamer met Queequeg en ontbijt.
-- Valideer in de browser de loopvlakken, hotspots, transities en NPC-schaal van de route tot aan het dek; de eerste-ochtend-op-zee-scène is nu als art-/scene-draft opgesteld, maar blijft ongekoppeld tot het overgangspunt is afgesproken.
+- De route is nu uitgebreid tot de eerste walvismelding; gerichte runtime-, bereikbaarheid- en layoutvalidatie slagen. Visuele browser-QA van de nieuwe NPC-staging blijft nuttig. De eerste-ochtend-op-zee-scène blijft ongekoppeld.
 - Introduceer Queequeg via gedrag en dialoog, niet via een lange verklarende tekst.
 - Speeltest of de speler begrijpt waarom Ishmael meegaat en wie de Pequod bestuurt.
 
@@ -175,14 +175,14 @@ Alle ontwikkeling blijft binnen de Arena AI-werkomgeving. Geen betaalde externe 
 
 De eerste ontwerpversie van de vertakkingskaart en het logboek staat in [`BRANCHES_AND_LOGBOOK.md`](BRANCHES_AND_LOGBOOK.md). De gebruiker heeft bepaald: optionele ontdekkingen mogen naar vertakkingen en mogelijk alternatieve eindes leiden; Ishmael blijft voorlopig de enige speelbare figuur; Queequeg wordt NPC; het logboek begint met entries en zonder hints.
 
-Volgende ontwerpstappen:
+Volgende concrete stappen:
 
-1. Speel het nieuwe logboek door de bestaande Act I-route en verfijn automatische versus optionele entries; het logboek geeft geen hints.
-2. Werk daarna de verhaalbeats tussen Nantucket en de zeereis uit in speelbare flow-stappen, zonder alvast art te maken.
-3. Maak per goedgekeurde gameplay-scène één doel, 2–4 kerninteracties en een exitvoorwaarde.
+1. De gebruiker beoordeelt de nieuwe routebrug en de plaatsing van Elijah, Ahab en Starbuck in de preview.
+2. De gebruiker deelt daarna het volledige ontwerp voor sloep-/walvisjachtgameplay; bouw nog geen besturing, launch-animatie of failstates vóór die specificatie.
+3. Implementeer het goedgekeurde gameplayvoorstel als zelfstandige scene/feature, met een kleine set gerichte route- en inputtests.
 4. Teken later de voorwaarden en consequenties voor alternatieve eindes; nog geen eindes implementeren.
-5. Voer de visuele browser-QA uit van de bestaande route tot en met het eerste dekscherm; bouw daarna, na een lokaal Git-checkpoint voor de nieuwe scènefase, de eerste ochtend op zee.
+5. Houd `pequod-first-morning` en de masttopwacht buiten de canonieke route tot de gebruiker hun verhaalrol expliciet wijzigt.
 
 ## 8. Huidige uitgangspositie
 
-De projectstijl, scope en scèneconventies staan in [`GAME_BIBLE.md`](GAME_BIBLE.md). De huidige JSON-gestuurde route loopt van New Bedford via drie Inn-schermen, de regenstraat naar Whaleman’s Chapel, een korte packet-overtocht, de Nantucket-kade en het eerste Pequod-dekscherm, met WASD-beweging, hotspots, NPC-idles en transities. De eerste ochtend op zee is de volgende nog te bouwen locatie.
+De projectstijl, scope en scèneconventies staan in [`GAME_BIBLE.md`](GAME_BIBLE.md). De JSON-gestuurde route loopt nu van New Bedford via drie Inn-schermen, de regenstraat naar Whaleman’s Chapel, de maandagse packet, Nantucket/Elijah en het Pequod-dek tot de eerste walvismelding. De eerste-ochtend-scène en masttopwacht blijven ongekoppelde concepten.

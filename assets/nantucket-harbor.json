@@ -144,12 +144,14 @@
         },
         {
           "label": "Pequod",
-          "response": "De Pequod is oud en door weer en wind gehard; walvisbeen siert haar reling. Dit is de beproefde walvisvaarder die ik zocht. Ik ga aan boord.",
+          "response": "Queequeg en ik tekenen de scheepsartikelen; zijn teken staat naast mijn naam. Wanneer we van de Pequod weg lopen, spreekt een magere, haveloze zeeman ons aan.",
           "availableWhen": "mappleSermonHeard",
           "transition": {
-            "sceneId": "pequod-deck",
-            "spawnId": "from-harbor"
-          }
+            "sceneId": "nantucket-elijah-warning",
+            "spawnId": "from-ship-choice"
+          },
+          "setFlag": "pequodArticlesSigned",
+          "journalEntry": "pequod-selected"
         }
       ]
     }

@@ -1,11 +1,13 @@
 # Act I — van de havenstraat naar de Pequod
 
-**Status:** New Bedford-straat, drie Spouter Inn-schermen, de natte straatroute naar de Chapel, de Whaleman’s Chapel, de Monday-packet-overtocht naar Nantucket, Nantucket-kade en het eerste Pequod-dekscherm zijn als route speelbaar gekoppeld. De eerste-ochtend-op-zee is een losse draft zonder overgang. Browser-QA blijft open.
+**Status:** De speelbare Act I-route loopt van New Bedford via de Spouter Inn, Whaleman’s Chapel, de Monday-packet en Nantucket naar het Pequod-dek. Vanaf de kade volgen nu Elijahs waarschuwing, de eerste scheepsdagen, Ahabs onthulling en een eerste walvismelding als compact verhaalpad. De sloepgameplay stopt bij de melding en wacht op het gameplayvoorstel van de gebruiker. `pequod-first-morning` en de masttopwacht blijven losse drafts; de eerste-ochtend-scène blijft ongekoppeld.
 **Doel:** de speler begrijpt waarom Ishmael naar zee wil, waarom hij Queequeg vertrouwt en hoe hij aan boord van de Pequod komt. De gebruiker heeft de scènevolgorde bevestigd, een logboek met entries (zonder hints in v1) gekozen en aangegeven dat de roman-hoofdlijn optionele vertakkingen en eventueel andere eindes mag bevatten. Ishmael blijft voorlopig de enige speelbare figuur; Queequeg wordt een belangrijke NPC.
 
 ## De korte verhaalroute
 
-`New Bedford-straat → Spouter Inn → natte straat naar de Chapel → Whaleman’s Chapel → packet-overtocht → Nantucket-kade → Pequod-dek → eerste ochtend op zee (nog ongekoppeld)`
+`New Bedford-straat → Spouter Inn → natte straat naar de Chapel → Whaleman’s Chapel → packet-overtocht → Nantucket-kade → Elijah → Pequod-dek → vertrek/eerste dagen → Ahab/Quarter-Deck → eerste walvismelding`.
+
+`pequod-first-morning` blijft een losse, niet-gekoppelde conceptscène. De losse masttopwacht blijft eveneens buiten de verhaalroute; in de brug wordt de routine van de wacht alleen kort verteld.
 
 De huidige straat-scène blijft het eerste scherm en eindigt buiten bij de herbergdeur. Daarna volgt de Spouter Inn in de volgorde van het boek. We werken één vaste scène tegelijk uit; ontbrekende personages en assets worden pas gemaakt wanneer hun scène aan de beurt is. De personages zijn geen reden om scènes of nieuwe systemen vooruit te bouwen.
 
@@ -63,7 +65,7 @@ De scenes en sidecar-JSON’s zijn `assets/spouter-inn-common-room.png` / `.json
 - **Speldoel:** gebruik de herinnering aan de kapel om uit de Devil-Dam, Tit-bit en Pequod de juiste walvisvaarder te kiezen.
 - **Acties:** onderzoek de scheepskeuze bij de loopplank; verkeerde keuzes geven een verhaalreactie, de Pequod brengt je aan boord.
 - **Adventure-aanwijzing:** Mapples waarschuwing en de gedenkplaten laten Ishmael kiezen voor een oude, door zee beproefde walvisvaarder.
-- **Volgende scène:** keuze voor de Pequod opent het eerste dekscherm.
+- **Volgende scène:** keuze voor de Pequod tekent de scheepsartikelen en opent Elijahs waarschuwing op de kade; na Ishmaels reactie gaat de route naar het eerste dekscherm.
 
 ### 7. Pequod — eerste scherm aan dek *(eerste speelbare draft)*
 
@@ -71,15 +73,23 @@ De scenes en sidecar-JSON’s zijn `assets/spouter-inn-common-room.png` / `.json
 - **Speldoel:** kijk vanaf het dek uit over zee.
 - **Acties:** vrij rondlopen over de open dekstrook en één optionele reling-hotspot gebruiken.
 - **Beperking:** geen bemannings-NPC’s, tutorial, quest of inventarissysteem toegevoegd.
-- **Exit:** nog geen vervolgscherm; de optionele reling-hotspot blijft een korte verhaalobservatie.
+- **Exit:** na het aankomstbeeld start `Volg de reis`, een lineaire overgang naar de compacte zee-/verhaalbrug. De reling-hotspot blijft optioneel.
 
-### 8. Pequod — eerste ochtend op zee *(eerste art-/scene-draft; nog niet gekoppeld)*
+### 8. Pequod — vertrek, Ahab en eerste walvismelding *(speelbare verhaalbrug)*
+
+- **Verhaalbeat:** de route vat kerstdag, de eerste dagen op zee, Ahabs eerste verschijning en de Quarter-Deck-toespraak samen.
+- **Vorm:** vier opeenvolgende, co-located interacties op het bestaande dekbeeld; Ahab en Starbuck verschijnen als vaste NPC-cutouts zodra hun verhaalbeat begint.
+- **Canonieke kern:** Ahab blijft verborgen vóór zijn eerste scène; zijn gouden-muntbeloning en Moby Dick-doel staan naast Starbucks bezwaar tegen persoonlijke wraak.
+- **Eindpunt:** een uitkijkmelding registreert `firstWhaleSightingReady` en een logboekentry. Er is nog geen walvisbeeld, sloeptransitie of actiegameplay; dit is het overdrachtspunt voor het gameplayvoorstel van de gebruiker.
+- **Artgrens:** gebruikt het bestaande Pequod-dek en de bestaande loop-/collisiongeometrie; Elijah, Ahab en Starbuck zijn nieuwe statische NPC-cutouts. De twee sloepconcepten zijn geen productieachtergrond.
+
+### 9. Pequod — eerste ochtend op zee *(eerste art-/scene-draft; nog niet gekoppeld)*
 
 - **Verhaalbeat:** een stille, koele eerste ochtend aan boord; Ishmael en Queequeg kijken uit over de oceaan. Ahab en de bemanning verschijnen niet.
 - **Speldoel:** de ochtend en het schip observeren; geen tutorial of taak.
 - **Acties:** vrij rondlopen over hetzelfde open dekplan en één optionele observatie bij de stuurboordreling.
 - **Beperking:** bestaande loop-, botsings-, sprite- en dialoogsystemen; geen nieuw systeem, prop of interactable toegevoegd.
-- **Exit:** nog niet gekoppeld. De aankomstscène behoudt zijn eerder vastgelegde beperking zonder vervolgtransitie; het verbindingspunt vraagt een afzonderlijk besluit.
+- **Exit:** nog niet gekoppeld aan de nieuwe routebrug; blijft een los concept totdat de gebruiker een aparte rol voor deze ochtend goedkeurt.
 
 ## Voorlopige adventure-loop per scène
 
@@ -97,7 +107,7 @@ De scenes en sidecar-JSON’s zijn `assets/spouter-inn-common-room.png` / `.json
 
 ### Bevestigd
 
-- Act I-hoofdlijn: New Bedford-straat → Spouter Inn → natte straatroute naar de Chapel → Whaleman’s Chapel → maandagse packet-overtocht → Nantucket-kade → Pequod-dek. De eerste ochtend op zee blijft ongekoppeld.
+- Act I-hoofdlijn: New Bedford-straat → Spouter Inn → natte straatroute naar de Chapel → Whaleman’s Chapel → maandagse packet-overtocht → Nantucket-kade → Elijah → Pequod-dek → compacte zeebrug tot aan de eerste walvismelding. De eerste ochtend op zee en masttopwacht blijven ongekoppeld.
 - Een klein Ishmael-logboek is de eerste ondersteunende gameplayfunctie om te ontwerpen.
 - De game behoudt de roman als herkenbare hoofdlijn, mét vertakkingen.
 - Ishmael is voorlopig de enige speelbare persoon; Queequeg wordt een canonieke NPC/companion.
@@ -108,8 +118,8 @@ De scenes en sidecar-JSON’s zijn `assets/spouter-inn-common-room.png` / `.json
 - Welke informatie schrijft het logboek automatisch op? (De eerste versie bevat geen hints.)
 - Of later andere personages speelbaar worden, heroverwegen we pas nadat de Ishmael-kernloop staat.
 
-De scènebestanden voor New Bedford, de Spouter Inn, de straatroute naar de Chapel, de Whaleman’s Chapel, de packet-overtocht, de Nantucket-kade en beide Pequod-schermen staan in `assets/`. De eerste-ochtend-scène is nog niet gekoppeld aan het aankomstdek. Doe browserplaytests en verfijn de geometrie; logboek-UI, vertakkingen en mogelijke eindes blijven afzonderlijke ontwerpvoorstellen totdat ze per onderdeel zijn uitgewerkt en goedgekeurd.
+De scènebestanden voor de bestaande Act I-route en de nieuwe Nantucket-/Pequod-verhaalbrug staan in `assets/`. `pequod-first-morning` en de masttopwacht zijn nog steeds ongekoppelde drafts. De routebrug eindigt bij `firstWhaleSightingReady`; logboek-UI, vertakkingen en mogelijke eindes blijven afzonderlijke ontwerpvoorstellen totdat ze per onderdeel zijn uitgewerkt en goedgekeurd.
 
-## Verhaalvoortzetting in ontwerp
+## Verhaalvoortzetting
 
-`ACT_I_CONTINUATION.md` werkt de romanbeats vanaf *His Mark* (XVI) uit: Queequegs aanmonstering, Elijahs waarschuwing, de vroege ochtend aan boord, het vertrek op kerstdag en Ishmaels eerste beschouwingen over zee en walvisvaart. Dit is verhaalontwerp, geen geïmplementeerde flow. De huidige route blijft ongewijzigd en eindigt op het Pequod-dek; de continuïteitskeuze over dat bestaande dekscherm staat daar open. De eerste-ochtend-draft blijft ongekoppeld.
+`ACT_I_CONTINUATION.md` documenteert de romanbeats vanaf *His Mark* (XVI) en de geïmplementeerde compacte routebrug. De vollediger ochtend-/vertrekbeats zijn samengevat; het gameplayontwerp voor de walvissloep blijft open voor het voorstel van de gebruiker.

@@ -1,0 +1,649 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "pequod-voyage-bridge",
+  "title": "Pequod — vertrek en eerste dagen op zee",
+  "heading": "DE PEQUOD · DE REIS BEGINT",
+  "objective": "Volg de gebeurtenissen aan boord tot de eerste walvismelding.",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "units": "background-pixels"
+  },
+  "background": {
+    "file": "pequod-deck.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 400,
+      "y": 700
+    },
+    "walkSpeed": 112,
+    "runSpeed": 188,
+    "collisionRadius": {
+      "far": 10,
+      "near": 25
+    },
+    "depthScale": {
+      "farY": 410,
+      "nearY": 750,
+      "farScale": 0.4,
+      "nearScale": 1.12,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 1.0,
+        "farEaseExponent": 0.8
+      }
+    },
+    "startFacing": "up"
+  },
+  "spawns": {
+    "from-arrival-deck": {
+      "x": 400,
+      "y": 700
+    }
+  },
+  "ground": {
+    "walkablePolygon": [
+      {
+        "x": 400,
+        "y": 410
+      },
+      {
+        "x": 660,
+        "y": 405
+      },
+      {
+        "x": 825,
+        "y": 410
+      },
+      {
+        "x": 1000,
+        "y": 445
+      },
+      {
+        "x": 1120,
+        "y": 500
+      },
+      {
+        "x": 1220,
+        "y": 570
+      },
+      {
+        "x": 1365,
+        "y": 690
+      },
+      {
+        "x": 1365,
+        "y": 768
+      },
+      {
+        "x": 0,
+        "y": 768
+      },
+      {
+        "x": 0,
+        "y": 690
+      },
+      {
+        "x": 140,
+        "y": 590
+      },
+      {
+        "x": 260,
+        "y": 520
+      },
+      {
+        "x": 355,
+        "y": 455
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "christmas-departure",
+      "type": "story-beat",
+      "label": "Vertrek op kerstdag",
+      "anchor": {
+        "x": 400,
+        "y": 700
+      },
+      "interactionRadius": 68,
+      "prompt": "Lees de eerste gebeurtenis aan boord",
+      "dialogueKicker": "KERSTDAG · VERTREK",
+      "dialogue": "Op een koude kerstdag maakt de Pequod zich los van Nantucket. Peleg en Bildad hebben de laatste voorbereidingen geleid; Starbuck roept de bemanning aan dek. De eigenaars gaan van boord. Ahab blijft uit zicht. Dagen later ligt alleen de open zee rondom ons.",
+      "bounds": {
+        "x": 340,
+        "y": 630,
+        "width": 120,
+        "height": 138
+      },
+      "measurementReference": "deckAisle",
+      "setFlag": "pequodUnderway",
+      "unavailableWhen": "pequodUnderway",
+      "journalEntry": "pequod-departure"
+    },
+    {
+      "id": "ahab-first-appearance",
+      "type": "story-beat",
+      "label": "Ahab verschijnt",
+      "anchor": {
+        "x": 400,
+        "y": 700
+      },
+      "interactionRadius": 68,
+      "prompt": "Ontmoet eindelijk de kapitein",
+      "dialogueKicker": "DAGEN OP ZEE · AHAB",
+      "dialogue": "Na dagen waarin Ahab uit zicht bleef, staat hij plotseling op het dek: lang, mager en stil, met zijn ivoren been en een bleke littekenlijn. Ik kan de oorsprong van het litteken niet kennen. Zijn aanwezigheid verandert de stemming aan boord.",
+      "bounds": {
+        "x": 340,
+        "y": 630,
+        "width": 120,
+        "height": 138
+      },
+      "measurementReference": "deckAisle",
+      "setFlag": "ahabFirstSeen",
+      "unavailableWhen": "ahabFirstSeen",
+      "availableWhen": "pequodUnderway",
+      "journalEntry": "ahab-first-sighting"
+    },
+    {
+      "id": "quarter-deck-address",
+      "type": "story-beat",
+      "label": "De toespraak op het quarter-deck",
+      "anchor": {
+        "x": 400,
+        "y": 700
+      },
+      "interactionRadius": 68,
+      "prompt": "Luister naar Ahabs aankondiging",
+      "dialogueKicker": "AHAB · DE GOUDEN MUNT",
+      "dialogue": "Ahab hangt een gouden munt op als beloning voor wie Moby Dick het eerst ziet en vertelt dat juist de witte walvis hem zijn been kostte. Starbuck werpt tegen dat we zijn aangemonsterd voor de gewone walvisvaart, niet voor persoonlijke wraak. Toch juicht een deel van de bemanning mee; de koers van het schip is niet langer alleen die van een handelsreis.",
+      "bounds": {
+        "x": 340,
+        "y": 630,
+        "width": 120,
+        "height": 138
+      },
+      "measurementReference": "deckAisle",
+      "setFlag": "quarterDeckSpeechHeard",
+      "unavailableWhen": "quarterDeckSpeechHeard",
+      "availableWhen": "ahabFirstSeen",
+      "journalEntry": "quarter-deck-reveal"
+    },
+    {
+      "id": "first-whale-watch",
+      "type": "story-beat",
+      "label": "De wacht op zee",
+      "anchor": {
+        "x": 400,
+        "y": 700
+      },
+      "interactionRadius": 68,
+      "prompt": "Volg de dagen en de uitkijk",
+      "dialogueKicker": "DE EERSTE WACHTEN",
+      "dialogue": "De dagen en wachten volgen elkaar op. Ik leer het ritme van het schip; de masttopwacht blijft hier een korte vertelling, niet de losse, goedgekeurde masttopwacht-scène. Dan snijdt een roep door het dek: er is een walvis vooruit gezien.",
+      "bounds": {
+        "x": 340,
+        "y": 630,
+        "width": 120,
+        "height": 138
+      },
+      "measurementReference": "deckAisle",
+      "setFlag": "firstWhaleSightingReady",
+      "unavailableWhen": "firstWhaleSightingReady",
+      "availableWhen": "quarterDeckSpeechHeard",
+      "journalEntry": "first-whale-sighting"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "queequeg-on-deck",
+      "sprite": "queequeg-idle-front.png",
+      "anchor": {
+        "x": 560,
+        "y": 690
+      },
+      "heightPx": 310,
+      "visibleWhen": "always",
+      "facing": "down"
+    },
+    {
+      "id": "ahab-on-deck",
+      "sprite": "ahab-idle.png",
+      "anchor": {
+        "x": 815,
+        "y": 690
+      },
+      "heightPx": 320,
+      "visibleWhen": "ahabFirstSeen",
+      "facing": "down"
+    },
+    {
+      "id": "starbuck-at-quarter-deck",
+      "sprite": "starbuck-idle.png",
+      "anchor": {
+        "x": 1030,
+        "y": 690
+      },
+      "heightPx": 290,
+      "visibleWhen": "quarterDeckSpeechHeard",
+      "facing": "left"
+    }
+  ],
+  "props": [
+    {
+      "id": "mainmast-collision",
+      "name": "mainmast and footings",
+      "depthY": 555,
+      "solidPolygon": [
+        {
+          "x": 620,
+          "y": 475
+        },
+        {
+          "x": 745,
+          "y": 475
+        },
+        {
+          "x": 765,
+          "y": 520
+        },
+        {
+          "x": 745,
+          "y": 555
+        },
+        {
+          "x": 620,
+          "y": 555
+        },
+        {
+          "x": 600,
+          "y": 520
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 635,
+          "y": 0
+        },
+        {
+          "x": 740,
+          "y": 0
+        },
+        {
+          "x": 740,
+          "y": 430
+        },
+        {
+          "x": 765,
+          "y": 480
+        },
+        {
+          "x": 765,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 635,
+          "y": 430
+        }
+      ],
+      "visualBounds": {
+        "x": 600,
+        "y": 0,
+        "width": 165,
+        "height": 555
+      },
+      "visualPolygon": [
+        {
+          "x": 630,
+          "y": 0
+        },
+        {
+          "x": 750,
+          "y": 0
+        },
+        {
+          "x": 750,
+          "y": 450
+        },
+        {
+          "x": 765,
+          "y": 485
+        },
+        {
+          "x": 765,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 485
+        },
+        {
+          "x": 630,
+          "y": 450
+        }
+      ],
+      "layer": "mast-over-actors-behind",
+      "measurementNote": "Mainmast is centered at x≈683 from the pre-art deck contract; solid floor collision covers only its footings."
+    },
+    {
+      "id": "port-bulwark-collision",
+      "name": "port-side bulwark and rail",
+      "depthY": 625,
+      "solidPolygon": [
+        {
+          "x": 0,
+          "y": 595
+        },
+        {
+          "x": 90,
+          "y": 550
+        },
+        {
+          "x": 180,
+          "y": 505
+        },
+        {
+          "x": 270,
+          "y": 460
+        },
+        {
+          "x": 355,
+          "y": 425
+        },
+        {
+          "x": 390,
+          "y": 430
+        },
+        {
+          "x": 310,
+          "y": 475
+        },
+        {
+          "x": 210,
+          "y": 520
+        },
+        {
+          "x": 110,
+          "y": 570
+        },
+        {
+          "x": 0,
+          "y": 625
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 0,
+          "y": 595
+        },
+        {
+          "x": 90,
+          "y": 550
+        },
+        {
+          "x": 180,
+          "y": 505
+        },
+        {
+          "x": 270,
+          "y": 460
+        },
+        {
+          "x": 355,
+          "y": 425
+        },
+        {
+          "x": 390,
+          "y": 430
+        },
+        {
+          "x": 310,
+          "y": 475
+        },
+        {
+          "x": 210,
+          "y": 520
+        },
+        {
+          "x": 110,
+          "y": 570
+        },
+        {
+          "x": 0,
+          "y": 625
+        }
+      ],
+      "visualBounds": {
+        "x": 0,
+        "y": 425,
+        "width": 390,
+        "height": 200
+      },
+      "layer": "port-rail-foreground",
+      "measurementNote": "Solid collision follows a narrow deck-edge strip instead of the full painted rail face; avatar radius supplies clearance."
+    },
+    {
+      "id": "starboard-bulwark-collision",
+      "name": "starboard-side bulwark and rail",
+      "depthY": 625,
+      "solidPolygon": [
+        {
+          "x": 1365,
+          "y": 595
+        },
+        {
+          "x": 1275,
+          "y": 550
+        },
+        {
+          "x": 1185,
+          "y": 505
+        },
+        {
+          "x": 1095,
+          "y": 460
+        },
+        {
+          "x": 1010,
+          "y": 425
+        },
+        {
+          "x": 975,
+          "y": 430
+        },
+        {
+          "x": 1055,
+          "y": 475
+        },
+        {
+          "x": 1155,
+          "y": 520
+        },
+        {
+          "x": 1255,
+          "y": 570
+        },
+        {
+          "x": 1365,
+          "y": 625
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 985,
+          "y": 455
+        },
+        {
+          "x": 1120,
+          "y": 420
+        },
+        {
+          "x": 1365,
+          "y": 480
+        },
+        {
+          "x": 1365,
+          "y": 625
+        },
+        {
+          "x": 1070,
+          "y": 625
+        },
+        {
+          "x": 965,
+          "y": 580
+        }
+      ],
+      "visualBounds": {
+        "x": 965,
+        "y": 420,
+        "width": 400,
+        "height": 205
+      },
+      "layer": "starboard-rail-foreground",
+      "measurementNote": "Solid collision follows a narrow deck-edge strip instead of the full painted rail face; avatar radius supplies clearance."
+    }
+  ],
+  "animationTargets": [],
+  "measurementReferences": {
+    "deckAisle": {
+      "bounds": {
+        "x": 0,
+        "y": 405,
+        "width": 1365,
+        "height": 285
+      },
+      "boundsPolygon": [
+        {
+          "x": 400,
+          "y": 410
+        },
+        {
+          "x": 660,
+          "y": 405
+        },
+        {
+          "x": 825,
+          "y": 410
+        },
+        {
+          "x": 1000,
+          "y": 445
+        },
+        {
+          "x": 1120,
+          "y": 500
+        },
+        {
+          "x": 1220,
+          "y": 570
+        },
+        {
+          "x": 1365,
+          "y": 690
+        },
+        {
+          "x": 0,
+          "y": 690
+        },
+        {
+          "x": 140,
+          "y": 590
+        },
+        {
+          "x": 260,
+          "y": 520
+        },
+        {
+          "x": 355,
+          "y": 455
+        }
+      ],
+      "measurementNote": "Walkable deck aisle drafted against the normalized 1365x768 image; verify edge clearances in the preview."
+    },
+    "mainmast": {
+      "bounds": {
+        "x": 600,
+        "y": 0,
+        "width": 165,
+        "height": 555
+      },
+      "measurementNote": "Mainmast centerline is x=683 in both Pequod scenes; base collision is floor-only."
+    },
+    "starboardRail": {
+      "bounds": {
+        "x": 965,
+        "y": 420,
+        "width": 400,
+        "height": 205
+      },
+      "measurementNote": "Starboard rail silhouette estimated from the generated candidate; interaction point is intended to be reachable from inboard deck."
+    },
+    "storyBeatAnchor": {
+      "bounds": {
+        "x": 340,
+        "y": 630,
+        "width": 120,
+        "height": 138
+      },
+      "measurementNote": "Story interactions share a reachable stand point at the existing player spawn; no new walkable geometry or collision."
+    },
+    "stagedNPCs": {
+      "ahab": {
+        "anchor": {
+          "x": 815,
+          "y": 690
+        },
+        "heightPx": 320
+      },
+      "starbuck": {
+        "anchor": {
+          "x": 1030,
+          "y": 690
+        },
+        "heightPx": 290
+      },
+      "measurementNote": "Still character cutouts are staged on the existing deck walk polygon; assumed display heights."
+    },
+    "routeContract": {
+      "entry": "pequod-deck / continue-voyage",
+      "handoff": "firstWhaleSightingReady flag; no outgoing transition until user gameplay proposal",
+      "scopeNote": "Uses existing deck art and walk/collision geometry. New gameplay, whale visual, launch animation, and masthead draft link are intentionally excluded."
+    }
+  },
+  "objectiveByState": [
+    {
+      "flag": "firstWhaleSightingReady",
+      "text": "Een walvis is gezien. Hier begint de nog te ontwerpen sloepgameplay."
+    },
+    {
+      "flag": "quarterDeckSpeechHeard",
+      "text": "Volg de wacht tot de eerste echte walvismelding."
+    },
+    {
+      "flag": "ahabFirstSeen",
+      "text": "Ahab heeft zich laten zien; luister naar de bemanning."
+    },
+    {
+      "flag": "pequodUnderway",
+      "text": "De Pequod is uitgevaren. De dagen op zee beginnen."
+    }
+  ]
+}

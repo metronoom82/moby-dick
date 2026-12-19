@@ -1,0 +1,558 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "nantucket-elijah-warning",
+  "title": "Nantucket — Elijahs waarschuwing",
+  "heading": "NANTUCKET · DE PROFEET",
+  "objective": "Luister naar de zeeman en ga daarna aan boord van de Pequod.",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "units": "background-pixels"
+  },
+  "background": {
+    "file": "nantucket-harbor.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 350,
+      "y": 700
+    },
+    "walkSpeed": 112,
+    "runSpeed": 188,
+    "collisionRadius": {
+      "far": 10,
+      "near": 25
+    },
+    "depthScale": {
+      "farY": 425,
+      "nearY": 750,
+      "farScale": 0.38,
+      "nearScale": 1.12,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 1.0,
+        "farEaseExponent": 0.8
+      }
+    },
+    "startFacing": "right"
+  },
+  "spawns": {
+    "from-ship-choice": {
+      "x": 350,
+      "y": 700
+    }
+  },
+  "ground": {
+    "walkablePolygon": [
+      {
+        "x": 0,
+        "y": 740
+      },
+      {
+        "x": 180,
+        "y": 645
+      },
+      {
+        "x": 300,
+        "y": 590
+      },
+      {
+        "x": 430,
+        "y": 552
+      },
+      {
+        "x": 590,
+        "y": 535
+      },
+      {
+        "x": 683,
+        "y": 538
+      },
+      {
+        "x": 830,
+        "y": 526
+      },
+      {
+        "x": 1365,
+        "y": 514
+      },
+      {
+        "x": 1365,
+        "y": 768
+      },
+      {
+        "x": 0,
+        "y": 768
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "elijah-warning",
+      "type": "character",
+      "label": "Elijah",
+      "anchor": {
+        "x": 250,
+        "y": 700
+      },
+      "interactionRadius": 170,
+      "prompt": "Luister naar de haveloze zeeman",
+      "dialogueKicker": "ELIJAH · DE PROFEET",
+      "dialogue": "‘Hebben jullie op dat schip getekend?’ De magere zeeman vraagt naar onze zielen en naar kapitein Ahab. Hij noemt hem Old Thunder en vertelt verontrustende, deels tegenstrijdige verhalen over diens verloren been. Ik kan niet weten wat waar is; zijn manier van spreken blijft me bij.",
+      "bounds": {
+        "x": 150,
+        "y": 530,
+        "width": 210,
+        "height": 210
+      },
+      "boundsPolygon": [
+        {
+          "x": 150,
+          "y": 530
+        },
+        {
+          "x": 360,
+          "y": 530
+        },
+        {
+          "x": 360,
+          "y": 740
+        },
+        {
+          "x": 150,
+          "y": 740
+        }
+      ],
+      "measurementReference": "elijahAtQuay",
+      "setFlag": "elijahWarningHeard",
+      "journalEntry": "elijah-warning",
+      "choices": [
+        {
+          "label": "Vraag hem naar Ahab",
+          "response": "Hij noemt Ahab ‘Old Thunder’ en beweert dat een potvis diens been nam. Ik weet niet wat ik van zijn waarschuwing moet geloven.",
+          "setFlag": "ishmaelElijahAskedAboutAhab",
+          "transition": {
+            "sceneId": "pequod-deck",
+            "spawnId": "from-harbor"
+          }
+        },
+        {
+          "label": "Doe de waarschuwing af als zeemanspraat",
+          "response": "Ik houd hem voor een humbug. Toch blijft zijn raadselachtige verhaal aan me knagen.",
+          "setFlag": "ishmaelElijahDismissedWarning",
+          "transition": {
+            "sceneId": "pequod-deck",
+            "spawnId": "from-harbor"
+          }
+        },
+        {
+          "label": "Kijk wat Queequeg ervan denkt",
+          "response": "Queequeg bekijkt de vreemdeling zwijgend. We vertrekken zonder zijn waarschuwing te kunnen bevestigen of weerleggen.",
+          "setFlag": "ishmaelElijahAskedQueequeg",
+          "transition": {
+            "sceneId": "pequod-deck",
+            "spawnId": "from-harbor"
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "queequeg-at-wharf",
+      "sprite": "queequeg-idle-front.png",
+      "anchor": {
+        "x": 500,
+        "y": 697
+      },
+      "heightPx": 310,
+      "visibleWhen": "always",
+      "facing": "right"
+    },
+    {
+      "id": "elijah-at-quay",
+      "sprite": "elijah-idle.png",
+      "anchor": {
+        "x": 250,
+        "y": 700
+      },
+      "heightPx": 260,
+      "visibleWhen": "always",
+      "facing": "right"
+    }
+  ],
+  "props": [
+    {
+      "id": "gangplank-collision",
+      "name": "Pequod gangplank",
+      "depthY": 600,
+      "solidPolygon": [
+        {
+          "x": 520,
+          "y": 575
+        },
+        {
+          "x": 895,
+          "y": 310
+        },
+        {
+          "x": 970,
+          "y": 335
+        },
+        {
+          "x": 610,
+          "y": 612
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 520,
+          "y": 575
+        },
+        {
+          "x": 895,
+          "y": 310
+        },
+        {
+          "x": 970,
+          "y": 335
+        },
+        {
+          "x": 610,
+          "y": 612
+        }
+      ],
+      "visualBounds": {
+        "x": 520,
+        "y": 310,
+        "width": 450,
+        "height": 302
+      },
+      "visualPolygon": [
+        {
+          "x": 520,
+          "y": 575
+        },
+        {
+          "x": 895,
+          "y": 310
+        },
+        {
+          "x": 970,
+          "y": 335
+        },
+        {
+          "x": 610,
+          "y": 612
+        }
+      ],
+      "layer": "gangplank-over-actors"
+    },
+    {
+      "id": "foreground-rope-coil-collision",
+      "name": "foreground rope coil",
+      "depthY": 739,
+      "solidPolygon": [
+        {
+          "x": 884,
+          "y": 664
+        },
+        {
+          "x": 901,
+          "y": 625
+        },
+        {
+          "x": 927,
+          "y": 605
+        },
+        {
+          "x": 973,
+          "y": 592
+        },
+        {
+          "x": 1025,
+          "y": 596
+        },
+        {
+          "x": 1069,
+          "y": 617
+        },
+        {
+          "x": 1112,
+          "y": 655
+        },
+        {
+          "x": 1130,
+          "y": 685
+        },
+        {
+          "x": 1111,
+          "y": 720
+        },
+        {
+          "x": 1070,
+          "y": 739
+        },
+        {
+          "x": 948,
+          "y": 738
+        },
+        {
+          "x": 904,
+          "y": 720
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 874,
+          "y": 655
+        },
+        {
+          "x": 896,
+          "y": 620
+        },
+        {
+          "x": 924,
+          "y": 602
+        },
+        {
+          "x": 972,
+          "y": 589
+        },
+        {
+          "x": 1031,
+          "y": 592
+        },
+        {
+          "x": 1077,
+          "y": 615
+        },
+        {
+          "x": 1121,
+          "y": 652
+        },
+        {
+          "x": 1145,
+          "y": 685
+        },
+        {
+          "x": 1120,
+          "y": 729
+        },
+        {
+          "x": 1072,
+          "y": 747
+        },
+        {
+          "x": 944,
+          "y": 745
+        },
+        {
+          "x": 892,
+          "y": 724
+        }
+      ],
+      "visualBounds": {
+        "x": 874,
+        "y": 589,
+        "width": 271,
+        "height": 158
+      },
+      "layer": "foreground"
+    },
+    {
+      "id": "foreground-bollard-collision",
+      "name": "foreground mooring bollard",
+      "depthY": 610,
+      "solidPolygon": [
+        {
+          "x": 1000,
+          "y": 455
+        },
+        {
+          "x": 1115,
+          "y": 455
+        },
+        {
+          "x": 1135,
+          "y": 585
+        },
+        {
+          "x": 1115,
+          "y": 615
+        },
+        {
+          "x": 1000,
+          "y": 610
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 995,
+          "y": 445
+        },
+        {
+          "x": 1115,
+          "y": 445
+        },
+        {
+          "x": 1140,
+          "y": 585
+        },
+        {
+          "x": 1120,
+          "y": 620
+        },
+        {
+          "x": 995,
+          "y": 615
+        }
+      ],
+      "visualBounds": {
+        "x": 995,
+        "y": 445,
+        "width": 145,
+        "height": 175
+      },
+      "layer": "foreground"
+    }
+  ],
+  "animationTargets": [],
+  "measurementReferences": {
+    "quayWalkway": {
+      "bounds": {
+        "x": 0,
+        "y": 514,
+        "width": 1365,
+        "height": 254
+      },
+      "boundsPolygon": [
+        {
+          "x": 0,
+          "y": 740
+        },
+        {
+          "x": 180,
+          "y": 645
+        },
+        {
+          "x": 300,
+          "y": 590
+        },
+        {
+          "x": 430,
+          "y": 552
+        },
+        {
+          "x": 590,
+          "y": 535
+        },
+        {
+          "x": 683,
+          "y": 538
+        },
+        {
+          "x": 830,
+          "y": 526
+        },
+        {
+          "x": 1365,
+          "y": 514
+        },
+        {
+          "x": 1365,
+          "y": 768
+        },
+        {
+          "x": 0,
+          "y": 768
+        }
+      ],
+      "measurementNote": "First-pass walkable stone quay traced against the 100px grid; the wharf edge slopes to the harbor at left."
+    },
+    "gangplank": {
+      "bounds": {
+        "x": 520,
+        "y": 310,
+        "width": 450,
+        "height": 302
+      },
+      "measurementNote": "Approximate gangplank silhouette and dock contact traced from normalized redesign candidate; hotspot sits at the accessible dock end."
+    },
+    "foregroundRopeCoil": {
+      "bounds": {
+        "x": 874,
+        "y": 589,
+        "width": 271,
+        "height": 158
+      },
+      "measurementNote": "Foreground rope-coil silhouette; collision and occlusion stay independently editable."
+    },
+    "foregroundBollard": {
+      "bounds": {
+        "x": 995,
+        "y": 445,
+        "width": 145,
+        "height": 175
+      },
+      "measurementNote": "Bollard silhouette from candidate; rope coil wraps its base."
+    },
+    "secondaryWhalingShips": {
+      "vessels": [
+        {
+          "id": "devil-dam",
+          "label": "Devil-Dam",
+          "bounds": {
+            "x": 270,
+            "y": 327,
+            "width": 126,
+            "height": 87
+          },
+          "hullBaselineY": 414,
+          "assetFile": "devil-dam-ship.png"
+        },
+        {
+          "id": "tit-bit",
+          "label": "Tit-bit",
+          "bounds": {
+            "x": 404,
+            "y": 330,
+            "width": 126,
+            "height": 83
+          },
+          "hullBaselineY": 413,
+          "assetFile": "tit-bit-ship.png"
+        }
+      ],
+      "waterPlacementEnvelope": {
+        "x": 270,
+        "y": 327,
+        "width": 260,
+        "height": 87
+      },
+      "measurementNote": "Geometry locked before art placement. The two native-resolution transparent ship cutouts are composited only in the open-water bounds; the existing foreground seawall bollard is restored over Devil-Dam so it remains visibly in front. Image diff is confined to x=270..529, y=327..413. Hulls clear the quay edge; no walkable ground, collision polygon, occlusion prop, hotspot or route was altered. Decorative vessels only; no new collider or hotspot.",
+      "foregroundOccluder": {
+        "id": "existing-seawall-bollard",
+        "bounds": {
+          "x": 322,
+          "y": 394,
+          "width": 33,
+          "height": 38
+        }
+      }
+    },
+    "elijahAtQuay": {
+      "bounds": {
+        "x": 150,
+        "y": 530,
+        "width": 210,
+        "height": 210
+      },
+      "measurementNote": "Interaction point placed on clear quay beside the player spawn; actor silhouette uses a new still cutout, assumed 260px display height."
+    }
+  }
+}

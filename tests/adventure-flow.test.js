@@ -72,7 +72,7 @@ assert.equal(breakfastExit.transition.sceneId, 'new-bedford-chapel-walk');
 assert.equal(chapelWalkExit.transition.sceneId, 'whalemans-chapel');
 assert.equal(chapelExit.transition.sceneId, 'nantucket-packet-passage');
 assert.equal(packetArrival.transition.sceneId, 'nantucket-harbor');
-assert.equal(shipChoice.choices.find(choice => choice.label === 'Pequod').transition.sceneId, 'pequod-deck');
+assert.equal(shipChoice.choices.find(choice => choice.label === 'Pequod').transition.sceneId, 'nantucket-elijah-warning');
 assert.deepEqual(shipChoice.choices.map(choice => choice.label), ['Devil-Dam', 'Tit-bit', 'Pequod']);
 for (const file of fs.readdirSync(path.join(root, 'assets')).filter(file => file.endsWith('.json'))) {
   const sourceScene = JSON.parse(fs.readFileSync(path.join(root, 'assets', file), 'utf8'));
@@ -211,7 +211,7 @@ assert.equal(plaqueGame.state.mappleSermonHeard, undefined);
 assert.equal(plaqueGame.pendingTransition, null);
 assert.equal(plaqueGame.isObjectAvailable(chapelExit), false);
 
-// Wrong ships give narrative feedback and leave Ishmael at the harbor; Pequod boards the ship.
+// Wrong ships give narrative feedback. Choosing the Pequod signs the articles, then Elijah's warning leads aboard.
 const harborGame = fakeGame(harbor, { mappleSermonHeard: true }, { x: shipChoice.anchor.x, y: shipChoice.anchor.y });
 harborGame.interact();
 assert.deepEqual(harborGame.ui['dialogue-choices'].children.map(button => button.textContent), ['Devil-Dam', 'Tit-bit', 'Pequod']);
@@ -222,9 +222,19 @@ harborGame.ui['dialogue-choices'].children[1].click();
 assert.equal(harborGame.pendingTransition, null);
 assert.match(harborGame.ui['dialogue-text'].textContent, /lange walvisreis/i);
 harborGame.ui['dialogue-choices'].children[2].click();
-assert.deepEqual(harborGame.pendingTransition, { sceneId: 'pequod-deck', spawnId: 'from-harbor' });
+assert.equal(harborGame.state.pequodArticlesSigned, true);
+assert.deepEqual(harborGame.pendingTransition, { sceneId: 'nantucket-elijah-warning', spawnId: 'from-ship-choice' });
 harborGame.closeDialogue();
-assert.deepEqual(harborGame.loadedScene, { sceneId: 'pequod-deck', spawnId: 'from-harbor' });
+assert.deepEqual(harborGame.loadedScene, { sceneId: 'nantucket-elijah-warning', spawnId: 'from-ship-choice' });
+const elijahScene = loadScene('nantucket-elijah-warning');
+const elijahGame = fakeGame(elijahScene, harborGame.state, elijahScene.player.start);
+elijahGame.interact();
+assert.equal(elijahGame.state.elijahWarningHeard, true);
+assert.equal(elijahGame.ui['dialogue-choices'].children.length, 3);
+elijahGame.ui['dialogue-choices'].children[0].click();
+assert.equal(elijahGame.state.ishmaelElijahAskedAboutAhab, true);
+elijahGame.closeDialogue();
+assert.deepEqual(elijahGame.loadedScene, { sceneId: 'pequod-deck', spawnId: 'from-harbor' });
 
 // Port-side occlusion must not cover a walkable inboard point where Ishmael previously disappeared.
 const deck = loadScene('pequod-deck');
