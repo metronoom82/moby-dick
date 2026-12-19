@@ -3,7 +3,7 @@
   "sceneId": "pequod-masthead-watch",
   "title": "Pequod — de eerste masttopwacht",
   "heading": "AAN BOORD · MASTTOPWACHT",
-  "objective": "Kies waar je je aandacht op richt, meld alleen wat je werkelijk waarneemt en keer terug naar het dek.",
+  "objective": "Sta op de twee dunne masttopdwarsbalken, kies je aandachtspunt, meld wat je werkelijk waarneemt en daal daarna veilig af.",
   "coordinateSystem": {
     "origin": "top-left",
     "xAxis": "right",
@@ -11,7 +11,7 @@
     "units": "background-pixels"
   },
   "background": {
-    "file": "pequod-masthead-watch-candidate.png",
+    "file": "pequod-masthead-watch-cross-trees.png",
     "width": 1365,
     "height": 768,
     "camera": "fixed"
@@ -19,13 +19,13 @@
   "player": {
     "start": {
       "x": 525,
-      "y": 690
+      "y": 680
     },
     "walkSpeed": 112,
     "runSpeed": 188,
     "collisionRadius": {
-      "far": 10,
-      "near": 22
+      "far": 5,
+      "near": 8
     },
     "depthScale": {
       "farY": 630,
@@ -43,15 +43,27 @@
   "spawns": {
     "from-pequod-deck": {
       "x": 525,
-      "y": 690
+      "y": 680
     }
   },
   "ground": {
     "walkablePolygon": [
-      { "x": 360, "y": 630 },
-      { "x": 1005, "y": 630 },
-      { "x": 1040, "y": 738 },
-      { "x": 330, "y": 738 }
+      {
+        "x": 360,
+        "y": 671
+      },
+      {
+        "x": 1005,
+        "y": 671
+      },
+      {
+        "x": 1005,
+        "y": 713
+      },
+      {
+        "x": 360,
+        "y": 713
+      }
     ]
   },
   "objects": [
@@ -59,8 +71,11 @@
       "id": "choose-watch-focus",
       "type": "feature",
       "label": "Kies je aandachtspunt",
-      "anchor": { "x": 525, "y": 690 },
-      "interactionRadius": 78,
+      "anchor": {
+        "x": 525,
+        "y": 680
+      },
+      "interactionRadius": 42,
       "prompt": "Richt je aandacht",
       "dialogueKicker": "DE EERSTE WACHT",
       "choices": [
@@ -80,31 +95,39 @@
           "setFlag": "mastheadWatchFocusSelected"
         }
       ],
-      "measurementReference": "masthead-focus-hotspot"
+      "measurementReference": "masthead-focus-hotspot",
+      "unavailableWhen": "mastheadWatchFocusSelected"
     },
     {
       "id": "report-watch",
       "type": "feature",
       "label": "Meld je waarneming",
-      "anchor": { "x": 865, "y": 680 },
-      "interactionRadius": 78,
+      "anchor": {
+        "x": 525,
+        "y": 680
+      },
+      "interactionRadius": 42,
       "prompt": "Meld wat je hebt waargenomen",
       "dialogueKicker": "VERSLAG VAN DE WACHT",
       "dialogue": "Ik meld wat ik werkelijk heb gezien: de horizon bleef leeg en er was geen walvis of spuit te onderscheiden. Een wacht moet nauwkeurig zijn, ook als er niets bijzonders gebeurt.",
       "availableWhen": "mastheadWatchFocusSelected",
       "setFlag": "mastheadWatchReported",
       "journalEntry": "first-masthead-watch",
-      "measurementReference": "masthead-report-hotspot"
+      "measurementReference": "masthead-report-hotspot",
+      "unavailableWhen": "mastheadWatchReported"
     },
     {
       "id": "return-to-deck",
       "type": "transition",
       "label": "Keer terug naar het dek",
-      "anchor": { "x": 350, "y": 700 },
-      "interactionRadius": 62,
+      "anchor": {
+        "x": 525,
+        "y": 680
+      },
+      "interactionRadius": 42,
       "prompt": "Keer terug naar het dek",
       "dialogueKicker": "EINDE VAN DE WACHT",
-      "dialogue": "Ik heb mijn melding gedaan. Langs de wanten kan ik weer veilig naar het dek afdalen.",
+      "dialogue": "Ik heb mijn melding gedaan. Op deze smalle dwarsbalken blijf ik voorzichtig; nu daal ik langs het want terug naar het dek.",
       "availableWhen": "mastheadWatchReported",
       "transition": {
         "sceneId": "pequod-deck",
@@ -114,5 +137,157 @@
     }
   ],
   "npcs": [],
-  "props": []
+  "props": [
+    {
+      "id": "mast-at-cross-trees",
+      "label": "De mast bij de dwarsbalken",
+      "solidPolygon": [
+        {
+          "x": 667,
+          "y": 668
+        },
+        {
+          "x": 699,
+          "y": 668
+        },
+        {
+          "x": 699,
+          "y": 716
+        },
+        {
+          "x": 667,
+          "y": 716
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 667,
+          "y": 668
+        },
+        {
+          "x": 699,
+          "y": 668
+        },
+        {
+          "x": 699,
+          "y": 716
+        },
+        {
+          "x": 667,
+          "y": 716
+        }
+      ],
+      "depthY": 716
+    },
+    {
+      "id": "front-cross-tree-occlusion",
+      "label": "Voorste masttopdwarsbalk — occlusie",
+      "occlusionPolygon": [
+        {
+          "x": 360,
+          "y": 695
+        },
+        {
+          "x": 1005,
+          "y": 695
+        },
+        {
+          "x": 1005,
+          "y": 713
+        },
+        {
+          "x": 360,
+          "y": 713
+        }
+      ],
+      "depthY": 689
+    }
+  ],
+  "animationLayers": {
+    "water": {
+      "maskFile": "pequod-masthead-watch-water-mask.png",
+      "bounds": {
+        "x": 0,
+        "y": 325,
+        "width": 1365,
+        "height": 285
+      },
+      "futureOnly": true,
+      "keepStatic": [
+        "horizon",
+        "mainmast",
+        "all rigging",
+        "cross-trees"
+      ],
+      "staticCutouts": {
+        "mainmast": {
+          "x": 650,
+          "y": 325,
+          "width": 66,
+          "height": 285
+        },
+        "verticalHalyard": {
+          "from": {
+            "x": 633,
+            "y": 325
+          },
+          "to": {
+            "x": 633,
+            "y": 610
+          },
+          "widthPx": 8
+        },
+        "stays": [
+          {
+            "id": "left-outer",
+            "from": {
+              "x": 456,
+              "y": 325
+            },
+            "to": {
+              "x": 319,
+              "y": 610
+            },
+            "widthPx": 8
+          },
+          {
+            "id": "left-inner",
+            "from": {
+              "x": 475,
+              "y": 325
+            },
+            "to": {
+              "x": 364,
+              "y": 610
+            },
+            "widthPx": 8
+          },
+          {
+            "id": "right-inner",
+            "from": {
+              "x": 889,
+              "y": 325
+            },
+            "to": {
+              "x": 1008,
+              "y": 610
+            },
+            "widthPx": 8
+          },
+          {
+            "id": "right-outer",
+            "from": {
+              "x": 926,
+              "y": 325
+            },
+            "to": {
+              "x": 1063,
+              "y": 610
+            },
+            "widthPx": 8
+          }
+        ]
+      }
+    }
+  }
 }

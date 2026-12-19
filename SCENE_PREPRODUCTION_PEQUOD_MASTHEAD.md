@@ -1,6 +1,6 @@
 # Preproductie — Pequod masthead watch
 
-**Status:** pre-art layout contract v1 vastgelegd en gecontroleerd vóór generatie. Kandidaten v3–v6 zijn afgewezen; de handmatige retouche v2 is als geometrisch juiste, voorlopige kandidaat opgenomen in een niet-gekoppelde scèneslice. Geen definitieve artgoedkeuring of entry-link naar de canonieke flow. De plan-geometrie blijft leidend.
+**Status:** layout v1 met brede vloer is achterhaald door Melvilles masttopbeschrijving. Boekgetrouwe layout v2 met twee smalle t'gallant cross-trees is op de unlinked draft-scène en art toegepast; de scène blijft buiten de canonieke flow. De sparmaat en spacing zijn expliciete pixel-aannames, geen maten uit de roman.
 
 ## 1. Verhaal en route
 
@@ -11,7 +11,28 @@
 - **Volgende scène:** `pequod-deck`, spawn `from-masthead-watch`, na de wachtmelding. De spawn is toegevoegd; geen entry-link is toegevoegd.
 - **Scopegrens:** `pequod-first-morning` blijft ongekoppeld. Geen walvisboot, Ahab-sprite, andere nieuwe NPC, crow’s nest, extra prop of tweede gameplay-systeem in deze scène.
 
-## 2. Canvas, schaal en ruimte
+## Boekcorrectie — leidend plan v2 vóór nieuwe art
+
+Melville beschrijft in **“The Mast-Head”** Ishmaels plek als het uiteinde van de t’gallant-mast, waar hij staat op **“two thin parallel sticks … called the t’ gallant cross-trees”**. Hij benadrukt dat de standplaats blootgesteld en oncomfortabel is; de drie masttoppen worden in de daglichturen in beurten bemand. Voor de zuidelijke walvisvaarder is er geen beschut crow’s nest. De eerdere brede houten vloer en v12-voorstellen zijn daarom niet langer leidend.
+
+| Element | Plan v2 | Waardestatus |
+|---|---|---|
+| Canvas / horizon | 1365×768; horizon y=310 | **Gemeten/behouden** uit scene- en artcontract |
+| Mast | centerline x=683; loopt door de kruisbomen | **Gemeten** aan `pequod-deck.png`; beperkte lower-mast-footprint voor collision is **afgeleid** |
+| Cross-trees | twee losse, parallelle spars van x=360 tot 1005; elk circa 18 px dik; bands y=671–689 en y=695–713, met 6 px open tussenruimte | **Aanname** voor leesbaarheid op 1:1; de roman geeft geen pixelmaat |
+| Staanplaats / start | Ishmael `(525,680)`, rug naar horizon, op de achterste spar | **Aanname**, gekozen voor de bestaande sprite en zichtlijn |
+| Collision | ground-band omsluit alleen de twee smalle spars; radius far 5 / near 8 px; mast footprint x=667–699 blokkeert oversteken door de mast | **Afgeleid/aanname**; cirkel van Ishmael past op een 18 px spar en kan niet door het hout of open water lopen |
+| Occlusion | de mast-masker ligt boven de actor bij overlap; de voorste spar occludeert alleen een actor die erachter staat; geen collision op de occlusion-only spar | **Afgeleid** uit dieptevolgorde; runtime-test controleert beide lagen |
+| Interacties | focus → verslag/logboek → afdalen naar dek; alle drie ankers `(525,680)`, radius 42 px, met bestaande flags en gating | **Afgeleid** uit de gevaarlijk smalle standplaats; geen heen-en-weer lopen over een brede vloer of nieuw systeem |
+| Animatiezones | watermasker `assets/pequod-masthead-watch-water-mask.png`, bounds x=0–1365/y=325–610; mast, horizon, vier wantlijnen en verticale halyard als cut-outs | **Afgeleid** om later shimmer/drift alleen op de zee te beperken; mask is voorbereid, animatie niet geïmplementeerd |
+
+De bands zijn smalle houten staven, geen platform: het kleine gat ertussen blijft zichtbaar; de runtime-collision bevat alleen het smalle omsluitende loopvlak waar de speler-radius door beide spars gedragen wordt. Alle drie safe interactions delen dezelfde standplek. Geen crow’s nest, reling, walvis, spuit of zichtbare bemanning. Dit plan vervangt de oude safe zones `(790,690)` en `(410,700)`; de exit gebeurt interactief vanaf de wachtplek.
+
+**Pre-art QA v2 afgerond vóór beeldgeneratie:** overlay op 1365×768 met mast, twee exacte bands, veilige stand en interaction radius gecontroleerd; `node tests/masthead-watch-layout-v2.test.js` bevestigt veilige stand, mast-solid, bereikbaarheid van de sequentiële hotspots en blokkade door de mast. Runtime-QA test de mast- en voorste-spar-occlusion; `tests/masthead-water-mask.test.js` controleert dat zee alpha krijgt maar horizon, mast, wantlijnen, halyard en sparren uitgesloten blijven. De 1:1 art is in `assets/pequod-masthead-watch-cross-trees.png` gezet; de scene-sidecar gebruikt de smalle collisionband, co-located focus/report/exit en watermasker. De draft blijft ongekoppeld aan de canonieke flow.
+
+## Historisch plan v1 — Canvas, schaal en ruimte (vervangen door boekplan v2)
+
+> Alle geometrie en safe zones in deze historische sectie, plus de oorspronkelijke kandidaatnotities verderop, zijn vervangen door het boekplan v2 hierboven. Niet gebruiken voor nieuwe art/runtimewijzigingen.
 
 - **Canvas/camera:** 1365 × 768, fixed, top-left pixel origin. **Gemeten:** dit is de projectspecificatie en de bestaande Pequod-achtergrondmaat.
 - **Bron van actor-schaal:** Ishmael sprite metadata meldt een cel van 160 × 260 px en foot-anchor `(80,260)`. **Gemeten.** De zichtbare pixels zijn kleiner dan de cel; controleer de alpha-bounds bij scene QA.
@@ -33,9 +54,9 @@ Alle interaction bounds zijn **aannames** tot native-resolutie artreview; veilig
 
 Focusopties zijn keuzes in hetzelfde dialoogpaneel, geen drie losse props: **horizon**, **water vóór de boeg**, **wind/zeilen**. Er komt geen quest-item, verrekijker of nieuwe draagbare uitrusting bij.
 
-## Kandidaatreview en retouche (v3–v6 afgewezen; retouche v2 voorlopige slice-art)
+## Historische artreview v1 (brede vloer; niet langer leidend)
 
-Meerdere generatie- en paint-over-iteraties zijn op 1:1 vergeleken; de afgewezen tussenbeelden zijn tijdelijke QA-output en worden niet als productie-art meegenomen. De huidige kandidaat is `assets/pequod-masthead-watch-candidate.png` (1365×768); de draft scene staat in `assets/pequod-masthead-watch.json` en is nog niet vanuit het dek bereikbaar. De planoverlay staat in `previews/art-redesign/preproduction/pequod-masthead-watch-plan.png`.
+Meerdere generatie- en paint-over-iteraties zijn tijdens layout v1 op 1:1 vergeleken. Die brede vloer is door de romancontrole afgewezen. `assets/pequod-masthead-watch-candidate.png` en retouche v3 zijn historische v1-art; de actieve draft gebruikt nu `assets/pequod-masthead-watch-cross-trees.png`. Plan v2 staat in `previews/art-redesign/preproduction/pequod-masthead-watch-plan-v2.png`.
 
 **Stijlreferentie:** naast `assets/pequod-deck.png` gelegd. De basis behoudt de gedempte blauwgrijze zee, warm hout, centrale mast en gepixelde schildertextuur.
 
@@ -46,14 +67,15 @@ Meerdere generatie- en paint-over-iteraties zijn op 1:1 vergeleken; de afgewezen
 - **Retouche v2:** alleen de dwarsbalkzone van v4 is opnieuw opgebouwd; lucht, zee, mast en camera zijn behouden. De nieuwe houten bovenzijde is projectief gemapt op polygon `(360,630) → (1005,630) → (1040,738) → (330,738)` en de voorrand loopt vanaf y=738. 1:1-pixelchecks op de drie safe zones tonen houtpixels; start→report en start→return blijven binnen de polygon met minimaal 48 px respectievelijk 38 px randafstand. De standzones zijn dus geometrisch ondersteund door de retouche.
 - **Open artpunten v2:** zichtbare horizontale planknaden zijn onderdeel van de composiet; twee buitenste tuiglijnen eindigen net buiten de achterhoeken (ongeveer x=307 en1074 op y≈630), en de horizon uit v4 blijft circa 10–12 px boven het doel y=310. Beoordeel of deze details acceptabel zijn; ze zijn niet gladgestreken om de retouche strikt tot de dwarsbalk te beperken.
 - **QA-retouche v3 (voorlopige preview, niet geïntegreerd/goedgekeurd):** inspectie bevestigde dat alleen de twee buitenste wantlijnen abrupt stopten bij y≈630, zonder zichtbare doorloop/afhechting. In `previews/pequod-masthead-watch-retouched-v3.png` zijn die lijnen in dezelfde diagonaal buiten de cross-tree voortgezet tot de onderrand. De 840 gewijzigde pixels liggen buiten de walkable polygon; canvas, vloerart, hotspots en collision zijn ongewijzigd. De productieasset blijft v2 totdat de preview is beoordeeld.
+- **v12 is ingetrokken:** ook de rustiger geschilderde versie behield een brede plankenvloer en bleef daardoor strijdig met de romanpassage hieronder; niet gebruiken als productie-art. De eerdere v1-coördinaten/standzones en de v3-retouche zijn historisch, niet leidend voor het nieuwe ontwerp.
 
-Collision/polygon is niet aangepast om een gegenereerd beeld passend te maken. Een draft `assets/pequod-masthead-watch.json` gebruikt de exacte planpolygon en bestaande dialoog/flags/logboek; de scene is niet aan de entry-flow gekoppeld. De statische actorpreview gebruikt scale 0.72 en toont Ishmael met voeten op de vloer, maar dit is nog geen runtime-/alpha-bound/occlusietest. Art blijft voorlopig en moet vóór flow-promotie worden goedgekeurd.
+In layout v1 werd collision bewust niet aangepast om de brede art passend te maken. Layout v2 heeft daarna een nieuwe, vooraf geteste smalle loopband en mast-solid gekregen die rechtstreeks de twee getekende sparren modelleren; er is geen correctie achteraf om een artmismatch te verbergen. De actieve draft gebruikt bestaande dialoog/flags/logboek en blijft los van de entry-flow. De actorpreview staat in `previews/pequod-masthead-watch-cross-trees-v2-actor-test.png`.
 
-### Pre-art bereikbaarheidsscan (planpolygon, geen gegenereerde collision)
+### Historische pre-art bereikbaarheidsscan v1 (brede polygon; vervangen door v2-test)
 
 Een integer/pixel-point-in-polygon check plus 1.001 samples per rechte route is uitgevoerd vóór beeldgeneratie. De drie safe-standpunten liggen binnen de aangenomen convexepolygon. Minimum afstand tot polygonrand: start `(525,690)` 48 px; report `(790,690)` 48 px; return `(410,700)` 38 px. De rechte routes start→report en start→return blijven binnen de polygon, met respectievelijk 48 px en 38 px minimale randafstand; beide overschrijden dus de aangenomen near-radius van 22 px. De return-hotspotanchor `(350,700)` ligt ook in de polygon, maar op circa 9 px van de rand; de actor staat veilig op `(410,700)`, binnen de interactieradius van 62 px. Dit bevestigt bereikbaarheid binnen de **planvorm**. Op retouche v2 zijn de pixelkleur van elke safe-zone en de polygonvloer gecontroleerd; geen geometriewijziging nodig. De statische Ishmael-test op scale 0.72 zet de foot anchor op `(525,690)`, maar vervangt geen runtime-/alpha-bound- of occlusietest.
 
-## 3. Visuele landmarks en laagplan — vóór art
+## Historisch plan v1 — Visuele landmarks en laagplan
 
 | Landmark/laag | Planbounds of anker (px) | Doel / geometrie | Status |
 |---|---:|---|---|
@@ -66,7 +88,7 @@ Een integer/pixel-point-in-polygon check plus 1.001 samples per rechte route is 
 | Ishmael anchor | `(525,690)` | Separate sprite, rug naar camera/horizon (`up`); nooit in de achtergrond schilderen. | Aanname |
 | Focus/return hotspots | tabel hierboven | Gameplayankers liggen op de houten kruisbalk; niet op water, horizon of rigging. | Aanname |
 
-## 4. Voorziene ambient-animatie (later; geen onderdeel van de eerste plaat)
+## 4. Animatiecontract (later; ongeacht layout v2)
 
 De achtergrond blijft statisch en bevat geen tekst, karakter, spuit, particle, glow of bewegende zeilen. De plan-coördinaten reserveren ruimte voor aparte, optionele lagen:
 
@@ -78,7 +100,7 @@ De achtergrond blijft statisch en bevat geen tekst, karakter, spuit, particle, g
 
 Deze effectzones zijn alleen een animatiecontract; de huidige runtime heeft de effecten nog niet geïmplementeerd.
 
-## 5. Collision, occlusie en reachability — vóór art
+## Historisch plan v1 — Collision, occlusie en reachability
 
 - **Solid floor:** alleen de echte houten cross-tree/kruisbalk krijgt een loopvlak; dunne touwen en verre lijnen zijn geen solids.
 - **Occlusion:** de mast-/cross-tree-voorrand kan Ishmaels benen bedekken, maar alleen via een smal foreground-masker op de voorste balk; rigginglijnen voor de horizon zijn decoratief en niet als groot masker gebruiken.
@@ -86,13 +108,13 @@ Deze effectzones zijn alleen een animatiecontract; de huidige runtime heeft de e
 - **Geen route door obstakels:** de mastcenterline is boven de vloer of een klein bovenvloers voetstuk; hij mag de open balk niet in twee onbereikbare eilanden verdelen.
 - **Pre-art check:** test start + collisioncirkel op de polygon; sample alle drie veilige standzones met actor radius; verifieer connectivity van start naar report en exit op een grid.
 
-## 6. Artbrief voor de kandidaat
+## Historische artbrief v1 (brede vloer; vervangen door twee sparren)
 
 Vaste 1365 × 768 geschilderde adventure-pixel-artplaat; een hoog, open uitkijkpunt op een walvisvaarder in kalm, helder tropisch weer. Camera kijkt vanaf de t'gallant cross-trees over een weidse, lege oceaanhorizon. De houten dwarsbalk loopt over de onderste strook en is breed genoeg als enige veilige speelgrond; mainmast op x≈683; wanten leiden naar buiten en kaderen de lucht zonder het zeevlak te versperren. Horizon rond y≈310; open water tussen y≈330 en 610; rustig wolkendek boven. Gedempte blauwgrijze zee, zacht diffuus daglicht en volwassen melancholische sfeer.
 
 **Uitsluitingen:** geen crow’s nest, geen personages, geen walvis/spuit, geen Ahab, geen bemanning, geen UI, geen letters/tekst, geen extra dekprops, geen storm, geen golven die de mast/route verbergen, geen geanimeerde glow of particles. Deze prompt moet de compositie volgen; de afbeelding is geen maatbron.
 
-## 7. Besluitrecord
+## Historisch besluitrecord v1
 
 - **Planversie:** v1, vóór generatie.
 - **Open aannames:** exacte cross-tree-vorm, zichtbare breedte van de houten balk, rigginglandmarks, zichtbare spritehoogte op de verhoogde plek.

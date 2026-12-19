@@ -25,7 +25,9 @@ function playerRadius(scene, y) {
 function isWalkable(scene, point) {
   const radius = playerRadius(scene, point.y);
   return circleOnWalkableGround(point, radius, scene.ground.walkablePolygon)
-    && !scene.props.some(prop => circleTouchesPolygon(point, radius, prop.solidPolygon));
+    && !scene.props.some(prop => Array.isArray(prop.solidPolygon)
+      && prop.solidPolygon.length >= 3
+      && circleTouchesPolygon(point, radius, prop.solidPolygon));
 }
 
 function selectableInteractions(scene) {
@@ -47,11 +49,13 @@ function reachableInteractionIds(scene) {
 
   for (let cursor = 0; cursor < queue.length; cursor++) {
     const point = queue[cursor];
-    const active = interactions
-      .map(({ object, index }) => ({ object, index, distance: Math.hypot(point.x - object.anchor.x, point.y - object.anchor.y) }))
-      .filter(({ object, distance }) => distance <= object.interactionRadius)
-      .sort((a, b) => a.distance - b.distance || a.index - b.index);
-    if (active[0]) reached.add(active[0].object.id);
+    // Measure geometric access to each interaction independently. Sequential, co-located
+    // interactions are gated by flags and their runtime order is asserted in masthead-watch.test.js.
+    for (const { object } of interactions) {
+      if (Math.hypot(point.x - object.anchor.x, point.y - object.anchor.y) <= object.interactionRadius) {
+        reached.add(object.id);
+      }
+    }
 
     for (const [dx, dy] of [[step, 0], [-step, 0], [0, step], [0, -step]]) {
       const next = { x: point.x + dx, y: point.y + dy };

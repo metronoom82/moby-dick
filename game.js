@@ -48,8 +48,10 @@ class HarborAdventure {
       this.updateJournalCount();
       // Allow direct, non-flow scene QA with ?scene=<sceneId>; never accept path separators.
       const requestedScene = new URLSearchParams(window.location.search).get('scene');
-      const initialScene = /^[a-z0-9-]+$/.test(requestedScene || '') ? requestedScene : 'new-bedford-street';
+      const hasExplicitScene = /^[a-z0-9-]+$/.test(requestedScene || '');
+      const initialScene = hasExplicitScene ? requestedScene : 'new-bedford-street';
       await this.loadScene(initialScene);
+      if (hasExplicitScene && this.scene?.sceneId === initialScene) this.beginAdventure();
     } catch (error) {
       this.assetError = error.message;
       console.error('Could not load scene data:', error);
@@ -59,7 +61,7 @@ class HarborAdventure {
 
   async loadScene(sceneId, spawnId = null) {
     try {
-      const response = await fetch(`assets/${sceneId}.json`);
+      const response = await fetch(`assets/${sceneId}.json`, { cache: 'no-store' });
       if (!response.ok) throw new Error(`Scènebestand ontbreekt: ${sceneId}.json`);
       const nextScene = await response.json();
       const image = new Image();
@@ -176,7 +178,9 @@ class HarborAdventure {
     const candidate = { x: this.player.x + dx, y: this.player.y + dy };
     const radius = this.playerRadius();
     if (!circleOnWalkableGround(candidate, radius, this.scene.ground.walkablePolygon)) return false;
-    if (this.scene.props.some(prop => circleTouchesPolygon(candidate, radius, prop.solidPolygon))) return false;
+    if (this.scene.props.some(prop => Array.isArray(prop.solidPolygon)
+      && prop.solidPolygon.length >= 3
+      && circleTouchesPolygon(candidate, radius, prop.solidPolygon))) return false;
     this.player.x = candidate.x;
     this.player.y = candidate.y;
     return true;
