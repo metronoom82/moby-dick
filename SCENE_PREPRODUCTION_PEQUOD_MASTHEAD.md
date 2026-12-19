@@ -1,6 +1,6 @@
 # Preproductie — Pequod masthead watch
 
-**Status:** layout v1 met brede vloer is achterhaald door Melvilles masttopbeschrijving. Boekgetrouwe layout v2 met twee smalle t'gallant cross-trees is door de gebruiker visueel gecontroleerd en goedgekeurd als draft-art. De scène blijft buiten de canonieke flow. De sparmaat en spacing zijn expliciete pixel-aannames, geen maten uit de roman. Subtiele gemaskeerde zee-shimmer is in de runtime geïmplementeerd; visuele browser-QA van de beweging blijft open.
+**Status:** layout v1 met brede vloer is achterhaald door Melvilles masttopbeschrijving. Boekgetrouwe layout v2 met twee smalle t'gallant cross-trees en de subtiele gemaskeerde zee-shimmer zijn door de gebruiker visueel gecontroleerd en goedgekeurd als draft. De scène blijft buiten de canonieke flow. De sparmaat en spacing zijn expliciete pixel-aannames, geen maten uit de roman.
 
 ## 1. Verhaal en route
 
@@ -98,7 +98,7 @@ De achtergrondplaat blijft statisch en bevat geen tekst, karakter, spuit, partic
 - **Spirit-spout — later:** afzonderlijke tijdelijke effectlaag rond de horizon, duidelijk te onderscheiden van de rustige wateranimatie; niet in de basisachtergrond tekenen.
 - **Statisch:** mast, cross-trees, ropes, speleranker, hotspots en collision blijven pixelvast.
 
-De code-/masktests zijn toegevoegd; de resterende QA is visueel in de browser beoordelen en zo nodig de sterkte/snelheid van de shimmer bijstellen.
+De code-/masktests zijn toegevoegd; de gebruiker heeft de visuele browsercontrole van de shimmer goedgekeurd. Er staat voor deze draft geen verdere animatie-QA open.
 
 ## Historisch plan v1 — Collision, occlusie en reachability
 

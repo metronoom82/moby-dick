@@ -60,6 +60,23 @@ De keuzes kleuren Ishmaels aandacht en latere terugblik, maar dwingen de roman n
 - **Keuzegevolg:** laat de speler kiezen welke gedachte Ishmael in zijn logboek benadrukt — de aantrekkingskracht van de open zee, de gevaren van de onderneming, of het werk en de kennis van de bemanning. Dit is perspectief, geen morele score.
 - **Overgang:** sluit de eerste zeereis-opening af met de bemanning als mensen en vaklieden. De daaropvolgende ontwikkeling kan Starbuck, Stubb en Flask introduceren volgens hoofdstukken XXIV–XXV; ontwerp die scènes pas in de volgende verhaalstap.
 
+## Aanbevolen verhaalbrug tot aan de eerste sloepjacht
+
+**Besluit voor deze ontwerpstap:** maak één compacte, chronologische hoofdroute vanaf de huidige Nantucket-kade tot aan het startpunt van de eerste walvissloepjacht. De route blijft een verhaal/adventure-bridge; roeien, harpoeneren, lijnwerk, besturing en failstates blijven volledig open voor het gameplayvoorstel van de gebruiker. Geen nieuw systeem of minigame implementeren voordat dat voorstel er is.
+
+| Beat | Vorm | Inhoud en grens |
+|---|---|---|
+| 1. Aanmonsteren in Nantucket | Korte speelbare kadebeat op/naast de bestaande haven-scène | Ishmael en Queequeg tekenen aan bij de Pequod. Voeg Elijahs waarschuwing toe als optionele dialoog vóór vertrek; de speler kleurt zijn indruk, maar Elijahs verhalen worden niet bevestigd als feiten. Geen verplichte zijpuzzel. |
+| 2. Eerste keer aan boord | Bestaand Pequod-dekscherm blijft het aankomstbeeld | Laat Ishmael en Queequeg het schip betreden; gebruik dit niet als vertrek op zee. De bestaande `pequod-first-morning` blijft voorlopig losgekoppeld. |
+| 3. Vertrek op kerstdag | Eén korte, lineaire vertrekbeat; waar mogelijk bestaand dekbeeld met aparte tijd-/verhaaltekst, anders eerst artplan | Peleg en Bildad regelen het vertrek, Starbuck geeft het bevel; Ahab blijft uit zicht. Het schip verlaat Nantucket. Geen scheepstaken-minigame. |
+| 4. Eerste dagen op zee | Korte tijdsprong met één compacte speelbare observatie, niet een reeks daglevels | Zet de routine, de bemanning en de gevaarlijke zee neer. Masttopwacht v2 blijft vooralsnog een goedgekeurde losse art-/QA-draft, niet een routebestemming. De wacht kan voorlopig in vertelling worden samengevat. |
+| 5. Ahab en de Quarter-Deck | Eén kernscène met twee opeenvolgende verhaalbeats | Eerst Ahabs fysieke verschijning; daarna de gouden munt en zijn doel. Starbucks bezwaar blijft zichtbaar/hoorbaar naast de reactie van de bemanning. Ishmaels keuze verandert zijn perspectief/logboek, niet de canonieke uitkomst. |
+| 6. Van routine naar eerste echte walvismelding | Korte overgang naar het beginpunt van de latere jacht | Condenseer de verstreken zeetijd; bouw nog geen spirit-spout- of actie-minigame in. Eindig precies wanneer de echte walvismelding de sloepen bijeenroept, zodat het gameplayvoorstel daar kan aansluiten. |
+
+**Productiegrens:** voor de routebrug zijn waarschijnlijk drie nieuwe visuele behoeften: een bruikbare Elijah-weergave op de kade, vertrek-/bemanningsbeeld voor kerstdag en een Ahab/Quarter-Deck-beeld. Controleer eerst of die met bestaande scènes en dialoog kunnen worden opgelost; genereer geen art totdat het flowplan is nagekeken. De twee opgeslagen walvissloepconcepten zijn alleen sfeer-/compositie-referenties, geen gekozen productieachtergrond. De gameplay uit `ACT_II_GAMEPLAY_MECHANICS.md` blijft een eerder brainstormdocument en wordt niet als definitieve specificatie behandeld.
+
+**Kleine acceptatiecontrole zodra dit plan wordt gebouwd:** de route is chronologisch en speelbaar van kade tot jacht-trigger; geen onbedoelde overgang vanuit de losse masttopwacht; Ahab blijft verborgen vóór zijn eerste scène; de echte jacht-trigger komt pas na de Quarter-Deck-beat. Alleen de relevante route-/transitiontest en een visuele flowcheck zijn nodig; geen brede testuitbreiding.
+
 ## Wat daarna nog mee moet komen — verder ingelezen tot en met hoofdstuk LXXI
 
 Dit is de volgende verhaalkaart, nog geen scène- of systeemontwerp. De roman wisselt hier tussen dramatische scènes en lange vertellende/encyclopedische hoofdstukken; die hoeven niet allemaal aparte speelruimtes te worden.
