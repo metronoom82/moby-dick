@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "assetId": "ishmael",
+  "sourceFile": "ishmael-source-sheet.png",
+  "file": "ishmael-sprite-sheet.png",
+  "sourceSize": { "width": 1437, "height": 1095 },
+  "frameSize": { "width": 160, "height": 260 },
+  "grid": { "columns": 7, "rows": 4, "outputWidth": 1120, "outputHeight": 1040 },
+  "sourceCropOffsets": {
+    "x": [37, 238, 431, 629, 825, 1020, 1224],
+    "y": [0, 260, 520, 780]
+  },
+  "directionsByRow": ["up", "right", "down", "left"],
+  "idleColumn": 0,
+  "walkColumns": [1, 2, 3, 4, 5, 6],
+  "frameAnchor": { "x": 80, "y": 260, "meaning": "horizontal center and fallback foot anchor, in cell pixels" },
+  "alphaBoundsThreshold": 16,
+  "measuredVisibleHeightPxByFrame": [
+    [236, 237, 237, 237, 237, 236, 237],
+    [234, 234, 232, 234, 234, 234, 233],
+    [233, 233, 233, 233, 233, 233, 233],
+    [236, 234, 237, 235, 233, 233, 233]
+  ],
+  "footAnchorYByFrame": [
+    [254, 255, 255, 255, 255, 254, 255],
+    [257, 257, 255, 257, 257, 257, 256],
+    [254, 256, 256, 256, 256, 256, 256],
+    [260, 258, 260, 259, 257, 257, 257]
+  ],
+  "animation": { "walkFrameDurationMs": 150, "runFrameDurationMs": 95, "loop": true },
+  "alpha": "preserve source RGBA transparency",
+  "resampling": "none during slicing; runtime uses nearest-neighbour pixel rendering"
+}

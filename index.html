@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a19">
+  <title>The Pequod — New Bedford & Spouter Inn</title>
+  <link rel="stylesheet" href="style.css?v=scene-json-sprite-3">
+  <script defer src="game.js?v=spouter-inn-measured-3"></script>
+</head>
+<body>
+  <main id="game" aria-label="The Pequod, adventure">
+    <div id="world-frame">
+      <canvas id="scene-canvas" width="1365" height="768" aria-label="Belopenbare havenstraat in New Bedford; loop naar de verlichte herberg"></canvas>
+      <div class="frame-edge" aria-hidden="true"></div>
+
+      <section id="prologue" class="prologue">
+        <div class="prologue-copy">
+          <div class="kicker">1841 <i></i> NEW BEDFORD</div>
+          <h1>THE<br><em>PEQUOD</em></h1>
+          <div class="rule"></div>
+          <p class="quote">“Call me Ishmael.”</p>
+          <p class="intro">De kade ligt achter me. Ergens in deze straat moet een herberg zijn — een bed, een warme maaltijd, en morgen een schip.</p>
+          <button id="begin-button" class="text-button" type="button">Begin de wandeling <span>→</span></button>
+          <p class="credit">Een avontuur naar Herman Melville</p>
+        </div>
+        <div class="place-caption">NEW BEDFORD · HAVENSTRAAT</div>
+      </section>
+
+      <header id="scene-heading" class="scene-heading hidden">
+        <span id="heading-kicker" class="heading-kicker">NEW BEDFORD · AVOND</span>
+        <span id="objective">Volg de kasseien naar de herberg.</span>
+      </header>
+
+      <aside id="controls-note" class="controls-note hidden">
+        <span>WASD</span> lopen <i>·</i> <span>SHIFT</span> rennen <i>·</i> <span>E</span> onderzoeken
+      </aside>
+      <div id="interaction-hint" class="interaction-hint hidden"><kbd>E</kbd><span>Onderzoek de herbergdeur</span></div>
+
+      <section id="dialogue" class="dialogue hidden" aria-live="polite">
+        <div class="dialogue-kicker" id="dialogue-kicker">ISHMAEL</div>
+        <p id="dialogue-text"></p>
+        <button id="close-dialogue" class="quiet-button" type="button">Verder <span>↵</span></button>
+      </section>
+      <div id="scene-credit" class="scene-credit">THE SPOUTER INN · NEW BEDFORD</div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "spouter-inn-bedroom",
+  "title": "Spouter Inn — slaapkamer",
+  "heading": "SPOUTER INN · LATE AVOND",
+  "objective": "Wacht op de harpooneer die de kamer deelt.",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "units": "background-pixels"
+  },
+  "background": {
+    "file": "spouter-inn-bedroom.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 323,
+      "y": 657
+    },
+    "walkSpeed": 112,
+    "runSpeed": 188,
+    "collisionRadius": {
+      "far": 10,
+      "near": 22
+    },
+    "depthScale": {
+      "farY": 440,
+      "nearY": 735,
+      "farScale": 0.42,
+      "nearScale": 0.78,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 0.68,
+        "farEaseExponent": 0.8
+      }
+    },
+    "renderScaleMultiplier": 2.8351
+  },
+  "spawns": {
+    "from-common-room": {
+      "x": 950,
+      "y": 650
+    },
+    "from-breakfast-room": {
+      "x": 143,
+      "y": 640
+    }
+  },
+  "ground": {
+    "walkablePolygon": [
+      {
+        "x": 158,
+        "y": 448
+      },
+      {
+        "x": 1360,
+        "y": 448
+      },
+      {
+        "x": 1360,
+        "y": 768
+      },
+      {
+        "x": 133,
+        "y": 768
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "wait-for-harpooneer",
+      "type": "story-beat",
+      "label": "Het bed",
+      "anchor": {
+        "x": 685,
+        "y": 644
+      },
+      "interactionRadius": 100,
+      "prompt": "Ga zitten en wacht",
+      "dialogueKicker": "LATER DIE AVOND",
+      "dialogue": "Ik wacht in de koude kamer. Na een tijd hoor ik voetstappen op de trap en de deurklink beweegt.",
+      "action": "queequeg-arrives",
+      "availableWhen": "peterSpoken",
+      "unavailableWhen": "queequegArrived",
+      "bounds": {
+        "x": 349,
+        "y": 282,
+        "width": 508,
+        "height": 291
+      },
+      "boundsPolygon": [
+        {
+          "x": 493,
+          "y": 287
+        },
+        {
+          "x": 857,
+          "y": 282
+        },
+        {
+          "x": 857,
+          "y": 568
+        },
+        {
+          "x": 349,
+          "y": 573
+        },
+        {
+          "x": 358,
+          "y": 413
+        },
+        {
+          "x": 488,
+          "y": 353
+        }
+      ]
+    },
+    {
+      "id": "queequeg",
+      "type": "character",
+      "label": "Queequeg",
+      "anchor": {
+        "x": 905,
+        "y": 677
+      },
+      "interactionRadius": 105,
+      "prompt": "Praat met Queequeg",
+      "dialogueKicker": "QUEEQUEG",
+      "dialogue": "Mijn eerste schrik maakt plaats voor een gesprek. Queequeg blijkt kalm en bedachtzaam; we vinden een manier om elkaar te begrijpen.",
+      "setFlag": "queequegBond",
+      "availableWhen": "queequegArrived"
+    },
+    {
+      "id": "harpoon",
+      "type": "prop",
+      "label": "Harpoen",
+      "anchor": {
+        "x": 954,
+        "y": 651
+      },
+      "interactionRadius": 64,
+      "prompt": "Bekijk de harpoen",
+      "dialogueKicker": "EEN HARPOEN",
+      "dialogue": "Een werkend stuk gereedschap, zorgvuldig tegen de wand gezet. Ik laat het met rust."
+    },
+    {
+      "id": "downstairs",
+      "type": "exit",
+      "label": "Terug naar beneden",
+      "anchor": {
+        "x": 180,
+        "y": 650
+      },
+      "interactionRadius": 68,
+      "prompt": "Ga naar de ontbijtruimte",
+      "dialogueKicker": "DE VOLGENDE OCHTEND",
+      "dialogue": "Na de nacht dalen Queequeg en ik samen af voor het ontbijt.",
+      "transition": {
+        "sceneId": "spouter-inn-breakfast-room",
+        "spawnId": "from-bedroom"
+      },
+      "availableWhen": "queequegBond"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "queequeg-visual",
+      "sprite": "queequeg-idle-front.png",
+      "anchor": {
+        "x": 905,
+        "y": 677
+      },
+      "heightPx": 530,
+      "visibleWhen": "queequegArrived",
+      "facing": "down"
+    }
+  ],
+  "props": [
+    {
+      "id": "bed-collision",
+      "name": "shared bed",
+      "depthY": 607,
+      "solidPolygon": [
+        {
+          "x": 357,
+          "y": 409
+        },
+        {
+          "x": 483,
+          "y": 352
+        },
+        {
+          "x": 491,
+          "y": 285
+        },
+        {
+          "x": 856,
+          "y": 282
+        },
+        {
+          "x": 854,
+          "y": 565
+        },
+        {
+          "x": 344,
+          "y": 575
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 354,
+          "y": 412
+        },
+        {
+          "x": 483,
+          "y": 353
+        },
+        {
+          "x": 494,
+          "y": 285
+        },
+        {
+          "x": 855,
+          "y": 284
+        },
+        {
+          "x": 854,
+          "y": 569
+        },
+        {
+          "x": 347,
+          "y": 574
+        }
+      ]
+    },
+    {
+      "id": "sea-chest-collision",
+      "name": "sea chest",
+      "depthY": 705,
+      "solidPolygon": [
+        {
+          "x": 446,
+          "y": 467
+        },
+        {
+          "x": 655,
+          "y": 470
+        },
+        {
+          "x": 657,
+          "y": 580
+        },
+        {
+          "x": 636,
+          "y": 608
+        },
+        {
+          "x": 410,
+          "y": 610
+        },
+        {
+          "x": 412,
+          "y": 492
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 408,
+          "y": 496
+        },
+        {
+          "x": 448,
+          "y": 467
+        },
+        {
+          "x": 656,
+          "y": 465
+        },
+        {
+          "x": 658,
+          "y": 566
+        },
+        {
+          "x": 633,
+          "y": 610
+        },
+        {
+          "x": 414,
+          "y": 614
+        }
+      ]
+    },
+    {
+      "id": "side-table-collision",
+      "name": "side table",
+      "depthY": 611,
+      "solidPolygon": [
+        {
+          "x": 969,
+          "y": 405
+        },
+        {
+          "x": 1080,
+          "y": 398
+        },
+        {
+          "x": 1177,
+          "y": 437
+        },
+        {
+          "x": 1163,
+          "y": 460
+        },
+        {
+          "x": 1164,
+          "y": 604
+        },
+        {
+          "x": 1034,
+          "y": 607
+        },
+        {
+          "x": 971,
+          "y": 550
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 970,
+          "y": 410
+        },
+        {
+          "x": 1072,
+          "y": 396
+        },
+        {
+          "x": 1169,
+          "y": 440
+        },
+        {
+          "x": 1166,
+          "y": 615
+        },
+        {
+          "x": 1037,
+          "y": 608
+        },
+        {
+          "x": 974,
+          "y": 546
+        }
+      ]
+    }
+  ],
+  "animationTargets": []
+}

@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "spouter-inn-breakfast-room",
+  "title": "Spouter Inn — ontbijt",
+  "heading": "SPOUTER INN · OCHTEND",
+  "objective": "Ontbijt met Queequeg en vertrek samen.",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "units": "background-pixels"
+  },
+  "background": {
+    "file": "spouter-inn-breakfast-room.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 190,
+      "y": 687
+    },
+    "walkSpeed": 112,
+    "runSpeed": 188,
+    "collisionRadius": {
+      "far": 10,
+      "near": 22
+    },
+    "depthScale": {
+      "farY": 443,
+      "nearY": 735,
+      "farScale": 0.42,
+      "nearScale": 0.78,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 0.68,
+        "farEaseExponent": 0.8
+      }
+    },
+    "renderScaleMultiplier": 2.9818
+  },
+  "spawns": {
+    "from-bedroom": {
+      "x": 192,
+      "y": 683
+    }
+  },
+  "ground": {
+    "walkablePolygon": [
+      {
+        "x": 150,
+        "y": 444
+      },
+      {
+        "x": 1250,
+        "y": 444
+      },
+      {
+        "x": 1360,
+        "y": 543
+      },
+      {
+        "x": 1360,
+        "y": 768
+      },
+      {
+        "x": 130,
+        "y": 768
+      },
+      {
+        "x": 130,
+        "y": 655
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "breakfast-table",
+      "type": "prop",
+      "label": "Ontbijttafel",
+      "anchor": {
+        "x": 704,
+        "y": 650
+      },
+      "interactionRadius": 108,
+      "prompt": "Ga bij Queequeg zitten",
+      "dialogueKicker": "ONTBIJT",
+      "dialogue": "Bij een eenvoudige maaltijd praten Queequeg en ik verder. De vreemdeling van vannacht is nu mijn vriend; we besluiten samen naar Nantucket te gaan.",
+      "setFlag": "readyForChapel",
+      "bounds": {
+        "x": 471,
+        "y": 352,
+        "width": 620,
+        "height": 217
+      },
+      "boundsPolygon": [
+        {
+          "x": 529,
+          "y": 358
+        },
+        {
+          "x": 1005,
+          "y": 352
+        },
+        {
+          "x": 1091,
+          "y": 397
+        },
+        {
+          "x": 1061,
+          "y": 417
+        },
+        {
+          "x": 1063,
+          "y": 569
+        },
+        {
+          "x": 1039,
+          "y": 568
+        },
+        {
+          "x": 1044,
+          "y": 433
+        },
+        {
+          "x": 525,
+          "y": 433
+        },
+        {
+          "x": 523,
+          "y": 566
+        },
+        {
+          "x": 497,
+          "y": 566
+        },
+        {
+          "x": 497,
+          "y": 410
+        },
+        {
+          "x": 471,
+          "y": 397
+        }
+      ]
+    },
+    {
+      "id": "queequeg-breakfast",
+      "type": "character",
+      "label": "Queequeg",
+      "anchor": {
+        "x": 913,
+        "y": 653
+      },
+      "interactionRadius": 102,
+      "prompt": "Praat met Queequeg",
+      "dialogueKicker": "QUEEQUEG",
+      "dialogue": "Queequeg is klaar om te vertrekken. Samen zetten we koers naar de walvisvaarderskapel.",
+      "setFlag": "readyForChapel",
+      "availableWhen": "queequegBond"
+    },
+    {
+      "id": "leave-inn",
+      "type": "exit",
+      "label": "Naar buiten",
+      "anchor": {
+        "x": 165,
+        "y": 660
+      },
+      "interactionRadius": 74,
+      "prompt": "Verlaat de Spouter Inn",
+      "dialogueKicker": "VERDER OP PAD",
+      "dialogue": "Queequeg en ik verlaten de Spouter Inn en lopen naar de Whaleman’s Chapel. Binnen wacht de zeeman Father Mapple op zijn kansel.",
+      "transition": {
+        "sceneId": "whalemans-chapel",
+        "spawnId": "from-breakfast-room"
+      },
+      "availableWhen": "readyForChapel"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "queequeg-at-breakfast",
+      "sprite": "queequeg-idle-front.png",
+      "anchor": {
+        "x": 913,
+        "y": 653
+      },
+      "heightPx": 535,
+      "visibleWhen": "queequegBond",
+      "facing": "down"
+    }
+  ],
+  "props": [
+    {
+      "id": "table-collision",
+      "name": "breakfast table",
+      "depthY": 638,
+      "solidPolygon": [
+        {
+          "x": 462,
+          "y": 489
+        },
+        {
+          "x": 992,
+          "y": 489
+        },
+        {
+          "x": 1031,
+          "y": 638
+        },
+        {
+          "x": 444,
+          "y": 638
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 462,
+          "y": 465
+        },
+        {
+          "x": 992,
+          "y": 465
+        },
+        {
+          "x": 1031,
+          "y": 638
+        },
+        {
+          "x": 444,
+          "y": 638
+        }
+      ]
+    },
+    {
+      "id": "left-chair-collision",
+      "name": "chair",
+      "depthY": 668,
+      "solidPolygon": [
+        {
+          "x": 336,
+          "y": 557
+        },
+        {
+          "x": 477,
+          "y": 557
+        },
+        {
+          "x": 491,
+          "y": 681
+        },
+        {
+          "x": 330,
+          "y": 681
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 336,
+          "y": 514
+        },
+        {
+          "x": 477,
+          "y": 514
+        },
+        {
+          "x": 491,
+          "y": 681
+        },
+        {
+          "x": 330,
+          "y": 681
+        }
+      ]
+    },
+    {
+      "id": "hearth-collision",
+      "name": "hearth",
+      "depthY": 655,
+      "solidPolygon": [
+        {
+          "x": 1190,
+          "y": 436
+        },
+        {
+          "x": 1365,
+          "y": 436
+        },
+        {
+          "x": 1365,
+          "y": 659
+        },
+        {
+          "x": 1190,
+          "y": 659
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 1190,
+          "y": 327
+        },
+        {
+          "x": 1365,
+          "y": 327
+        },
+        {
+          "x": 1365,
+          "y": 659
+        },
+        {
+          "x": 1190,
+          "y": 659
+        }
+      ]
+    }
+  ],
+  "animationTargets": []
+}

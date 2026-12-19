@@ -1,0 +1,363 @@
+// ===== FIXED-SCREEN 2D WORLD =====
+/** Runtime for JSON-authored fixed-screen scenes and their transitions. */
+class HarborAdventure {
+  constructor() {
+    this.canvas = document.getElementById('scene-canvas');
+    this.ctx = this.canvas.getContext('2d', { alpha: false });
+    this.background = new Image();
+    this.spriteSheet = new Image();
+    this.scene = null;
+    this.sprite = null;
+    this.keys = new Set();
+    this.mode = 'prologue';
+    this.dialogueOpen = false;
+    this.lastFrame = 0;
+    this.assetError = null;
+    this.pendingTransition = null;
+    this.state = {};
+    this.imageCache = new Map();
+    this.ui = this.collectUI();
+    this.player = { x: 0, y: 0, facing: 'down', moving: false, running: false, pose: 0, poseClock: 0 };
+    this.background.addEventListener('load', () => this.draw());
+    this.bindUI();
+    this.loadSceneData();
+    requestAnimationFrame(time => this.animate(time));
+  }
+
+  collectUI() {
+    const ids = ['prologue', 'begin-button', 'scene-heading', 'heading-kicker', 'objective', 'controls-note', 'interaction-hint', 'dialogue', 'dialogue-kicker', 'dialogue-text', 'close-dialogue', 'scene-credit'];
+    return Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+  }
+
+  async loadSceneData() {
+    try {
+      const response = await fetch('assets/ishmael-spritesheet.json');
+      if (!response.ok) throw new Error('Ishmael-spritesheetmetadata ontbreekt.');
+      this.sprite = await response.json();
+      this.spriteSheet.src = `assets/${this.sprite.file}`;
+      this.spriteSheet.addEventListener('load', () => this.draw());
+      await this.loadScene('new-bedford-street');
+    } catch (error) {
+      this.assetError = error.message;
+      console.error('Could not load scene data:', error);
+      this.showAssetError('De scènegegevens konden niet worden geladen.');
+    }
+  }
+
+  async loadScene(sceneId, spawnId = null) {
+    try {
+      const response = await fetch(`assets/${sceneId}.json`);
+      if (!response.ok) throw new Error(`Scènebestand ontbreekt: ${sceneId}.json`);
+      const nextScene = await response.json();
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () => reject(new Error(`Achtergrond ontbreekt: ${nextScene.background.file}`));
+        image.src = `assets/${nextScene.background.file}`;
+      });
+      this.scene = nextScene;
+      this.background = image;
+      this.assetError = null;
+      this.canvas.width = nextScene.background.width;
+      this.canvas.height = nextScene.background.height;
+      const start = (spawnId && nextScene.spawns?.[spawnId]) || nextScene.player.start;
+      this.player.x = start.x;
+      this.player.y = start.y;
+      this.player.facing = nextScene.player.startFacing || this.player.facing;
+      this.player.moving = false;
+      this.player.pose = 0;
+      this.player.poseClock = 0;
+      this.keys.clear();
+      this.ui['heading-kicker'].textContent = nextScene.heading || nextScene.title || nextScene.sceneId;
+      const contextualObjective = (nextScene.objectiveByState || []).find(item => this.state[item.flag]);
+      this.ui.objective.textContent = contextualObjective?.text || nextScene.objective || '';
+      this.ui['scene-credit'].textContent = (nextScene.title || nextScene.sceneId).toUpperCase();
+      this.ui['interaction-hint'].classList.add('hidden');
+      this.draw();
+    } catch (error) {
+      this.assetError = error.message;
+      console.error('Could not load scene:', error);
+      this.showAssetError('Deze scène kon niet worden geladen.');
+    }
+  }
+
+  bindUI() {
+    this.ui['begin-button'].addEventListener('click', () => this.beginAdventure());
+    this.ui['close-dialogue'].addEventListener('click', () => this.closeDialogue());
+    window.addEventListener('keydown', event => {
+      const key = event.key.toLowerCase();
+      if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(key)) event.preventDefault();
+      if (key === 'escape' || key === 'enter') {
+        if (this.dialogueOpen) this.closeDialogue();
+        return;
+      }
+      if ((key === 'e' || key === ' ') && !event.repeat && this.mode === 'play' && !this.dialogueOpen) {
+        this.interact();
+        return;
+      }
+      if (this.mode === 'play' && !this.dialogueOpen) this.keys.add(key);
+    });
+    window.addEventListener('keyup', event => this.keys.delete(event.key.toLowerCase()));
+    window.addEventListener('blur', () => this.keys.clear());
+  }
+
+  beginAdventure() {
+    this.mode = 'play';
+    this.ui.prologue.classList.add('hidden');
+    this.ui['scene-heading'].classList.remove('hidden');
+    this.ui['controls-note'].classList.remove('hidden');
+    this.draw();
+  }
+
+  animate(time) {
+    requestAnimationFrame(next => this.animate(next));
+    const delta = Math.min((time - (this.lastFrame || time)) / 1000, 0.05);
+    this.lastFrame = time;
+    if (this.scene && this.mode === 'play' && !this.dialogueOpen) this.updatePlayer(delta);
+    this.draw();
+  }
+
+  updatePlayer(delta) {
+    const dx = Number(this.keys.has('d') || this.keys.has('arrowright')) - Number(this.keys.has('a') || this.keys.has('arrowleft'));
+    const dy = Number(this.keys.has('s') || this.keys.has('arrowdown')) - Number(this.keys.has('w') || this.keys.has('arrowup'));
+    this.player.moving = dx !== 0 || dy !== 0;
+    this.player.running = this.keys.has('shift');
+    if (this.player.moving) {
+      const length = Math.hypot(dx, dy);
+      const speed = this.player.running ? this.scene.player.runSpeed : this.scene.player.walkSpeed;
+      const distance = speed * delta;
+      const steps = Math.max(1, Math.ceil(distance / 7));
+      for (let i = 0; i < steps; i++) {
+        this.tryMove(dx / length * distance / steps, 0);
+        this.tryMove(0, dy / length * distance / steps);
+      }
+      if (Math.abs(dx) > Math.abs(dy)) this.player.facing = dx < 0 ? 'left' : 'right';
+      else this.player.facing = dy < 0 ? 'up' : 'down';
+      this.player.poseClock += delta;
+      const frameMs = this.player.running ? this.sprite?.animation.runFrameDurationMs : this.sprite?.animation.walkFrameDurationMs;
+      const frameDuration = (frameMs || 150) / 1000;
+      while (this.player.poseClock >= frameDuration) {
+        this.player.poseClock -= frameDuration;
+        this.player.pose = (this.player.pose + 1) % (this.sprite?.walkColumns.length || 6);
+      }
+    } else {
+      this.player.pose = 0;
+      this.player.poseClock = 0;
+    }
+    const target = this.nearbyInteraction();
+    this.ui['interaction-hint'].classList.toggle('hidden', !target);
+    if (target) this.ui['interaction-hint'].querySelector('span').textContent = target.prompt || `Onderzoek ${target.label}`;
+  }
+
+  tryMove(dx, dy) {
+    const candidate = { x: this.player.x + dx, y: this.player.y + dy };
+    const radius = this.playerRadius();
+    if (!circleOnWalkableGround(candidate, radius, this.scene.ground.walkablePolygon)) return false;
+    if (this.scene.props.some(prop => circleTouchesPolygon(candidate, radius, prop.solidPolygon))) return false;
+    this.player.x = candidate.x;
+    this.player.y = candidate.y;
+    return true;
+  }
+
+  playerRadius() {
+    const { far, near } = this.scene.player.collisionRadius;
+    return far + this.depth() * (near - far);
+  }
+
+  depth(y = this.player.y) {
+    const { farY, nearY } = this.scene.player.depthScale;
+    return clamp((y - farY) / (nearY - farY), 0, 1);
+  }
+
+  perspectiveScale(y = this.player.y) {
+    const config = this.scene.player.depthScale;
+    const depth = this.depth(y);
+    const preserve = config.curve.preserveNearFraction;
+    const breakpointScale = config.curve.preservedBreakpointScale;
+    const easedFarSegment = Math.pow(depth / preserve, config.curve.farEaseExponent);
+    const baseScale = depth >= preserve
+      ? breakpointScale + ((depth - preserve) / (1 - preserve)) * (config.nearScale - breakpointScale)
+      : config.farScale + easedFarSegment * (breakpointScale - config.farScale);
+    const multiplier = Number.isFinite(this.scene.player.renderScaleMultiplier) ? this.scene.player.renderScaleMultiplier : 1;
+    return baseScale * multiplier;
+  }
+
+  draw() {
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    if (this.assetError) {
+      this.paintAssetError(this.assetError);
+      return;
+    }
+    if (!this.scene || !this.background.complete || this.background.naturalWidth === 0) {
+      ctx.fillStyle = '#273334';
+      ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+      return;
+    }
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(this.background, 0, 0, this.scene.background.width, this.scene.background.height);
+    if (this.mode !== 'play') return;
+    const actors = this.visibleNpcs().map(npc => ({ y: npc.anchor.y, occlusionPropIds: npc.occlusionPropIds, draw: () => this.drawNpc(ctx, npc) }));
+    actors.push({ y: this.player.y, draw: () => this.drawIshmael(ctx) });
+    actors.sort((a, b) => a.y - b.y);
+    for (const actor of actors) {
+      actor.draw();
+      this.drawForegroundProps(ctx, actor.y, actor.occlusionPropIds);
+    }
+  }
+
+  drawIshmael(ctx) {
+    if (!this.sprite || !this.spriteSheet.complete || this.spriteSheet.naturalWidth === 0) return;
+    const row = this.sprite.directionsByRow.indexOf(this.player.facing);
+    const column = this.player.moving ? this.sprite.walkColumns[this.player.pose] : this.sprite.idleColumn;
+    const { width: frameWidth, height: frameHeight } = this.sprite.frameSize;
+    const sourceX = column * frameWidth;
+    const sourceY = row * frameHeight;
+    const scale = this.perspectiveScale();
+    const anchor = { x: this.sprite.frameAnchor.x, y: this.sprite.footAnchorYByFrame?.[row]?.[column] ?? this.sprite.frameAnchor.y };
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = 'rgba(14,19,19,.35)';
+    ctx.beginPath();
+    ctx.ellipse(this.player.x, this.player.y - 2 * scale, 14 * scale, 3 * scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.drawImage(this.spriteSheet, sourceX, sourceY, frameWidth, frameHeight, this.player.x - anchor.x * scale, this.player.y - anchor.y * scale, frameWidth * scale, frameHeight * scale);
+    ctx.restore();
+  }
+
+  visibleNpcs() {
+    return (this.scene.npcs || []).filter(npc => npc.visibleWhen === 'always' || this.state[npc.visibleWhen]);
+  }
+
+  drawNpc(ctx, npc) {
+    const image = this.getImage(npc.sprite);
+    if (!image.complete || image.naturalWidth === 0) return;
+    const height = npc.heightPx || 160;
+    const width = height * image.naturalWidth / image.naturalHeight;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(image, npc.anchor.x - width / 2, npc.anchor.y - height, width, height);
+    ctx.restore();
+  }
+
+  getImage(file) {
+    if (!this.imageCache.has(file)) {
+      const image = new Image();
+      image.src = `assets/${file}`;
+      image.addEventListener('load', () => this.draw());
+      image.addEventListener('error', () => console.error(`Could not load NPC image: ${file}`));
+      this.imageCache.set(file, image);
+    }
+    return this.imageCache.get(file);
+  }
+
+  drawForegroundProps(ctx, actorY, explicitPropIds = null) {
+    for (const prop of this.scene.props) {
+      const shouldOcclude = Array.isArray(explicitPropIds) ? explicitPropIds.includes(prop.id) : actorY < prop.depthY;
+      if (!shouldOcclude) continue;
+      ctx.save();
+      ctx.beginPath();
+      prop.occlusionPolygon.forEach((point, index) => index ? ctx.lineTo(point.x, point.y) : ctx.moveTo(point.x, point.y));
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(this.background, 0, 0, this.scene.background.width, this.scene.background.height);
+      ctx.restore();
+    }
+  }
+
+  isObjectAvailable(object) {
+    if (object.availableWhen && !this.state[object.availableWhen]) return false;
+    if (object.unavailableWhen && this.state[object.unavailableWhen]) return false;
+    return true;
+  }
+
+  nearbyInteraction() {
+    if (!this.scene) return null;
+    return this.scene.objects.find(object => (object.dialogue || object.transition || object.action) && this.isObjectAvailable(object) && Math.hypot(this.player.x - object.anchor.x, this.player.y - object.anchor.y) <= object.interactionRadius) || null;
+  }
+
+  interact() {
+    const object = this.nearbyInteraction();
+    if (!object) return;
+    this.ui['interaction-hint'].classList.add('hidden');
+    if (object.action === 'queequeg-arrives') this.state.queequegArrived = true;
+    if (object.setFlag) this.state[object.setFlag] = true;
+    this.pendingTransition = object.transition || null;
+    if (!object.dialogue && this.pendingTransition) {
+      this.closeDialogue();
+      return;
+    }
+    this.dialogueOpen = true;
+    this.ui['dialogue-kicker'].textContent = object.dialogueKicker || object.label;
+    this.ui['dialogue-text'].textContent = object.dialogue || '';
+    this.ui.dialogue.classList.remove('hidden');
+    this.draw();
+  }
+
+  closeDialogue() {
+    this.dialogueOpen = false;
+    this.ui.dialogue.classList.add('hidden');
+    const transition = this.pendingTransition;
+    this.pendingTransition = null;
+    if (transition) this.loadScene(transition.sceneId, transition.spawnId);
+    this.draw();
+  }
+
+  showAssetError(message) {
+    this.assetError = message;
+    this.paintAssetError(message);
+  }
+
+  paintAssetError(message) {
+    const ctx = this.ctx;
+    ctx.fillStyle = '#1d2523';
+    ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    ctx.fillStyle = '#e6ddc8';
+    ctx.font = '24px Georgia';
+    ctx.fillText(message, 48, 72);
+    ctx.font = '18px monospace';
+    ctx.fillText('Controleer de scene-JSON en bijbehorende assets in assets/.', 48, 104);
+  }
+}
+
+function pointInPolygon(point, polygon) {
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const a = polygon[i]; const b = polygon[j];
+    const crosses = ((a.y > point.y) !== (b.y > point.y)) && (point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x);
+    if (crosses) inside = !inside;
+  }
+  return inside;
+}
+
+function pointSegmentDistance(point, a, b) {
+  const dx = b.x - a.x; const dy = b.y - a.y;
+  const lengthSquared = dx * dx + dy * dy;
+  const t = lengthSquared ? clamp(((point.x - a.x) * dx + (point.y - a.y) * dy) / lengthSquared, 0, 1) : 0;
+  return Math.hypot(point.x - (a.x + t * dx), point.y - (a.y + t * dy));
+}
+
+function circleTouchesPolygon(center, radius, polygon) {
+  if (pointInPolygon(center, polygon)) return true;
+  return polygon.some((point, i) => pointSegmentDistance(center, point, polygon[(i + 1) % polygon.length]) < radius);
+}
+
+function circleOnWalkableGround(center, radius, polygon) {
+  if (!pointInPolygon(center, polygon)) return false;
+  return polygon.every((point, i) => pointSegmentDistance(center, point, polygon[(i + 1) % polygon.length]) >= radius);
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function startGame() {
+  try {
+    return new HarborAdventure();
+  } catch (error) {
+    console.error('Pequod opening scene failed:', error);
+    return null;
+  }
+}
+
+window.pequodGame = startGame();

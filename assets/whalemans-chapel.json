@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "whalemans-chapel",
+  "title": "Whaleman’s Chapel",
+  "heading": "NEW BEDFORD · DE KAPEL",
+  "objective": "Luister naar Father Mapple’s preek.",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "units": "background-pixels"
+  },
+  "background": {
+    "file": "whalemans-chapel.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 682,
+      "y": 730
+    },
+    "walkSpeed": 112,
+    "runSpeed": 188,
+    "collisionRadius": {
+      "far": 10,
+      "near": 24
+    },
+    "depthScale": {
+      "farY": 390,
+      "nearY": 750,
+      "farScale": 0.45,
+      "nearScale": 1.12,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 1.0,
+        "farEaseExponent": 0.8
+      }
+    },
+    "startFacing": "up"
+  },
+  "spawns": {
+    "from-breakfast-room": {
+      "x": 682,
+      "y": 730
+    }
+  },
+  "ground": {
+    "walkablePolygon": [
+      {
+        "x": 500,
+        "y": 390
+      },
+      {
+        "x": 858,
+        "y": 390
+      },
+      {
+        "x": 1000,
+        "y": 768
+      },
+      {
+        "x": 365,
+        "y": 768
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "father-mapple",
+      "type": "character",
+      "label": "Father Mapple",
+      "anchor": {
+        "x": 740,
+        "y": 390
+      },
+      "interactionRadius": 140,
+      "prompt": "Luister naar Father Mapple",
+      "dialogueKicker": "FATHER MAPPLE · DE KAPEL",
+      "dialogue": "Father Mapple spreekt over Jona, de storm en de man die dacht dat hij zijn roeping kon ontvluchten. Zijn woorden laten me niet los: de zee vraagt iets van iedereen die haar opgaat.",
+      "setFlag": "mappleSermonHeard",
+      "bounds": {
+        "x": 696,
+        "y": 140,
+        "width": 87,
+        "height": 250
+      },
+      "measurementReference": "pulpit"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "father-mapple-visual",
+      "sprite": "father-mapple-idle-front.png",
+      "anchor": {
+        "x": 740,
+        "y": 390
+      },
+      "heightPx": 250,
+      "visibleWhen": "always",
+      "facing": "down",
+      "layer": "behind-pulpit",
+      "occlusionPropIds": [
+        "pulpit-collision"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "pulpit-collision",
+      "name": "ship-prow pulpit and steps",
+      "depthY": 390,
+      "solidPolygon": [
+        {
+          "x": 651,
+          "y": 369
+        },
+        {
+          "x": 825,
+          "y": 369
+        },
+        {
+          "x": 827,
+          "y": 397
+        },
+        {
+          "x": 649,
+          "y": 397
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 654,
+          "y": 289
+        },
+        {
+          "x": 718,
+          "y": 247
+        },
+        {
+          "x": 823,
+          "y": 301
+        },
+        {
+          "x": 823,
+          "y": 387
+        },
+        {
+          "x": 650,
+          "y": 387
+        }
+      ],
+      "visualBounds": {
+        "x": 649,
+        "y": 208,
+        "width": 179,
+        "height": 190
+      },
+      "visualPolygon": [
+        {
+          "x": 716,
+          "y": 208
+        },
+        {
+          "x": 741,
+          "y": 245
+        },
+        {
+          "x": 817,
+          "y": 278
+        },
+        {
+          "x": 827,
+          "y": 389
+        },
+        {
+          "x": 649,
+          "y": 389
+        },
+        {
+          "x": 658,
+          "y": 285
+        }
+      ],
+      "layer": "foreground-over-father-mapple"
+    },
+    {
+      "id": "left-front-pew-collision",
+      "name": "left foreground pews",
+      "depthY": 586,
+      "solidPolygon": [
+        {
+          "x": 92,
+          "y": 526
+        },
+        {
+          "x": 511,
+          "y": 526
+        },
+        {
+          "x": 511,
+          "y": 586
+        },
+        {
+          "x": 92,
+          "y": 586
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 94,
+          "y": 393
+        },
+        {
+          "x": 105,
+          "y": 373
+        },
+        {
+          "x": 117,
+          "y": 361
+        },
+        {
+          "x": 487,
+          "y": 359
+        },
+        {
+          "x": 499,
+          "y": 374
+        },
+        {
+          "x": 508,
+          "y": 392
+        },
+        {
+          "x": 511,
+          "y": 535
+        },
+        {
+          "x": 497,
+          "y": 548
+        },
+        {
+          "x": 493,
+          "y": 582
+        },
+        {
+          "x": 93,
+          "y": 586
+        }
+      ],
+      "visualBounds": {
+        "x": 92,
+        "y": 359,
+        "width": 419,
+        "height": 227
+      },
+      "layer": "foreground"
+    },
+    {
+      "id": "right-front-pew-collision",
+      "name": "right foreground pews",
+      "depthY": 587,
+      "solidPolygon": [
+        {
+          "x": 853,
+          "y": 526
+        },
+        {
+          "x": 1305,
+          "y": 526
+        },
+        {
+          "x": 1305,
+          "y": 587
+        },
+        {
+          "x": 853,
+          "y": 587
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 854,
+          "y": 393
+        },
+        {
+          "x": 866,
+          "y": 373
+        },
+        {
+          "x": 881,
+          "y": 360
+        },
+        {
+          "x": 1277,
+          "y": 360
+        },
+        {
+          "x": 1292,
+          "y": 374
+        },
+        {
+          "x": 1305,
+          "y": 394
+        },
+        {
+          "x": 1305,
+          "y": 536
+        },
+        {
+          "x": 1294,
+          "y": 550
+        },
+        {
+          "x": 1295,
+          "y": 585
+        },
+        {
+          "x": 854,
+          "y": 587
+        }
+      ],
+      "visualBounds": {
+        "x": 853,
+        "y": 359,
+        "width": 452,
+        "height": 228
+      },
+      "layer": "foreground"
+    }
+  ],
+  "animationTargets": [],
+  "measurementReferences": {
+    "centralAisle": {
+      "bounds": {
+        "x": 500,
+        "y": 390,
+        "width": 358,
+        "height": 378
+      },
+      "boundsPolygon": [
+        {
+          "x": 500,
+          "y": 390
+        },
+        {
+          "x": 858,
+          "y": 390
+        },
+        {
+          "x": 1000,
+          "y": 768
+        },
+        {
+          "x": 365,
+          "y": 768
+        }
+      ],
+      "measurementNote": "First-pass walkable aisle measured against the generated 100px grid; confirm clearances in the visual preview."
+    },
+    "pulpit": {
+      "bounds": {
+        "x": 649,
+        "y": 208,
+        "width": 179,
+        "height": 190
+      },
+      "measurementNote": "Ship-prow pulpit and raised steps traced from the 1365x768 draft background."
+    },
+    "leftForegroundPews": {
+      "bounds": {
+        "x": 92,
+        "y": 359,
+        "width": 419,
+        "height": 227
+      },
+      "measurementNote": "Composite silhouette of the nearest left pew row; interaction-free foreground furniture."
+    },
+    "rightForegroundPews": {
+      "bounds": {
+        "x": 853,
+        "y": 359,
+        "width": 452,
+        "height": 228
+      },
+      "measurementNote": "Composite silhouette of the nearest right pew row; interaction-free foreground furniture."
+    },
+    "fatherMappleScale": {
+      "referenceId": "pulpit",
+      "targetVisibleHeightPx": 238,
+      "measurementNote": "Initial full-body speaker height relative to the measured raised pulpit; adjust after sprite preview."
+    }
+  }
+}

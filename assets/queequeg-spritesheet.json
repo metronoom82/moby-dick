@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "assetId": "queequeg",
+  "sourceFile": "queequeg-sprite-sheet-candidate.png",
+  "file": "queequeg-sprite-sheet.png",
+  "sourceSize": {
+    "width": 2048,
+    "height": 2048
+  },
+  "sourceGridEstimate": {
+    "columns": 7,
+    "rows": 4,
+    "cellWidth": 288,
+    "cellHeight": 512
+  },
+  "sourceCropOffsets": {
+    "x": [
+      8,
+      288,
+      584,
+      876,
+      1161,
+      1459,
+      1749
+    ],
+    "y": [
+      0,
+      512,
+      1024,
+      1536
+    ]
+  },
+  "sourceFrameMap": [
+    [
+      {
+        "row": 2,
+        "column": 0
+      },
+      {
+        "row": 2,
+        "column": 2
+      },
+      {
+        "row": 2,
+        "column": 3
+      },
+      {
+        "row": 2,
+        "column": 4
+      },
+      {
+        "row": 2,
+        "column": 5
+      },
+      {
+        "row": 2,
+        "column": 6
+      },
+      {
+        "row": 0,
+        "column": 0
+      },
+      {
+        "row": 0,
+        "column": 2
+      },
+      {
+        "row": 2,
+        "column": 3
+      }
+    ],
+    [
+      {
+        "row": 0,
+        "column": 1
+      },
+      {
+        "row": 0,
+        "column": 3
+      },
+      {
+        "row": 0,
+        "column": 4
+      },
+      {
+        "row": 0,
+        "column": 5
+      },
+      {
+        "row": 0,
+        "column": 6
+      },
+      {
+        "row": 0,
+        "column": 3
+      },
+      {
+        "row": 0,
+        "column": 4
+      },
+      {
+        "row": 0,
+        "column": 5
+      },
+      {
+        "row": 0,
+        "column": 6
+      }
+    ],
+    [
+      {
+        "row": 3,
+        "column": 0
+      },
+      {
+        "row": 3,
+        "column": 1
+      },
+      {
+        "row": 3,
+        "column": 2
+      },
+      {
+        "row": 3,
+        "column": 3
+      },
+      {
+        "row": 3,
+        "column": 4
+      },
+      {
+        "row": 3,
+        "column": 5
+      },
+      {
+        "row": 3,
+        "column": 6
+      },
+      {
+        "row": 3,
+        "column": 2
+      },
+      {
+        "row": 3,
+        "column": 5
+      }
+    ],
+    [
+      {
+        "row": 1,
+        "column": 0
+      },
+      {
+        "row": 1,
+        "column": 1
+      },
+      {
+        "row": 1,
+        "column": 2
+      },
+      {
+        "row": 1,
+        "column": 3
+      },
+      {
+        "row": 1,
+        "column": 4
+      },
+      {
+        "row": 1,
+        "column": 5
+      },
+      {
+        "row": 1,
+        "column": 6
+      },
+      {
+        "row": 1,
+        "column": 2
+      },
+      {
+        "row": 1,
+        "column": 5
+      }
+    ]
+  ],
+  "outputGrid": {
+    "columns": 9,
+    "rows": 4,
+    "cellWidth": 64,
+    "cellHeight": 128,
+    "width": 576,
+    "height": 512
+  },
+  "directionsByRow": [
+    "south",
+    "north",
+    "west",
+    "east"
+  ],
+  "idleColumn": 0,
+  "walkColumns": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "frameAnchor": {
+    "x": 32,
+    "y": 120
+  },
+  "characterHeightPx": 108,
+  "animation": {
+    "walkFrameDurationMs": 150,
+    "loop": true
+  },
+  "backgroundRemoval": "connected near-white flood fill from the source image's top-left corner",
+  "reusedFrames": [
+    {
+      "outputRow": 0,
+      "outputColumn": 8,
+      "reusesOutputColumn": 2,
+      "sourceFrame": {
+        "row": 2,
+        "column": 3
+      }
+    },
+    {
+      "outputRow": 1,
+      "outputColumn": 5,
+      "reusesOutputColumn": 1,
+      "sourceFrame": {
+        "row": 0,
+        "column": 3
+      }
+    },
+    {
+      "outputRow": 1,
+      "outputColumn": 6,
+      "reusesOutputColumn": 2,
+      "sourceFrame": {
+        "row": 0,
+        "column": 4
+      }
+    },
+    {
+      "outputRow": 1,
+      "outputColumn": 7,
+      "reusesOutputColumn": 3,
+      "sourceFrame": {
+        "row": 0,
+        "column": 5
+      }
+    },
+    {
+      "outputRow": 1,
+      "outputColumn": 8,
+      "reusesOutputColumn": 4,
+      "sourceFrame": {
+        "row": 0,
+        "column": 6
+      }
+    },
+    {
+      "outputRow": 2,
+      "outputColumn": 7,
+      "reusesOutputColumn": 2,
+      "sourceFrame": {
+        "row": 3,
+        "column": 2
+      }
+    },
+    {
+      "outputRow": 2,
+      "outputColumn": 8,
+      "reusesOutputColumn": 5,
+      "sourceFrame": {
+        "row": 3,
+        "column": 5
+      }
+    },
+    {
+      "outputRow": 3,
+      "outputColumn": 7,
+      "reusesOutputColumn": 2,
+      "sourceFrame": {
+        "row": 1,
+        "column": 2
+      }
+    },
+    {
+      "outputRow": 3,
+      "outputColumn": 8,
+      "reusesOutputColumn": 5,
+      "sourceFrame": {
+        "row": 1,
+        "column": 5
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft-needs-art-review",
+    "notes": [
+      "The selected generated source was 2048x2048 with a white background and a 7x4 loose layout, not the requested 576x512 9x4 transparent sheet.",
+      "The source has some inconsistent facing directions in its front/back rows.",
+      "The 9-column runtime grid is normalized and foot-aligned, but some walk frames reuse source poses; this is not a final hand-corrected 8-frame cycle."
+    ]
+  }
+}

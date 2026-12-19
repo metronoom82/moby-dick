@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "new-bedford-street",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "units": "background-pixels"
+  },
+  "background": {
+    "file": "new-bedford-street.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "measurementReferences": {
+    "innDoorFrame": {
+      "bounds": {
+        "x": 746,
+        "y": 373,
+        "width": 43,
+        "height": 48
+      },
+      "measurementNote": "Approximate visible frame bounds read from the 1365x768 background crop."
+    },
+    "foregroundBarrel": {
+      "bounds": {
+        "x": 70,
+        "y": 557,
+        "width": 156,
+        "height": 161
+      },
+      "measurementNote": "Bounding box of the authored barrel occlusion polygon."
+    },
+    "ishmaelSprite": {
+      "visibleHeightPx": 237,
+      "measurementNote": "Maximum per-frame alpha bounds in the normalized sprite sheet; threshold alpha > 16."
+    }
+  },
+  "player": {
+    "start": {
+      "x": 650,
+      "y": 690
+    },
+    "walkSpeed": 112,
+    "runSpeed": 188,
+    "collisionRadius": {
+      "far": 11,
+      "near": 34
+    },
+    "depthScale": {
+      "farY": 421,
+      "nearY": 690,
+      "farScale": 0.17,
+      "nearScale": 1.55,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 1.248,
+        "farEaseExponent": 0.72,
+        "description": "Keep the first 30% from foreground linear; ease the remaining 70% toward the measured far endpoint."
+      },
+      "calibration": {
+        "spriteVisibleHeightPxAtSource": 236,
+        "targetVisibleHeightPxFar": 40,
+        "targetVisibleHeightPxNear": 366,
+        "nearScaleTargetRatioToBarrelHeight": 2.27,
+        "profileSamples": [
+          {
+            "depth": 1.0,
+            "visibleHeightPx": 366
+          },
+          {
+            "depth": 0.7,
+            "visibleHeightPx": 295
+          },
+          {
+            "depth": 0.5,
+            "visibleHeightPx": 240
+          },
+          {
+            "depth": 0.3,
+            "visibleHeightPx": 178
+          },
+          {
+            "depth": 0.0,
+            "visibleHeightPx": 40
+          }
+        ],
+        "method": "visible sprite alpha height aligned to measured door and foreground barrel heights"
+      }
+    }
+  },
+  "ground": {
+    "walkablePolygon": [
+      {
+        "x": 665,
+        "y": 403
+      },
+      {
+        "x": 828,
+        "y": 405
+      },
+      {
+        "x": 902,
+        "y": 446
+      },
+      {
+        "x": 966,
+        "y": 501
+      },
+      {
+        "x": 1023,
+        "y": 573
+      },
+      {
+        "x": 1077,
+        "y": 768
+      },
+      {
+        "x": 240,
+        "y": 768
+      },
+      {
+        "x": 309,
+        "y": 666
+      },
+      {
+        "x": 377,
+        "y": 575
+      },
+      {
+        "x": 444,
+        "y": 510
+      },
+      {
+        "x": 522,
+        "y": 462
+      },
+      {
+        "x": 606,
+        "y": 429
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "spouter-inn-door",
+      "type": "door",
+      "label": "Spouter Inn",
+      "anchor": {
+        "x": 770,
+        "y": 421
+      },
+      "interactionRadius": 62,
+      "prompt": "Onderzoek de herbergdeur",
+      "dialogueKicker": "VOOR DE SPOUTER INN",
+      "dialogue": "Het uithangbord kraakt boven de deur. Door het beslagen raam zie ik warm licht en hoor ik stemmen. Voor vannacht heb ik mijn bestemming gevonden.",
+      "transition": {
+        "sceneId": "spouter-inn-common-room",
+        "spawnId": "from-street"
+      }
+    },
+    {
+      "id": "quay-barrel",
+      "type": "barrel",
+      "label": "Ton aan de kade",
+      "anchor": {
+        "x": 148,
+        "y": 695
+      },
+      "interaction": null,
+      "note": "Hotspot nog niet actief; inhoud en interactie moeten eerst worden gekozen."
+    }
+  ],
+  "props": [
+    {
+      "id": "quay-barrel-collision",
+      "name": "quay barrel",
+      "depthY": 712,
+      "solidPolygon": [
+        {
+          "x": 69,
+          "y": 584
+        },
+        {
+          "x": 188,
+          "y": 565
+        },
+        {
+          "x": 226,
+          "y": 692
+        },
+        {
+          "x": 195,
+          "y": 717
+        },
+        {
+          "x": 78,
+          "y": 703
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 70,
+          "y": 584
+        },
+        {
+          "x": 100,
+          "y": 562
+        },
+        {
+          "x": 177,
+          "y": 557
+        },
+        {
+          "x": 211,
+          "y": 580
+        },
+        {
+          "x": 226,
+          "y": 676
+        },
+        {
+          "x": 211,
+          "y": 706
+        },
+        {
+          "x": 178,
+          "y": 718
+        },
+        {
+          "x": 93,
+          "y": 706
+        },
+        {
+          "x": 76,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "mooring-post",
+      "name": "mooring post",
+      "depthY": 697,
+      "solidPolygon": [
+        {
+          "x": 249,
+          "y": 592
+        },
+        {
+          "x": 325,
+          "y": 592
+        },
+        {
+          "x": 340,
+          "y": 686
+        },
+        {
+          "x": 238,
+          "y": 686
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 259,
+          "y": 562
+        },
+        {
+          "x": 300,
+          "y": 551
+        },
+        {
+          "x": 324,
+          "y": 584
+        },
+        {
+          "x": 330,
+          "y": 656
+        },
+        {
+          "x": 348,
+          "y": 678
+        },
+        {
+          "x": 348,
+          "y": 694
+        },
+        {
+          "x": 226,
+          "y": 694
+        },
+        {
+          "x": 232,
+          "y": 677
+        },
+        {
+          "x": 251,
+          "y": 650
+        }
+      ]
+    },
+    {
+      "id": "inn-side-crates",
+      "name": "inn-side crates",
+      "depthY": 688,
+      "solidPolygon": [
+        {
+          "x": 877,
+          "y": 538
+        },
+        {
+          "x": 1122,
+          "y": 511
+        },
+        {
+          "x": 1199,
+          "y": 656
+        },
+        {
+          "x": 1182,
+          "y": 712
+        },
+        {
+          "x": 933,
+          "y": 712
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 883,
+          "y": 551
+        },
+        {
+          "x": 919,
+          "y": 530
+        },
+        {
+          "x": 958,
+          "y": 516
+        },
+        {
+          "x": 977,
+          "y": 478
+        },
+        {
+          "x": 1044,
+          "y": 462
+        },
+        {
+          "x": 1103,
+          "y": 477
+        },
+        {
+          "x": 1122,
+          "y": 532
+        },
+        {
+          "x": 1175,
+          "y": 542
+        },
+        {
+          "x": 1210,
+          "y": 579
+        },
+        {
+          "x": 1195,
+          "y": 664
+        },
+        {
+          "x": 1166,
+          "y": 708
+        },
+        {
+          "x": 937,
+          "y": 711
+        },
+        {
+          "x": 907,
+          "y": 675
+        },
+        {
+          "x": 877,
+          "y": 610
+        }
+      ]
+    }
+  ],
+  "animationTargets": [
+    {
+      "id": "harbor-waves",
+      "type": "looping-water-layer",
+      "enabled": false,
+      "status": "needs-separated-water-mask-and-frames"
+    },
+    {
+      "id": "inn-lantern",
+      "type": "light-flicker",
+      "enabled": false,
+      "status": "needs-light-mask-and-anchor-measurement"
+    },
+    {
+      "id": "harbor-clouds",
+      "type": "parallax-layer",
+      "enabled": false,
+      "status": "needs-separated-sky-layer-and-foreground-mask"
+    }
+  ],
+  "title": "New Bedford — havenstraat",
+  "heading": "NEW BEDFORD · AVOND",
+  "objective": "Volg de kasseien naar de Spouter Inn.",
+  "spawns": {
+    "from-inn": {
+      "x": 770,
+      "y": 445
+    },
+    "after-inn": {
+      "x": 530,
+      "y": 690
+    }
+  },
+  "objectiveByState": [
+    {
+      "flag": "readyForChapel",
+      "text": "Ishmael en Queequeg zijn klaar om naar de kapel te vertrekken."
+    }
+  ]
+}
