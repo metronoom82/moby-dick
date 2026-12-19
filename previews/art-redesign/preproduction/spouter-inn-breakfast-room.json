@@ -1,0 +1,340 @@
+{
+  "planStatus": "PRE-ART DESIGN CONTRACT — pixel coordinates from the selected scene layout; inspect/revise before generating art",
+  "sceneId": "spouter-inn-breakfast-room",
+  "title": "Spouter Inn — ontbijt",
+  "canvas": {
+    "file": "spouter-inn-breakfast-room.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 190,
+      "y": 687
+    },
+    "startFacing": null,
+    "collisionRadius": {
+      "far": 10,
+      "near": 22
+    },
+    "depthScale": {
+      "farY": 443,
+      "nearY": 735,
+      "farScale": 0.42,
+      "nearScale": 0.78,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 0.68,
+        "farEaseExponent": 0.8
+      }
+    }
+  },
+  "spawns": {
+    "from-bedroom": {
+      "x": 192,
+      "y": 683
+    }
+  },
+  "walkablePolygon": [
+    {
+      "x": 145,
+      "y": 500
+    },
+    {
+      "x": 1240,
+      "y": 500
+    },
+    {
+      "x": 1360,
+      "y": 555
+    },
+    {
+      "x": 1360,
+      "y": 768
+    },
+    {
+      "x": 130,
+      "y": 768
+    },
+    {
+      "x": 130,
+      "y": 635
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "breakfast-table",
+      "label": "Ontbijttafel",
+      "anchor": {
+        "x": 704,
+        "y": 580
+      },
+      "interactionRadius": 108,
+      "bounds": {
+        "x": 490,
+        "y": 340,
+        "width": 560,
+        "height": 210
+      },
+      "boundsPolygon": [
+        {
+          "x": 480,
+          "y": 375
+        },
+        {
+          "x": 510,
+          "y": 350
+        },
+        {
+          "x": 990,
+          "y": 350
+        },
+        {
+          "x": 1035,
+          "y": 380
+        },
+        {
+          "x": 1010,
+          "y": 425
+        },
+        {
+          "x": 1015,
+          "y": 535
+        },
+        {
+          "x": 985,
+          "y": 550
+        },
+        {
+          "x": 500,
+          "y": 550
+        },
+        {
+          "x": 490,
+          "y": 425
+        }
+      ],
+      "transition": null,
+      "prompt": "Ga bij Queequeg zitten"
+    },
+    {
+      "id": "queequeg-breakfast",
+      "label": "Queequeg",
+      "anchor": {
+        "x": 913,
+        "y": 653
+      },
+      "interactionRadius": 102,
+      "bounds": null,
+      "boundsPolygon": null,
+      "transition": null,
+      "prompt": "Praat met Queequeg"
+    },
+    {
+      "id": "leave-inn",
+      "label": "Naar buiten",
+      "anchor": {
+        "x": 150,
+        "y": 560
+      },
+      "interactionRadius": 90,
+      "bounds": null,
+      "boundsPolygon": null,
+      "transition": {
+        "sceneId": "whalemans-chapel",
+        "spawnId": "from-breakfast-room"
+      },
+      "prompt": "Verlaat de Spouter Inn"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "queequeg-at-breakfast",
+      "anchor": {
+        "x": 913,
+        "y": 653
+      },
+      "heightPx": 535,
+      "facing": "down"
+    }
+  ],
+  "props": [
+    {
+      "id": "table-collision",
+      "name": "breakfast table",
+      "solidPolygon": [
+        {
+          "x": 500,
+          "y": 478
+        },
+        {
+          "x": 1010,
+          "y": 478
+        },
+        {
+          "x": 1040,
+          "y": 535
+        },
+        {
+          "x": 480,
+          "y": 535
+        }
+      ],
+      "visualBounds": {
+        "x": 480,
+        "y": 350,
+        "width": 550,
+        "height": 185
+      },
+      "visualPolygon": null,
+      "occlusionPolygon": [
+        {
+          "x": 480,
+          "y": 350
+        },
+        {
+          "x": 990,
+          "y": 350
+        },
+        {
+          "x": 1030,
+          "y": 375
+        },
+        {
+          "x": 1010,
+          "y": 510
+        },
+        {
+          "x": 490,
+          "y": 510
+        }
+      ],
+      "depthY": 545
+    },
+    {
+      "id": "left-chair-collision",
+      "name": "chair",
+      "solidPolygon": [
+        {
+          "x": 420,
+          "y": 455
+        },
+        {
+          "x": 500,
+          "y": 455
+        },
+        {
+          "x": 515,
+          "y": 510
+        },
+        {
+          "x": 420,
+          "y": 510
+        }
+      ],
+      "visualBounds": {
+        "x": 410,
+        "y": 315,
+        "width": 110,
+        "height": 195
+      },
+      "visualPolygon": null,
+      "occlusionPolygon": [
+        {
+          "x": 410,
+          "y": 315
+        },
+        {
+          "x": 480,
+          "y": 315
+        },
+        {
+          "x": 520,
+          "y": 470
+        },
+        {
+          "x": 515,
+          "y": 510
+        },
+        {
+          "x": 420,
+          "y": 510
+        }
+      ],
+      "depthY": 515
+    },
+    {
+      "id": "hearth-collision",
+      "name": "hearth",
+      "solidPolygon": [
+        {
+          "x": 1140,
+          "y": 430
+        },
+        {
+          "x": 1360,
+          "y": 430
+        },
+        {
+          "x": 1365,
+          "y": 535
+        },
+        {
+          "x": 1140,
+          "y": 535
+        }
+      ],
+      "visualBounds": {
+        "x": 1120,
+        "y": 200,
+        "width": 245,
+        "height": 335
+      },
+      "visualPolygon": null,
+      "occlusionPolygon": [
+        {
+          "x": 1120,
+          "y": 200
+        },
+        {
+          "x": 1365,
+          "y": 200
+        },
+        {
+          "x": 1365,
+          "y": 535
+        },
+        {
+          "x": 1140,
+          "y": 535
+        },
+        {
+          "x": 1120,
+          "y": 500
+        }
+      ],
+      "depthY": 540
+    }
+  ],
+  "measurementReferences": {
+    "breakfastTable": {
+      "bounds": {
+        "x": 490,
+        "y": 340,
+        "width": 560,
+        "height": 210
+      },
+      "measurementNote": "Approximate table visual bounds on normalized redesign candidate; floor collision and front occlusion are separate."
+    },
+    "leftExit": {
+      "bounds": {
+        "x": 25,
+        "y": 100,
+        "width": 175,
+        "height": 470
+      },
+      "measurementNote": "Door silhouette estimate; exit anchor is at the reachable threshold near y=560."
+    }
+  }
+}

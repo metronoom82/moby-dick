@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "new-bedford-chapel-walk",
+  "title": "New Bedford — naar de kapel",
+  "heading": "NEW BEDFORD · OP WEG NAAR DE KAPEL",
+  "objective": "Volg met Queequeg de natte kade naar de Whaleman’s Chapel.",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "units": "background-pixels"
+  },
+  "background": {
+    "file": "new-bedford-chapel-walk.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 890,
+      "y": 710
+    },
+    "walkSpeed": 112,
+    "runSpeed": 188,
+    "collisionRadius": {
+      "far": 10,
+      "near": 24
+    },
+    "depthScale": {
+      "farY": 405,
+      "nearY": 750,
+      "farScale": 0.42,
+      "nearScale": 1.1,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 1.0,
+        "farEaseExponent": 0.8
+      }
+    },
+    "startFacing": "left"
+  },
+  "spawns": {
+    "from-breakfast-room": {
+      "x": 890,
+      "y": 710
+    }
+  },
+  "ground": {
+    "walkablePolygon": [
+      {
+        "x": 450,
+        "y": 407
+      },
+      {
+        "x": 555,
+        "y": 407
+      },
+      {
+        "x": 555,
+        "y": 463
+      },
+      {
+        "x": 810,
+        "y": 463
+      },
+      {
+        "x": 810,
+        "y": 407
+      },
+      {
+        "x": 920,
+        "y": 407
+      },
+      {
+        "x": 1115,
+        "y": 768
+      },
+      {
+        "x": 270,
+        "y": 768
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "chapel-entry",
+      "type": "exit",
+      "label": "Whaleman’s Chapel",
+      "anchor": {
+        "x": 700,
+        "y": 520
+      },
+      "interactionRadius": 64,
+      "prompt": "Ga met Queequeg de Whaleman’s Chapel binnen",
+      "dialogueKicker": "NEW BEDFORD · DE KAPEL",
+      "dialogue": "De kille regen blijft vallen. Queequeg en ik volgen de kade naar de Whaleman’s Chapel. Binnen begint de zondagse dienst.",
+      "transition": {
+        "sceneId": "whalemans-chapel",
+        "spawnId": "from-street"
+      },
+      "availableWhen": "readyForChapel",
+      "bounds": {
+        "x": 655,
+        "y": 270,
+        "width": 90,
+        "height": 130
+      },
+      "measurementReference": "chapelDoor"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "queequeg-on-way-to-chapel",
+      "sprite": "queequeg-idle-front.png",
+      "anchor": {
+        "x": 505,
+        "y": 710
+      },
+      "heightPx": 290,
+      "visibleWhen": "always",
+      "facing": "right",
+      "layer": "actors"
+    }
+  ],
+  "props": [],
+  "animationTargets": [],
+  "measurementReferences": {
+    "streetWalkway": {
+      "bounds": {
+        "x": 270,
+        "y": 407,
+        "width": 845,
+        "height": 361
+      },
+      "boundsPolygon": [
+        {
+          "x": 450,
+          "y": 407
+        },
+        {
+          "x": 555,
+          "y": 407
+        },
+        {
+          "x": 555,
+          "y": 463
+        },
+        {
+          "x": 810,
+          "y": 463
+        },
+        {
+          "x": 810,
+          "y": 407
+        },
+        {
+          "x": 920,
+          "y": 407
+        },
+        {
+          "x": 1115,
+          "y": 768
+        },
+        {
+          "x": 270,
+          "y": 768
+        }
+      ],
+      "measurementNote": "Wide wet-street approach from the lower-right spawn to the chapel. The central notch (x=555..810, y=407..463) excludes the visible front steps; the E-interaction point remains reachable from the open path below them."
+    },
+    "chapelDoor": {
+      "bounds": {
+        "x": 604,
+        "y": 306,
+        "width": 192,
+        "height": 214
+      },
+      "interactionAnchor": {
+        "x": 700,
+        "y": 520
+      },
+      "interactionRadius": 64,
+      "measurementNote": "Chapel doorway and front steps occupy the far wall; the reachable interaction anchor is on the clear path below the steps."
+    },
+    "chapelSteps": {
+      "bounds": {
+        "x": 555,
+        "y": 407,
+        "width": 255,
+        "height": 56
+      },
+      "measurementNote": "Visible exterior steps are deliberately outside walkable ground; no separate collider needed."
+    }
+  }
+}

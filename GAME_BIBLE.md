@@ -2,7 +2,7 @@
 
 **Versie:** 0.1 · New Bedford-opening
 **Bijgewerkt:** 19 december 2026
-**Status:** speelbare draft: New Bedford-straat plus drie Spouter Inn-schermen; Inn-geometry vraagt visuele browser-QA
+**Status:** route-draft is speelbaar van New Bedford via de Spouter Inn, de regenstraat naar de Chapel en de packet-overtocht naar Nantucket tot de Pequod; browser-QA voor scènegeometrie blijft open
 
 Dit document is de vaste inhoudelijke en visuele richtlijn voor volgende iteraties. Het voorkomt dat een nieuwe art-pass, prompt of codewijziging ongemerkt de gekozen richting verandert. Het voorgestelde verhaal- en productiestappenplan staat in [`GAME_ROADMAP.md`](GAME_ROADMAP.md); de eerste-act-flow en het ontwerp voor vertakkingen/logboek staan in [`ACT_I_FLOW.md`](ACT_I_FLOW.md) en [`BRANCHES_AND_LOGBOOK.md`](BRANCHES_AND_LOGBOOK.md).
 
@@ -10,7 +10,7 @@ Dit document is de vaste inhoudelijke en visuele richtlijn voor volgende iterati
 
 Een volwassen, literaire 2D-avontuur over Ishmael, onderweg naar de Pequod. De speler **loopt door afgebakende vaste werelden** die als geschilderde achtergronden zijn opgebouwd. Ishmael heeft eigen wereldcoördinaten, diepte, botsingen, animatie en interacties; scèneovergangen en hotspots staan in JSON.
 
-De stijl mag aan klassieke adventuregames doen denken, maar kopieert geen specifieke franchise. De presentatie gebruikt een vaste camera per scherm: geen 3D-wereld en geen scrollcamera. Ishmael blijft voorlopig de enige speelbare persoon. Peter Coffin en Queequeg zijn NPC’s in de huidige Spouter Inn-draft; Father Mapple is gereserveerd voor de volgende kapelscène.
+De stijl mag aan klassieke adventuregames doen denken, maar kopieert geen specifieke franchise. De presentatie gebruikt een vaste camera per scherm: geen 3D-wereld en geen scrollcamera. Ishmael blijft voorlopig de enige speelbare persoon. Peter Coffin en Queequeg zijn NPC’s in de Spouter Inn en in de korte reisroutes; Father Mapple verschijnt in de Chapel-scène.
 
 ### Kern-loop van de huidige opening
 
@@ -174,12 +174,12 @@ Testresultaten gelden alleen voor de uitgevoerde omgeving; er worden geen perfor
 
 ## 9. Huidige implementatiestatus
 
-- Eén New Bedford-straat plus drie vaste Spouter Inn-schermen (gemeenschappelijke ruimte, slaapkamer, ontbijt).
+- Tien vaste schermen: New Bedford-straat, drie Spouter Inn-schermen, de regenstraatroute naar de Chapel, de Chapel, de packet-overtocht, de Nantucket-kade, het aankomstdek en de ongekoppelde eerste-ochtend-draft.
 - WASD-beweging over per JSON gedefinieerde loopgrond met polygonale collision.
 - Vier richtingen voor Ishmael, idle- en loopframes, scene-lokale diepteschaal en foreground-occlusie.
 - JSON-gestuurde interacties, vlaggen en overgangen tussen de huidige scènes.
 - Peter Coffin verschijnt westwaarts gericht achter de bar via een idle-crop; Queequeg gebruikt voorlopig een front-idle crop uit de aangeleverde sheets.
-- Geen inventory, save/load of hintsysteem; de Whaleman’s Chapel is nog niet gebouwd.
+- Geen inventory, save/load of hintsysteem; de Chapel, de Nantucket-kade en de packet-/straatroute zijn in de huidige speelbare draft opgenomen.
 - Achtergrondanimaties zijn uitgeschakeld; losse lagen/maskers zouden daarvoor nodig zijn.
 
 ## 10. Bestanden
@@ -189,6 +189,8 @@ Testresultaten gelden alleen voor de uitgevoerde omgeving; er worden geen perfor
 - `game.js` — input, speler, botsingen, diepte, spriteframes en JSON-gestuurde interactie.
 - `assets/new-bedford-street.png` + `assets/new-bedford-street.json` — straatachtergrond en scene-data.
 - `assets/spouter-inn-common-room.png` + `.json`, `assets/spouter-inn-bedroom.png` + `.json`, `assets/spouter-inn-breakfast-room.png` + `.json` — drie Inn-schermen en hun sidecar-data.
+- `assets/new-bedford-chapel-walk.png` + `.json` en `assets/nantucket-packet-passage.png` + `.json` — de twee route-tussenscènes.
+- `assets/whalemans-chapel.png` + `.json`, `assets/nantucket-harbor.png` + `.json` en `assets/pequod-deck.png` + `.json` — Chapel, Nantucket en aankomstdek.
 - `assets/ishmael-source-sheet.png`, `assets/ishmael-sprite-sheet.png` + `assets/ishmael-spritesheet.json` — personagebron, runtime-sheet en framematen.
 - `assets/peter-coffin-source-sheet.png`, `assets/queequeg-source-sheet.png` en de twee `*-idle-front.png` crops — aangeleverde bron-sheets en tijdelijke NPC-renderassets.
 - `previews/ishmael-in-new-bedford.png` — statische visuele schaalreferentie; geen vervanging voor de speelbare browserpreview.

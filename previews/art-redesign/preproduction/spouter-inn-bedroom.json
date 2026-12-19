@@ -1,0 +1,444 @@
+{
+  "planStatus": "PRE-ART DESIGN CONTRACT — pixel coordinates from the selected scene layout; inspect/revise before generating art",
+  "sceneId": "spouter-inn-bedroom",
+  "title": "Spouter Inn — slaapkamer",
+  "canvas": {
+    "file": "spouter-inn-bedroom.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 320,
+      "y": 700
+    },
+    "startFacing": null,
+    "collisionRadius": {
+      "far": 10,
+      "near": 22
+    },
+    "depthScale": {
+      "farY": 440,
+      "nearY": 735,
+      "farScale": 0.42,
+      "nearScale": 0.78,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 0.68,
+        "farEaseExponent": 0.8
+      }
+    }
+  },
+  "spawns": {
+    "from-common-room": {
+      "x": 950,
+      "y": 650
+    },
+    "from-breakfast-room": {
+      "x": 270,
+      "y": 680
+    }
+  },
+  "walkablePolygon": [
+    {
+      "x": 158,
+      "y": 448
+    },
+    {
+      "x": 1360,
+      "y": 448
+    },
+    {
+      "x": 1360,
+      "y": 768
+    },
+    {
+      "x": 133,
+      "y": 768
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "wait-for-harpooneer",
+      "label": "Het bed",
+      "anchor": {
+        "x": 685,
+        "y": 644
+      },
+      "interactionRadius": 100,
+      "bounds": {
+        "x": 325,
+        "y": 220,
+        "width": 675,
+        "height": 360
+      },
+      "boundsPolygon": [
+        {
+          "x": 325,
+          "y": 480
+        },
+        {
+          "x": 337,
+          "y": 405
+        },
+        {
+          "x": 395,
+          "y": 335
+        },
+        {
+          "x": 485,
+          "y": 285
+        },
+        {
+          "x": 870,
+          "y": 285
+        },
+        {
+          "x": 940,
+          "y": 335
+        },
+        {
+          "x": 990,
+          "y": 440
+        },
+        {
+          "x": 990,
+          "y": 570
+        },
+        {
+          "x": 360,
+          "y": 580
+        }
+      ],
+      "transition": null,
+      "prompt": "Ga zitten en wacht"
+    },
+    {
+      "id": "queequeg",
+      "label": "Queequeg",
+      "anchor": {
+        "x": 905,
+        "y": 677
+      },
+      "interactionRadius": 105,
+      "bounds": null,
+      "boundsPolygon": null,
+      "transition": null,
+      "prompt": "Praat met Queequeg"
+    },
+    {
+      "id": "harpoon",
+      "label": "Harpoen",
+      "anchor": {
+        "x": 1245,
+        "y": 650
+      },
+      "interactionRadius": 64,
+      "bounds": {
+        "x": 1195,
+        "y": 185,
+        "width": 135,
+        "height": 485
+      },
+      "boundsPolygon": [
+        {
+          "x": 1195,
+          "y": 185
+        },
+        {
+          "x": 1288,
+          "y": 185
+        },
+        {
+          "x": 1330,
+          "y": 650
+        },
+        {
+          "x": 1225,
+          "y": 670
+        }
+      ],
+      "transition": null,
+      "prompt": "Bekijk de harpoen"
+    },
+    {
+      "id": "downstairs",
+      "label": "Terug naar beneden",
+      "anchor": {
+        "x": 145,
+        "y": 675
+      },
+      "interactionRadius": 82,
+      "bounds": null,
+      "boundsPolygon": null,
+      "transition": {
+        "sceneId": "spouter-inn-breakfast-room",
+        "spawnId": "from-bedroom"
+      },
+      "prompt": "Ga naar de ontbijtruimte"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "queequeg-visual",
+      "anchor": {
+        "x": 905,
+        "y": 677
+      },
+      "heightPx": 530,
+      "facing": "down"
+    }
+  ],
+  "props": [
+    {
+      "id": "bed-collision",
+      "name": "shared bed",
+      "solidPolygon": [
+        {
+          "x": 330,
+          "y": 500
+        },
+        {
+          "x": 385,
+          "y": 475
+        },
+        {
+          "x": 905,
+          "y": 475
+        },
+        {
+          "x": 968,
+          "y": 520
+        },
+        {
+          "x": 960,
+          "y": 582
+        },
+        {
+          "x": 355,
+          "y": 582
+        }
+      ],
+      "visualBounds": {
+        "x": 325,
+        "y": 285,
+        "width": 665,
+        "height": 295
+      },
+      "visualPolygon": null,
+      "occlusionPolygon": [
+        {
+          "x": 325,
+          "y": 480
+        },
+        {
+          "x": 337,
+          "y": 405
+        },
+        {
+          "x": 395,
+          "y": 335
+        },
+        {
+          "x": 485,
+          "y": 285
+        },
+        {
+          "x": 870,
+          "y": 285
+        },
+        {
+          "x": 940,
+          "y": 335
+        },
+        {
+          "x": 990,
+          "y": 440
+        },
+        {
+          "x": 990,
+          "y": 570
+        },
+        {
+          "x": 360,
+          "y": 580
+        }
+      ],
+      "depthY": 592
+    },
+    {
+      "id": "sea-chest-collision",
+      "name": "sea chest",
+      "solidPolygon": [
+        {
+          "x": 248,
+          "y": 535
+        },
+        {
+          "x": 292,
+          "y": 500
+        },
+        {
+          "x": 535,
+          "y": 500
+        },
+        {
+          "x": 575,
+          "y": 535
+        },
+        {
+          "x": 570,
+          "y": 625
+        },
+        {
+          "x": 535,
+          "y": 650
+        },
+        {
+          "x": 250,
+          "y": 645
+        }
+      ],
+      "visualBounds": {
+        "x": 230,
+        "y": 455,
+        "width": 350,
+        "height": 195
+      },
+      "visualPolygon": null,
+      "occlusionPolygon": [
+        {
+          "x": 238,
+          "y": 490
+        },
+        {
+          "x": 280,
+          "y": 455
+        },
+        {
+          "x": 520,
+          "y": 458
+        },
+        {
+          "x": 565,
+          "y": 490
+        },
+        {
+          "x": 580,
+          "y": 535
+        },
+        {
+          "x": 570,
+          "y": 630
+        },
+        {
+          "x": 535,
+          "y": 650
+        },
+        {
+          "x": 250,
+          "y": 645
+        },
+        {
+          "x": 230,
+          "y": 605
+        }
+      ],
+      "depthY": 652
+    },
+    {
+      "id": "side-table-collision",
+      "name": "side table",
+      "solidPolygon": [
+        {
+          "x": 960,
+          "y": 438
+        },
+        {
+          "x": 1060,
+          "y": 415
+        },
+        {
+          "x": 1155,
+          "y": 440
+        },
+        {
+          "x": 1170,
+          "y": 565
+        },
+        {
+          "x": 1145,
+          "y": 590
+        },
+        {
+          "x": 980,
+          "y": 585
+        }
+      ],
+      "visualBounds": {
+        "x": 950,
+        "y": 390,
+        "width": 220,
+        "height": 200
+      },
+      "visualPolygon": null,
+      "occlusionPolygon": [
+        {
+          "x": 950,
+          "y": 400
+        },
+        {
+          "x": 1050,
+          "y": 390
+        },
+        {
+          "x": 1150,
+          "y": 425
+        },
+        {
+          "x": 1170,
+          "y": 565
+        },
+        {
+          "x": 1150,
+          "y": 590
+        },
+        {
+          "x": 975,
+          "y": 585
+        }
+      ],
+      "depthY": 610
+    }
+  ],
+  "measurementReferences": {
+    "sharedBed": {
+      "bounds": {
+        "x": 325,
+        "y": 285,
+        "width": 665,
+        "height": 295
+      },
+      "measurementNote": "Visible bed silhouette traced approximately from normalized redesign candidate; solid floor footprint is stored separately."
+    },
+    "seaChest": {
+      "bounds": {
+        "x": 230,
+        "y": 455,
+        "width": 350,
+        "height": 195
+      },
+      "measurementNote": "Visible sea-chest silhouette traced approximately from normalized redesign candidate."
+    },
+    "harpoon": {
+      "bounds": {
+        "x": 1195,
+        "y": 185,
+        "width": 135,
+        "height": 485
+      },
+      "measurementNote": "Harpoon remains a wall-leaning prop at right; interaction point sits near its foot."
+    }
+  }
+}

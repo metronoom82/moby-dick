@@ -1,6 +1,6 @@
 # Verhaalvertakkingen en Ishmaels logboek
 
-**Status:** ontwerpvoorstel op basis van de gemaakte keuzes; nog niet in de game geïmplementeerd.
+**Status:** het logboek v1 is geïmplementeerd voor de speelbare route tot en met het Pequod-dek; vertakkingen/eindes blijven ontwerpvoorstellen.
 
 ## Vastgelegde richting
 
@@ -105,7 +105,15 @@ Het logboek bewaart wat Ishmael meemaakt en ontdekt, zodat de speler details uit
 
 Dit is een formaatvoorbeeld, geen definitieve dialoogtekst of lore-implementatie.
 
-## 4. Balans- en verificatieregels
+## 4. Logboek v1 — gameplay-implementatie
+
+- Openen/sluiten met **J** of de knop **Logboek**; **Escape** sluit het paneel.
+- Hoofdverhaalgebeurtenissen voegen automatisch een korte notitie toe zodra Ishmael ze meemaakt. De optionele gedenkplaten in de Chapel leveren alleen een entry op als de speler ze onderzoekt.
+- Entries worden in volgorde van ontdekking getoond en blijven bewaard in de browser (`localStorage`), samen met de routeflags. Herhaald onderzoeken maakt geen duplicaten.
+- Het logboek bevat herinneringen en waarnemingen, geen hints, checklist, doelenmeter of verborgen relatiescore.
+- De eerste dataset beschrijft de herberg, Queequeg, Mapples preek, de packet, scheepskeuze en eerste blik op zee. Nieuwe hoofdstukken krijgen pas entries wanneer hun gameplay-scènes worden uitgewerkt.
+
+## 5. Balans- en verificatieregels
 
 - De hoofdroute blijft zichtbaar en speelbaar, ook als alle optionele zoekpaden worden gemist.
 - Optionele branches moeten door visuele, dialogische of logische aanwijzingen eerlijk vindbaar zijn; “goed zoeken” betekent aandacht belonen, niet willekeurig pixel-hunten.
@@ -114,10 +122,10 @@ Dit is een formaatvoorbeeld, geen definitieve dialoogtekst of lore-implementatie
 - Een alternatieve eindoptie moet uit eerder gevonden aanwijzingen en gemaakte keuzes voortkomen; geen willekeurige slotkeuze zonder opbouw.
 - De logboekentries mogen helpen herinneren, maar mogen geen geheime verplichte checklist worden.
 
-## 5. Nog open voor later
+## 6. Nog open voor later
 
 1. Hoeveel alternatieve eindes willen we, en welke keuzes/ontdekkingen kunnen die openen?
 2. Hoeveel extra scènes mogen optionele zoekpaden opleveren?
 3. Willen we na de Ishmael-versie ooit een kort speelbaar perspectief van een ander personage, of houden we iedereen verder als NPC?
 
-De huidige game blijft één New Bedford-scène met Ishmael als enige speelbare figuur. Queequeg, branches, logboek en eindes zijn ontwerpwerk voor latere, afzonderlijk goed te keuren stappen.
+Ishmael blijft de enige bestuurbare figuur. De huidige speelroute loopt door tot het Pequod-dek; het logboek is nu in v1 aanwezig, terwijl verdere branches, alternatieve eindes en entries voor latere zeescènes nog ontwerpwerk zijn.

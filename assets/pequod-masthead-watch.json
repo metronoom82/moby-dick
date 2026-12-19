@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "pequod-masthead-watch",
+  "title": "Pequod — de eerste masttopwacht",
+  "heading": "AAN BOORD · MASTTOPWACHT",
+  "objective": "Kies waar je je aandacht op richt, meld alleen wat je werkelijk waarneemt en keer terug naar het dek.",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "units": "background-pixels"
+  },
+  "background": {
+    "file": "pequod-masthead-watch-candidate.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 525,
+      "y": 690
+    },
+    "walkSpeed": 112,
+    "runSpeed": 188,
+    "collisionRadius": {
+      "far": 10,
+      "near": 22
+    },
+    "depthScale": {
+      "farY": 630,
+      "nearY": 738,
+      "farScale": 0.68,
+      "nearScale": 0.78,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 0.72,
+        "farEaseExponent": 0.8
+      }
+    },
+    "startFacing": "up"
+  },
+  "spawns": {
+    "from-pequod-deck": {
+      "x": 525,
+      "y": 690
+    }
+  },
+  "ground": {
+    "walkablePolygon": [
+      { "x": 360, "y": 630 },
+      { "x": 1005, "y": 630 },
+      { "x": 1040, "y": 738 },
+      { "x": 330, "y": 738 }
+    ]
+  },
+  "objects": [
+    {
+      "id": "choose-watch-focus",
+      "type": "feature",
+      "label": "Kies je aandachtspunt",
+      "anchor": { "x": 525, "y": 690 },
+      "interactionRadius": 78,
+      "prompt": "Richt je aandacht",
+      "dialogueKicker": "DE EERSTE WACHT",
+      "choices": [
+        {
+          "label": "De horizon",
+          "response": "Ik houd mijn ogen op de einder. Zeil, schuim of een spuit zou daar als eerste opvallen. Voor nu blijft de lijn leeg.",
+          "setFlag": "mastheadWatchFocusSelected"
+        },
+        {
+          "label": "Het water",
+          "response": "Ik volg de golfslag en het licht op het water. Er is geen duidelijk spoor; alleen de regelmatige deining onder ons.",
+          "setFlag": "mastheadWatchFocusSelected"
+        },
+        {
+          "label": "De wind en de zeilen",
+          "response": "Ik let op hoe de wind de zeilen vult en de wanten laat trillen. Het schip vaart rustig; ik zie geen teken van gevaar.",
+          "setFlag": "mastheadWatchFocusSelected"
+        }
+      ],
+      "measurementReference": "masthead-focus-hotspot"
+    },
+    {
+      "id": "report-watch",
+      "type": "feature",
+      "label": "Meld je waarneming",
+      "anchor": { "x": 865, "y": 680 },
+      "interactionRadius": 78,
+      "prompt": "Meld wat je hebt waargenomen",
+      "dialogueKicker": "VERSLAG VAN DE WACHT",
+      "dialogue": "Ik meld wat ik werkelijk heb gezien: de horizon bleef leeg en er was geen walvis of spuit te onderscheiden. Een wacht moet nauwkeurig zijn, ook als er niets bijzonders gebeurt.",
+      "availableWhen": "mastheadWatchFocusSelected",
+      "setFlag": "mastheadWatchReported",
+      "journalEntry": "first-masthead-watch",
+      "measurementReference": "masthead-report-hotspot"
+    },
+    {
+      "id": "return-to-deck",
+      "type": "transition",
+      "label": "Keer terug naar het dek",
+      "anchor": { "x": 350, "y": 700 },
+      "interactionRadius": 62,
+      "prompt": "Keer terug naar het dek",
+      "dialogueKicker": "EINDE VAN DE WACHT",
+      "dialogue": "Ik heb mijn melding gedaan. Langs de wanten kan ik weer veilig naar het dek afdalen.",
+      "availableWhen": "mastheadWatchReported",
+      "transition": {
+        "sceneId": "pequod-deck",
+        "spawnId": "from-masthead-watch"
+      },
+      "measurementReference": "masthead-return-hotspot"
+    }
+  ],
+  "npcs": [],
+  "props": []
+}

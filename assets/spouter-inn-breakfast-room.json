@@ -49,16 +49,16 @@
   "ground": {
     "walkablePolygon": [
       {
-        "x": 150,
-        "y": 444
+        "x": 145,
+        "y": 500
       },
       {
-        "x": 1250,
-        "y": 444
+        "x": 1240,
+        "y": 500
       },
       {
         "x": 1360,
-        "y": 543
+        "y": 555
       },
       {
         "x": 1360,
@@ -70,7 +70,7 @@
       },
       {
         "x": 130,
-        "y": 655
+        "y": 635
       }
     ]
   },
@@ -81,7 +81,7 @@
       "label": "Ontbijttafel",
       "anchor": {
         "x": 704,
-        "y": 650
+        "y": 580
       },
       "interactionRadius": 108,
       "prompt": "Ga bij Queequeg zitten",
@@ -89,61 +89,50 @@
       "dialogue": "Bij een eenvoudige maaltijd praten Queequeg en ik verder. De vreemdeling van vannacht is nu mijn vriend; we besluiten samen naar Nantucket te gaan.",
       "setFlag": "readyForChapel",
       "bounds": {
-        "x": 471,
-        "y": 352,
-        "width": 620,
-        "height": 217
+        "x": 490,
+        "y": 340,
+        "width": 560,
+        "height": 210
       },
       "boundsPolygon": [
         {
-          "x": 529,
-          "y": 358
+          "x": 480,
+          "y": 375
         },
         {
-          "x": 1005,
-          "y": 352
+          "x": 510,
+          "y": 350
         },
         {
-          "x": 1091,
-          "y": 397
+          "x": 990,
+          "y": 350
         },
         {
-          "x": 1061,
-          "y": 417
+          "x": 1035,
+          "y": 380
         },
         {
-          "x": 1063,
-          "y": 569
+          "x": 1010,
+          "y": 425
         },
         {
-          "x": 1039,
-          "y": 568
+          "x": 1015,
+          "y": 535
         },
         {
-          "x": 1044,
-          "y": 433
+          "x": 985,
+          "y": 550
         },
         {
-          "x": 525,
-          "y": 433
+          "x": 500,
+          "y": 550
         },
         {
-          "x": 523,
-          "y": 566
-        },
-        {
-          "x": 497,
-          "y": 566
-        },
-        {
-          "x": 497,
-          "y": 410
-        },
-        {
-          "x": 471,
-          "y": 397
+          "x": 490,
+          "y": 425
         }
-      ]
+      ],
+      "journalEntry": "friendship-with-queequeg"
     },
     {
       "id": "queequeg-breakfast",
@@ -163,17 +152,17 @@
     {
       "id": "leave-inn",
       "type": "exit",
-      "label": "Naar buiten",
+      "label": "Naar de kapel",
       "anchor": {
-        "x": 165,
-        "y": 660
+        "x": 150,
+        "y": 560
       },
-      "interactionRadius": 74,
-      "prompt": "Verlaat de Spouter Inn",
+      "interactionRadius": 90,
+      "prompt": "Loop met Queequeg naar de Whaleman’s Chapel",
       "dialogueKicker": "VERDER OP PAD",
-      "dialogue": "Queequeg en ik verlaten de Spouter Inn en lopen naar de Whaleman’s Chapel. Binnen wacht de zeeman Father Mapple op zijn kansel.",
+      "dialogue": "Na het ontbijt trekken Queequeg en ik door de kille, natte straten naar de Whaleman’s Chapel. De zondagse dienst begint bijna.",
       "transition": {
-        "sceneId": "whalemans-chapel",
+        "sceneId": "new-bedford-chapel-walk",
         "spawnId": "from-breakfast-room"
       },
       "availableWhen": "readyForChapel"
@@ -196,126 +185,176 @@
     {
       "id": "table-collision",
       "name": "breakfast table",
-      "depthY": 638,
+      "depthY": 545,
       "solidPolygon": [
         {
-          "x": 462,
-          "y": 489
+          "x": 500,
+          "y": 478
         },
         {
-          "x": 992,
-          "y": 489
+          "x": 1010,
+          "y": 478
         },
         {
-          "x": 1031,
-          "y": 638
+          "x": 1040,
+          "y": 535
         },
         {
-          "x": 444,
-          "y": 638
+          "x": 480,
+          "y": 535
         }
       ],
       "occlusionPolygon": [
         {
-          "x": 462,
-          "y": 465
+          "x": 480,
+          "y": 350
         },
         {
-          "x": 992,
-          "y": 465
+          "x": 990,
+          "y": 350
         },
         {
-          "x": 1031,
-          "y": 638
+          "x": 1030,
+          "y": 375
         },
         {
-          "x": 444,
-          "y": 638
+          "x": 1010,
+          "y": 510
+        },
+        {
+          "x": 490,
+          "y": 510
         }
-      ]
+      ],
+      "visualBounds": {
+        "x": 480,
+        "y": 350,
+        "width": 550,
+        "height": 185
+      }
     },
     {
       "id": "left-chair-collision",
       "name": "chair",
-      "depthY": 668,
+      "depthY": 515,
       "solidPolygon": [
         {
-          "x": 336,
-          "y": 557
+          "x": 420,
+          "y": 455
         },
         {
-          "x": 477,
-          "y": 557
+          "x": 500,
+          "y": 455
         },
         {
-          "x": 491,
-          "y": 681
+          "x": 515,
+          "y": 510
         },
         {
-          "x": 330,
-          "y": 681
+          "x": 420,
+          "y": 510
         }
       ],
       "occlusionPolygon": [
         {
-          "x": 336,
-          "y": 514
+          "x": 410,
+          "y": 315
         },
         {
-          "x": 477,
-          "y": 514
+          "x": 480,
+          "y": 315
         },
         {
-          "x": 491,
-          "y": 681
+          "x": 520,
+          "y": 470
         },
         {
-          "x": 330,
-          "y": 681
+          "x": 515,
+          "y": 510
+        },
+        {
+          "x": 420,
+          "y": 510
         }
-      ]
+      ],
+      "visualBounds": {
+        "x": 410,
+        "y": 315,
+        "width": 110,
+        "height": 195
+      }
     },
     {
       "id": "hearth-collision",
       "name": "hearth",
-      "depthY": 655,
+      "depthY": 540,
       "solidPolygon": [
         {
-          "x": 1190,
-          "y": 436
+          "x": 1140,
+          "y": 430
+        },
+        {
+          "x": 1360,
+          "y": 430
         },
         {
           "x": 1365,
-          "y": 436
+          "y": 535
         },
         {
-          "x": 1365,
-          "y": 659
-        },
-        {
-          "x": 1190,
-          "y": 659
+          "x": 1140,
+          "y": 535
         }
       ],
       "occlusionPolygon": [
         {
-          "x": 1190,
-          "y": 327
+          "x": 1120,
+          "y": 200
         },
         {
           "x": 1365,
-          "y": 327
+          "y": 200
         },
         {
           "x": 1365,
-          "y": 659
+          "y": 535
         },
         {
-          "x": 1190,
-          "y": 659
+          "x": 1140,
+          "y": 535
+        },
+        {
+          "x": 1120,
+          "y": 500
         }
-      ]
+      ],
+      "visualBounds": {
+        "x": 1120,
+        "y": 200,
+        "width": 245,
+        "height": 335
+      }
     }
   ],
-  "animationTargets": []
+  "animationTargets": [],
+  "measurementReferences": {
+    "breakfastTable": {
+      "bounds": {
+        "x": 490,
+        "y": 340,
+        "width": 560,
+        "height": 210
+      },
+      "measurementNote": "Approximate table visual bounds on normalized redesign candidate; floor collision and front occlusion are separate."
+    },
+    "leftExit": {
+      "bounds": {
+        "x": 25,
+        "y": 100,
+        "width": 175,
+        "height": 470
+      },
+      "measurementNote": "Door silhouette estimate; exit anchor is at the reachable threshold near y=560."
+    }
+  }
 }

@@ -1,0 +1,447 @@
+{
+  "planStatus": "PRE-ART DESIGN CONTRACT — pixel coordinates from the selected scene layout; inspect/revise before generating art",
+  "sceneId": "nantucket-harbor",
+  "title": "Nantucket — de haven",
+  "canvas": {
+    "file": "nantucket-harbor.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 350,
+      "y": 700
+    },
+    "startFacing": "right",
+    "collisionRadius": {
+      "far": 10,
+      "near": 25
+    },
+    "depthScale": {
+      "farY": 425,
+      "nearY": 750,
+      "farScale": 0.38,
+      "nearScale": 1.12,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 1.0,
+        "farEaseExponent": 0.8
+      }
+    }
+  },
+  "spawns": {
+    "from-chapel": {
+      "x": 350,
+      "y": 700
+    }
+  },
+  "walkablePolygon": [
+    {
+      "x": 0,
+      "y": 740
+    },
+    {
+      "x": 180,
+      "y": 645
+    },
+    {
+      "x": 300,
+      "y": 590
+    },
+    {
+      "x": 430,
+      "y": 552
+    },
+    {
+      "x": 590,
+      "y": 535
+    },
+    {
+      "x": 683,
+      "y": 538
+    },
+    {
+      "x": 830,
+      "y": 526
+    },
+    {
+      "x": 1365,
+      "y": 514
+    },
+    {
+      "x": 1365,
+      "y": 768
+    },
+    {
+      "x": 0,
+      "y": 768
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "pequod-gangplank",
+      "label": "De Pequod",
+      "anchor": {
+        "x": 580,
+        "y": 590
+      },
+      "interactionRadius": 112,
+      "bounds": {
+        "x": 520,
+        "y": 310,
+        "width": 450,
+        "height": 305
+      },
+      "boundsPolygon": [
+        {
+          "x": 520,
+          "y": 580
+        },
+        {
+          "x": 895,
+          "y": 310
+        },
+        {
+          "x": 970,
+          "y": 335
+        },
+        {
+          "x": 610,
+          "y": 612
+        }
+      ],
+      "transition": {
+        "sceneId": "pequod-deck",
+        "spawnId": "from-harbor"
+      },
+      "prompt": "Ga samen aan boord van de Pequod"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "queequeg-at-wharf",
+      "anchor": {
+        "x": 500,
+        "y": 697
+      },
+      "heightPx": 310,
+      "facing": "right"
+    }
+  ],
+  "props": [
+    {
+      "id": "gangplank-collision",
+      "name": "Pequod gangplank",
+      "solidPolygon": [
+        {
+          "x": 520,
+          "y": 575
+        },
+        {
+          "x": 895,
+          "y": 310
+        },
+        {
+          "x": 970,
+          "y": 335
+        },
+        {
+          "x": 610,
+          "y": 612
+        }
+      ],
+      "visualBounds": {
+        "x": 520,
+        "y": 310,
+        "width": 450,
+        "height": 302
+      },
+      "visualPolygon": [
+        {
+          "x": 520,
+          "y": 575
+        },
+        {
+          "x": 895,
+          "y": 310
+        },
+        {
+          "x": 970,
+          "y": 335
+        },
+        {
+          "x": 610,
+          "y": 612
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 520,
+          "y": 575
+        },
+        {
+          "x": 895,
+          "y": 310
+        },
+        {
+          "x": 970,
+          "y": 335
+        },
+        {
+          "x": 610,
+          "y": 612
+        }
+      ],
+      "depthY": 600
+    },
+    {
+      "id": "foreground-rope-coil-collision",
+      "name": "foreground rope coil",
+      "solidPolygon": [
+        {
+          "x": 884,
+          "y": 664
+        },
+        {
+          "x": 901,
+          "y": 625
+        },
+        {
+          "x": 927,
+          "y": 605
+        },
+        {
+          "x": 973,
+          "y": 592
+        },
+        {
+          "x": 1025,
+          "y": 596
+        },
+        {
+          "x": 1069,
+          "y": 617
+        },
+        {
+          "x": 1112,
+          "y": 655
+        },
+        {
+          "x": 1130,
+          "y": 685
+        },
+        {
+          "x": 1111,
+          "y": 720
+        },
+        {
+          "x": 1070,
+          "y": 739
+        },
+        {
+          "x": 948,
+          "y": 738
+        },
+        {
+          "x": 904,
+          "y": 720
+        }
+      ],
+      "visualBounds": {
+        "x": 874,
+        "y": 589,
+        "width": 271,
+        "height": 158
+      },
+      "visualPolygon": null,
+      "occlusionPolygon": [
+        {
+          "x": 874,
+          "y": 655
+        },
+        {
+          "x": 896,
+          "y": 620
+        },
+        {
+          "x": 924,
+          "y": 602
+        },
+        {
+          "x": 972,
+          "y": 589
+        },
+        {
+          "x": 1031,
+          "y": 592
+        },
+        {
+          "x": 1077,
+          "y": 615
+        },
+        {
+          "x": 1121,
+          "y": 652
+        },
+        {
+          "x": 1145,
+          "y": 685
+        },
+        {
+          "x": 1120,
+          "y": 729
+        },
+        {
+          "x": 1072,
+          "y": 747
+        },
+        {
+          "x": 944,
+          "y": 745
+        },
+        {
+          "x": 892,
+          "y": 724
+        }
+      ],
+      "depthY": 739
+    },
+    {
+      "id": "foreground-bollard-collision",
+      "name": "foreground mooring bollard",
+      "solidPolygon": [
+        {
+          "x": 1000,
+          "y": 455
+        },
+        {
+          "x": 1115,
+          "y": 455
+        },
+        {
+          "x": 1135,
+          "y": 585
+        },
+        {
+          "x": 1115,
+          "y": 615
+        },
+        {
+          "x": 1000,
+          "y": 610
+        }
+      ],
+      "visualBounds": {
+        "x": 995,
+        "y": 445,
+        "width": 145,
+        "height": 175
+      },
+      "visualPolygon": null,
+      "occlusionPolygon": [
+        {
+          "x": 995,
+          "y": 445
+        },
+        {
+          "x": 1115,
+          "y": 445
+        },
+        {
+          "x": 1140,
+          "y": 585
+        },
+        {
+          "x": 1120,
+          "y": 620
+        },
+        {
+          "x": 995,
+          "y": 615
+        }
+      ],
+      "depthY": 610
+    }
+  ],
+  "measurementReferences": {
+    "quayWalkway": {
+      "bounds": {
+        "x": 0,
+        "y": 514,
+        "width": 1365,
+        "height": 254
+      },
+      "boundsPolygon": [
+        {
+          "x": 0,
+          "y": 740
+        },
+        {
+          "x": 180,
+          "y": 645
+        },
+        {
+          "x": 300,
+          "y": 590
+        },
+        {
+          "x": 430,
+          "y": 552
+        },
+        {
+          "x": 590,
+          "y": 535
+        },
+        {
+          "x": 683,
+          "y": 538
+        },
+        {
+          "x": 830,
+          "y": 526
+        },
+        {
+          "x": 1365,
+          "y": 514
+        },
+        {
+          "x": 1365,
+          "y": 768
+        },
+        {
+          "x": 0,
+          "y": 768
+        }
+      ],
+      "measurementNote": "First-pass walkable stone quay traced against the 100px grid; the wharf edge slopes to the harbor at left."
+    },
+    "gangplank": {
+      "bounds": {
+        "x": 520,
+        "y": 310,
+        "width": 450,
+        "height": 302
+      },
+      "measurementNote": "Approximate gangplank silhouette and dock contact traced from normalized redesign candidate; hotspot sits at the accessible dock end."
+    },
+    "foregroundRopeCoil": {
+      "bounds": {
+        "x": 874,
+        "y": 589,
+        "width": 271,
+        "height": 158
+      },
+      "measurementNote": "Foreground rope-coil silhouette; collision and occlusion stay independently editable."
+    },
+    "foregroundBollard": {
+      "bounds": {
+        "x": 995,
+        "y": 445,
+        "width": 145,
+        "height": 175
+      },
+      "measurementNote": "Bollard silhouette from candidate; rope coil wraps its base."
+    }
+  }
+}

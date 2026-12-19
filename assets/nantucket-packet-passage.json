@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "nantucket-packet-passage",
+  "title": "De packet naar Nantucket",
+  "heading": "DE PACKET · OP ZEE",
+  "objective": "Loop naar de boeg wanneer Nantucket aan de horizon verschijnt.",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "units": "background-pixels"
+  },
+  "background": {
+    "file": "nantucket-packet-passage.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 850,
+      "y": 690
+    },
+    "walkSpeed": 112,
+    "runSpeed": 188,
+    "collisionRadius": {
+      "far": 10,
+      "near": 24
+    },
+    "depthScale": {
+      "farY": 430,
+      "nearY": 750,
+      "farScale": 0.4,
+      "nearScale": 1.1,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 1.0,
+        "farEaseExponent": 0.8
+      }
+    },
+    "startFacing": "left"
+  },
+  "spawns": {
+    "from-chapel": {
+      "x": 850,
+      "y": 690
+    }
+  },
+  "ground": {
+    "walkablePolygon": [
+      {
+        "x": 310,
+        "y": 505
+      },
+      {
+        "x": 1045,
+        "y": 505
+      },
+      {
+        "x": 1260,
+        "y": 768
+      },
+      {
+        "x": 100,
+        "y": 768
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "packet-arrival",
+      "type": "exit",
+      "label": "Aan land in Nantucket",
+      "anchor": {
+        "x": 675,
+        "y": 530
+      },
+      "interactionRadius": 105,
+      "prompt": "Ga van boord wanneer de packet Nantucket bereikt",
+      "dialogueKicker": "MAANDAG · NANTUCKET IN ZICHT",
+      "dialogue": "Op maandag snijdt de kleine packet door het water. De lage, zanderige kust van Nantucket komt dichterbij. Queequeg en ik gaan aan land en zoeken een beproefde walvisvaarder.",
+      "transition": {
+        "sceneId": "nantucket-harbor",
+        "spawnId": "from-packet"
+      },
+      "availableWhen": "mappleSermonHeard",
+      "bounds": {
+        "x": 575,
+        "y": 395,
+        "width": 200,
+        "height": 150
+      },
+      "measurementReference": "packetBow",
+      "journalEntry": "monday-packet"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "queequeg-on-packet",
+      "sprite": "queequeg-idle-front.png",
+      "anchor": {
+        "x": 495,
+        "y": 700
+      },
+      "heightPx": 275,
+      "visibleWhen": "always",
+      "facing": "right",
+      "layer": "actors"
+    }
+  ],
+  "props": [],
+  "animationTargets": [],
+  "measurementReferences": {
+    "packetDeckWalkway": {
+      "bounds": {
+        "x": 100,
+        "y": 505,
+        "width": 1160,
+        "height": 263
+      },
+      "boundsPolygon": [
+        {
+          "x": 310,
+          "y": 505
+        },
+        {
+          "x": 1045,
+          "y": 505
+        },
+        {
+          "x": 1260,
+          "y": 768
+        },
+        {
+          "x": 100,
+          "y": 768
+        }
+      ],
+      "measurementNote": "Clear packet-deck route from the stern spawn to the forward landing hotspot. The center foredeck is open; side rails stay beyond the walk polygon. No extra prop or collision maze."
+    },
+    "packetBow": {
+      "bounds": {
+        "x": 575,
+        "y": 395,
+        "width": 200,
+        "height": 150
+      },
+      "interactionAnchor": {
+        "x": 675,
+        "y": 530
+      },
+      "interactionRadius": 105,
+      "measurementNote": "Arrival hotspot is placed on the walkable foredeck below the visible bow/shoreline, not on decorative water or a non-walkable rail."
+    }
+  }
+}

@@ -14,7 +14,11 @@ class HarborAdventure {
     this.lastFrame = 0;
     this.assetError = null;
     this.pendingTransition = null;
-    this.state = {};
+    const savedProgress = this.restoreProgress();
+    this.state = savedProgress.flags;
+    this.journalEntryIds = savedProgress.journalEntries;
+    this.journalEntries = new Map();
+    this.journalOpen = false;
     this.imageCache = new Map();
     this.ui = this.collectUI();
     this.player = { x: 0, y: 0, facing: 'down', moving: false, running: false, pose: 0, poseClock: 0 };
@@ -25,7 +29,7 @@ class HarborAdventure {
   }
 
   collectUI() {
-    const ids = ['prologue', 'begin-button', 'scene-heading', 'heading-kicker', 'objective', 'controls-note', 'interaction-hint', 'dialogue', 'dialogue-kicker', 'dialogue-text', 'close-dialogue', 'scene-credit'];
+    const ids = ['prologue', 'begin-button', 'scene-heading', 'heading-kicker', 'objective', 'controls-note', 'journal-toggle', 'journal-count', 'journal-panel', 'journal-title', 'journal-intro', 'journal-list', 'close-journal', 'interaction-hint', 'dialogue', 'dialogue-kicker', 'dialogue-text', 'dialogue-choices', 'close-dialogue', 'scene-credit'];
     return Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
   }
 
@@ -34,8 +38,14 @@ class HarborAdventure {
       const response = await fetch('assets/ishmael-spritesheet.json');
       if (!response.ok) throw new Error('Ishmael-spritesheetmetadata ontbreekt.');
       this.sprite = await response.json();
+      const journalResponse = await fetch('assets/journal-entries.json');
+      if (!journalResponse.ok) throw new Error('De gegevens voor Ishmaels logboek ontbreken.');
+      const journalData = await journalResponse.json();
+      this.journalEntries = new Map(journalData.entries.map(entry => [entry.id, entry]));
       this.spriteSheet.src = `assets/${this.sprite.file}`;
       this.spriteSheet.addEventListener('load', () => this.draw());
+      this.renderJournal();
+      this.updateJournalCount();
       await this.loadScene('new-bedford-street');
     } catch (error) {
       this.assetError = error.message;
@@ -84,11 +94,20 @@ class HarborAdventure {
   bindUI() {
     this.ui['begin-button'].addEventListener('click', () => this.beginAdventure());
     this.ui['close-dialogue'].addEventListener('click', () => this.closeDialogue());
+    this.ui['journal-toggle'].addEventListener('click', () => this.toggleJournal());
+    this.ui['close-journal'].addEventListener('click', () => this.closeJournal());
     window.addEventListener('keydown', event => {
       const key = event.key.toLowerCase();
-      if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(key)) event.preventDefault();
-      if (key === 'escape' || key === 'enter') {
-        if (this.dialogueOpen) this.closeDialogue();
+      const choiceButtonFocused = event.target?.classList?.contains('dialogue-choice');
+      if (key === 'j' && this.mode === 'play') {
+        event.preventDefault();
+        this.toggleJournal();
+        return;
+      }
+      if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key) || (key === ' ' && !choiceButtonFocused)) event.preventDefault();
+      if (key === 'escape' || (key === 'enter' && !choiceButtonFocused)) {
+        if (this.journalOpen) this.closeJournal();
+        else if (this.dialogueOpen) this.closeDialogue();
         return;
       }
       if ((key === 'e' || key === ' ') && !event.repeat && this.mode === 'play' && !this.dialogueOpen) {
@@ -106,6 +125,7 @@ class HarborAdventure {
     this.ui.prologue.classList.add('hidden');
     this.ui['scene-heading'].classList.remove('hidden');
     this.ui['controls-note'].classList.remove('hidden');
+    this.ui['journal-toggle'].classList.remove('hidden');
     this.draw();
   }
 
@@ -113,7 +133,7 @@ class HarborAdventure {
     requestAnimationFrame(next => this.animate(next));
     const delta = Math.min((time - (this.lastFrame || time)) / 1000, 0.05);
     this.lastFrame = time;
-    if (this.scene && this.mode === 'play' && !this.dialogueOpen) this.updatePlayer(delta);
+    if (this.scene && this.mode === 'play' && !this.dialogueOpen && !this.journalOpen) this.updatePlayer(delta);
     this.draw();
   }
 
@@ -169,15 +189,24 @@ class HarborAdventure {
     return clamp((y - farY) / (nearY - farY), 0, 1);
   }
 
-  perspectiveScale(y = this.player.y) {
+  perspectiveScale(y = this.player.y, x = this.player.x) {
     const config = this.scene.player.depthScale;
-    const depth = this.depth(y);
-    const preserve = config.curve.preserveNearFraction;
-    const breakpointScale = config.curve.preservedBreakpointScale;
-    const easedFarSegment = Math.pow(depth / preserve, config.curve.farEaseExponent);
-    const baseScale = depth >= preserve
-      ? breakpointScale + ((depth - preserve) / (1 - preserve)) * (config.nearScale - breakpointScale)
-      : config.farScale + easedFarSegment * (breakpointScale - config.farScale);
+    const scaleAtY = sampleY => {
+      const depth = this.depth(sampleY);
+      const preserve = config.curve.preserveNearFraction;
+      const breakpointScale = config.curve.preservedBreakpointScale;
+      const easedFarSegment = Math.pow(depth / preserve, config.curve.farEaseExponent);
+      return depth >= preserve
+        ? breakpointScale + ((depth - preserve) / (1 - preserve)) * (config.nearScale - breakpointScale)
+        : config.farScale + easedFarSegment * (breakpointScale - config.farScale);
+    };
+    let baseScale = scaleAtY(y);
+    for (const zone of config.scaleZones || []) {
+      if (x < zone.xMin || y < zone.yMin || y >= zone.referenceY) continue;
+      const progress = clamp((x - zone.xMin) / (zone.xMax - zone.xMin), 0, 1);
+      const blend = progress * progress * (3 - 2 * progress);
+      baseScale += (scaleAtY(zone.referenceY) - baseScale) * blend;
+    }
     const multiplier = Number.isFinite(this.scene.player.renderScaleMultiplier) ? this.scene.player.renderScaleMultiplier : 1;
     return baseScale * multiplier;
   }
@@ -273,7 +302,16 @@ class HarborAdventure {
 
   nearbyInteraction() {
     if (!this.scene) return null;
-    return this.scene.objects.find(object => (object.dialogue || object.transition || object.action) && this.isObjectAvailable(object) && Math.hypot(this.player.x - object.anchor.x, this.player.y - object.anchor.y) <= object.interactionRadius) || null;
+    return this.scene.objects
+      .map((object, index) => ({
+        object,
+        index,
+        distance: Math.hypot(this.player.x - object.anchor.x, this.player.y - object.anchor.y),
+      }))
+      .filter(({ object, distance }) => (object.dialogue || object.transition || object.action || object.choices?.length)
+        && this.isObjectAvailable(object)
+        && distance <= object.interactionRadius)
+      .sort((a, b) => a.distance - b.distance || a.index - b.index)[0]?.object || null;
   }
 
   interact() {
@@ -282,6 +320,8 @@ class HarborAdventure {
     this.ui['interaction-hint'].classList.add('hidden');
     if (object.action === 'queequeg-arrives') this.state.queequegArrived = true;
     if (object.setFlag) this.state[object.setFlag] = true;
+    if (object.journalEntry) this.addJournalEntry(object.journalEntry);
+    this.saveProgress();
     this.pendingTransition = object.transition || null;
     if (!object.dialogue && this.pendingTransition) {
       this.closeDialogue();
@@ -290,16 +330,133 @@ class HarborAdventure {
     this.dialogueOpen = true;
     this.ui['dialogue-kicker'].textContent = object.dialogueKicker || object.label;
     this.ui['dialogue-text'].textContent = object.dialogue || '';
+    this.populateDialogueChoices(object.choices || []);
     this.ui.dialogue.classList.remove('hidden');
     this.draw();
+  }
+
+  populateDialogueChoices(choices) {
+    const container = this.ui['dialogue-choices'];
+    container.replaceChildren();
+    container.classList.toggle('hidden', choices.length === 0);
+    for (const choice of choices) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'dialogue-choice';
+      button.textContent = choice.label;
+      button.addEventListener('click', () => this.chooseDialogueOption(choice));
+      container.appendChild(button);
+    }
+  }
+
+  chooseDialogueOption(choice) {
+    if (choice.availableWhen && !this.state[choice.availableWhen]) {
+      this.ui['dialogue-text'].textContent = choice.lockedResponse || 'Ik weet nog niet genoeg om dit schip te kiezen.';
+      return;
+    }
+    if (choice.setFlag) this.state[choice.setFlag] = true;
+    if (choice.journalEntry) this.addJournalEntry(choice.journalEntry);
+    this.saveProgress();
+    this.ui['dialogue-text'].textContent = choice.response || '';
+    this.pendingTransition = choice.transition || null;
+    if (choice.transition) this.populateDialogueChoices([]);
   }
 
   closeDialogue() {
     this.dialogueOpen = false;
     this.ui.dialogue.classList.add('hidden');
+    this.populateDialogueChoices([]);
     const transition = this.pendingTransition;
     this.pendingTransition = null;
     if (transition) this.loadScene(transition.sceneId, transition.spawnId);
+    this.draw();
+  }
+
+  restoreProgress() {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem('the-pequod-progress-v1') || '{}');
+      return {
+        flags: saved.flags && typeof saved.flags === 'object' ? saved.flags : {},
+        journalEntries: Array.isArray(saved.journalEntries) ? [...new Set(saved.journalEntries)] : [],
+      };
+    } catch {
+      return { flags: {}, journalEntries: [] };
+    }
+  }
+
+  saveProgress() {
+    try {
+      window.localStorage.setItem('the-pequod-progress-v1', JSON.stringify({
+        flags: this.state,
+        journalEntries: this.journalEntryIds,
+      }));
+    } catch {
+      // The game remains playable if browser storage is disabled or full.
+    }
+  }
+
+  addJournalEntry(entryId) {
+    this.journalEntryIds ||= [];
+    if (!entryId || this.journalEntryIds.includes(entryId)) return;
+    this.journalEntryIds.push(entryId);
+    this.saveProgress();
+    this.renderJournal();
+    this.updateJournalCount();
+  }
+
+  renderJournal() {
+    const list = this.ui['journal-list'];
+    if (!list) return;
+    list.replaceChildren();
+    const entries = this.journalEntryIds.map(id => this.journalEntries.get(id)).filter(Boolean);
+    if (!entries.length) {
+      const empty = document.createElement('p');
+      empty.className = 'journal-empty';
+      empty.textContent = 'Mijn notities zijn nog leeg. Wat ik opmerk, kan ik hier bewaren.';
+      list.appendChild(empty);
+      return;
+    }
+    for (const entry of entries) {
+      const article = document.createElement('article');
+      article.className = 'journal-entry';
+      const category = document.createElement('p');
+      category.className = 'journal-entry-meta';
+      category.textContent = entry.category;
+      const title = document.createElement('h3');
+      title.textContent = entry.title;
+      const summary = document.createElement('p');
+      summary.textContent = entry.summary;
+      article.append(category, title, summary);
+      list.appendChild(article);
+    }
+  }
+
+  updateJournalCount() {
+    if (this.ui['journal-count']) this.ui['journal-count'].textContent = String(this.journalEntryIds.length);
+  }
+
+  toggleJournal() {
+    if (this.mode !== 'play') return;
+    this.journalOpen = !this.journalOpen;
+    this.ui['journal-panel'].classList.toggle('hidden', !this.journalOpen);
+    this.ui['journal-toggle'].setAttribute('aria-expanded', String(this.journalOpen));
+    this.keys.clear();
+    if (this.journalOpen) {
+      this.renderJournal();
+      this.ui['close-journal'].focus();
+    } else {
+      this.ui['journal-toggle'].focus();
+    }
+    this.draw();
+  }
+
+  closeJournal() {
+    if (!this.journalOpen) return;
+    this.journalOpen = false;
+    this.ui['journal-panel'].classList.add('hidden');
+    this.ui['journal-toggle'].setAttribute('aria-expanded', 'false');
+    this.keys.clear();
+    this.ui['journal-toggle'].focus();
     this.draw();
   }
 

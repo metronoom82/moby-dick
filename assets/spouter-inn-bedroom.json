@@ -18,8 +18,8 @@
   },
   "player": {
     "start": {
-      "x": 323,
-      "y": 657
+      "x": 320,
+      "y": 700
     },
     "walkSpeed": 112,
     "runSpeed": 188,
@@ -46,8 +46,8 @@
       "y": 650
     },
     "from-breakfast-room": {
-      "x": 143,
-      "y": 640
+      "x": 270,
+      "y": 680
     }
   },
   "ground": {
@@ -87,37 +87,50 @@
       "availableWhen": "peterSpoken",
       "unavailableWhen": "queequegArrived",
       "bounds": {
-        "x": 349,
-        "y": 282,
-        "width": 508,
-        "height": 291
+        "x": 325,
+        "y": 220,
+        "width": 675,
+        "height": 360
       },
       "boundsPolygon": [
         {
-          "x": 493,
-          "y": 287
+          "x": 325,
+          "y": 480
         },
         {
-          "x": 857,
-          "y": 282
+          "x": 337,
+          "y": 405
         },
         {
-          "x": 857,
-          "y": 568
+          "x": 395,
+          "y": 335
         },
         {
-          "x": 349,
-          "y": 573
+          "x": 485,
+          "y": 285
         },
         {
-          "x": 358,
-          "y": 413
+          "x": 870,
+          "y": 285
         },
         {
-          "x": 488,
-          "y": 353
+          "x": 940,
+          "y": 335
+        },
+        {
+          "x": 990,
+          "y": 440
+        },
+        {
+          "x": 990,
+          "y": 570
+        },
+        {
+          "x": 360,
+          "y": 580
         }
-      ]
+      ],
+      "journalEntry": "queequeg-first-night"
     },
     {
       "id": "queequeg",
@@ -139,23 +152,47 @@
       "type": "prop",
       "label": "Harpoen",
       "anchor": {
-        "x": 954,
-        "y": 651
+        "x": 1245,
+        "y": 650
       },
       "interactionRadius": 64,
       "prompt": "Bekijk de harpoen",
       "dialogueKicker": "EEN HARPOEN",
-      "dialogue": "Een werkend stuk gereedschap, zorgvuldig tegen de wand gezet. Ik laat het met rust."
+      "dialogue": "Een werkend stuk gereedschap, zorgvuldig tegen de wand gezet. Ik laat het met rust.",
+      "bounds": {
+        "x": 1195,
+        "y": 185,
+        "width": 135,
+        "height": 485
+      },
+      "boundsPolygon": [
+        {
+          "x": 1195,
+          "y": 185
+        },
+        {
+          "x": 1288,
+          "y": 185
+        },
+        {
+          "x": 1330,
+          "y": 650
+        },
+        {
+          "x": 1225,
+          "y": 670
+        }
+      ]
     },
     {
       "id": "downstairs",
       "type": "exit",
       "label": "Terug naar beneden",
       "anchor": {
-        "x": 180,
-        "y": 650
+        "x": 145,
+        "y": 675
       },
-      "interactionRadius": 68,
+      "interactionRadius": 82,
       "prompt": "Ga naar de ontbijtruimte",
       "dialogueKicker": "DE VOLGENDE OCHTEND",
       "dialogue": "Na de nacht dalen Queequeg en ik samen af voor het ontbijt.",
@@ -183,178 +220,249 @@
     {
       "id": "bed-collision",
       "name": "shared bed",
-      "depthY": 607,
+      "depthY": 592,
       "solidPolygon": [
         {
-          "x": 357,
-          "y": 409
+          "x": 330,
+          "y": 500
         },
         {
-          "x": 483,
-          "y": 352
+          "x": 385,
+          "y": 475
         },
         {
-          "x": 491,
-          "y": 285
+          "x": 905,
+          "y": 475
         },
         {
-          "x": 856,
-          "y": 282
+          "x": 968,
+          "y": 520
         },
         {
-          "x": 854,
-          "y": 565
+          "x": 960,
+          "y": 582
         },
         {
-          "x": 344,
-          "y": 575
+          "x": 355,
+          "y": 582
         }
       ],
       "occlusionPolygon": [
         {
-          "x": 354,
-          "y": 412
+          "x": 325,
+          "y": 480
         },
         {
-          "x": 483,
-          "y": 353
+          "x": 337,
+          "y": 405
         },
         {
-          "x": 494,
+          "x": 395,
+          "y": 335
+        },
+        {
+          "x": 485,
           "y": 285
         },
         {
-          "x": 855,
-          "y": 284
+          "x": 870,
+          "y": 285
         },
         {
-          "x": 854,
-          "y": 569
+          "x": 940,
+          "y": 335
         },
         {
-          "x": 347,
-          "y": 574
+          "x": 990,
+          "y": 440
+        },
+        {
+          "x": 990,
+          "y": 570
+        },
+        {
+          "x": 360,
+          "y": 580
         }
-      ]
+      ],
+      "visualBounds": {
+        "x": 325,
+        "y": 285,
+        "width": 665,
+        "height": 295
+      }
     },
     {
       "id": "sea-chest-collision",
       "name": "sea chest",
-      "depthY": 705,
+      "depthY": 652,
       "solidPolygon": [
         {
-          "x": 446,
-          "y": 467
+          "x": 248,
+          "y": 535
         },
         {
-          "x": 655,
-          "y": 470
+          "x": 292,
+          "y": 500
         },
         {
-          "x": 657,
-          "y": 580
+          "x": 535,
+          "y": 500
         },
         {
-          "x": 636,
-          "y": 608
+          "x": 575,
+          "y": 535
         },
         {
-          "x": 410,
-          "y": 610
+          "x": 570,
+          "y": 625
         },
         {
-          "x": 412,
-          "y": 492
+          "x": 535,
+          "y": 650
+        },
+        {
+          "x": 250,
+          "y": 645
         }
       ],
       "occlusionPolygon": [
         {
-          "x": 408,
-          "y": 496
+          "x": 238,
+          "y": 490
         },
         {
-          "x": 448,
-          "y": 467
+          "x": 280,
+          "y": 455
         },
         {
-          "x": 656,
-          "y": 465
+          "x": 520,
+          "y": 458
         },
         {
-          "x": 658,
-          "y": 566
+          "x": 565,
+          "y": 490
         },
         {
-          "x": 633,
-          "y": 610
+          "x": 580,
+          "y": 535
         },
         {
-          "x": 414,
-          "y": 614
+          "x": 570,
+          "y": 630
+        },
+        {
+          "x": 535,
+          "y": 650
+        },
+        {
+          "x": 250,
+          "y": 645
+        },
+        {
+          "x": 230,
+          "y": 605
         }
-      ]
+      ],
+      "visualBounds": {
+        "x": 230,
+        "y": 455,
+        "width": 350,
+        "height": 195
+      }
     },
     {
       "id": "side-table-collision",
       "name": "side table",
-      "depthY": 611,
+      "depthY": 610,
       "solidPolygon": [
         {
-          "x": 969,
-          "y": 405
+          "x": 960,
+          "y": 438
         },
         {
-          "x": 1080,
-          "y": 398
+          "x": 1060,
+          "y": 415
         },
         {
-          "x": 1177,
-          "y": 437
+          "x": 1155,
+          "y": 440
         },
         {
-          "x": 1163,
-          "y": 460
+          "x": 1170,
+          "y": 565
         },
         {
-          "x": 1164,
-          "y": 604
+          "x": 1145,
+          "y": 590
         },
         {
-          "x": 1034,
-          "y": 607
-        },
-        {
-          "x": 971,
-          "y": 550
+          "x": 980,
+          "y": 585
         }
       ],
       "occlusionPolygon": [
         {
-          "x": 970,
-          "y": 410
+          "x": 950,
+          "y": 400
         },
         {
-          "x": 1072,
-          "y": 396
+          "x": 1050,
+          "y": 390
         },
         {
-          "x": 1169,
-          "y": 440
+          "x": 1150,
+          "y": 425
         },
         {
-          "x": 1166,
-          "y": 615
+          "x": 1170,
+          "y": 565
         },
         {
-          "x": 1037,
-          "y": 608
+          "x": 1150,
+          "y": 590
         },
         {
-          "x": 974,
-          "y": 546
+          "x": 975,
+          "y": 585
         }
-      ]
+      ],
+      "visualBounds": {
+        "x": 950,
+        "y": 390,
+        "width": 220,
+        "height": 200
+      }
     }
   ],
-  "animationTargets": []
+  "animationTargets": [],
+  "measurementReferences": {
+    "sharedBed": {
+      "bounds": {
+        "x": 325,
+        "y": 285,
+        "width": 665,
+        "height": 295
+      },
+      "measurementNote": "Visible bed silhouette traced approximately from normalized redesign candidate; solid floor footprint is stored separately."
+    },
+    "seaChest": {
+      "bounds": {
+        "x": 230,
+        "y": 455,
+        "width": 350,
+        "height": 195
+      },
+      "measurementNote": "Visible sea-chest silhouette traced approximately from normalized redesign candidate."
+    },
+    "harpoon": {
+      "bounds": {
+        "x": 1195,
+        "y": 185,
+        "width": 135,
+        "height": 485
+      },
+      "measurementNote": "Harpoon remains a wall-leaning prop at right; interaction point sits near its foot."
+    }
+  }
 }

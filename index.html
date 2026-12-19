@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171a19">
-  <title>The Pequod — New Bedford & Spouter Inn</title>
-  <link rel="stylesheet" href="style.css?v=scene-json-sprite-3">
-  <script defer src="game.js?v=spouter-inn-measured-3"></script>
+  <title>The Pequod — avontuur op zee</title>
+  <link rel="stylesheet" href="style.css?v=journal-v1">
+  <script defer src="game.js?v=journal-v1"></script>
 </head>
 <body>
   <main id="game" aria-label="The Pequod, adventure">
@@ -33,13 +33,25 @@
       </header>
 
       <aside id="controls-note" class="controls-note hidden">
-        <span>WASD</span> lopen <i>·</i> <span>SHIFT</span> rennen <i>·</i> <span>E</span> onderzoeken
+        <span>WASD</span> lopen <i>·</i> <span>SHIFT</span> rennen <i>·</i> <span>E</span> onderzoeken <i>·</i> <span>J</span> logboek
       </aside>
+      <button id="journal-toggle" class="journal-toggle hidden" type="button" aria-expanded="false" aria-controls="journal-panel">
+        Logboek <kbd>J</kbd><span id="journal-count" class="journal-count">0</span>
+      </button>
+      <section id="journal-panel" class="journal-panel hidden" aria-labelledby="journal-title" aria-modal="true" role="dialog">
+        <header class="journal-header">
+          <div><span class="heading-kicker">ISHMAELS NOTITIES</span><h2 id="journal-title">Logboek</h2></div>
+          <button id="close-journal" class="quiet-button" type="button" aria-label="Sluit logboek">Sluiten <span>ESC</span></button>
+        </header>
+        <p class="journal-intro">Wat ik meemaak, en wat ik meen te begrijpen.</p>
+        <div id="journal-list" class="journal-list" aria-live="polite"></div>
+      </section>
       <div id="interaction-hint" class="interaction-hint hidden"><kbd>E</kbd><span>Onderzoek de herbergdeur</span></div>
 
       <section id="dialogue" class="dialogue hidden" aria-live="polite">
         <div class="dialogue-kicker" id="dialogue-kicker">ISHMAEL</div>
         <p id="dialogue-text"></p>
+        <div id="dialogue-choices" class="dialogue-choices hidden"></div>
         <button id="close-dialogue" class="quiet-button" type="button">Verder <span>↵</span></button>
       </section>
       <div id="scene-credit" class="scene-credit">THE SPOUTER INN · NEW BEDFORD</div>

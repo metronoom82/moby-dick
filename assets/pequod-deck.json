@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "pequod-deck",
+  "title": "Pequod — het dek",
+  "heading": "AAN BOORD · DE PEQUOD",
+  "objective": "Kijk uit over zee vanaf de reling.",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "xAxis": "right",
+    "yAxis": "down",
+    "units": "background-pixels"
+  },
+  "background": {
+    "file": "pequod-deck.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 400,
+      "y": 700
+    },
+    "walkSpeed": 112,
+    "runSpeed": 188,
+    "collisionRadius": {
+      "far": 10,
+      "near": 25
+    },
+    "depthScale": {
+      "farY": 410,
+      "nearY": 750,
+      "farScale": 0.4,
+      "nearScale": 1.12,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 1.0,
+        "farEaseExponent": 0.8
+      }
+    },
+    "startFacing": "up"
+  },
+  "spawns": {
+    "from-harbor": {
+      "x": 400,
+      "y": 700
+    },
+    "from-masthead-watch": {
+      "x": 700,
+      "y": 620
+    }
+  },
+  "ground": {
+    "walkablePolygon": [
+      {
+        "x": 400,
+        "y": 410
+      },
+      {
+        "x": 660,
+        "y": 405
+      },
+      {
+        "x": 825,
+        "y": 410
+      },
+      {
+        "x": 1000,
+        "y": 445
+      },
+      {
+        "x": 1120,
+        "y": 500
+      },
+      {
+        "x": 1220,
+        "y": 570
+      },
+      {
+        "x": 1365,
+        "y": 690
+      },
+      {
+        "x": 1365,
+        "y": 768
+      },
+      {
+        "x": 0,
+        "y": 768
+      },
+      {
+        "x": 0,
+        "y": 690
+      },
+      {
+        "x": 140,
+        "y": 590
+      },
+      {
+        "x": 260,
+        "y": 520
+      },
+      {
+        "x": 355,
+        "y": 455
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "look-over-starboard-rail",
+      "type": "prop",
+      "label": "De reling aan stuurboord",
+      "anchor": {
+        "x": 1100,
+        "y": 520
+      },
+      "interactionRadius": 185,
+      "prompt": "Kijk uit over zee",
+      "dialogueKicker": "AAN BOORD · DE PEQUOD",
+      "dialogue": "De reling trilt onder mijn hand. Voor ons strekt de Atlantische Oceaan zich uit, terwijl de wanten boven ons in de wind zingen. Queequeg en ik zijn nu werkelijk aan boord.",
+      "bounds": {
+        "x": 990,
+        "y": 365,
+        "width": 375,
+        "height": 255
+      },
+      "boundsPolygon": [
+        {
+          "x": 990,
+          "y": 448
+        },
+        {
+          "x": 1160,
+          "y": 395
+        },
+        {
+          "x": 1365,
+          "y": 490
+        },
+        {
+          "x": 1365,
+          "y": 620
+        },
+        {
+          "x": 1120,
+          "y": 560
+        },
+        {
+          "x": 1000,
+          "y": 525
+        }
+      ],
+      "measurementReference": "starboardRail",
+      "journalEntry": "first-sight-at-sea"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "queequeg-on-deck",
+      "sprite": "queequeg-idle-front.png",
+      "anchor": {
+        "x": 560,
+        "y": 690
+      },
+      "heightPx": 310,
+      "visibleWhen": "always",
+      "facing": "down"
+    }
+  ],
+  "props": [
+    {
+      "id": "mainmast-collision",
+      "name": "mainmast and footings",
+      "depthY": 555,
+      "solidPolygon": [
+        {
+          "x": 620,
+          "y": 475
+        },
+        {
+          "x": 745,
+          "y": 475
+        },
+        {
+          "x": 765,
+          "y": 520
+        },
+        {
+          "x": 745,
+          "y": 555
+        },
+        {
+          "x": 620,
+          "y": 555
+        },
+        {
+          "x": 600,
+          "y": 520
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 635,
+          "y": 0
+        },
+        {
+          "x": 740,
+          "y": 0
+        },
+        {
+          "x": 740,
+          "y": 430
+        },
+        {
+          "x": 765,
+          "y": 480
+        },
+        {
+          "x": 765,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 635,
+          "y": 430
+        }
+      ],
+      "visualBounds": {
+        "x": 600,
+        "y": 0,
+        "width": 165,
+        "height": 555
+      },
+      "visualPolygon": [
+        {
+          "x": 630,
+          "y": 0
+        },
+        {
+          "x": 750,
+          "y": 0
+        },
+        {
+          "x": 750,
+          "y": 450
+        },
+        {
+          "x": 765,
+          "y": 485
+        },
+        {
+          "x": 765,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 485
+        },
+        {
+          "x": 630,
+          "y": 450
+        }
+      ],
+      "layer": "mast-over-actors-behind",
+      "measurementNote": "Mainmast is centered at x≈683 from the pre-art deck contract; solid floor collision covers only its footings."
+    },
+    {
+      "id": "port-bulwark-collision",
+      "name": "port-side bulwark and rail",
+      "depthY": 625,
+      "solidPolygon": [
+        {
+          "x": 0,
+          "y": 595
+        },
+        {
+          "x": 90,
+          "y": 550
+        },
+        {
+          "x": 180,
+          "y": 505
+        },
+        {
+          "x": 270,
+          "y": 460
+        },
+        {
+          "x": 355,
+          "y": 425
+        },
+        {
+          "x": 390,
+          "y": 430
+        },
+        {
+          "x": 310,
+          "y": 475
+        },
+        {
+          "x": 210,
+          "y": 520
+        },
+        {
+          "x": 110,
+          "y": 570
+        },
+        {
+          "x": 0,
+          "y": 625
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 0,
+          "y": 595
+        },
+        {
+          "x": 90,
+          "y": 550
+        },
+        {
+          "x": 180,
+          "y": 505
+        },
+        {
+          "x": 270,
+          "y": 460
+        },
+        {
+          "x": 355,
+          "y": 425
+        },
+        {
+          "x": 390,
+          "y": 430
+        },
+        {
+          "x": 310,
+          "y": 475
+        },
+        {
+          "x": 210,
+          "y": 520
+        },
+        {
+          "x": 110,
+          "y": 570
+        },
+        {
+          "x": 0,
+          "y": 625
+        }
+      ],
+      "visualBounds": {
+        "x": 0,
+        "y": 425,
+        "width": 390,
+        "height": 200
+      },
+      "layer": "port-rail-foreground",
+      "measurementNote": "Solid collision follows a narrow deck-edge strip instead of the full painted rail face; avatar radius supplies clearance."
+    },
+    {
+      "id": "starboard-bulwark-collision",
+      "name": "starboard-side bulwark and rail",
+      "depthY": 625,
+      "solidPolygon": [
+        {
+          "x": 1365,
+          "y": 595
+        },
+        {
+          "x": 1275,
+          "y": 550
+        },
+        {
+          "x": 1185,
+          "y": 505
+        },
+        {
+          "x": 1095,
+          "y": 460
+        },
+        {
+          "x": 1010,
+          "y": 425
+        },
+        {
+          "x": 975,
+          "y": 430
+        },
+        {
+          "x": 1055,
+          "y": 475
+        },
+        {
+          "x": 1155,
+          "y": 520
+        },
+        {
+          "x": 1255,
+          "y": 570
+        },
+        {
+          "x": 1365,
+          "y": 625
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 985,
+          "y": 455
+        },
+        {
+          "x": 1120,
+          "y": 420
+        },
+        {
+          "x": 1365,
+          "y": 480
+        },
+        {
+          "x": 1365,
+          "y": 625
+        },
+        {
+          "x": 1070,
+          "y": 625
+        },
+        {
+          "x": 965,
+          "y": 580
+        }
+      ],
+      "visualBounds": {
+        "x": 965,
+        "y": 420,
+        "width": 400,
+        "height": 205
+      },
+      "layer": "starboard-rail-foreground",
+      "measurementNote": "Solid collision follows a narrow deck-edge strip instead of the full painted rail face; avatar radius supplies clearance."
+    }
+  ],
+  "animationTargets": [],
+  "measurementReferences": {
+    "deckAisle": {
+      "bounds": {
+        "x": 0,
+        "y": 405,
+        "width": 1365,
+        "height": 285
+      },
+      "boundsPolygon": [
+        {
+          "x": 400,
+          "y": 410
+        },
+        {
+          "x": 660,
+          "y": 405
+        },
+        {
+          "x": 825,
+          "y": 410
+        },
+        {
+          "x": 1000,
+          "y": 445
+        },
+        {
+          "x": 1120,
+          "y": 500
+        },
+        {
+          "x": 1220,
+          "y": 570
+        },
+        {
+          "x": 1365,
+          "y": 690
+        },
+        {
+          "x": 0,
+          "y": 690
+        },
+        {
+          "x": 140,
+          "y": 590
+        },
+        {
+          "x": 260,
+          "y": 520
+        },
+        {
+          "x": 355,
+          "y": 455
+        }
+      ],
+      "measurementNote": "Walkable deck aisle drafted against the normalized 1365x768 image; verify edge clearances in the preview."
+    },
+    "mainmast": {
+      "bounds": {
+        "x": 600,
+        "y": 0,
+        "width": 165,
+        "height": 555
+      },
+      "measurementNote": "Mainmast centerline is x=683 in both Pequod scenes; base collision is floor-only."
+    },
+    "starboardRail": {
+      "bounds": {
+        "x": 965,
+        "y": 420,
+        "width": 400,
+        "height": 205
+      },
+      "measurementNote": "Starboard rail silhouette estimated from the generated candidate; interaction point is intended to be reachable from inboard deck."
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # The Pequod — ontwikkelplan
 
-**Status:** de New Bedford-straat, drie Spouter Inn-schermen en Whaleman’s Chapel bestaan als speelbare draft; loopvlakken en hotspots vragen nog visuele browser-QA. De Act I-volgorde is bevestigd. Een klein logboek met entries (zonder hints in v1) is gekozen. Ishmael blijft voorlopig de enige speelbare persoon; Queequeg is een belangrijke NPC.
+**Status:** de New Bedford-straat, drie Spouter Inn-schermen, een regenstraatroute naar Whaleman’s Chapel, de Chapel, de maandagse packet-overtocht, Nantucket-kade en het eerste Pequod-dekscherm bestaan als speelbare route-drafts. De eerste-ochtend-scène blijft een losse art-/scene-draft zonder overgang. Loopvlakken en hotspots vragen visuele browser-QA. De Act I-volgorde is bevestigd. Een klein logboek met entries (zonder hints in v1) is gekozen. Ishmael blijft voorlopig de enige speelbare persoon; Queequeg is een belangrijke NPC.
 **Richting:** volwassen 2D/2.5D adventure naar Melville, met vaste geschilderde schermen en Ishmael als hoofdpersonage.
 **Belangrijk:** aantal/voorwaarden van vertakkingen en eindes zijn nog open. Bouw nieuwe scènes/systemen pas na akkoord op de betreffende fase.
 
@@ -20,7 +20,7 @@ Niet elke scène hoeft alle vijf stappen te gebruiken. Korte overgangen blijven 
 
 ## 2. Verhaalboog van begin tot einde — voorstel
 
-De eerste-act-scènekaarten staan in [`ACT_I_FLOW.md`](ACT_I_FLOW.md); het voorstel voor vertakkingen en logboek staat in [`BRANCHES_AND_LOGBOOK.md`](BRANCHES_AND_LOGBOOK.md). De drie Spouter Inn-schermen zijn nu een speelbare draft; het logboek en latere locaties zijn nog niet geïmplementeerd.
+De eerste-act-scènekaarten staan in [`ACT_I_FLOW.md`](ACT_I_FLOW.md); het voorstel voor vertakkingen en logboek staat in [`BRANCHES_AND_LOGBOOK.md`](BRANCHES_AND_LOGBOOK.md). De drie Spouter Inn-schermen zijn een speelbare draft; logboek v1 is nu geïmplementeerd en latere scheepsscènes zijn nog niet gebouwd.
 
 De roman blijft de herkenbare hoofdlijn. Goed zoeken en gemaakte keuzes mogen optionele scènes en mogelijk alternatieve eindes openen. De hoofdroute blijft speelbaar als de speler zulke ontdekkingen mist. Ishmael is voorlopig de enige speelbare persoon; Queequeg en andere romanpersonages kunnen belangrijke NPC’s en scènepartners zijn.
 
@@ -28,8 +28,8 @@ De roman blijft de herkenbare hoofdlijn. Goed zoeken en gemaakte keuzes mogen op
 
 1. **New Bedford, havenstraat** — huidige speelbare scène: Ishmael loopt naar de Spouter Inn.
 2. **Spouter Inn** — aankomst, eerste ontmoeting met Queequeg en het ontstaan van hun vertrouwen.
-3. **Whaleman’s Chapel** — Father Mapple’s preek over Jona; thematische waarschuwing vóór de reis.
-4. **Nantucket en de Pequod** — Ishmael en Queequeg tekenen aan; afscheid van wal en eerste kennismaking met het schip.
+3. **Regenstraat en Whaleman’s Chapel** — Ishmael en Queequeg lopen naar de Chapel; Father Mapple’s preek over Jona is de thematische waarschuwing vóór de reis.
+4. **Packet naar Nantucket en de Pequod** — de maandagse overtocht vormt een korte tussenscène; op de Nantucket-kade kiest Ishmael tussen drie walvisvaarders.
 
 ### Deel II — Het schip en de kapitein
 
@@ -59,9 +59,11 @@ De roman blijft de herkenbare hoofdlijn. Goed zoeken en gemaakte keuzes mogen op
 
 ## 3. Gamification die bij het verhaal past
 
-### Gekozen om als eerste te ontwerpen; nog niet geïmplementeerd
+De mechanics voor de volgende zeereisfase staan als voorstel in [`ACT_II_GAMEPLAY_MECHANICS.md`](ACT_II_GAMEPLAY_MECHANICS.md). Ze vragen geen art in deze stap.
 
-- **Klein Ishmael-logboek:** automatisch vastgelegde personen, plaatsen, hoofdgebeurtenissen en gevonden observaties. V1 bevat nog geen hintsysteem; de logboekentries zijn geen questtracker.
+### Eerste gameplay-ondersteuning — logboek v1 geïmplementeerd
+
+- **Klein Ishmael-logboek:** open met J of de Logboek-knop; hoofdgebeurtenissen en optionele observaties worden als korte entries vastgelegd. Entries en routeflags blijven in de browser bewaard. V1 bevat geen hintsysteem en is geen questtracker.
 
 ### Overige voorstellen — pas uitwerken na de kern-loop
 
@@ -115,14 +117,14 @@ Deze waarden moeten met spelers getest worden; het zijn startpunten, geen harde 
 
 - Maak een herbruikbaar scene-JSON-schema voor bounds, walkable polygon, hotspots, prop-collision, occlusie en eventuele animatielagen.
 - Leg per scène de hoofdtaak, verplichte aanwijzing, optionele tekst en exitvoorwaarde vast.
-- Ontwerp eerst het kleine Ishmael-logboek: welke feiten worden automatisch vastgelegd en welke hints verschijnen wanneer iemand vastloopt.
+- Logboek v1 legt hoofdgebeurtenissen en optionele waarnemingen automatisch vast; speel het door de route om tekst, timing en persistentie te verfijnen. Hints blijven buiten v1.
 - Breng daarna de vertakkingen in kaart als overzichtelijke verhaalvlaggen; voeg geen omvangrijke inventaris toe tenzij een scène die nodig heeft.
 - **Poort:** kies alleen systemen die een concreet verhaalprobleem oplossen en laat de gebruiker het ontwerp zien vóór implementatie.
 
 ### Fase 3 — Act I: van New Bedford tot vertrek
 
 - De Spouter Inn is nu een draft met drie vaste schermen: avondruimte met Peter Coffin, slaapkamer met Queequeg en ontbijt.
-- Valideer de loopvlakken, hotspots, transities en NPC-schaal in de browser; daarna ontwerp en bouw de Whaleman’s Chapel als volgende afzonderlijke scène.
+- Valideer in de browser de loopvlakken, hotspots, transities en NPC-schaal van de route tot aan het dek; de eerste-ochtend-op-zee-scène is nu als art-/scene-draft opgesteld, maar blijft ongekoppeld tot het overgangspunt is afgesproken.
 - Introduceer Queequeg via gedrag en dialoog, niet via een lange verklarende tekst.
 - Speeltest of de speler begrijpt waarom Ishmael meegaat en wie de Pequod bestuurt.
 
@@ -175,12 +177,12 @@ De eerste ontwerpversie van de vertakkingskaart en het logboek staat in [`BRANCH
 
 Volgende ontwerpstappen:
 
-1. Kies welke Act I-gebeurtenissen automatisch in het logboek komen en welke observaties optioneel zijn.
-2. Werk Queequeg uit als personagefiche (stem, motivatie, gedrag en relatie tot Ishmael) en keur de spritesheet-draft goed/verbeter de frames vóór hij in de Inn-scène verschijnt.
-3. Maak per goedgekeurde Act I-scène één doel, 2–4 kernhotspots en een exitvoorwaarde.
+1. Speel het nieuwe logboek door de bestaande Act I-route en verfijn automatische versus optionele entries; het logboek geeft geen hints.
+2. Werk daarna de verhaalbeats tussen Nantucket en de zeereis uit in speelbare flow-stappen, zonder alvast art te maken.
+3. Maak per goedgekeurde gameplay-scène één doel, 2–4 kerninteracties en een exitvoorwaarde.
 4. Teken later de voorwaarden en consequenties voor alternatieve eindes; nog geen eindes implementeren.
-5. Herinner vóór de volgende risicovolle codefase aan een lokaal Git-checkpoint; voer de visuele browser-QA van de Inn-draft uit en bouw daarna de Whaleman’s Chapel als volgende scène.
+5. Voer de visuele browser-QA uit van de bestaande route tot en met het eerste dekscherm; bouw daarna, na een lokaal Git-checkpoint voor de nieuwe scènefase, de eerste ochtend op zee.
 
 ## 8. Huidige uitgangspositie
 
-De projectstijl, scope en scèneconventies staan in [`GAME_BIBLE.md`](GAME_BIBLE.md). De huidige implementatie omvat de New Bedford-straat en drie JSON-gestuurde Spouter Inn-schermen met WASD-beweging, hotspots, NPC-idles en transities. Deze roadmap beschrijft de grotere route; de volgende nog te bouwen locatie is de Whaleman’s Chapel.
+De projectstijl, scope en scèneconventies staan in [`GAME_BIBLE.md`](GAME_BIBLE.md). De huidige JSON-gestuurde route loopt van New Bedford via drie Inn-schermen, de regenstraat naar Whaleman’s Chapel, een korte packet-overtocht, de Nantucket-kade en het eerste Pequod-dekscherm, met WASD-beweging, hotspots, NPC-idles en transities. De eerste ochtend op zee is de volgende nog te bouwen locatie.

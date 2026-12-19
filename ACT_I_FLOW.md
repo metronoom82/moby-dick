@@ -1,11 +1,11 @@
 # Act I — van de havenstraat naar de Pequod
 
-**Status:** New Bedford-straat, drie Spouter Inn-schermen en een korte Whaleman’s Chapel-beat zijn geïmplementeerd als speelbare draft. De gebruiker heeft bevestigd dat volgende locaties de romanvolgorde volgen. De nieuwe scènes en JSON-geometry vragen nog volledige visuele browser-QA.
+**Status:** New Bedford-straat, drie Spouter Inn-schermen, de natte straatroute naar de Chapel, de Whaleman’s Chapel, de Monday-packet-overtocht naar Nantucket, Nantucket-kade en het eerste Pequod-dekscherm zijn als route speelbaar gekoppeld. De eerste-ochtend-op-zee is een losse draft zonder overgang. Browser-QA blijft open.
 **Doel:** de speler begrijpt waarom Ishmael naar zee wil, waarom hij Queequeg vertrouwt en hoe hij aan boord van de Pequod komt. De gebruiker heeft de scènevolgorde bevestigd, een logboek met entries (zonder hints in v1) gekozen en aangegeven dat de roman-hoofdlijn optionele vertakkingen en eventueel andere eindes mag bevatten. Ishmael blijft voorlopig de enige speelbare figuur; Queequeg wordt een belangrijke NPC.
 
 ## De korte verhaalroute
 
-`New Bedford-straat → Spouter Inn → Whaleman’s Chapel → Nantucket-kade → vertrek van de Pequod`
+`New Bedford-straat → Spouter Inn → natte straat naar de Chapel → Whaleman’s Chapel → packet-overtocht → Nantucket-kade → Pequod-dek → eerste ochtend op zee (nog ongekoppeld)`
 
 De huidige straat-scène blijft het eerste scherm en eindigt buiten bij de herbergdeur. Daarna volgt de Spouter Inn in de volgorde van het boek. We werken één vaste scène tegelijk uit; ontbrekende personages en assets worden pas gemaakt wanneer hun scène aan de beurt is. De personages zijn geen reden om scènes of nieuwe systemen vooruit te bouwen.
 
@@ -31,31 +31,55 @@ Peter Coffin is nodig in scherm 1; Queequeg in scherm 2 en 3. Andere gasten of z
 
 De scenes en sidecar-JSON’s zijn `assets/spouter-inn-common-room.png` / `.json`, `assets/spouter-inn-bedroom.png` / `.json` en `assets/spouter-inn-breakfast-room.png` / `.json`. Alle drie gebruiken het vaste 1365 × 768-canvas; hun loopvlakken, hotspots, transities, props en botsings-/occlusiepolygonen staan per scherm in JSON. In de gemeenschappelijke ruimte gebruikt Ishmael een scènegebonden schaal uit de gemeten deurhoogte; Peter kijkt westwaarts achter de bar, met zijn voetenanker en expliciete bar-/tafelmaskers in dezelfde JSON. Peter en Queequeg gebruiken de aangeleverde sheets als bron; Peter gebruikt een westwaarts gerichte idle-crop achter de bar en Queequeg voorlopig een front-idle crop. Dit zijn tijdelijke scene-draft assets.
 
-- **Exit:** Ishmael en Queequeg verlaten de Inn en gaan verder naar de Whaleman’s Chapel.
+- **Exit:** na het ontbijt gaan Ishmael en Queequeg terug de natte New Bedford-straat op, richting de Whaleman’s Chapel.
 
-### 3. Whaleman’s Chapel *(voorstel)*
+### 3. New Bedford — straatroute naar de Chapel *(nieuwe tussenscène)*
 
-- **Verhaalbeat:** Father Mapple vertelt het verhaal van Jona; de preek zet de morele en dreigende toon van de reis.
-- **Speldoel:** de preek bijwonen en het vertrek begrijpen als meer dan een gewone zeereis.
-- **Acties:** kijken, luisteren en hoogstens één optionele observatie.
-- **Gamification:** belangrijke gedachten komen in Ishmaels logboek; de speler hoeft geen verborgen voorwerp te vinden om de scène te verlaten.
-- **Exit:** vertrek naar Nantucket.
+- **Verhaalbeat:** zondagse regen; Ishmael en Queequeg volgen de kade en naderen de Chapel.
+- **Speldoel:** loop over het vrije straatpad naar de zichtbare kerkingang.
+- **Acties:** één bereikbare ingangshotspot; geen verplichte zijpuzzels.
+- **Exit:** de Chapel is pas bereikbaar na het ontbijt (`readyForChapel`) en opent bij de kerkdeur.
+- **Geometrie:** zichtbare buitentrap is bewust buiten het loopvlak gehouden; Queequeg blijft een losse NPC-sprite.
 
-### 4. Nantucket-kade en de Pequod *(voorstel)*
+### 4. Whaleman’s Chapel *(eerste speelbare draft)*
 
-- **Verhaalbeat:** Ishmael en Queequeg tekenen aan; de wal wordt achtergelaten.
-- **Speldoel:** het schip en de bemanning leren kennen en aan boord gaan.
-- **Acties:** een korte kadeverkenning, gesprek/aanmonstering en de loopplank oversteken.
-- **Gamification:** kleine keuze in hoe Ishmael zich aanmeldt; die mag dialogen/vertrouwen of latere opties veranderen, maar mag Queequeg niet zomaar uit de hoofdroute verwijderen.
-- **Exit:** de Pequod vertrekt.
+- **Verhaalbeat:** Ishmael en Queequeg zien de gedenkplaten voor verdronken walvisvaarders; Father Mapple vertelt het verhaal van Jona.
+- **Speldoel:** luister naar de preek en neem de waarschuwing over de gevaren van de zee mee naar Nantucket.
+- **Acties:** gesprek met Father Mapple en uitgang aan het einde van het gangpad.
+- **Adventure-aanwijzing:** de kapelervaring helpt Ishmael later een geharde walvisvaarder te herkennen.
+- **Exit:** na Mapples preek gaat Ishmael met Queequeg naar de packet-overtocht; pas beschikbaar nadat de preek is gehoord.
 
-### 5. Eerste ochtend aan boord *(voorstel; opening Act II)*
+### 5. Packet-overtocht naar Nantucket *(nieuwe tussenscène)*
 
-- **Verhaalbeat:** het schip wordt een vaste leefwereld; Ahab blijft in eerste instantie afwezig.
-- **Speldoel:** dekken en belangrijkste plekken leren kennen.
-- **Acties:** eerste eenvoudige wacht-/uitkijktaak, daarna een aanwijzing dat de kapitein nog niet op dek verschijnt.
-- **Gamification:** leer de scheepsruimte aan via interactie, niet via een groot tutorialmenu.
-- **Exit:** overgang naar de latere onthulling van Ahab.
+- **Verhaalbeat:** de kleine packet vertrekt op maandag; Nantucket verschijnt aan de horizon.
+- **Speldoel:** loop over het vrije dek naar voren wanneer de kust in zicht komt.
+- **Acties:** één bereikbare aankomsthotspot; geen timingtaak of nieuw systeem.
+- **Exit:** aan land gaan in de bestaande Nantucket-haven. Nantucket blijft een eigen adventure-keuzescherm.
+- **Historische volgorde:** Ishmael miste zaterdagpacket; na de zondagse Chapel-dienst vaart de maandagpacket.
+
+### 6. Nantucket-kade en de Pequod *(eerste speelbare draft)*
+
+- **Verhaalbeat:** Ishmael en Queequeg staan aan de kade tussen de walvisvaarders.
+- **Speldoel:** gebruik de herinnering aan de kapel om uit de Devil-Dam, Tit-bit en Pequod de juiste walvisvaarder te kiezen.
+- **Acties:** onderzoek de scheepskeuze bij de loopplank; verkeerde keuzes geven een verhaalreactie, de Pequod brengt je aan boord.
+- **Adventure-aanwijzing:** Mapples waarschuwing en de gedenkplaten laten Ishmael kiezen voor een oude, door zee beproefde walvisvaarder.
+- **Volgende scène:** keuze voor de Pequod opent het eerste dekscherm.
+
+### 7. Pequod — eerste scherm aan dek *(eerste speelbare draft)*
+
+- **Verhaalbeat:** Ishmael en Queequeg staan aan boord; de Atlantische Oceaan opent zich voor hen.
+- **Speldoel:** kijk vanaf het dek uit over zee.
+- **Acties:** vrij rondlopen over de open dekstrook en één optionele reling-hotspot gebruiken.
+- **Beperking:** geen bemannings-NPC’s, tutorial, quest of inventarissysteem toegevoegd.
+- **Exit:** nog geen vervolgscherm; de optionele reling-hotspot blijft een korte verhaalobservatie.
+
+### 8. Pequod — eerste ochtend op zee *(eerste art-/scene-draft; nog niet gekoppeld)*
+
+- **Verhaalbeat:** een stille, koele eerste ochtend aan boord; Ishmael en Queequeg kijken uit over de oceaan. Ahab en de bemanning verschijnen niet.
+- **Speldoel:** de ochtend en het schip observeren; geen tutorial of taak.
+- **Acties:** vrij rondlopen over hetzelfde open dekplan en één optionele observatie bij de stuurboordreling.
+- **Beperking:** bestaande loop-, botsings-, sprite- en dialoogsystemen; geen nieuw systeem, prop of interactable toegevoegd.
+- **Exit:** nog niet gekoppeld. De aankomstscène behoudt zijn eerder vastgelegde beperking zonder vervolgtransitie; het verbindingspunt vraagt een afzonderlijk besluit.
 
 ## Voorlopige adventure-loop per scène
 
@@ -73,7 +97,7 @@ De scenes en sidecar-JSON’s zijn `assets/spouter-inn-common-room.png` / `.json
 
 ### Bevestigd
 
-- Act I-volgorde: New Bedford-straat → Spouter Inn → Whaleman’s Chapel → Nantucket-kade → vertrek van de Pequod.
+- Act I-hoofdlijn: New Bedford-straat → Spouter Inn → natte straatroute naar de Chapel → Whaleman’s Chapel → maandagse packet-overtocht → Nantucket-kade → Pequod-dek. De eerste ochtend op zee blijft ongekoppeld.
 - Een klein Ishmael-logboek is de eerste ondersteunende gameplayfunctie om te ontwerpen.
 - De game behoudt de roman als herkenbare hoofdlijn, mét vertakkingen.
 - Ishmael is voorlopig de enige speelbare persoon; Queequeg wordt een canonieke NPC/companion.
@@ -84,4 +108,8 @@ De scenes en sidecar-JSON’s zijn `assets/spouter-inn-common-room.png` / `.json
 - Welke informatie schrijft het logboek automatisch op? (De eerste versie bevat geen hints.)
 - Of later andere personages speelbaar worden, heroverwegen we pas nadat de Ishmael-kernloop staat.
 
-De Spouter Inn-groep is nu als draft gebouwd. Controleer eerst de drie schermen in de browserpreview en verfijn pixelposities waar nodig. Daarna volgt de Whaleman’s Chapel in romanvolgorde. Logboek-UI, vertakkingen en mogelijke eindes blijven afzonderlijke ontwerpvoorstellen totdat ze per onderdeel zijn uitgewerkt en goedgekeurd.
+De scènebestanden voor New Bedford, de Spouter Inn, de straatroute naar de Chapel, de Whaleman’s Chapel, de packet-overtocht, de Nantucket-kade en beide Pequod-schermen staan in `assets/`. De eerste-ochtend-scène is nog niet gekoppeld aan het aankomstdek. Doe browserplaytests en verfijn de geometrie; logboek-UI, vertakkingen en mogelijke eindes blijven afzonderlijke ontwerpvoorstellen totdat ze per onderdeel zijn uitgewerkt en goedgekeurd.
+
+## Verhaalvoortzetting in ontwerp
+
+`ACT_I_CONTINUATION.md` werkt de romanbeats vanaf *His Mark* (XVI) uit: Queequegs aanmonstering, Elijahs waarschuwing, de vroege ochtend aan boord, het vertrek op kerstdag en Ishmaels eerste beschouwingen over zee en walvisvaart. Dit is verhaalontwerp, geen geïmplementeerde flow. De huidige route blijft ongewijzigd en eindigt op het Pequod-dek; de continuïteitskeuze over dat bestaande dekscherm staat daar open. De eerste-ochtend-draft blijft ongekoppeld.

@@ -16,25 +16,35 @@
   "measurementReferences": {
     "innDoorFrame": {
       "bounds": {
-        "x": 746,
-        "y": 373,
-        "width": 43,
-        "height": 48
+        "x": 870,
+        "y": 162,
+        "width": 165,
+        "height": 294
       },
-      "measurementNote": "Approximate visible frame bounds read from the 1365x768 background crop."
+      "measurementNote": "Approximate silhouette traced on the normalized redesign candidate; visual review estimate, not a physical measurement."
     },
     "foregroundBarrel": {
       "bounds": {
-        "x": 70,
-        "y": 557,
-        "width": 156,
-        "height": 161
+        "x": 140,
+        "y": 490,
+        "width": 145,
+        "height": 145
       },
-      "measurementNote": "Bounding box of the authored barrel occlusion polygon."
+      "measurementNote": "Approximate visible barrel silhouette on the normalized redesign candidate; verify floor contact in playtest."
     },
     "ishmaelSprite": {
       "visibleHeightPx": 237,
       "measurementNote": "Maximum per-frame alpha bounds in the normalized sprite sheet; threshold alpha > 16."
+    },
+    "innDoorThreshold": {
+      "bounds": {
+        "x": 870,
+        "y": 455,
+        "width": 165,
+        "height": 20
+      },
+      "standY": 480,
+      "measurementNote": "Lowest visible stone threshold; walkable-floor edge keeps Ishmael standing on the exterior step rather than inside the recessed doorway."
     }
   },
   "player": {
@@ -51,7 +61,7 @@
     "depthScale": {
       "farY": 421,
       "nearY": 690,
-      "farScale": 0.17,
+      "farScale": 1.0,
       "nearScale": 1.55,
       "curve": {
         "preserveNearFraction": 0.7,
@@ -61,7 +71,7 @@
       },
       "calibration": {
         "spriteVisibleHeightPxAtSource": 236,
-        "targetVisibleHeightPxFar": 40,
+        "targetVisibleHeightPxFar": 236,
         "targetVisibleHeightPxNear": 366,
         "nearScaleTargetRatioToBarrelHeight": 2.27,
         "profileSamples": [
@@ -75,70 +85,78 @@
           },
           {
             "depth": 0.5,
-            "visibleHeightPx": 240
+            "visibleHeightPx": 282
           },
           {
             "depth": 0.3,
-            "visibleHeightPx": 178
+            "visibleHeightPx": 268
           },
           {
             "depth": 0.0,
-            "visibleHeightPx": 40
+            "visibleHeightPx": 236
           }
         ],
-        "method": "visible sprite alpha height aligned to measured door and foreground barrel heights"
+        "method": "Keep Ishmael at or above native source height throughout the street; only use subtle scene depth scaling."
       }
     }
   },
   "ground": {
     "walkablePolygon": [
       {
-        "x": 665,
-        "y": 403
-      },
-      {
-        "x": 828,
+        "x": 740,
         "y": 405
       },
       {
-        "x": 902,
-        "y": 446
+        "x": 850,
+        "y": 410
       },
       {
-        "x": 966,
-        "y": 501
+        "x": 870,
+        "y": 465
       },
       {
-        "x": 1023,
-        "y": 573
+        "x": 1015,
+        "y": 465
       },
       {
-        "x": 1077,
+        "x": 1020,
+        "y": 470
+      },
+      {
+        "x": 1100,
+        "y": 525
+      },
+      {
+        "x": 1160,
+        "y": 650
+      },
+      {
+        "x": 1190,
         "y": 768
       },
       {
-        "x": 240,
+        "x": 220,
         "y": 768
       },
       {
-        "x": 309,
-        "y": 666
+        "x": 285,
+        "y": 670
       },
       {
-        "x": 377,
+        "x": 370,
         "y": 575
       },
       {
-        "x": 444,
+        "x": 475,
         "y": 510
       },
       {
-        "x": 522,
-        "y": 462
+        "x": 590,
+        "y": 460
       },
       {
-        "x": 606,
-        "y": 429
+        "x": 680,
+        "y": 430
       }
     ]
   },
@@ -148,25 +166,49 @@
       "type": "door",
       "label": "Spouter Inn",
       "anchor": {
-        "x": 770,
-        "y": 421
+        "x": 930,
+        "y": 465
       },
-      "interactionRadius": 62,
+      "interactionRadius": 82,
       "prompt": "Onderzoek de herbergdeur",
       "dialogueKicker": "VOOR DE SPOUTER INN",
       "dialogue": "Het uithangbord kraakt boven de deur. Door het beslagen raam zie ik warm licht en hoor ik stemmen. Voor vannacht heb ik mijn bestemming gevonden.",
       "transition": {
         "sceneId": "spouter-inn-common-room",
         "spawnId": "from-street"
-      }
+      },
+      "bounds": {
+        "x": 870,
+        "y": 162,
+        "width": 165,
+        "height": 308
+      },
+      "boundsPolygon": [
+        {
+          "x": 870,
+          "y": 162
+        },
+        {
+          "x": 1005,
+          "y": 162
+        },
+        {
+          "x": 1035,
+          "y": 465
+        },
+        {
+          "x": 875,
+          "y": 465
+        }
+      ]
     },
     {
       "id": "quay-barrel",
       "type": "barrel",
       "label": "Ton aan de kade",
       "anchor": {
-        "x": 148,
-        "y": 695
+        "x": 210,
+        "y": 555
       },
       "interaction": null,
       "note": "Hotspot nog niet actief; inhoud en interactie moeten eerst worden gekozen."
@@ -179,125 +221,82 @@
       "depthY": 712,
       "solidPolygon": [
         {
-          "x": 69,
-          "y": 584
-        },
-        {
-          "x": 188,
-          "y": 565
-        },
-        {
-          "x": 226,
-          "y": 692
-        },
-        {
-          "x": 195,
-          "y": 717
-        },
-        {
-          "x": 78,
-          "y": 703
-        }
-      ],
-      "occlusionPolygon": [
-        {
-          "x": 70,
-          "y": 584
-        },
-        {
-          "x": 100,
-          "y": 562
-        },
-        {
-          "x": 177,
-          "y": 557
-        },
-        {
-          "x": 211,
-          "y": 580
-        },
-        {
-          "x": 226,
-          "y": 676
-        },
-        {
-          "x": 211,
-          "y": 706
-        },
-        {
-          "x": 178,
-          "y": 718
-        },
-        {
-          "x": 93,
-          "y": 706
-        },
-        {
-          "x": 76,
-          "y": 680
-        }
-      ]
-    },
-    {
-      "id": "mooring-post",
-      "name": "mooring post",
-      "depthY": 697,
-      "solidPolygon": [
-        {
-          "x": 249,
-          "y": 592
-        },
-        {
-          "x": 325,
-          "y": 592
-        },
-        {
-          "x": 340,
-          "y": 686
-        },
-        {
-          "x": 238,
-          "y": 686
-        }
-      ],
-      "occlusionPolygon": [
-        {
-          "x": 259,
-          "y": 562
-        },
-        {
-          "x": 300,
-          "y": 551
-        },
-        {
-          "x": 324,
-          "y": 584
-        },
-        {
-          "x": 330,
-          "y": 656
-        },
-        {
-          "x": 348,
-          "y": 678
-        },
-        {
-          "x": 348,
-          "y": 694
-        },
-        {
-          "x": 226,
-          "y": 694
+          "x": 150,
+          "y": 535
         },
         {
           "x": 232,
-          "y": 677
+          "y": 520
         },
         {
-          "x": 251,
-          "y": 650
+          "x": 280,
+          "y": 570
+        },
+        {
+          "x": 282,
+          "y": 610
+        },
+        {
+          "x": 248,
+          "y": 634
+        },
+        {
+          "x": 163,
+          "y": 626
+        },
+        {
+          "x": 140,
+          "y": 590
         }
-      ]
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 148,
+          "y": 518
+        },
+        {
+          "x": 167,
+          "y": 495
+        },
+        {
+          "x": 221,
+          "y": 490
+        },
+        {
+          "x": 260,
+          "y": 505
+        },
+        {
+          "x": 278,
+          "y": 540
+        },
+        {
+          "x": 285,
+          "y": 595
+        },
+        {
+          "x": 270,
+          "y": 620
+        },
+        {
+          "x": 235,
+          "y": 635
+        },
+        {
+          "x": 160,
+          "y": 628
+        },
+        {
+          "x": 140,
+          "y": 597
+        }
+      ],
+      "visualBounds": {
+        "x": 140,
+        "y": 490,
+        "width": 145,
+        "height": 145
+      }
     },
     {
       "id": "inn-side-crates",
@@ -305,84 +304,90 @@
       "depthY": 688,
       "solidPolygon": [
         {
-          "x": 877,
-          "y": 538
+          "x": 940,
+          "y": 555
         },
         {
-          "x": 1122,
-          "y": 511
+          "x": 1050,
+          "y": 510
         },
         {
-          "x": 1199,
-          "y": 656
+          "x": 1220,
+          "y": 535
         },
         {
-          "x": 1182,
-          "y": 712
+          "x": 1280,
+          "y": 590
         },
         {
-          "x": 933,
-          "y": 712
+          "x": 1270,
+          "y": 650
+        },
+        {
+          "x": 1200,
+          "y": 682
+        },
+        {
+          "x": 965,
+          "y": 663
         }
       ],
       "occlusionPolygon": [
         {
-          "x": 883,
-          "y": 551
+          "x": 940,
+          "y": 548
         },
         {
-          "x": 919,
-          "y": 530
+          "x": 970,
+          "y": 500
         },
         {
-          "x": 958,
-          "y": 516
+          "x": 1040,
+          "y": 476
         },
         {
-          "x": 977,
-          "y": 478
+          "x": 1110,
+          "y": 490
         },
         {
-          "x": 1044,
-          "y": 462
+          "x": 1160,
+          "y": 515
         },
         {
-          "x": 1103,
-          "y": 477
+          "x": 1230,
+          "y": 510
         },
         {
-          "x": 1122,
-          "y": 532
+          "x": 1290,
+          "y": 555
         },
         {
-          "x": 1175,
-          "y": 542
+          "x": 1300,
+          "y": 620
         },
         {
-          "x": 1210,
-          "y": 579
+          "x": 1270,
+          "y": 666
         },
         {
-          "x": 1195,
-          "y": 664
+          "x": 1200,
+          "y": 680
         },
         {
-          "x": 1166,
-          "y": 708
+          "x": 960,
+          "y": 665
         },
         {
-          "x": 937,
-          "y": 711
-        },
-        {
-          "x": 907,
-          "y": 675
-        },
-        {
-          "x": 877,
-          "y": 610
+          "x": 925,
+          "y": 625
         }
-      ]
+      ],
+      "visualBounds": {
+        "x": 925,
+        "y": 476,
+        "width": 375,
+        "height": 204
+      }
     }
   ],
   "animationTargets": [
@@ -410,8 +415,8 @@
   "objective": "Volg de kasseien naar de Spouter Inn.",
   "spawns": {
     "from-inn": {
-      "x": 770,
-      "y": 445
+      "x": 930,
+      "y": 485
     },
     "after-inn": {
       "x": 530,

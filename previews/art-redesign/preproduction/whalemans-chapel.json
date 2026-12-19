@@ -1,0 +1,392 @@
+{
+  "planStatus": "PRE-ART DESIGN CONTRACT — pixel coordinates from the selected scene layout; inspect/revise before generating art",
+  "sceneId": "whalemans-chapel",
+  "title": "Whaleman’s Chapel",
+  "canvas": {
+    "file": "whalemans-chapel.png",
+    "width": 1365,
+    "height": 768,
+    "camera": "fixed"
+  },
+  "player": {
+    "start": {
+      "x": 682,
+      "y": 730
+    },
+    "startFacing": "up",
+    "collisionRadius": {
+      "far": 10,
+      "near": 24
+    },
+    "depthScale": {
+      "farY": 390,
+      "nearY": 750,
+      "farScale": 0.45,
+      "nearScale": 1.12,
+      "curve": {
+        "preserveNearFraction": 0.7,
+        "preservedBreakpointScale": 1.0,
+        "farEaseExponent": 0.8
+      }
+    }
+  },
+  "spawns": {
+    "from-breakfast-room": {
+      "x": 682,
+      "y": 730
+    }
+  },
+  "walkablePolygon": [
+    {
+      "x": 500,
+      "y": 390
+    },
+    {
+      "x": 858,
+      "y": 390
+    },
+    {
+      "x": 1000,
+      "y": 768
+    },
+    {
+      "x": 365,
+      "y": 768
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "father-mapple",
+      "label": "Father Mapple",
+      "anchor": {
+        "x": 680,
+        "y": 390
+      },
+      "interactionRadius": 140,
+      "bounds": {
+        "x": 636,
+        "y": 140,
+        "width": 87,
+        "height": 250
+      },
+      "boundsPolygon": null,
+      "transition": null,
+      "prompt": "Luister naar Father Mapple"
+    },
+    {
+      "id": "leave-chapel-for-nantucket",
+      "label": "Naar Nantucket",
+      "anchor": {
+        "x": 682,
+        "y": 731
+      },
+      "interactionRadius": 78,
+      "bounds": null,
+      "boundsPolygon": null,
+      "transition": {
+        "sceneId": "nantucket-harbor",
+        "spawnId": "from-chapel"
+      },
+      "prompt": "Verlaat de kapel en reis naar Nantucket"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "father-mapple-visual",
+      "anchor": {
+        "x": 680,
+        "y": 390
+      },
+      "heightPx": 250,
+      "facing": "down"
+    }
+  ],
+  "props": [
+    {
+      "id": "pulpit-collision",
+      "name": "ship-prow pulpit and steps",
+      "solidPolygon": [
+        {
+          "x": 535,
+          "y": 375
+        },
+        {
+          "x": 815,
+          "y": 375
+        },
+        {
+          "x": 820,
+          "y": 408
+        },
+        {
+          "x": 530,
+          "y": 408
+        }
+      ],
+      "visualBounds": {
+        "x": 530,
+        "y": 150,
+        "width": 290,
+        "height": 258
+      },
+      "visualPolygon": [
+        {
+          "x": 680,
+          "y": 150
+        },
+        {
+          "x": 720,
+          "y": 190
+        },
+        {
+          "x": 785,
+          "y": 230
+        },
+        {
+          "x": 815,
+          "y": 390
+        },
+        {
+          "x": 535,
+          "y": 390
+        },
+        {
+          "x": 550,
+          "y": 270
+        },
+        {
+          "x": 620,
+          "y": 220
+        }
+      ],
+      "occlusionPolygon": [
+        {
+          "x": 560,
+          "y": 260
+        },
+        {
+          "x": 680,
+          "y": 215
+        },
+        {
+          "x": 790,
+          "y": 260
+        },
+        {
+          "x": 815,
+          "y": 380
+        },
+        {
+          "x": 535,
+          "y": 380
+        }
+      ],
+      "depthY": 405
+    },
+    {
+      "id": "left-front-pew-collision",
+      "name": "left foreground pews",
+      "solidPolygon": [
+        {
+          "x": 92,
+          "y": 526
+        },
+        {
+          "x": 511,
+          "y": 526
+        },
+        {
+          "x": 511,
+          "y": 586
+        },
+        {
+          "x": 92,
+          "y": 586
+        }
+      ],
+      "visualBounds": {
+        "x": 92,
+        "y": 359,
+        "width": 419,
+        "height": 227
+      },
+      "visualPolygon": null,
+      "occlusionPolygon": [
+        {
+          "x": 94,
+          "y": 393
+        },
+        {
+          "x": 105,
+          "y": 373
+        },
+        {
+          "x": 117,
+          "y": 361
+        },
+        {
+          "x": 487,
+          "y": 359
+        },
+        {
+          "x": 499,
+          "y": 374
+        },
+        {
+          "x": 508,
+          "y": 392
+        },
+        {
+          "x": 511,
+          "y": 535
+        },
+        {
+          "x": 497,
+          "y": 548
+        },
+        {
+          "x": 493,
+          "y": 582
+        },
+        {
+          "x": 93,
+          "y": 586
+        }
+      ],
+      "depthY": 586
+    },
+    {
+      "id": "right-front-pew-collision",
+      "name": "right foreground pews",
+      "solidPolygon": [
+        {
+          "x": 853,
+          "y": 526
+        },
+        {
+          "x": 1305,
+          "y": 526
+        },
+        {
+          "x": 1305,
+          "y": 587
+        },
+        {
+          "x": 853,
+          "y": 587
+        }
+      ],
+      "visualBounds": {
+        "x": 853,
+        "y": 359,
+        "width": 452,
+        "height": 228
+      },
+      "visualPolygon": null,
+      "occlusionPolygon": [
+        {
+          "x": 854,
+          "y": 393
+        },
+        {
+          "x": 866,
+          "y": 373
+        },
+        {
+          "x": 881,
+          "y": 360
+        },
+        {
+          "x": 1277,
+          "y": 360
+        },
+        {
+          "x": 1292,
+          "y": 374
+        },
+        {
+          "x": 1305,
+          "y": 394
+        },
+        {
+          "x": 1305,
+          "y": 536
+        },
+        {
+          "x": 1294,
+          "y": 550
+        },
+        {
+          "x": 1295,
+          "y": 585
+        },
+        {
+          "x": 854,
+          "y": 587
+        }
+      ],
+      "depthY": 587
+    }
+  ],
+  "measurementReferences": {
+    "centralAisle": {
+      "bounds": {
+        "x": 500,
+        "y": 390,
+        "width": 358,
+        "height": 378
+      },
+      "boundsPolygon": [
+        {
+          "x": 500,
+          "y": 390
+        },
+        {
+          "x": 858,
+          "y": 390
+        },
+        {
+          "x": 1000,
+          "y": 768
+        },
+        {
+          "x": 365,
+          "y": 768
+        }
+      ],
+      "measurementNote": "First-pass walkable aisle measured against the generated 100px grid; confirm clearances in the visual preview."
+    },
+    "pulpit": {
+      "bounds": {
+        "x": 530,
+        "y": 150,
+        "width": 290,
+        "height": 258
+      },
+      "measurementNote": "Approximate ship-prow pulpit silhouette traced from the normalized redesign candidate; lower front plane masks the sprite."
+    },
+    "leftForegroundPews": {
+      "bounds": {
+        "x": 92,
+        "y": 359,
+        "width": 419,
+        "height": 227
+      },
+      "measurementNote": "Composite silhouette of the nearest left pew row; interaction-free foreground furniture."
+    },
+    "rightForegroundPews": {
+      "bounds": {
+        "x": 853,
+        "y": 359,
+        "width": 452,
+        "height": 228
+      },
+      "measurementNote": "Composite silhouette of the nearest right pew row; interaction-free foreground furniture."
+    },
+    "fatherMappleScale": {
+      "referenceId": "pulpit",
+      "targetVisibleHeightPx": 250,
+      "measurementNote": "Initial full-body speaker height relative to the measured raised pulpit; adjust after sprite preview."
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "shared-bed",
+      "category": "Plaats · Spouter Inn",
+      "title": "Het laatste bed",
+      "summary": "Peter Coffin heeft nog één slaapplaats over: ik zal die delen met een harpoenier. Ik weet nog niet wat ik daarvan moet denken."
+    },
+    {
+      "id": "queequeg-first-night",
+      "category": "Persoon · Queequeg",
+      "title": "Een onverwachte kamergenoot",
+      "summary": "Mijn eerste schrik maakte plaats voor een gesprek. Queequeg bleek kalm en bedachtzaam; we vonden een manier om elkaar te begrijpen."
+    },
+    {
+      "id": "friendship-with-queequeg",
+      "category": "Gebeurtenis · Spouter Inn",
+      "title": "Vrienden bij het ontbijt",
+      "summary": "Na een eenvoudige maaltijd besloten Queequeg en ik samen verder te reizen. De vreemdeling van vannacht is mijn vriend geworden."
+    },
+    {
+      "id": "memorials-for-the-lost",
+      "category": "Waarneming · Whaleman’s Chapel",
+      "title": "Namen van de vermisten",
+      "summary": "De marmeren gedenkplaten bewaren de namen van zeelieden die door zee en walvisvaart zijn opgeslokt. Ik neem hun waarschuwing mee."
+    },
+    {
+      "id": "jonah-sermon",
+      "category": "Gebeurtenis · Whaleman’s Chapel",
+      "title": "Mapples preek over Jona",
+      "summary": "Father Mapple vertelde hoe Jona vluchtte voor zijn roeping en door de zee werd teruggeworpen. De oceaan is geen veilige weg om aan jezelf te ontkomen."
+    },
+    {
+      "id": "monday-packet",
+      "category": "Gebeurtenis · Overtocht",
+      "title": "Maandag naar Nantucket",
+      "summary": "Na de zondagse dienst namen Queequeg en ik de packet naar Nantucket. De reis over het water bracht ons naar de walvisvaarders."
+    },
+    {
+      "id": "pequod-selected",
+      "category": "Gebeurtenis · Nantucket",
+      "title": "De Pequod",
+      "summary": "Ik koos de oude, door weer en wind geharde Pequod. Mapples waarschuwing en de gedenkplaten wogen zwaarder dan de scheepsnamen."
+    },
+    {
+      "id": "first-sight-at-sea",
+      "category": "Waarneming · Pequod",
+      "title": "De open Atlantische Oceaan",
+      "summary": "Vanaf het dek strekt de Atlantische Oceaan zich voor ons uit. Queequeg en ik zijn werkelijk aan boord; de wal ligt achter ons."
+    },
+    {
+      "id": "first-masthead-watch",
+      "category": "Waarneming · Pequod",
+      "title": "Mijn eerste masttopwacht",
+      "summary": "Vanaf de kruisbalk richtte ik mijn aandacht op de horizon, het water of de wind. Ik zag geen walvis of spuit; ik meldde alleen wat ik werkelijk kon waarnemen."
+    }
+  ]
+}

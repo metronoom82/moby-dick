@@ -36,7 +36,16 @@
         "preserveNearFraction": 0.7,
         "preservedBreakpointScale": 1.2,
         "farEaseExponent": 0.8
-      }
+      },
+      "scaleZones": [
+        {
+          "xMin": 1010,
+          "xMax": 1040,
+          "yMin": 540,
+          "referenceY": 620,
+          "note": "Activate the bar-aisle scale adjustment only at the bar entrance, not while Ishmael is still approaching from the room."
+        }
+      ]
     },
     "startFacing": "right",
     "renderScaleMultiplier": 1.3486
@@ -96,18 +105,19 @@
         "x": 1265,
         "y": 590
       },
-      "interactionRadius": 142,
+      "interactionRadius": 270,
       "prompt": "Praat met Peter Coffin, achter de bar",
       "dialogueKicker": "PETER COFFIN · HERBERGIER",
       "dialogue": "“Het huis zit vol,” zegt Peter, “maar wacht — er is nog een bed. Je zult het moeten delen met een harpooneer.” Ik aarzel. Peter vertelt luchtig verder, alsof dat mijn zorgen wegneemt.",
       "setFlag": "peterSpoken",
       "bounds": {
-        "x": 1224,
-        "y": 253,
-        "width": 73,
-        "height": 337
+        "x": 1194,
+        "y": 260,
+        "width": 88,
+        "height": 360
       },
-      "measurementReference": "characterScale"
+      "measurementReference": "characterScale",
+      "journalEntry": "shared-bed"
     },
     {
       "id": "stairs-to-bedroom",
@@ -181,10 +191,10 @@
       "id": "peter-coffin-visual",
       "sprite": "peter-coffin-idle-west.png",
       "anchor": {
-        "x": 1265,
-        "y": 590
+        "x": 1238,
+        "y": 620
       },
-      "heightPx": 337,
+      "heightPx": 360,
       "visibleWhen": "always",
       "facing": "left",
       "layer": "behind-bar",
@@ -248,53 +258,53 @@
       "depthY": 570,
       "solidPolygon": [
         {
-          "x": 1116,
-          "y": 387
+          "x": 1034,
+          "y": 405
         },
         {
-          "x": 1299,
+          "x": 1298,
           "y": 429
         },
         {
-          "x": 1288,
-          "y": 570
+          "x": 1297,
+          "y": 568
         },
         {
-          "x": 1030,
-          "y": 573
+          "x": 1298,
+          "y": 735
         },
         {
-          "x": 1032,
-          "y": 520
-        },
-        {
-          "x": 1035,
-          "y": 403
+          "x": 1039,
+          "y": 562
         }
       ],
       "occlusionPolygon": [
         {
-          "x": 1112,
-          "y": 384
-        },
-        {
-          "x": 1296,
-          "y": 424
-        },
-        {
-          "x": 1293,
-          "y": 487
-        },
-        {
-          "x": 1031,
+          "x": 1034,
           "y": 405
+        },
+        {
+          "x": 1298,
+          "y": 429
+        },
+        {
+          "x": 1297,
+          "y": 568
+        },
+        {
+          "x": 1298,
+          "y": 735
+        },
+        {
+          "x": 1039,
+          "y": 562
         }
       ],
       "visualBounds": {
-        "x": 1030,
-        "y": 405,
-        "width": 258,
-        "height": 165
+        "x": 1034,
+        "y": 389,
+        "width": 264,
+        "height": 346
       },
       "layer": "foreground-over-peter"
     },
@@ -541,31 +551,27 @@
       },
       "occlusionPolygon": [
         {
-          "x": 1030,
+          "x": 1034,
           "y": 405
         },
         {
-          "x": 1288,
-          "y": 406
+          "x": 1298,
+          "y": 429
         },
         {
-          "x": 1288,
-          "y": 570
+          "x": 1297,
+          "y": 568
         },
         {
-          "x": 1042,
-          "y": 536
+          "x": 1298,
+          "y": 735
         },
         {
-          "x": 1032,
-          "y": 520
-        },
-        {
-          "x": 1030,
-          "y": 435
+          "x": 1039,
+          "y": 562
         }
       ],
-      "measurementNote": "Countertop and front panel traced from the final 1365x768 background using the detailed 50px coordinate crop; trace follows the angled front edge and stops at the right timber post.",
+      "measurementNote": "Counter and front silhouette traced from the background bounds; the lower edge follows the bar base angle rather than extending over the floor.",
       "boundsPolygon": [
         {
           "x": 1112,

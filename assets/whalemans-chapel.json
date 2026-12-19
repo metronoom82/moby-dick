@@ -3,7 +3,7 @@
   "sceneId": "whalemans-chapel",
   "title": "Whaleman’s Chapel",
   "heading": "NEW BEDFORD · DE KAPEL",
-  "objective": "Luister naar Father Mapple’s preek.",
+  "objective": "Luister naar Father Mapple’s preek en vertrek daarna naar Nantucket.",
   "coordinateSystem": {
     "origin": "top-left",
     "xAxis": "right",
@@ -44,6 +44,10 @@
     "from-breakfast-room": {
       "x": 682,
       "y": 730
+    },
+    "from-street": {
+      "x": 682,
+      "y": 730
     }
   },
   "ground": {
@@ -72,21 +76,61 @@
       "type": "character",
       "label": "Father Mapple",
       "anchor": {
-        "x": 740,
+        "x": 680,
         "y": 390
       },
       "interactionRadius": 140,
       "prompt": "Luister naar Father Mapple",
       "dialogueKicker": "FATHER MAPPLE · DE KAPEL",
-      "dialogue": "Father Mapple spreekt over Jona, de storm en de man die dacht dat hij zijn roeping kon ontvluchten. Zijn woorden laten me niet los: de zee vraagt iets van iedereen die haar opgaat.",
+      "dialogue": "Father Mapple klimt via de touwladder naar de scheepsboeg-kansel en vertelt over Jona, die voor zijn roeping vluchtte. De marmeren gedenkplaten herinneren me aan de prijs van de walvisvaart. Als ik in Nantucket een schip kies, moet het de oceaan al hebben doorstaan.",
       "setFlag": "mappleSermonHeard",
       "bounds": {
-        "x": 696,
-        "y": 140,
+        "x": 636,
+        "y": 180,
         "width": 87,
         "height": 250
       },
-      "measurementReference": "pulpit"
+      "measurementReference": "pulpit",
+      "journalEntry": "jonah-sermon"
+    },
+    {
+      "id": "memorial-plaques",
+      "type": "inspectable",
+      "label": "De marmeren gedenkplaten",
+      "anchor": {
+        "x": 510,
+        "y": 430
+      },
+      "interactionRadius": 175,
+      "prompt": "Onderzoek de gedenkplaten aan de wand",
+      "dialogueKicker": "DE WALVISMANSKAPEL · GEDENKPLATEN",
+      "dialogue": "De marmeren platen noemen een zeeman die overboord sloeg, een hele roeibootbemanning die door een walvis werd weggesleept en een kapitein die door een potvis werd gedood. Hier rusten geen lichamen; alleen namen bleven achter. Mapples preek klinkt nu anders: de oceaan vergeeft geen onbezonnen keuze. In Nantucket moet ik een beproefde walvisvaarder zoeken — een schip als de oude Pequod.",
+      "bounds": {
+        "x": 377,
+        "y": 272,
+        "width": 620,
+        "height": 80
+      },
+      "measurementReference": "memorialPlaques",
+      "journalEntry": "memorials-for-the-lost"
+    },
+    {
+      "id": "leave-chapel-for-nantucket",
+      "type": "exit",
+      "label": "Naar Nantucket",
+      "anchor": {
+        "x": 682,
+        "y": 731
+      },
+      "interactionRadius": 78,
+      "prompt": "Verlaat de kapel en reis naar Nantucket",
+      "dialogueKicker": "VERDER OP REIS",
+      "dialogue": "De zondagse dienst is voorbij. De packet naar Nantucket vertrok zaterdag; maandag vaart de volgende. De waarschuwing uit de kapel neem ik mee op de overtocht.",
+      "transition": {
+        "sceneId": "nantucket-packet-passage",
+        "spawnId": "from-chapel"
+      },
+      "availableWhen": "mappleSermonHeard"
     }
   ],
   "npcs": [
@@ -94,8 +138,8 @@
       "id": "father-mapple-visual",
       "sprite": "father-mapple-idle-front.png",
       "anchor": {
-        "x": 740,
-        "y": 390
+        "x": 680,
+        "y": 430
       },
       "heightPx": 250,
       "visibleWhen": "always",
@@ -110,77 +154,89 @@
     {
       "id": "pulpit-collision",
       "name": "ship-prow pulpit and steps",
-      "depthY": 390,
+      "depthY": 405,
       "solidPolygon": [
         {
-          "x": 651,
-          "y": 369
+          "x": 535,
+          "y": 375
         },
         {
-          "x": 825,
-          "y": 369
+          "x": 815,
+          "y": 375
         },
         {
-          "x": 827,
-          "y": 397
+          "x": 820,
+          "y": 408
         },
         {
-          "x": 649,
-          "y": 397
+          "x": 530,
+          "y": 408
         }
       ],
       "occlusionPolygon": [
         {
-          "x": 654,
-          "y": 289
+          "x": 560,
+          "y": 315
         },
         {
-          "x": 718,
-          "y": 247
+          "x": 680,
+          "y": 290
         },
         {
-          "x": 823,
-          "y": 301
+          "x": 800,
+          "y": 315
         },
         {
-          "x": 823,
-          "y": 387
+          "x": 815,
+          "y": 405
         },
         {
-          "x": 650,
-          "y": 387
+          "x": 790,
+          "y": 435
+        },
+        {
+          "x": 570,
+          "y": 435
+        },
+        {
+          "x": 535,
+          "y": 405
         }
       ],
       "visualBounds": {
-        "x": 649,
-        "y": 208,
-        "width": 179,
-        "height": 190
+        "x": 535,
+        "y": 290,
+        "width": 280,
+        "height": 145
       },
       "visualPolygon": [
         {
-          "x": 716,
-          "y": 208
+          "x": 680,
+          "y": 150
         },
         {
-          "x": 741,
-          "y": 245
+          "x": 720,
+          "y": 190
         },
         {
-          "x": 817,
-          "y": 278
+          "x": 785,
+          "y": 230
         },
         {
-          "x": 827,
-          "y": 389
+          "x": 815,
+          "y": 390
         },
         {
-          "x": 649,
-          "y": 389
+          "x": 535,
+          "y": 390
         },
         {
-          "x": 658,
-          "y": 285
+          "x": 550,
+          "y": 270
+        },
+        {
+          "x": 620,
+          "y": 220
         }
       ],
       "layer": "foreground-over-father-mapple"
@@ -361,12 +417,12 @@
     },
     "pulpit": {
       "bounds": {
-        "x": 649,
-        "y": 208,
-        "width": 179,
-        "height": 190
+        "x": 530,
+        "y": 150,
+        "width": 290,
+        "height": 258
       },
-      "measurementNote": "Ship-prow pulpit and raised steps traced from the 1365x768 draft background."
+      "measurementNote": "Ship-prow pulpit silhouette; the lower hull is the foreground occluder for Father Mapple."
     },
     "leftForegroundPews": {
       "bounds": {
@@ -388,8 +444,42 @@
     },
     "fatherMappleScale": {
       "referenceId": "pulpit",
-      "targetVisibleHeightPx": 238,
-      "measurementNote": "Initial full-body speaker height relative to the measured raised pulpit; adjust after sprite preview."
+      "targetVisibleHeightPx": 120,
+      "measurementNote": "Full sprite is 250px tall; foreground hull hides its lower half so Mapple stands on the raised pulpit without appearing to float."
+    },
+    "memorialPlaques": {
+      "bounds": {
+        "x": 377,
+        "y": 272,
+        "width": 620,
+        "height": 80
+      },
+      "plaques": [
+        {
+          "id": "left-plaque",
+          "bounds": {
+            "x": 377,
+            "y": 278,
+            "width": 42,
+            "height": 68
+          }
+        },
+        {
+          "id": "right-plaque",
+          "bounds": {
+            "x": 947,
+            "y": 278,
+            "width": 42,
+            "height": 68
+          }
+        }
+      ],
+      "interactionAnchor": {
+        "x": 510,
+        "y": 430
+      },
+      "interactionRadius": 175,
+      "measurementNote": "Geometry-first placement: two narrow wall-mounted tablets flank the ship-prow pulpit beyond the adjacent stained-glass windows. The inspection anchor lies on the left edge of the central aisle (walkable at x=510,y=430); its radius reaches the tablets without overlapping the 140px pulpit interaction radius at the accessible inspection position. Wall art only; no collider, walkability or occlusion changes."
     }
   }
 }
