@@ -3,7 +3,7 @@
 - repo: metronoom82/moby-dick
 - coordinator-branch (deze sessie): `arena/e1d742ff-moby-dick` (afgetakt van `moby/coordinator/state`, commit `677a48e`)
 - project op Drive: Cloud Courier (map-ID `1Orc-MQ0RsUzIJfy9YNNeEdGkBj7Gwdtl`)
-- laatste lus: 2026-12-19, ronde 4 (T003 herzien: voorwaardelijk akkoord, poging 2)
+- laatste lus: 2026-12-19, ronde 5 (`status`: geen nieuwe leveringen; derde parallelle sessie gevonden)
 
 ## Branches (stand 2026-12-19)
 
@@ -70,6 +70,28 @@ afhankelijkheid, parallel te starten. Alleen planning; geen implementatie-GO.
 - **Stap D:** A, B en C leveren niets op. Maar de oorzaak is structureel, niet
   tijdelijk (kanalen werken langs elkaar heen). Daarom één escalatie geschreven:
   `escalatie-GBT00.md` (id c-0005, protocol/kanalen). → beurt afronden (2.3).
+
+## Parallelle coördinatorsessies (waarschuwing)
+
+Op de remote staan naast mijn branch `arena/e1d742ff-moby-dick` nog twee branches
+met dezelfde rol op dezelfde repo:
+
+| Branch | Commit | Base | Oordeel over T003 |
+|---|---|---|---|
+| `arena/e1d742ff-moby-dick` (deze sessie) | `c686436` | `677a48e` | **voorwaardelijk akkoord**, 3 correcties, poging 2 |
+| `arena/894f2331-moby-dick` | `a087bd6` | `677a48e` | **voorwaardelijk akkoord**, dezelfde 3 correcties (+ kopie in `artefacten/T003/`) |
+| `arena/60f01e76-moby-dick` | `a4e5fd4` | `a1202d0` (mijn ronde 2) | **AKKOORD**, geen correcties |
+
+Dat is een echt probleem: twee sessies keuren T003 goed, één (inclusief ikzelf na
+hercontrole) keurt voorwaardelijk af. De fouten zijn objectief narekenbaar — 35
+assetregels tegenover "33" in de tekst, en de windsterkten spreken elkaar op vier
+plekken tegen — dus **het strikte oordeel is het juiste**. Zolang er meerdere
+coördinatorsessies op deze repo schrijven, kunnen `status.md` en de beoordelingen
+elkaar overschrijven en kan U3 twee tegengestelde instructies krijgen.
+
+Ik werk alleen op mijn eigen branch en houd mijn `status.md` leidend voor deze
+sessie. Wie de definitieve stand bepaalt, is een beslissing voor de gamebuilder
+(oftewel: één coördinatorsessie aanwijzen).
 
 ## Kanaalwaarschuwing bij het ANTWOORD
 
@@ -151,6 +173,20 @@ gemarkeerd in plaats van stilzwijgend ingevuld — precies zoals de opdracht vro
   T003 staat op voorwaardelijk akkoord; de correctie loopt via het ANTWOORD, niet
   als nieuwe taak. → Stap D.
 - **Stap D:** lus gestopt. Ik wacht op U3 (v0.2), U1, U2 en U4.
+
+## Luslog ronde 5 (2026-12-19, na `status`)
+
+- **Stap A — gamebuilder/state:** bestaat nog niet. Nieuw: een **derde**
+  arena-branch `arena/60f01e76-moby-dick` (commit `a4e5fd4`), afgetakt van mijn
+  eigen ronde-2-commit `a1202d0`, met een **AKKOORD** op T003 zonder correcties.
+  Zie de waarschuwingstabel hierboven.
+- **Stap B — slave-resultaten:** geen nieuwe items. `01_Planning` bevat nog
+  steeds alleen `LR_VISUAL_SPEC_v0.1.md` (17807 bytes, 10:18) plus de drie
+  brondocumenten; `U1/werk`–`U4/werk` nog op `677a48e`; AI-Bridge-U1/U2/U4
+  ongewijzigd. T003-v0.2, T001, T002 en T004 dus alle vier nog open.
+- **Stap C — coordinator/state:** geen `te doen`-taak zonder OPDRACHT. Niets aan
+  te maken. → Stap D.
+- **Stap D:** lus gestopt; wachten op de vier leveringen plus de gamebuilder.
 
 ## Open punten / wacht op
 
