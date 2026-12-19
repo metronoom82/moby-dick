@@ -3,7 +3,7 @@
 - repo: metronoom82/moby-dick
 - coordinator-branch (deze sessie): `arena/e1d742ff-moby-dick` (afgetakt van `moby/coordinator/state`, commit `677a48e`)
 - project op Drive: Cloud Courier (map-ID `1Orc-MQ0RsUzIJfy9YNNeEdGkBj7Gwdtl`)
-- laatste lus: 2026-12-19, ronde 1 (startsein `start game-reg moby`)
+- laatste lus: 2026-12-19, ronde 2 (startsein `start game-reg moby`, daarna `go`)
 
 ## Branches (stand 2026-12-19)
 
@@ -53,6 +53,24 @@ afhankelijkheid, parallel te starten. Alleen planning; geen implementatie-GO.
 - **Stap C (2e iteratie):** alle `te doen`-taken hebben nu een OPDRACHT. → Stap D.
 - **Stap D:** niets meer te doen in A, B of C. Lus gestopt. → beurt afronden (2.3).
 
+## Luslog ronde 2 (2026-12-19, na `go`)
+
+- **Stap A — gamebuilder/state:** branch bestaat nog steeds niet
+  (`git ls-remote` toont alleen `U1/werk`, `U2/werk`, `U3/werk`, `U4/werk`,
+  `main`, `moby/coordinator/state`, `arena/e1d742ff-moby-dick`). Geen nieuwe
+  opdracht, beslissing, goedkeuring of afkeuring. Drive `AI-Bridge` ongewijzigd
+  sinds 2026-12-19 08:59. → Stap B.
+- **Stap B — slave-resultaten:** `U1/werk` t/m `U4/werk` nog op `677a48e` met
+  alleen `README.md`. Drive: `AI-Bridge-U1` ongewijzigd 2026-12-13,
+  `AI-Bridge-U2` 2026-12-14, `AI-Bridge-U3` 2026-12-14, `AI-Bridge-U4` leeg
+  (2026-12-19 08:28). `01_Planning` bevat nog geen `LR_*`-bestanden; ongewijzigd
+  sinds ronde 1. Geen RESULTATEN, geen VRAGEN. → Stap C.
+- **Stap C — coordinator/state:** alle taken met status `te doen` (T001–T004)
+  hebben al een OPDRACHT (c-0001 t/m c-0004). Niets aan te maken. → Stap D.
+- **Stap D:** A, B en C leveren niets op. Maar de oorzaak is structureel, niet
+  tijdelijk (kanalen werken langs elkaar heen). Daarom één escalatie geschreven:
+  `escalatie-GBT00.md` (id c-0005, protocol/kanalen). → beurt afronden (2.3).
+
 ## Regels die deze ronde zijn toegepast
 
 - Alleen geschreven op deze coordinator-branch. Niets geschreven in
@@ -68,10 +86,16 @@ afhankelijkheid, parallel te starten. Alleen planning; geen implementatie-GO.
 
 ## Open punten / wacht op
 
+- **Geëscaleerd (c-0005, `escalatie-GBT00.md`):** kanaalmismatch Drive↔GitHub,
+  ontbrekende branch `gamebuilder/state`, en de tegenstrijdigheid over wie naar
+  `main` integreert. Wacht op beslissing van de gamebuilder — **niet opnieuw
+  escaleren** voor dezelfde kwestie.
 - Wacht op slaves: U1–U4 moeten T001–T004 uitvoeren (Drive-levering in
   `01_Planning` + RESULTAAT in eigen AI-Bridge-U-bestand).
 - Wacht op gamebuilder: branch `gamebuilder/state` ontbreekt op GitHub; zodra die
   bestaat, daar `opdracht-GBTxx.md` / `beslissing-GBTxx.md` lezen en verdelen.
 - Geen `geleverd-GBTxx.md` geschreven: geen GBT is afgerond.
-- Geen `escalatie-GBTxx.md` geschreven: geen taak heeft 3 pogingen verbruikt en
-  er is geen blokkerende kwestie.
+- Geen merge naar `main`: niets goedgekeurd én onduidelijk wie integreert
+  (zie escalatie c-0005).
+- Tot de beslissing valt: Drive is leidend, GitHub is spiegel. OPDRACHTEN
+  c-0001 t/m c-0004 blijven geldig.
