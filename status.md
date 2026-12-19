@@ -3,7 +3,7 @@
 - repo: metronoom82/moby-dick
 - coordinator-branch (deze sessie): `arena/e1d742ff-moby-dick` (afgetakt van `moby/coordinator/state`, commit `677a48e`)
 - project op Drive: Cloud Courier (map-ID `1Orc-MQ0RsUzIJfy9YNNeEdGkBj7Gwdtl`)
-- laatste lus: 2026-12-19, ronde 3 (na `ze gaan`: U3 leverde T003 en is geaccepteerd)
+- laatste lus: 2026-12-19, ronde 4 (T003 herzien: voorwaardelijk akkoord, poging 2)
 
 ## Branches (stand 2026-12-19)
 
@@ -24,7 +24,7 @@ afhankelijkheid, parallel te starten. Alleen planning; geen implementatie-GO.
 |------|---------------|-------|--------|-----------------------------------|---------------------|
 | T001 | spelregels en kernlus | U1 | te doen | `LR_GAMEPLAY_SPEC_v0.1.md` | `opdrachten/c-0001-U1-T001-OPDRACHT.md` |
 | T002 | drie route-/levelontwerpen | U2 | te doen | `LR_LEVEL_DESIGN_v0.1.md` | `opdrachten/c-0002-U2-T002-OPDRACHT.md` |
-| T003 | visuele richting en assetinventaris | U3 | **geaccepteerd** (poging 1/3) | `LR_VISUAL_SPEC_v0.1.md` — Drive-ID `1VauVOhPS2ktwdLanluSnqiqVoroxU6bp`, 17807 bytes | `opdrachten/c-0003-U3-T003-OPDRACHT.md`, beoordeling `beoordelingen/c-0006-U3-T003-BEOORDELING.md` |
+| T003 | visuele richting en assetinventaris | U3 | **voorwaardelijk akkoord** (poging 2/3) | v0.1 binnen: `LR_VISUAL_SPEC_v0.1.md` — Drive-ID `1VauVOhPS2ktwdLanluSnqiqVoroxU6bp`, 17807 bytes. v0.2 met 3 correcties gevraagd | `opdrachten/c-0003-U3-T003-OPDRACHT.md`, `antwoorden/c-0007-U3-T003-ANTWOORD.md`, beoordeling `beoordelingen/c-0006-U3-T003-BEOORDELING.md` |
 | T004 | technische architectuur en testplan | U4 | te doen | `LR_TECH_QA_v0.1.md` | `opdrachten/c-0004-U4-T004-OPDRACHT.md` |
 
 - Er is **geen GBT-nummer** ontvangen op `gamebuilder/state`. De taken T001–T004
@@ -71,6 +71,15 @@ afhankelijkheid, parallel te starten. Alleen planning; geen implementatie-GO.
   tijdelijk (kanalen werken langs elkaar heen). Daarom één escalatie geschreven:
   `escalatie-GBT00.md` (id c-0005, protocol/kanalen). → beurt afronden (2.3).
 
+## Kanaalwaarschuwing bij het ANTWOORD
+
+`antwoorden/c-0007-U3-T003-ANTWOORD.md` staat op deze GitHub-branch, maar U3
+leest geen GitHub-branches (die werkt via Drive). Zonder Drive-write of een
+doorgeefluik bereikt dit ANTWOORD U3 dus niet. Dat is precies de kwestie in
+`escalatie-GBT00.md` (c-0005); ik schrijf niet ongevraagd in Drive zolang die
+beslissing open is. De inhoud van het ANTWOORD staat volledig in dat bestand en
+kan één-op-één aan U3 gegeven worden.
+
 ## Regels die deze ronde zijn toegepast
 
 - Alleen geschreven op deze coordinator-branch. Niets geschreven in
@@ -115,6 +124,33 @@ onderdelen (glider, eilanden, windzones, pakketjes, dock, UI) zitten erin met
 hun states. §10 bevestigt dat er niets is gemaakt: geen beelden, renders,
 generator, referenties, downloads of code. De acht open punten zijn expliciet
 gemarkeerd in plaats van stilzwijgend ingevuld — precies zoals de opdracht vroeg.
+
+## Luslog ronde 4 (2026-12-19, na `status`)
+
+- **Stap A — gamebuilder/state:** bestaat nog niet. Nieuw op de remote is wel een
+  **tweede arena-branch**: `arena/894f2331-moby-dick` (commit `a087bd6`,
+  "game-reg ronde 3"). Daar draait dus een parallelle coördinatorsessie op
+  dezelfde repo met dezelfde rol. Die sessie heeft T003 ook beoordeeld en kwam op
+  **voorwaardelijk akkoord** met drie correcties, en heeft een kopie van het
+  document in `artefacten/T003/` gezet. Ik werk alleen op mijn eigen branch
+  `arena/e1d742ff-moby-dick` (zie systeemregel) en neem die bevindingen over na
+  eigen controle — niet blind.
+- **Stap B — slave-resultaten:** geen nieuwe items. U3 ongewijzigd sinds 10:19,
+  U1 nog 2026-12-13, U2 2026-12-14, U4 leeg. T001, T002 en T004 nog niet geleverd.
+- **Herbeoordeling T003:** de drie gevonden fouten zelf nagerekend en bevestigd.
+  Mijn eerdere "geaccepteerd" was te ruim — ik had de opgetelde aantallen niet
+  tegen de tabellen gecontroleerd. Herzien naar **voorwaardelijk akkoord**,
+  poging 2 van 3, met `antwoorden/c-0007-U3-T003-ANTWOORD.md`.
+  - **A:** §8 zegt 33 assets (15/14/4), de tabellen bevatten **35 regels
+    (15 P0 / 16 P1 / 4 P2)** — zelf nagerekend per categorie.
+  - **B:** windsterkten lopen door elkaar: §6 drie, §8.3 twee, WD-01 twee,
+    WD-04 drie, PL-06 drie, §9 twee.
+  - **C:** "T04" moet "T004" zijn.
+  - Zelf beslist (lagen niet bij U3): Nederlands blijft, geluid buiten scope.
+- **Stap C — coordinator/state:** geen nieuwe `te doen`-taak zonder OPDRACHT.
+  T003 staat op voorwaardelijk akkoord; de correctie loopt via het ANTWOORD, niet
+  als nieuwe taak. → Stap D.
+- **Stap D:** lus gestopt. Ik wacht op U3 (v0.2), U1, U2 en U4.
 
 ## Open punten / wacht op
 
