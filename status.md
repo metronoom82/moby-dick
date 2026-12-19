@@ -3,7 +3,7 @@
 - repo: metronoom82/moby-dick
 - coordinator-branch (deze sessie): `arena/e1d742ff-moby-dick` (afgetakt van `moby/coordinator/state`, commit `677a48e`)
 - project op Drive: Cloud Courier (map-ID `1Orc-MQ0RsUzIJfy9YNNeEdGkBj7Gwdtl`)
-- laatste lus: 2026-12-19, ronde 2 (startsein `start game-reg moby`, daarna `go`)
+- laatste lus: 2026-12-19, ronde 3 (na `ze gaan`: U3 leverde T003 en is geaccepteerd)
 
 ## Branches (stand 2026-12-19)
 
@@ -24,7 +24,7 @@ afhankelijkheid, parallel te starten. Alleen planning; geen implementatie-GO.
 |------|---------------|-------|--------|-----------------------------------|---------------------|
 | T001 | spelregels en kernlus | U1 | te doen | `LR_GAMEPLAY_SPEC_v0.1.md` | `opdrachten/c-0001-U1-T001-OPDRACHT.md` |
 | T002 | drie route-/levelontwerpen | U2 | te doen | `LR_LEVEL_DESIGN_v0.1.md` | `opdrachten/c-0002-U2-T002-OPDRACHT.md` |
-| T003 | visuele richting en assetinventaris | U3 | te doen | `LR_VISUAL_SPEC_v0.1.md` | `opdrachten/c-0003-U3-T003-OPDRACHT.md` |
+| T003 | visuele richting en assetinventaris | U3 | **geaccepteerd** (poging 1/3) | `LR_VISUAL_SPEC_v0.1.md` — Drive-ID `1VauVOhPS2ktwdLanluSnqiqVoroxU6bp`, 17807 bytes | `opdrachten/c-0003-U3-T003-OPDRACHT.md`, beoordeling `beoordelingen/c-0006-U3-T003-BEOORDELING.md` |
 | T004 | technische architectuur en testplan | U4 | te doen | `LR_TECH_QA_v0.1.md` | `opdrachten/c-0004-U4-T004-OPDRACHT.md` |
 
 - Er is **geen GBT-nummer** ontvangen op `gamebuilder/state`. De taken T001–T004
@@ -84,14 +84,52 @@ afhankelijkheid, parallel te starten. Alleen planning; geen implementatie-GO.
 - Geen vierde poging; pogingenteller staat op 1 voor T001–T004 (eerste OPDRACHT).
 - Escalaties gaan naar de gamebuilder via `escalatie-GBTxx.md`, nooit naar de gebruiker.
 
+## Luslog ronde 3 (2026-12-19, na `ze gaan`)
+
+- **Stap A — gamebuilder/state:** bestaat nog niet. Geen nieuwe opdracht,
+  beslissing, goedkeuring of afkeuring. `AI-Bridge` ongewijzigd (08:59). → Stap B.
+- **Stap B — slave-resultaten:** één nieuw item.
+  - **U3 — RESULTAAT T003** (AI-Bridge-U3, 2026-12-19): `LR_VISUAL_SPEC_v0.1.md`,
+    Drive-ID `1VauVOhPS2ktwdLanluSnqiqVoroxU6bp`, 17807 bytes,
+    SHA256 `f0bd574a…c8abd`, status ter beoordeling. Volledig gelezen en getoetst
+    aan de drie acceptatiecriteria → **geaccepteerd, poging 1 van 3**. Geen
+    ANTWOORD nodig. Beoordeling vastgelegd in
+    `beoordelingen/c-0006-U3-T003-BEOORDELING.md`.
+  - `U1/werk`, `U2/werk`, `U4/werk` nog op `677a48e` (alleen `README.md`).
+    `AI-Bridge-U1` ongewijzigd 2026-12-13, `AI-Bridge-U2` 2026-12-14,
+    `AI-Bridge-U4` leeg. T001, T002 en T004 nog niet geleverd.
+- **Stap C — coordinator/state:** geen nieuwe `te doen`-taak zonder OPDRACHT.
+  Niets aan te maken. → Stap E → A (2e iteratie): geen nieuwe gamebuilder-items.
+  → B (2e iteratie): U1, U2, U4 ongewijzigd (na 5 minuten opnieuw gecontroleerd).
+  → C: niets. → Stap D.
+- **Stap D:** lus gestopt. Alleen U1, U2 en U4 zijn nog bezig; daar moet ik op
+  wachten. Er is geen taak om nu uit te zetten: de open punten in
+  `LR_VISUAL_SPEC` §9 hangen aan T001 en T002, en implementatie is nog niet
+  vrijgegeven (planning-only).
+
+**T003 — waarom akkoord:** palet met hex-waarden en contrastregels, viewport
+1280×720 met 32 px-raster, vaste afmetingen per asset, vormtaal, z-banden,
+feedbacktabel per gebeurtenis, en een volledige inventaris van 33 assets
+(15 P0, 14 P1, 4 P2) met functie, states, formaat en prioriteit. Alle gevraagde
+onderdelen (glider, eilanden, windzones, pakketjes, dock, UI) zitten erin met
+hun states. §10 bevestigt dat er niets is gemaakt: geen beelden, renders,
+generator, referenties, downloads of code. De acht open punten zijn expliciet
+gemarkeerd in plaats van stilzwijgend ingevuld — precies zoals de opdracht vroeg.
+
 ## Open punten / wacht op
 
 - **Geëscaleerd (c-0005, `escalatie-GBT00.md`):** kanaalmismatch Drive↔GitHub,
   ontbrekende branch `gamebuilder/state`, en de tegenstrijdigheid over wie naar
   `main` integreert. Wacht op beslissing van de gamebuilder — **niet opnieuw
   escaleren** voor dezelfde kwestie.
-- Wacht op slaves: U1–U4 moeten T001–T004 uitvoeren (Drive-levering in
-  `01_Planning` + RESULTAAT in eigen AI-Bridge-U-bestand).
+- Wacht op slaves: **U1 (T001), U2 (T002) en U4 (T004)** zijn nog bezig.
+  T003 is klaar en geaccepteerd; U3 heeft geen openstaand werk.
+- **Openstaande besluiten na T003** (`LR_VISUAL_SPEC` §9), pas te beslechten als
+  T001 en T002 binnen zijn: (1) één level per scherm, (2) twee of drie
+  windsterkten, (3) bankstanden of vrije rotatie, (4) max. drie pakketten
+  tegelijk, (5) afleveren alleen bij 3/3, (7) drie eilandmaten. Punt 6 (UI-taal
+  Nederlands) en punt 8 (geluid buiten scope) kan ik zelf bevestigen: Nederlands
+  blijft, geluid valt buiten T003.
 - Wacht op gamebuilder: branch `gamebuilder/state` ontbreekt op GitHub; zodra die
   bestaat, daar `opdracht-GBTxx.md` / `beslissing-GBTxx.md` lezen en verdelen.
 - Geen `geleverd-GBTxx.md` geschreven: geen GBT is afgerond.
