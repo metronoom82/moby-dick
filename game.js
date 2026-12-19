@@ -46,7 +46,10 @@ class HarborAdventure {
       this.spriteSheet.addEventListener('load', () => this.draw());
       this.renderJournal();
       this.updateJournalCount();
-      await this.loadScene('new-bedford-street');
+      // Allow direct, non-flow scene QA with ?scene=<sceneId>; never accept path separators.
+      const requestedScene = new URLSearchParams(window.location.search).get('scene');
+      const initialScene = /^[a-z0-9-]+$/.test(requestedScene || '') ? requestedScene : 'new-bedford-street';
+      await this.loadScene(initialScene);
     } catch (error) {
       this.assetError = error.message;
       console.error('Could not load scene data:', error);
