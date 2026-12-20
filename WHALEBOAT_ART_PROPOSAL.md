@@ -61,10 +61,10 @@ Dit sluit aan op `GAME_BIBLE.md` (gedempte leisteenblauwe/blauwgroene, bruine en
 
 - Originele 1024×1024 albedo-bronnen: `assets/whaleboat/textures/ocean-albedo.png`, `weathered-oak-albedo.png` en `hemp-rope-albedo.png`.
 - Gepaletteerde, nearest-filter runtimeversies staan onder `assets/whaleboat/textures/runtime/`: water, eikenhout, henneptouw, walvishuid en woljas. De eerste drie zijn 256×256; de twee nieuwe albedos zijn verkleind van 1024×1024 naar 256×256.
-- Een transparante, losse spout/splash-sprite staat op `assets/whaleboat/textures/runtime/spout-splash-vfx-pixel.png`. Hij is nog niet in de scene aangesloten als event-VFX; de scene behoudt voor nu de bestaande grijze telegraph.
+- Een transparante spout/splash-sprite staat op `assets/whaleboat/textures/runtime/spout-splash-vfx-pixel.png` en is nu gekoppeld aan de bestaande Spout- en world-telegraph-events in de aparte look-devscene. Als billboard krijgt hij een kleine puls en verticale drift; de gewone graybox houdt de bestaande meshcue.
 - `godot/whaleboat-art-preview.tscn` gebruikt de materiaaltextures op zee, sloep, sleeplijn, walvis en de ene naamloze crewfiguur; eenvoudige riemen en low-poly vorm zijn nog look-devgeometrie. De scene is geïsoleerd: gameplay-graybox en routehand-off gebruiken deze art-preview niet automatisch.
-- `tests/godot-whaleboat-art-preview-smoke.gd` controleert texture- en materiaaltoewijzing, de low-polywalvis, camera-contract en afwezigheid van HUD/subtitles. Dit is headless assetvalidatie, geen visuele Godot-rendercheck.
-- **Nog te maken voor de volledige set:** definitievere modellen/rigs en roeibeweging, harpoenprop, integratie en timing van spout/surface/splash-VFX, lijnbreuk-/outcome-poses en een zichtbare in-engine art review. De huidige geometrie is een eerste look-devmodel, geen finaal karakter-/walvismodel.
+- `tests/godot-whaleboat-art-preview-smoke.gd` controleert texture- en materiaaltoewijzing, daadwerkelijke Spout-cue-weergave en reset, de low-polywalvis, camera-contract en afwezigheid van HUD/subtitles. Graybox-smoke controleert expliciet dat de bestaande meshcue behouden blijft. Dit blijft headless validatie, geen visuele Godot-rendercheck.
+- **Nog te maken voor de volledige set:** definitievere modellen/rigs en roeibeweging, harpoenprop, surface-/dive-/splashvarianten met betere eventtiming, lijnbreuk-/outcome-poses en een zichtbare in-engine art review. De huidige geometrie is een eerste look-devmodel, geen finaal karakter-/walvismodel.
 
 ## 5. Productievolgorde en reviewpoorten
 

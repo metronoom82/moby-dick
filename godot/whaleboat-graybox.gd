@@ -53,6 +53,7 @@ var thwart_reference: MeshInstance3D
 var hunt_flow: Node
 var whale_body_placeholder: MeshInstance3D
 var spout_placeholder: MeshInstance3D
+var spout_art_sprite: Sprite3D
 var tow_line_placeholder: MeshInstance3D
 var snapped_line_segments: Array[MeshInstance3D] = []
 var cut_line_end_segments: Array[MeshInstance3D] = []
@@ -80,6 +81,7 @@ var _wood_floor_material: StandardMaterial3D
 var _rope_art_material: StandardMaterial3D
 var _whale_art_material: StandardMaterial3D
 var _crew_cloth_material: StandardMaterial3D
+var _spout_art_texture: Texture2D
 var _sea_material: StandardMaterial3D
 var _whale_material: StandardMaterial3D
 var _exhausted_whale_material: StandardMaterial3D
@@ -87,6 +89,9 @@ var _tow_line_material: StandardMaterial3D
 var _escape_warning_material: StandardMaterial3D
 var _harpoon_hit_material: StandardMaterial3D
 var _harpoon_miss_material: StandardMaterial3D
+var _spout_art_clock := 0.0
+var _spout_cue_scale_factor := 1.0
+const SPOUT_ART_BASE_POSITION := Vector3(-0.15, 1.05, 0.0)
 
 
 func _ready() -> void:
@@ -128,7 +133,8 @@ func _configure_lookdev_art_materials() -> void:
 	var hemp := load("res://assets/whaleboat/textures/runtime/hemp-rope-albedo-pixel.png") as Texture2D
 	var whale_skin := load("res://assets/whaleboat/textures/runtime/whale-skin-albedo-pixel.png") as Texture2D
 	var wool := load("res://assets/whaleboat/textures/runtime/wool-coat-albedo-pixel.png") as Texture2D
-	if ocean == null or oak == null or hemp == null or whale_skin == null or wool == null:
+	_spout_art_texture = load("res://assets/whaleboat/textures/runtime/spout-splash-vfx-pixel.png") as Texture2D
+	if ocean == null or oak == null or hemp == null or whale_skin == null or wool == null or _spout_art_texture == null:
 		push_error("Whaleboat look-dev textures are missing; keeping graybox materials.")
 		lookdev_art_enabled = false
 		return
@@ -166,6 +172,7 @@ func _process(delta: float) -> void:
 		return
 	_tick_harpoon_feedback(delta)
 	_tick_cut_line_cue(delta)
+	_tick_spout_art(delta)
 	_update_crew_brace_pose(delta)
 	var turn_input := float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A))
 	apply_boat_turn(turn_input, delta)
@@ -558,7 +565,19 @@ func _build_whale_placeholder() -> void:
 		_gray_material
 	)
 	spout_placeholder.visible = false
-	spout_placeholder.set_meta("status", "event-driven graybox cue; no timing/audio asset")
+	spout_placeholder.set_meta("status", "event-driven graybox cue; retained outside look-dev art mode")
+	if lookdev_art_enabled and _spout_art_texture != null:
+		spout_art_sprite = Sprite3D.new()
+		spout_art_sprite.name = "SpoutSplashArt"
+		spout_art_sprite.texture = _spout_art_texture
+		spout_art_sprite.position = SPOUT_ART_BASE_POSITION
+		spout_art_sprite.pixel_size = 0.0028
+		spout_art_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		spout_art_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		spout_art_sprite.shaded = false
+		spout_art_sprite.visible = false
+		whale.add_child(spout_art_sprite)
+	whale.set_meta("spout_art_status", "single alpha sprite is event-driven; graybox cue remains default in gameplay scene")
 	whale.set_meta("dimension_status", "placeholder placement for sightline review; target bounds are provisional")
 	whale.set_meta("occlusion_contract", "opaque 3D meshes use Godot depth-buffer occlusion")
 
@@ -728,21 +747,43 @@ func _on_whale_behavior_changed(behavior: int) -> void:
 	whale.rotation.y = atan2(away.z, -away.x)
 
 
+func _set_spout_cue(show_cue: bool, scale_factor: float = 1.0, escape_warning: bool = false) -> void:
+	_spout_cue_scale_factor = scale_factor
+	if spout_placeholder != null:
+		spout_placeholder.visible = show_cue and not lookdev_art_enabled
+		spout_placeholder.scale = Vector3.ONE * scale_factor
+		spout_placeholder.material_override = _escape_warning_material if escape_warning else _gray_material
+	if spout_art_sprite != null:
+		spout_art_sprite.visible = show_cue and lookdev_art_enabled
+		spout_art_sprite.scale = Vector3.ONE * scale_factor
+		spout_art_sprite.modulate = Color("#d09e57") if escape_warning else Color.WHITE
+		if not show_cue:
+			spout_art_sprite.position = SPOUT_ART_BASE_POSITION
+			spout_art_sprite.modulate.a = 1.0
+
+
+func _tick_spout_art(delta: float) -> void:
+	if spout_art_sprite == null or not spout_art_sprite.visible:
+		return
+	_spout_art_clock += delta
+	var pulse := 1.0 + sin(_spout_art_clock * 3.0) * 0.045
+	spout_art_sprite.scale = Vector3.ONE * _spout_cue_scale_factor * pulse
+	spout_art_sprite.position = SPOUT_ART_BASE_POSITION + Vector3(0.0, sin(_spout_art_clock * 1.7) * 0.07, 0.0)
+	spout_art_sprite.modulate.a = 0.82 + sin(_spout_art_clock * 2.4) * 0.12
+
+
 func _on_whale_telegraph_changed(telegraph: StringName) -> void:
 	match telegraph:
 		&"surface_warning", &"dive_warning":
 			if spout_placeholder != null:
 				# A brief water cue previews both surfacing and a missed-window dive.
-				spout_placeholder.visible = true
-				spout_placeholder.scale = Vector3.ONE * 0.72
+				_set_spout_cue(true, 0.72)
 		&"exhaustion_warning":
 			if whale_body_placeholder != null:
 				whale_body_placeholder.rotation.z = deg_to_rad(8.0)
 		&"escape_warning":
 			if spout_placeholder != null:
-				spout_placeholder.visible = true
-				spout_placeholder.scale = Vector3.ONE * 1.35
-				spout_placeholder.material_override = _escape_warning_material
+				_set_spout_cue(true, 1.35, true)
 
 
 func _on_hunt_outcome_requested(outcome: int) -> void:
@@ -772,7 +813,7 @@ func _on_hunt_outcome_requested(outcome: int) -> void:
 			if whale_body_placeholder != null:
 				whale_body_placeholder.visible = false
 			if spout_placeholder != null:
-				spout_placeholder.visible = false
+				_set_spout_cue(false)
 	if route_exit_prompt != null:
 		route_exit_prompt.text = "JACHT AFGEROND\n%s\nEnter: terug naar het dek" % _outcome_label(outcome)
 		route_exit_prompt.visible = true
@@ -835,16 +876,12 @@ func _on_active_call_issued(active_call: int) -> void:
 	match active_call:
 		0: # Spout
 			if spout_placeholder != null:
-				spout_placeholder.visible = true
-				spout_placeholder.scale = Vector3.ONE
-				spout_placeholder.material_override = _gray_material
+				_set_spout_cue(true)
 		1: # Sound
 			if whale_body_placeholder != null:
 				whale_body_placeholder.visible = false
 			if spout_placeholder != null:
-				spout_placeholder.visible = false
-				spout_placeholder.scale = Vector3.ONE
-				spout_placeholder.material_override = _gray_material
+				_set_spout_cue(false)
 		2: # Tow
 			if whale_body_placeholder != null:
 				whale_body_placeholder.material_override = _harpoon_hit_material if harpoon_hit_flash_remaining > 0.0 else _whale_material
@@ -875,9 +912,7 @@ func _on_hunt_phase_changed(_previous_phase: int, current_phase: int) -> void:
 			harpoon_water_splash_cue.visible = false
 			whale_body_placeholder.visible = true
 			whale_body_placeholder.material_override = _whale_material
-			spout_placeholder.visible = false
-			spout_placeholder.scale = Vector3.ONE
-			spout_placeholder.material_override = _gray_material
+			_set_spout_cue(false)
 			tow_line_placeholder.visible = false
 			for segment in snapped_line_segments:
 				segment.visible = false
@@ -895,15 +930,15 @@ func _on_hunt_phase_changed(_previous_phase: int, current_phase: int) -> void:
 				if whale != null:
 					whale.transform = initial_whale_transform
 				_tow_whale_heading = Vector3.ZERO
-				spout_placeholder.scale = Vector3.ONE
+				_set_spout_cue(false)
 		1: # Approach
 			whale_body_placeholder.visible = true
 		2: # Sounding
 			whale_body_placeholder.visible = false
-			spout_placeholder.visible = false
+			_set_spout_cue(false)
 		3: # Harpoon window / resurfaced
 			whale_body_placeholder.visible = true
-			spout_placeholder.visible = false
+			_set_spout_cue(false)
 		4, 5: # Tow / Exhausted
 			tow_line_placeholder.visible = true
 		6: # Resolution

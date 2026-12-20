@@ -38,6 +38,20 @@ func _run_smoke() -> void:
 	var splash := load("res://assets/whaleboat/textures/runtime/spout-splash-vfx-pixel.png") as Texture2D
 	if not _expect(splash != null, "transparent spout/splash look-dev sprite imports"):
 		return
+	var whale_root := preview.get_node("WhaleSilhouettePlaceholder")
+	var spout_sprite := whale_root.get_node_or_null("SpoutSplashArt") as Sprite3D
+	var spout_blockout := whale_root.get_node_or_null("SpoutTelegraphPlaceholder") as MeshInstance3D
+	if not _expect(spout_sprite != null and spout_sprite.texture == splash, "event-driven whale spout uses the splash art sprite"):
+		return
+	if not _expect(spout_sprite.visible and spout_blockout != null and not spout_blockout.visible, "live Spout call uses only the art sprite in look-dev mode"):
+		return
+	preview.call("_set_spout_cue", false)
+	if not _expect(not spout_sprite.visible, "phase reset hides the spout art cue"):
+		return
+	preview.call("_set_spout_cue", true, 0.72)
+	if not _expect(spout_sprite.visible and not spout_blockout.visible, "art-only Spout telegraph remains selected after reset"):
+		return
+	preview.call("_set_spout_cue", false)
 	var camera := preview.get("player_camera") as Camera3D
 	if not _expect(camera != null and is_equal_approx(camera.fov, 95.0), "approved camera contract is unchanged"):
 		return

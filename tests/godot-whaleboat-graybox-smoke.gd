@@ -26,8 +26,16 @@ func _run_smoke() -> void:
 		return
 	if not _expect(is_equal_approx(camera.global_position.y - thwart.global_position.y, 1.4), "eye point is 1.4 m above the thwarts"):
 		return
-	if not _expect(scene.get_node_or_null("WhaleSilhouettePlaceholder") != null, "sea/whale sightline placeholder exists"):
+	var whale_placeholder := scene.get_node_or_null("WhaleSilhouettePlaceholder") as Node3D
+	if not _expect(whale_placeholder != null, "sea/whale sightline placeholder exists"):
 		return
+	var gray_spout := whale_placeholder.get_node_or_null("SpoutTelegraphPlaceholder") as MeshInstance3D
+	if not _expect(gray_spout != null and whale_placeholder.get_node_or_null("SpoutSplashArt") == null, "default graybox keeps its original spout mesh without production sprite"):
+		return
+	scene.call("_set_spout_cue", true)
+	if not _expect(gray_spout.visible, "default graybox still displays the mesh telegraph cue"):
+		return
+	scene.call("_set_spout_cue", false)
 
 	scene.call("apply_look_delta", Vector2(-100000.0, -100000.0))
 	var yaw: Node3D = scene.get_node("WhaleboatGraybox/LookYaw")

@@ -66,7 +66,7 @@ De losse 3D-graybox staat in `godot/whaleboat-graybox.tscn`; hij is bewust niet 
 godot --path . res://godot/whaleboat-graybox.tscn
 ```
 
-De aparte, voorlopige art-lookdevvariant is `godot/whaleboat-art-preview.tscn`; die toont pixelbehandeld water, eikenhout en henneptouw, met daarnaast walvishuid- en woltexturen op een tijdelijke walvis-/crewvorm. Een losse transparante spout/splash-sprite staat als asset klaar maar is nog niet als VFX in de scène aangesloten. De route gebruikt de look-devscene niet als default en dit is headless getest, niet visueel als Godot-render goedgekeurd:
+De aparte, voorlopige art-lookdevvariant is `godot/whaleboat-art-preview.tscn`; die toont pixelbehandeld water, eikenhout en henneptouw, met daarnaast walvishuid- en woltexturen op een tijdelijke walvis-/crewvorm. De transparante spout/splash-sprite wordt in de look-devscene als event-driven billboard gebruikt met een subtiele zweef-/pulsanimatie; de gewone gameplay-graybox houdt de bestaande meshtelegraph. De route gebruikt de look-devscene niet als default en de VFX is headless getest, niet visueel als Godot-render goedgekeurd:
 
 ```bash
 godot --path . res://godot/whaleboat-art-preview.tscn
