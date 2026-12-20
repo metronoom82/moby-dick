@@ -19,6 +19,9 @@ const GRAYBOX_MAX_FORWARD_SPEED_MPS := 2.5
 const GRAYBOX_MAX_REVERSE_SPEED_MPS := 0.8
 const GRAYBOX_COAST_DRAG_MPS2 := 1.0
 const GRAYBOX_LINE_REEL_RATE_MPS := 1.0
+
+@export var lookdev_art_enabled := false
+
 const GRAYBOX_TOW_TENSION_BUILD_PER_SECOND := 0.14
 const GRAYBOX_REEL_TENSION_BUILD_PER_SECOND := 0.24
 const GRAYBOX_PAYOUT_TENSION_RELIEF_PER_SECOND := 0.34
@@ -72,6 +75,11 @@ var route_exit_prompt: Label3D
 
 var _gray_material: StandardMaterial3D
 var _dark_material: StandardMaterial3D
+var _wood_material: StandardMaterial3D
+var _wood_floor_material: StandardMaterial3D
+var _rope_art_material: StandardMaterial3D
+var _whale_art_material: StandardMaterial3D
+var _crew_cloth_material: StandardMaterial3D
 var _sea_material: StandardMaterial3D
 var _whale_material: StandardMaterial3D
 var _exhausted_whale_material: StandardMaterial3D
@@ -89,6 +97,8 @@ func _ready() -> void:
 	_escape_warning_material = _make_material(Color("#d4a248"))
 	_harpoon_hit_material = _make_material(Color("#eee2bc"))
 	_harpoon_miss_material = _make_material(Color("#c8d9d9"))
+	if lookdev_art_enabled:
+		_configure_lookdev_art_materials()
 	_build_world()
 	_build_boat()
 	_build_whale_placeholder()
@@ -110,6 +120,40 @@ func _ready() -> void:
 		hunt_flow.outcome_requested.connect(_on_hunt_outcome_requested)
 		call_deferred("_confirm_initial_whale_sighting")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _configure_lookdev_art_materials() -> void:
+	var ocean := load("res://assets/whaleboat/textures/runtime/ocean-albedo-pixel.png") as Texture2D
+	var oak := load("res://assets/whaleboat/textures/runtime/weathered-oak-albedo-pixel.png") as Texture2D
+	var hemp := load("res://assets/whaleboat/textures/runtime/hemp-rope-albedo-pixel.png") as Texture2D
+	var whale_skin := load("res://assets/whaleboat/textures/runtime/whale-skin-albedo-pixel.png") as Texture2D
+	var wool := load("res://assets/whaleboat/textures/runtime/wool-coat-albedo-pixel.png") as Texture2D
+	if ocean == null or oak == null or hemp == null or whale_skin == null or wool == null:
+		push_error("Whaleboat look-dev textures are missing; keeping graybox materials.")
+		lookdev_art_enabled = false
+		return
+	_sea_material.albedo_texture = ocean
+	_sea_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	_sea_material.uv1_scale = Vector3(28.0, 28.0, 1.0)
+	_wood_material = _make_textured_material(oak, Color("#c0ae91"), 3.0)
+	_wood_floor_material = _make_textured_material(oak, Color("#8f806a"), 2.4)
+	_rope_art_material = _make_textured_material(hemp, Color("#c4ad84"), 1.0)
+	_whale_art_material = _make_material(Color("#a6aca8"))
+	_whale_art_material.albedo_texture = whale_skin
+	_whale_art_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	_whale_art_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_whale_material = _whale_art_material
+	_crew_cloth_material = _make_textured_material(wool, Color("#c0c0b9"), 2.0)
+
+
+func _make_textured_material(texture: Texture2D, tint: Color, scale_value: float) -> StandardMaterial3D:
+	var material := _make_material(tint)
+	material.albedo_texture = texture
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	material.uv1_triplanar = true
+	material.uv1_world_triplanar = true
+	material.uv1_scale = Vector3.ONE * scale_value
+	return material
 
 
 func _confirm_initial_whale_sighting() -> void:
@@ -235,6 +279,8 @@ func _build_boat() -> void:
 	boat_root.name = "WhaleboatGraybox"
 	boat_root.set_meta("hull_profile", "double-ended tapered stations; provisional graybox, not measured")
 	add_child(boat_root)
+	var hull_surface_material := _wood_material if lookdev_art_enabled else _gray_material
+	var hull_floor_material := _wood_floor_material if lookdev_art_enabled else _dark_material
 
 	for index in range(HULL_STATIONS.size() - 1):
 		var station_a: Vector2 = HULL_STATIONS[index]
@@ -249,7 +295,7 @@ func _build_boat() -> void:
 			"HullFloorBlockout_%02d" % index,
 			floor_size,
 			floor_position,
-			_dark_material
+			hull_floor_material
 		)
 		floor.set_meta("dimension_status", "tapered segment derived from assumed hull stations")
 		_add_box_collision(boat_root, "HullFloorCollision_%02d" % index, floor_size, floor_position)
@@ -265,7 +311,7 @@ func _build_boat() -> void:
 				"HullSideBlockout_%s_%02d" % [side_name, index],
 				side_size,
 				side_position,
-				_gray_material,
+				hull_surface_material,
 				side_angle
 			)
 			shell.set_meta("dimension_status", "tapered segment derived from assumed hull stations")
@@ -275,7 +321,7 @@ func _build_boat() -> void:
 				"GunwaleBlockout_%s_%02d" % [side_name, index],
 				rail_size,
 				Vector3(side_x, 0.9, z_mid),
-				_gray_material,
+				hull_surface_material,
 				side_angle
 			)
 			var collision_size := Vector3(0.16, 0.52, z_length + 0.02)
@@ -290,10 +336,10 @@ func _build_boat() -> void:
 
 	var stem_size := Vector3(0.18, 0.42, 0.2)
 	var bow_position := Vector3(0.0, 0.62, -ASSUMED_BOAT_LENGTH_M * 0.5 + 0.06)
-	_add_box(boat_root, "BowStemBlockout", stem_size, bow_position, _gray_material)
+	_add_box(boat_root, "BowStemBlockout", stem_size, bow_position, hull_surface_material)
 	_add_box_collision(boat_root, "BowStemCollision", stem_size, bow_position)
 	var stern_position := Vector3(0.0, 0.62, ASSUMED_BOAT_LENGTH_M * 0.5 - 0.06)
-	_add_box(boat_root, "SternStemBlockout", stem_size, stern_position, _gray_material)
+	_add_box(boat_root, "SternStemBlockout", stem_size, stern_position, hull_surface_material)
 	_add_box_collision(boat_root, "SternStemCollision", stem_size, stern_position)
 
 	for index in range(4):
@@ -306,7 +352,7 @@ func _build_boat() -> void:
 			"ThwartPlaceholder_%02d" % index,
 			thwart_size,
 			thwart_position,
-			_gray_material
+			hull_surface_material
 		)
 		if index == 2:
 			thwart_reference = thwart
@@ -314,6 +360,8 @@ func _build_boat() -> void:
 		_add_box_collision(boat_root, "ThwartCollision_%02d" % index, thwart_size, thwart_position)
 
 	_build_crew_placeholders()
+	if lookdev_art_enabled:
+		_build_lookdev_oars()
 	_build_camera_rig()
 
 
@@ -338,6 +386,10 @@ func _build_crew_placeholders() -> void:
 		Vector3(0.36, ASSUMED_THWART_HEIGHT_M + 0.72, -0.95),
 	]
 	for index in range(positions.size()):
+		if lookdev_art_enabled:
+			if index == 2:
+				_build_lookdev_crew(crew_group, positions[index])
+			continue
 		var crew := MeshInstance3D.new()
 		crew.name = "CrewPlaceholder_%02d" % (index + 1)
 		var capsule := CapsuleMesh.new()
@@ -349,6 +401,81 @@ func _build_crew_placeholders() -> void:
 		crew_group.add_child(crew)
 		crew_pose_nodes.append(crew)
 		crew.set_meta("dimension_status", "unassigned graybox silhouette; no character art or identity")
+
+
+func _build_lookdev_crew(parent: Node3D, seat_position: Vector3) -> void:
+	var figure := Node3D.new()
+	figure.name = "AnonymousCrewLookdev"
+	figure.position = seat_position
+	parent.add_child(figure)
+	var coat := _crew_cloth_material if lookdev_art_enabled else _make_material(Color("#42494a"))
+	var coat_shadow := _make_material(Color("#303637"))
+	var skin := _make_material(Color("#887b6c"))
+	var torso := MeshInstance3D.new()
+	torso.name = "WoolCoatSilhouette"
+	var torso_mesh := CapsuleMesh.new()
+	torso_mesh.radius = 0.28
+	torso_mesh.height = 0.94
+	torso.mesh = torso_mesh
+	torso.material_override = coat
+	torso.position = Vector3(0.0, 1.03, 0.0)
+	figure.add_child(torso)
+	crew_pose_nodes.append(torso)
+	var head := MeshInstance3D.new()
+	head.name = "HeadSilhouette"
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.18
+	head_mesh.height = 0.36
+	head.mesh = head_mesh
+	head.material_override = skin
+	head.position = Vector3(0.0, 1.61, -0.02)
+	figure.add_child(head)
+	var cap := MeshInstance3D.new()
+	cap.name = "WoolCap"
+	var cap_mesh := CylinderMesh.new()
+	cap_mesh.top_radius = 0.18
+	cap_mesh.bottom_radius = 0.22
+	cap_mesh.height = 0.13
+	cap.mesh = cap_mesh
+	cap.material_override = coat_shadow
+	cap.position = Vector3(0.0, 1.81, 0.0)
+	figure.add_child(cap)
+	for side in [-1.0, 1.0]:
+		var arm := MeshInstance3D.new()
+		arm.name = "Sleeve_%s" % ("port" if side < 0 else "starboard")
+		var arm_mesh := CapsuleMesh.new()
+		arm_mesh.radius = 0.11
+		arm_mesh.height = 0.76
+		arm.mesh = arm_mesh
+		arm.material_override = coat
+		arm.position = Vector3(side * 0.30, 1.10, -0.05)
+		arm.rotation.z = side * deg_to_rad(24.0)
+		figure.add_child(arm)
+	figure.set_meta("lookdev_status", "single anonymous crew silhouette; not a named/canonical character")
+
+
+func _build_lookdev_oars() -> void:
+	for side in [-1.0, 1.0]:
+		var shaft := MeshInstance3D.new()
+		shaft.name = "OarShaft_%s" % ("port" if side < 0 else "starboard")
+		var shaft_mesh := CylinderMesh.new()
+		shaft_mesh.top_radius = 0.035
+		shaft_mesh.bottom_radius = 0.045
+		shaft_mesh.height = 2.25
+		shaft.mesh = shaft_mesh
+		shaft.material_override = _wood_material
+		shaft.position = Vector3(0.0, 0.79, -1.1)
+		shaft.rotation.z = PI * 0.5
+		boat_root.add_child(shaft)
+		var blade := MeshInstance3D.new()
+		blade.name = "OarBlade_%s" % ("port" if side < 0 else "starboard")
+		var blade_mesh := BoxMesh.new()
+		blade_mesh.size = Vector3(0.18, 0.045, 0.48)
+		blade.mesh = blade_mesh
+		blade.material_override = _wood_floor_material
+		blade.position = Vector3(side * 1.18, 0.77, -1.1)
+		blade.rotation.y = side * deg_to_rad(10.0)
+		boat_root.add_child(blade)
 
 
 func _build_camera_rig() -> void:
@@ -401,12 +528,18 @@ func _build_whale_placeholder() -> void:
 	whale_body_placeholder = MeshInstance3D.new()
 	whale_body_placeholder.name = "BodyBlockout"
 	var body := whale_body_placeholder
-	var body_mesh := SphereMesh.new()
-	body_mesh.radius = 1.0
-	body_mesh.height = 1.6
-	body.mesh = body_mesh
-	body.scale = Vector3(2.4, 0.8, 0.9)
-	body.material_override = _whale_material
+	if lookdev_art_enabled:
+		body.mesh = _build_sperm_whale_lookdev_mesh()
+		body.scale = Vector3.ONE
+		body.material_override = _whale_art_material
+	else:
+		var body_mesh := SphereMesh.new()
+		body_mesh.radius = 1.0
+		body_mesh.height = 1.6
+		body.mesh = body_mesh
+		body.scale = Vector3(2.4, 0.8, 0.9)
+	if not lookdev_art_enabled:
+		body.material_override = _whale_material
 	whale.add_child(body)
 
 	var tail := _add_box(
@@ -448,7 +581,7 @@ func _build_whale_placeholder() -> void:
 	var line_mesh := BoxMesh.new()
 	line_mesh.size = Vector3(0.035, 0.035, 1.0)
 	tow_line_placeholder.mesh = line_mesh
-	_tow_line_material = _make_material(Color("#d3c8a7"))
+	_tow_line_material = _rope_art_material if lookdev_art_enabled else _make_material(Color("#d3c8a7"))
 	tow_line_placeholder.material_override = _tow_line_material
 	tow_line_placeholder.visible = false
 	tow_line_placeholder.set_meta("status", "visual-only tow placeholder; endpoints/thickness are not production measurements")
@@ -457,17 +590,55 @@ func _build_whale_placeholder() -> void:
 		var broken_segment := MeshInstance3D.new()
 		broken_segment.name = "SnappedLineSegment_%d" % index
 		broken_segment.mesh = line_mesh
-		broken_segment.material_override = _make_material(Color("#d3c8a7"))
+		broken_segment.material_override = _rope_art_material if lookdev_art_enabled else _make_material(Color("#d3c8a7"))
 		broken_segment.visible = false
 		add_child(broken_segment)
 		snapped_line_segments.append(broken_segment)
 		var cut_end := MeshInstance3D.new()
 		cut_end.name = "CutLineEnd_%d" % index
 		cut_end.mesh = line_mesh
-		cut_end.material_override = _make_material(Color("#e3bd72"))
+		cut_end.material_override = _rope_art_material if lookdev_art_enabled else _make_material(Color("#e3bd72"))
 		cut_end.visible = false
 		add_child(cut_end)
 		cut_line_end_segments.append(cut_end)
+
+
+func _build_sperm_whale_lookdev_mesh() -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var stations := [
+		Vector3(-2.4, 0.36, 0.66), Vector3(-2.0, 0.48, 0.78),
+		Vector3(-1.35, 0.52, 0.78), Vector3(-0.6, 0.45, 0.68),
+		Vector3(0.2, 0.36, 0.54), Vector3(1.0, 0.27, 0.38),
+		Vector3(1.75, 0.16, 0.23), Vector3(2.28, 0.06, 0.10),
+	]
+	const SIDES := 12
+	for ring in range(stations.size() - 1):
+		for side in range(SIDES):
+			var a0 := TAU * float(side) / SIDES
+			var a1 := TAU * float(side + 1) / SIDES
+			var p00 := _whale_ring_point(stations[ring], a0)
+			var p01 := _whale_ring_point(stations[ring], a1)
+			var p10 := _whale_ring_point(stations[ring + 1], a0)
+			var p11 := _whale_ring_point(stations[ring + 1], a1)
+			surface.set_uv(Vector2(float(ring) / (stations.size() - 1), float(side) / SIDES))
+			surface.add_vertex(p00)
+			surface.set_uv(Vector2(float(ring) / (stations.size() - 1), float(side + 1) / SIDES))
+			surface.add_vertex(p01)
+			surface.set_uv(Vector2(float(ring + 1) / (stations.size() - 1), float(side + 1) / SIDES))
+			surface.add_vertex(p11)
+			surface.set_uv(Vector2(float(ring) / (stations.size() - 1), float(side) / SIDES))
+			surface.add_vertex(p00)
+			surface.set_uv(Vector2(float(ring + 1) / (stations.size() - 1), float(side + 1) / SIDES))
+			surface.add_vertex(p11)
+			surface.set_uv(Vector2(float(ring + 1) / (stations.size() - 1), float(side) / SIDES))
+			surface.add_vertex(p10)
+	surface.generate_normals()
+	return surface.commit() as ArrayMesh
+
+
+func _whale_ring_point(station: Vector3, angle: float) -> Vector3:
+	return Vector3(station.x, cos(angle) * station.y - 0.10, sin(angle) * station.z)
 
 
 func _build_harpoon_feedback() -> void:

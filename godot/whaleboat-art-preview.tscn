@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://godot/whaleboat-graybox.tscn" id="1_graybox"]
+
+[node name="WhaleboatArtLookdev" instance=ExtResource("1_graybox")]
+lookdev_art_enabled = true

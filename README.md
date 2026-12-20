@@ -66,6 +66,12 @@ De losse 3D-graybox staat in `godot/whaleboat-graybox.tscn`; hij is bewust niet 
 godot --path . res://godot/whaleboat-graybox.tscn
 ```
 
+De aparte, voorlopige art-lookdevvariant is `godot/whaleboat-art-preview.tscn`; die toont pixelbehandeld water, eikenhout en henneptouw, met daarnaast walvishuid- en woltexturen op een tijdelijke walvis-/crewvorm. Een losse transparante spout/splash-sprite staat als asset klaar maar is nog niet als VFX in de scène aangesloten. De route gebruikt de look-devscene niet als default en dit is headless getest, niet visueel als Godot-render goedgekeurd:
+
+```bash
+godot --path . res://godot/whaleboat-art-preview.tscn
+```
+
 Vanuit de canonieke Godot-route bevestigt `E` na de eerste walvissighting de dialoog en opent de aparte 3D-jacht. Na een terminale uitkomst verschijnt pas dan een wereldruimte-terugkeerprompt; `Enter` brengt je terug naar het dekcheckpoint, waar de sloep-hotspot een retry biedt. Tijdens de actieve jacht verschijnt geen HUD of ondertiteling. De browserpreview runt de 3D-jacht niet.
 
 De eenvoudige hull-/crew-/walvismaten zijn expliciet graybox-aannames, geen productie-layout. Zie [`WHALEBOAT_GAME_LOOP_DRAFT.md`](WHALEBOAT_GAME_LOOP_DRAFT.md) voor de promptcamera en fasevolgorde en [`WHALEBOAT_LAYOUT_MASKS.md`](WHALEBOAT_LAYOUT_MASKS.md) voor de voorlopige maatvoering/masks. De headless scene-contracttest:
