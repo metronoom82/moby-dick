@@ -23,9 +23,11 @@ var animation_duration := 0.15
 var debug_geometry := false
 var dialogue_open := false
 var pending_transition: Dictionary = {}
+var pending_handoff: Dictionary = {}
 var pending_choices: Array = []
 var held_keys: Dictionary = {}
 var background_texture: Texture2D
+var player_texture: Texture2D
 var water_material: ShaderMaterial
 var water_animation_speed := 0.22
 var npc_textures: Dictionary = {}
@@ -48,7 +50,14 @@ func _ready() -> void:
 	_create_ui()
 	_load_save()
 	_load_static_data()
-	_load_scene(DEFAULT_SCENE)
+	var checkpoint: Dictionary = {}
+	var route_bridge := get_node_or_null("/root/WhaleboatRouteBridge")
+	if route_bridge != null:
+		checkpoint = route_bridge.call("consume_return_checkpoint")
+	_load_scene(
+		str(checkpoint.get("sceneId", DEFAULT_SCENE)),
+		str(checkpoint.get("spawnId", ""))
+	)
 
 
 func _create_scene_nodes() -> void:
@@ -80,7 +89,8 @@ func _create_ui() -> void:
 
 	objective_label = Label.new()
 	objective_label.position = Vector2(24, 20)
-	objective_label.size = Vector2(820, 48)
+	objective_label.size = Vector2(820, 54)
+	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective_label.add_theme_color_override("font_color", Color("#f4ead5"))
 	objective_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
 	objective_label.add_theme_constant_override("shadow_offset_x", 2)
@@ -165,6 +175,7 @@ func _load_scene(scene_id: String, spawn_id: String = "") -> void:
 	player_pose = 0
 	player_pose_clock = 0.0
 	pending_transition.clear()
+	pending_handoff.clear()
 	dialogue_open = false
 	dialogue_panel.visible = false
 	journal_panel.visible = false
@@ -186,7 +197,7 @@ func _clear_children(node: Node) -> void:
 func _build_actor_sprites() -> void:
 	if sprite_data.is_empty():
 		return
-	var player_texture := load(SCENE_ROOT + str(sprite_data.get("file", ""))) as Texture2D
+	player_texture = load(SCENE_ROOT + str(sprite_data.get("file", ""))) as Texture2D
 	if player_texture == null:
 		push_error("Missing Ishmael sprite sheet")
 	npc_textures.clear()
@@ -413,19 +424,19 @@ func _perspective_scale() -> float:
 	var far_y := float(config.get("farY", 421))
 	var near_y := float(config.get("nearY", 690))
 	var preserve := float(curve.get("preserveNearFraction", 0.7))
-	var breakpoint := float(curve.get("preservedBreakpointScale", 1.248))
+	var breakpoint_scale := float(curve.get("preservedBreakpointScale", 1.248))
 	var far_scale := float(config.get("farScale", 1.0))
 	var near_scale := float(config.get("nearScale", 1.55))
 	var exponent := float(curve.get("farEaseExponent", 0.72))
 	var scale_at_y: Callable = func(sample_y: float) -> float:
 		var sample_depth := clampf((sample_y - far_y) / maxf(near_y - far_y, 0.0001), 0.0, 1.0)
 		if sample_depth >= preserve:
-			return breakpoint + (
+			return breakpoint_scale + (
 				((sample_depth - preserve) / maxf(1.0 - preserve, 0.0001))
-				* (near_scale - breakpoint)
+				* (near_scale - breakpoint_scale)
 			)
 		var eased := pow(sample_depth / maxf(preserve, 0.0001), exponent)
-		return far_scale + eased * (breakpoint - far_scale)
+		return far_scale + eased * (breakpoint_scale - far_scale)
 	var result: float = float(scale_at_y.call(player_position.y))
 	for zone in config.get("scaleZones", []):
 		if (
@@ -472,8 +483,7 @@ func _draw() -> void:
 
 
 func _draw_player_actor() -> void:
-	var texture := load(SCENE_ROOT + str(sprite_data.get("file", ""))) as Texture2D
-	if texture == null:
+	if player_texture == null:
 		return
 	var directions: Array = sprite_data.get("directionsByRow", ["up", "right", "down", "left"])
 	var row := maxi(0, directions.find(player_facing))
@@ -495,7 +505,14 @@ func _draw_player_actor() -> void:
 		Vector2(frame_width, frame_height) * scale_value
 	)
 	var region := Rect2(column * frame_width, row * frame_height, frame_width, frame_height)
-	draw_texture_rect_region(texture, destination, region, Color.WHITE, false)
+	draw_set_transform(
+		Vector2(player_position.x, player_position.y - 2.0 * scale_value),
+		0.0,
+		Vector2(14.0 * scale_value, 3.0 * scale_value)
+	)
+	draw_circle(Vector2.ZERO, 1.0, Color(0.055, 0.074, 0.074, 0.35))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	draw_texture_rect_region(player_texture, destination, region, Color.WHITE, false)
 
 
 func _draw_npc_actor(npc: Dictionary) -> void:
@@ -561,11 +578,13 @@ func _nearby_object() -> Dictionary:
 		var raw_transition: Variant = object.get("transition", null)
 		var raw_choices: Variant = object.get("choices", null)
 		var raw_action: Variant = object.get("action", null)
-		var can_interact := (
+		var raw_handoff: Variant = object.get("godotHandoff", null)
+		var can_interact: bool = (
 			(raw_dialogue is String and not raw_dialogue.is_empty())
 			or (raw_transition is Dictionary and not raw_transition.is_empty())
 			or (raw_action is String and not raw_action.is_empty())
 			or (raw_choices is Array and not raw_choices.is_empty())
+			or (raw_handoff is Dictionary and not raw_handoff.is_empty())
 		)
 		if not can_interact:
 			continue
@@ -602,18 +621,25 @@ func _interact() -> void:
 		_add_journal_entry(journal_entry)
 	var raw_transition: Variant = object.get("transition", {})
 	pending_transition = raw_transition if raw_transition is Dictionary else {}
+	var raw_handoff: Variant = object.get("godotHandoff", {})
+	pending_handoff = raw_handoff if raw_handoff is Dictionary else {}
 	var raw_choices: Variant = object.get("choices", [])
 	pending_choices = raw_choices if raw_choices is Array else []
 	var raw_dialogue: Variant = object.get("dialogue", "")
-	var dialogue_text := raw_dialogue if raw_dialogue is String else ""
+	var dialogue_text: String = raw_dialogue if raw_dialogue is String else ""
 	_update_objective()
 	queue_redraw()
-	if dialogue_text.is_empty() and pending_choices.is_empty() and not pending_transition.is_empty():
-		_save_progress()
-		var next_scene := str(pending_transition.get("sceneId", ""))
-		var next_spawn := str(pending_transition.get("spawnId", ""))
-		_load_scene(next_scene, next_spawn)
-		return
+	if dialogue_text.is_empty() and pending_choices.is_empty():
+		if not pending_transition.is_empty():
+			_save_progress()
+			var next_scene := str(pending_transition.get("sceneId", ""))
+			var next_spawn := str(pending_transition.get("spawnId", ""))
+			_load_scene(next_scene, next_spawn)
+			return
+		if not pending_handoff.is_empty():
+			_save_progress()
+			_start_route_handoff(pending_handoff)
+			return
 	dialogue_open = true
 	dialogue_panel.visible = true
 	dialogue_label.text = dialogue_text
@@ -664,9 +690,29 @@ func _finish_dialogue() -> void:
 		var transition := pending_transition
 		pending_transition = {}
 		_load_scene(str(transition.get("sceneId", "")), str(transition.get("spawnId", "")))
+	elif not pending_handoff.is_empty():
+		var handoff := pending_handoff
+		pending_handoff = {}
+		_start_route_handoff(handoff)
 	else:
 		pending_choices.clear()
 	queue_redraw()
+
+
+func _start_route_handoff(handoff: Dictionary) -> void:
+	var route_bridge := get_node_or_null("/root/WhaleboatRouteBridge")
+	if route_bridge == null:
+		push_error("Whaleboat route handoff is unavailable; check the project autoload.")
+		return
+	var result: int = route_bridge.call(
+		"begin_hunt",
+		str(handoff.get("returnSceneId", "pequod-voyage-bridge")),
+		str(handoff.get("returnSpawnId", "from-whaleboat")),
+		str(handoff.get("scenePath", ""))
+	)
+	if result != OK:
+		push_error("Could not start the whaleboat scene (error %d)." % result)
+		prompt_label.text = "Sloepjacht kon niet worden gestart; de route blijft behouden."
 
 
 func _load_save() -> void:
@@ -716,6 +762,23 @@ func _update_objective() -> void:
 	for item in scene_data.get("objectiveByState", []):
 		if bool(progress_flags.get(str(item.get("flag", "")), false)):
 			objective = str(item.get("text", objective))
+	var route_bridge := get_node_or_null("/root/WhaleboatRouteBridge")
+	if route_bridge != null and current_scene_id == "pequod-voyage-bridge":
+		var outcome := str(route_bridge.get("last_outcome"))
+		if not outcome.is_empty():
+			objective = "Jachtuitkomst: %s. Je bent terug op het routecheckpoint op het dek; E start desgewenst een nieuwe sloepjacht." % _outcome_label(outcome)
 	var heading := str(scene_data.get("heading", scene_data.get("title", current_scene_id)))
 	objective_label.text = heading + "\n" + objective
+
+
+func _outcome_label(outcome: String) -> String:
+	var labels := {
+		"catch": "gevangen",
+		"cut": "lijn gekapt",
+		"snapped": "lijn gebroken",
+		"towed": "meegesleept",
+		"capsized": "gekapseisd",
+		"escaped": "ontsnapt",
+	}
+	return str(labels.get(outcome, outcome))
 

@@ -44,6 +44,10 @@
     "from-arrival-deck": {
       "x": 400,
       "y": 700
+    },
+    "from-whaleboat": {
+      "x": 400,
+      "y": 700
     }
   },
   "ground": {
@@ -196,7 +200,29 @@
       "setFlag": "firstWhaleSightingReady",
       "unavailableWhen": "firstWhaleSightingReady",
       "availableWhen": "quarterDeckSpeechHeard",
-      "journalEntry": "first-whale-sighting"
+      "journalEntry": "first-whale-sighting",
+      "godotHandoff": {
+        "scenePath": "res://godot/whaleboat-graybox.tscn",
+        "returnSceneId": "pequod-voyage-bridge",
+        "returnSpawnId": "from-whaleboat"
+      }
+    },
+    {
+      "id": "whaleboat-hunt-retry",
+      "type": "route-handoff",
+      "label": "Opnieuw met de sloep uitvaren",
+      "anchor": {
+        "x": 400,
+        "y": 700
+      },
+      "interactionRadius": 68,
+      "prompt": "E · Start een nieuwe sloepjacht",
+      "availableWhen": "firstWhaleSightingReady",
+      "godotHandoff": {
+        "scenePath": "res://godot/whaleboat-graybox.tscn",
+        "returnSceneId": "pequod-voyage-bridge",
+        "returnSpawnId": "from-whaleboat"
+      }
     }
   ],
   "npcs": [
@@ -624,8 +650,8 @@
     },
     "routeContract": {
       "entry": "pequod-deck / continue-voyage",
-      "handoff": "firstWhaleSightingReady flag; no outgoing transition until user gameplay proposal",
-      "scopeNote": "Uses existing deck art and walk/collision geometry. New gameplay, whale visual, launch animation, and masthead draft link are intentionally excluded."
+      "handoff": "firstWhaleSightingReady story beat launches the standalone Godot whaleboat scene; terminal outcome returns to the same route checkpoint; retry is an explicit deck hotspot.",
+      "scopeNote": "The masthead-watch draft remains unlinked. The 3D hunt remains a separate scene; only the route checkpoint and terminal outcome cross the handoff boundary. No art or scene geometry is changed."
     }
   },
   "objectiveByState": [

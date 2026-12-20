@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://godot/whaleboat-graybox.gd" id="1_graybox"]
+[ext_resource type="Script" path="res://godot/whaleboat-hunt-flow.gd" id="2_hunt_flow"]
+
+[node name="WhaleboatGraybox" type="Node3D"]
+script = ExtResource("1_graybox")
+
+[node name="HuntFlow" type="Node" parent="."]
+script = ExtResource("2_hunt_flow")

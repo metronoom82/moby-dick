@@ -1,0 +1,198 @@
+{
+  "reference": "previews/whaleboat-concept-close.png",
+  "status": "user-approved frozen pre-art layout reference; visual bounds remain estimates; no production art or final 3D dimensions approved",
+  "canvas_px": {
+    "width": 1376,
+    "height": 768
+  },
+  "grid_px": {
+    "minor": 16,
+    "major": 64
+  },
+  "coordinates": "origin top-left; x right; y down",
+  "measured_landmarks": {
+    "horizontal_horizon_y_px": {
+      "estimate": 295,
+      "tolerance_px": 4,
+      "status": "sampled from source raster"
+    },
+    "frame_center_px": {
+      "x": 688,
+      "y": 384
+    },
+    "whale_visual_bounds_px": {
+      "x_min": 548,
+      "y_min": 296,
+      "x_max": 866,
+      "y_max": 379,
+      "status": "visual estimate; validate with selected-art review"
+    },
+    "spout_visual_bounds_px": {
+      "x_min": 620,
+      "y_min": 228,
+      "x_max": 672,
+      "y_max": 321,
+      "status": "visual estimate; cue remains separate from base art"
+    },
+    "pequod_visual_bounds_px": {
+      "x_min": 925,
+      "y_min": 225,
+      "x_max": 1015,
+      "y_max": 300,
+      "status": "background landmark; non-interactive"
+    },
+    "bow_tip_px": {
+      "x": 688,
+      "y": 392,
+      "status": "visual estimate"
+    },
+    "camera_aim_center_px": {
+      "x": 688,
+      "y": 384,
+      "status": "image center; gameplay camera contract remains first-person"
+    }
+  },
+  "maps": {
+    "collision_visual_envelopes": {
+      "port_gunwale_band_px": [
+        [
+          0,
+          533
+        ],
+        [
+          548,
+          410
+        ],
+        [
+          677,
+          387
+        ],
+        [
+          682,
+          405
+        ],
+        [
+          553,
+          431
+        ],
+        [
+          0,
+          553
+        ]
+      ],
+      "starboard_gunwale_band_px": [
+        [
+          696,
+          389
+        ],
+        [
+          824,
+          410
+        ],
+        [
+          1375,
+          527
+        ],
+        [
+          1375,
+          548
+        ],
+        [
+          821,
+          432
+        ],
+        [
+          694,
+          408
+        ]
+      ],
+      "bow_stem_bounds_px": [
+        670,
+        388,
+        704,
+        553
+      ],
+      "status": "visual envelopes only; actual collision remains separate 3D layer-1 geometry"
+    },
+    "occlusion": {
+      "opaque_foreground_sources": [
+        "port gunwale",
+        "starboard gunwale",
+        "bow stem",
+        "thwarts and hull interior"
+      ],
+      "clear_target_corridor_px": [
+        [
+          680,
+          390
+        ],
+        [
+          688,
+          345
+        ],
+        [
+          704,
+          300
+        ]
+      ],
+      "status": "depth-buffer occlusion in Godot; corridor annotated for review, not a 2D pixel mask"
+    },
+    "interaction": {
+      "whale_aim_bounds_px": [
+        540,
+        286,
+        874,
+        390
+      ],
+      "harpoon_origin_visual_px": [
+        688,
+        398
+      ],
+      "harpoon_target_visual_px": [
+        706,
+        337
+      ],
+      "tow_line_visual_corridor_px": [
+        [
+          688,
+          398
+        ],
+        [
+          697,
+          366
+        ],
+        [
+          706,
+          337
+        ]
+      ],
+      "spout_zone_px": [
+        612,
+        220,
+        680,
+        328
+      ],
+      "status": "composition guide only; authoritative hitbox is the separate Godot Area3D on layer 2"
+    },
+    "presentation_constraints": {
+      "hud_or_subtitle_area": null,
+      "rule": "No HUD or subtitles during the hunt; cues stay world-space and outside any text safe-area requirement.",
+      "status": "prompt contract"
+    }
+  },
+  "approval_gate": "The close layout reference is approved and frozen. Preserve its source-pixel coordinates; visual envelopes are not physical collision or final hitboxes. Production art and final 3D dimensions require separate approval. Do not silently alter the camera contract or map layers to fit generated art.",
+  "approval": {
+    "layout_reference": "approved by user",
+    "scope": [
+      "close / first-person composition",
+      "16 px minor grid and 64 px major grid",
+      "reviewed visual bounds",
+      "separation of collision, depth-buffer occlusion, and interaction maps"
+    ],
+    "excludes": [
+      "production art",
+      "final 3D dimensions or physical hitboxes",
+      "gameplay balance/tuning"
+    ]
+  }
+}

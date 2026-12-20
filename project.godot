@@ -5,6 +5,10 @@ config_version=5
 config/name="Moby Dick — Godot Port"
 run/main_scene="res://godot/main.tscn"
 
+[autoload]
+
+WhaleboatRouteBridge="*res://godot/whaleboat-route-bridge.gd"
+
 [display]
 
 window/size/viewport_width=1365
@@ -18,4 +22,3 @@ window/stretch/aspect="keep"
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-textures/default_filters/texture_filter=0

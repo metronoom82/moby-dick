@@ -101,9 +101,21 @@ for (const [id, flag] of phases) {
     assert.ok(route.entries.includes('quarter-deck-reveal'));
   }
 }
-assert.equal(route.nearbyInteraction(), null, 'the handoff waits for the user-authored whaleboat gameplay');
+assert.equal(route.nearbyInteraction(), null, 'the browser-only runtime does not pretend it can launch the Godot 3D scene');
 assert.ok(route.entries.includes('first-whale-sighting'));
-assert.equal(bridge.measurementReferences.routeContract.handoff, 'firstWhaleSightingReady flag; no outgoing transition until user gameplay proposal');
+assert.equal(
+  bridge.measurementReferences.routeContract.handoff,
+  'firstWhaleSightingReady story beat launches the standalone Godot whaleboat scene; terminal outcome returns to the same route checkpoint; retry is an explicit deck hotspot.',
+);
+const firstSighting = bridge.objects.find(object => object.id === 'first-whale-watch');
+assert.deepEqual(firstSighting.godotHandoff, {
+  scenePath: 'res://godot/whaleboat-graybox.tscn',
+  returnSceneId: 'pequod-voyage-bridge',
+  returnSpawnId: 'from-whaleboat',
+});
+const retry = bridge.objects.find(object => object.id === 'whaleboat-hunt-retry');
+assert.equal(retry.availableWhen, 'firstWhaleSightingReady');
+assert.deepEqual(retry.godotHandoff, firstSighting.godotHandoff);
 assert.ok(!harbor.objects.some(object => object.transition?.sceneId === 'pequod-masthead-watch'));
 
 for (const file of ['elijah-idle.png','ahab-idle.png','starbuck-idle.png']) {

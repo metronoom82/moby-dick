@@ -7,6 +7,7 @@ const root = process.cwd();
 const project = readFileSync(path.join(root, 'project.godot'), 'utf8');
 const mainScene = readFileSync(path.join(root, 'godot/main.tscn'), 'utf8');
 const runtime = readFileSync(path.join(root, 'godot/main.gd'), 'utf8');
+const gitignore = readFileSync(path.join(root, '.gitignore'), 'utf8');
 
 function readJson(relativePath) {
   return JSON.parse(readFileSync(path.join(root, relativePath), 'utf8'));
@@ -18,6 +19,8 @@ test('Godot project opens the fixed-size port scene and runtime', () => {
   assert.match(project, /viewport_height=768/);
   assert.match(mainScene, /path="res:\/\/godot\/main\.gd"/);
   assert.match(runtime, /const DEFAULT_SCENE := "new-bedford-street"/);
+  assert.doesNotMatch(project, /textures\/default_filters\/texture_filter/);
+  assert.match(gitignore, /^\/\.godot\/$/m);
 });
 
 test('port consumes existing scene sidecars and all their referenced artwork', () => {

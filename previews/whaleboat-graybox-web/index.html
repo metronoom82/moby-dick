@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moby-Dick — Sloep-graybox preview</title>
+<style>
+  :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; background: #15191a; color: #eeeae0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 18px; }
+  main { width: min(100%, 1280px); }
+  header { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin: 0 0 12px; }
+  h1 { font: 600 18px/1.2 Georgia, serif; margin: 0; letter-spacing: .02em; }
+  .badge { color: #d2c4a0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .frame { position: relative; border: 1px solid #596164; background: #a9b3b1; overflow: hidden; box-shadow: 0 16px 50px #0008; }
+  canvas { display: block; width: 100%; aspect-ratio: 16 / 9; cursor: crosshair; }
+  .hint { position: absolute; left: 12px; top: 12px; background: #161b1dcc; border: 1px solid #aeb4aa66; color: #eeeae0; padding: 7px 9px; font: 11px/1.4 ui-monospace, monospace; pointer-events: none; }
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; padding: 10px 2px; color: #b8c0bd; font-size: 12px; }
+  footer strong { color: #f0e8d4; font-weight: 600; }
+  .warning { color: #d5be89; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Moby-Dick · sloepjacht graybox</h1>
+    <div class="badge">Browser-proxy · geen Godot-runtime</div>
+  </header>
+  <div class="frame">
+    <canvas id="view" aria-label="Interactieve first-person graybox-weergave van de sloep"></canvas>
+    <div class="hint">Klik in beeld om muis te vangen · Esc laat los<br>A / D draait de sloep · geen jachtgameplay</div>
+  </div>
+  <footer>
+    <span><strong>Promptcamera:</strong> horizontale FOV 95° · yaw ±75° · pitch ±30°</span>
+    <span><strong>Graybox-aannames:</strong> romp 8,5 × 1,5 m · walvis op 24 m</span>
+    <span class="warning">Maten en placeholder-geometrie zijn nog niet visueel goedgekeurd.</span>
+  </footer>
+</main>
+<script>
+(() => {
+  const canvas = document.getElementById('view');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false, depth: true });
+  if (!gl) {
+    document.querySelector('.hint').textContent = 'WebGL is niet beschikbaar in deze previewbrowser.';
+    return;
+  }
+
+  const HORIZONTAL_FOV = 95 * Math.PI / 180;
+  const YAW_LIMIT = 75 * Math.PI / 180;
+  const PITCH_LIMIT = 30 * Math.PI / 180;
+  const MOUSE_SENS = 0.0025;
+  const TURN_SPEED = 65 * Math.PI / 180;
+  const boat = { length: 8.5, beam: 1.5, thwartY: 0.6 };
+  let lookYaw = 0, lookPitch = 0, boatYaw = 0;
+  let last = performance.now();
+  const keys = new Set();
+  let vertexData = [];
+
+  const vertexSource = `
+    attribute vec3 aPosition;
+    attribute vec3 aColor;
+    uniform mat4 uMvp;
+    varying vec3 vColor;
+    void main() { gl_Position = uMvp * vec4(aPosition, 1.0); vColor = aColor; }
+  `;
+  const fragmentSource = `
+    precision mediump float;
+    varying vec3 vColor;
+    void main() { gl_FragColor = vec4(vColor, 1.0); }
+  `;
+  function compileShader(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    return shader;
+  }
+  function createProgram() {
+    const program = gl.createProgram();
+    gl.attachShader(program, compileShader(gl.VERTEX_SHADER, vertexSource));
+    gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fragmentSource));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    return program;
+  }
+  let program;
+  try { program = createProgram(); }
+  catch (error) { document.querySelector('.hint').textContent = `Preview shader error: ${error.message}`; return; }
+  gl.useProgram(program);
+  const positionLocation = gl.getAttribLocation(program, 'aPosition');
+  const colorLocation = gl.getAttribLocation(program, 'aColor');
+  const mvpLocation = gl.getUniformLocation(program, 'uMvp');
+  const vertexBuffer = gl.createBuffer();
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
+  gl.disable(gl.CULL_FACE);
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.max(1, Math.round(rect.width * dpr));
+    canvas.height = Math.max(1, Math.round(rect.width * 9 / 16 * dpr));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const boxFaces = [
+    [0,1,2,3], [4,7,6,5], [0,4,5,1], [3,2,6,7], [0,3,7,4], [1,5,6,2]
+  ];
+  function colorComponents(hex, amount = 1) {
+    const n = parseInt(hex.slice(1), 16);
+    return [((n >> 16) & 255) / 255 * amount, ((n >> 8) & 255) / 255 * amount, (n & 255) / 255 * amount];
+  }
+  function rotatePoint(point, yaw) {
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    return [point[0] * c + point[2] * s, point[1], -point[0] * s + point[2] * c];
+  }
+  function pushTriangle(a, b, c, color) {
+    vertexData.push(...a, ...color, ...b, ...color, ...c, ...color);
+  }
+  function addBox(center, size, hex, boatRotation = 0, localAngle = 0) {
+    const [sx, sy, sz] = size.map(v => v / 2);
+    const worldCenter = rotatePoint(center, boatRotation);
+    const localYaw = boatRotation + localAngle;
+    const corners = [
+      [-sx,-sy,-sz],[sx,-sy,-sz],[sx,sy,-sz],[-sx,sy,-sz],
+      [-sx,-sy,sz],[sx,-sy,sz],[sx,sy,sz],[-sx,sy,sz]
+    ].map(([x,y,z]) => {
+      const rotated = rotatePoint([x,y,z], localYaw);
+      return [worldCenter[0]+rotated[0], worldCenter[1]+rotated[1], worldCenter[2]+rotated[2]];
+    });
+    const shades = [0.82,0.63,0.72,0.93,0.55,0.77];
+    boxFaces.forEach((face, index) => {
+      const color = colorComponents(hex, shades[index]);
+      pushTriangle(corners[face[0]], corners[face[1]], corners[face[2]], color);
+      pushTriangle(corners[face[0]], corners[face[2]], corners[face[3]], color);
+    });
+  }
+  function addQuad(points, hex) {
+    const color = colorComponents(hex);
+    pushTriangle(points[0], points[1], points[2], color);
+    pushTriangle(points[0], points[2], points[3], color);
+  }
+  function addEllipsoid(center, scale, hex) {
+    const rings = 7, segments = 18;
+    const vertices = [];
+    for (let r=0;r<=rings;r++) {
+      const phi = Math.PI * r / rings, row=[];
+      for (let s=0;s<=segments;s++) {
+        const theta = Math.PI * 2 * s / segments;
+        row.push([center[0]+Math.sin(phi)*Math.cos(theta)*scale[0], center[1]+Math.cos(phi)*scale[1], center[2]+Math.sin(phi)*Math.sin(theta)*scale[2]]);
+      }
+      vertices.push(row);
+    }
+    for (let r=0;r<rings;r++) for(let s=0;s<segments;s++) {
+      const shade = .68 + .26 * Math.max(0, Math.cos((s/segments)*Math.PI*2));
+      const color = colorComponents(hex, shade);
+      const a=vertices[r][s], b=vertices[r][s+1], c=vertices[r+1][s+1], d=vertices[r+1][s];
+      pushTriangle(a,b,c,color); pushTriangle(a,c,d,color);
+    }
+  }
+
+  function buildGeometry() {
+    vertexData = [];
+    const L = boat.length, B = boat.beam;
+    const stations = [[-L/2,.08],[-2.5,.38],[0,B/2-.07],[2.5,.58],[L/2,.08]];
+    const halfWidthAt = z => {
+      for(let i=0;i<stations.length-1;i++) {
+        const a=stations[i], b=stations[i+1];
+        if(z<=b[0]) { const t=Math.max(0,Math.min(1,(z-a[0])/(b[0]-a[0]))); return a[1]+(b[1]-a[1])*t; }
+      }
+      return stations[stations.length-1][1];
+    };
+    // Sea first; the depth buffer keeps it behind all boat and whale geometry.
+    addQuad([[-250,-.25,-250],[250,-.25,-250],[250,-.25,250],[-250,-.25,250]], '#596b70');
+    for(let i=0;i<stations.length-1;i++) {
+      const [z0,w0]=stations[i], [z1,w1]=stations[i+1];
+      const dz=z1-z0, zmid=(z0+z1)/2, average=(w0+w1)/2;
+      addBox([0,.34,zmid],[w0+w1-.1,.18,dz+.02],'#666762',boatYaw);
+      for(const side of [-1,1]) {
+        const angle=Math.atan2(side*(w1-w0),dz), x=side*average;
+        addBox([x,.64,zmid],[.12,.42,dz+.02],'#8b8983',boatYaw,angle);
+        addBox([x,.90,zmid],[.16,.10,dz+.02],'#a39f94',boatYaw,angle);
+      }
+    }
+    addBox([0,.62,-L/2+.06],[.18,.42,.2],'#8b8983',boatYaw);
+    addBox([0,.62,L/2-.06],[.18,.42,.2],'#8b8983',boatYaw);
+    for(let i=0;i<4;i++) {
+      const z=-2.1+i*1.15, width=Math.max(.2,halfWidthAt(z)*2-.18);
+      addBox([0,boat.thwartY,z],[width,.12,.18],'#9a9891',boatYaw);
+    }
+    const crew=[[-.36,1.32,.55],[.36,1.32,.55],[-.36,1.32,-.95],[.36,1.32,-.95]];
+    // Crew positions and box orientation are both boat-local; rotate them together.
+    crew.forEach(([x,y,z]) => addBox([x,y,z],[.44,1.34,.4],'#666762',boatYaw));
+    addEllipsoid([0,.35,-24],[2.4,.64,.9],'#535b5a');
+    addBox([2.25,.40,-24],[1.25,.12,.52],'#535b5a',0,-.17);
+    addBox([-.15,1.40,-24],[.22,1.15,.22],'#8b8983');
+  }
+
+  function cameraState() {
+    const c=Math.cos(boatYaw), s=Math.sin(boatYaw);
+    const position=[s*3.15,2.0,c*3.15];
+    const yaw=boatYaw+lookYaw, pitch=lookPitch;
+    const cp=Math.cos(pitch), sp=Math.sin(pitch), sy=Math.sin(yaw), cy=Math.cos(yaw);
+    const forward=[-sy*cp,sp,-cy*cp];
+    const right=[cy,0,-sy];
+    const up=[sy*sp,cp,cy*sp];
+    return { position, right, up, forward };
+  }
+  function dot(a,b) { return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
+  function viewMatrix(cam) {
+    const r=cam.right, u=cam.up, f=cam.forward, p=cam.position;
+    return new Float32Array([
+      r[0],u[0],-f[0],0,
+      r[1],u[1],-f[1],0,
+      r[2],u[2],-f[2],0,
+      -dot(r,p),-dot(u,p),dot(f,p),1
+    ]);
+  }
+  function projectionMatrix(aspect) {
+    const near=.08, far=500, x=1/Math.tan(HORIZONTAL_FOV/2), y=x*aspect;
+    return new Float32Array([
+      x,0,0,0,
+      0,y,0,0,
+      0,0,-(far+near)/(far-near),-1,
+      0,0,-2*far*near/(far-near),0
+    ]);
+  }
+  function multiply(a,b) {
+    const out=new Float32Array(16);
+    for(let column=0;column<4;column++) for(let row=0;row<4;row++) {
+      let sum=0;
+      for(let k=0;k<4;k++) sum+=a[k*4+row]*b[column*4+k];
+      out[column*4+row]=sum;
+    }
+    return out;
+  }
+  function render(now) {
+    const dt=Math.min((now-last)/1000,.05); last=now;
+    const turn=(keys.has('d')?1:0)-(keys.has('a')?1:0);
+    boatYaw-=turn*TURN_SPEED*dt;
+    buildGeometry();
+    const cam=cameraState(), mvp=multiply(projectionMatrix(canvas.width/canvas.height),viewMatrix(cam));
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.clearColor(0.66,0.70,0.69,1);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertexData),gl.DYNAMIC_DRAW);
+    const stride=6*Float32Array.BYTES_PER_ELEMENT;
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation,3,gl.FLOAT,false,stride,0);
+    gl.enableVertexAttribArray(colorLocation);
+    gl.vertexAttribPointer(colorLocation,3,gl.FLOAT,false,stride,3*Float32Array.BYTES_PER_ELEMENT);
+    gl.uniformMatrix4fv(mvpLocation,false,mvp);
+    gl.drawArrays(gl.TRIANGLES,0,vertexData.length/6);
+    requestAnimationFrame(render);
+  }
+
+  canvas.addEventListener('click',()=>{ if(document.pointerLockElement!==canvas) canvas.requestPointerLock(); });
+  document.addEventListener('pointerlockchange',()=>canvas.style.cursor=document.pointerLockElement===canvas?'none':'crosshair');
+  document.addEventListener('mousemove',e=>{
+    if(document.pointerLockElement!==canvas) return;
+    lookYaw=Math.max(-YAW_LIMIT,Math.min(YAW_LIMIT,lookYaw-e.movementX*MOUSE_SENS));
+    lookPitch=Math.max(-PITCH_LIMIT,Math.min(PITCH_LIMIT,lookPitch-e.movementY*MOUSE_SENS));
+  });
+  document.addEventListener('keydown',e=>{ const k=e.key.toLowerCase(); if(k==='a'||k==='d'){keys.add(k);e.preventDefault();} });
+  document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)keys.clear();});
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

@@ -9,4 +9,11 @@ When a task concerns scene layout, character scale, hotspots, collision, foregro
 5. After edits, run `python3 tools/scene_layout.py validate <scene-id>` (or `validate` for all scenes), `node --check game.js` when runtime code changed, and `git diff --check`. Inspect the diff and served preview when available. State clearly that current validation does not prove polygon topology, route reachability, or successful gameplay unless those checks were actually run.
 6. Do not commit or push without explicit user approval. Before risky edits, ask the user to create a local Git checkpoint if one is not already available.
 
+## Godot project and whaleboat slice
+
+- Moby-Dick development uses the existing Godot project (`project.godot`) and the verified Godot **4.8 stable** runtime. See [`GODOT_ENGINE_DECISION.md`](GODOT_ENGINE_DECISION.md) for the verification record and smoke-test command. Do not substitute Beacon9 or rebuild the engine from source without an explicit reason and user approval.
+- The whaleboat work sequence is fixed: approved-prompt graybox → measured dimensions plus collision, occlusion, and interaction masks → gameplay loop with placeholders → only after a playtest and approval, production art. Keep both sloep concepts; do not pick a production composition unasked.
+- Preserve the four active calls/signals **Spout, Sound, Tow, Exhausted**. **Turn** is whale behavior, not a fifth call. Consult [`WHALEBOAT_GAME_LOOP_DRAFT.md`](WHALEBOAT_GAME_LOOP_DRAFT.md); the older `ACT_II_GAMEPLAY_MECHANICS.md` is not binding where it conflicts.
+- Do not invent missing master-prompt details. The user supplied the definitive `MOBYDICK_MASTER.md` handoff in chat on 2026-12-19 after it was not found in the repository/Drive. Its project-relevant camera, controls, gameplay scope, and open decisions are now summarized in [`WHALEBOAT_GAME_LOOP_DRAFT.md`](WHALEBOAT_GAME_LOOP_DRAFT.md). Check available sources before asking about a detail the user says is in that prompt; MCP entries remain a longlist, not installation permission.
+
 The CLI edits local JSON deterministically; it does not call an AI API, alter model weights, or learn across sessions. Project decisions persist in these repository instructions and scene data.

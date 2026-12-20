@@ -1,6 +1,6 @@
 # The Pequod — Act I-route
 
-Een speelbare vaste 2D-avontuurproef naar *Moby-Dick*. De route begint in de havenstraat van New Bedford en loopt daarna, in romanvolgorde, door de gemeenschappelijke ruimte met Peter Coffin, de slaapkamer waar Ishmael Queequeg ontmoet, de ontbijtruimte, een aparte regenstraat naar de Whaleman’s Chapel, de Chapel zelf, de maandagse packet-overtocht naar Nantucket, de haven en Elijahs waarschuwing, het Pequod-dek en een compacte zeebrug tot aan de eerste walvismelding. De sloepgameplay is nog niet gebouwd; de gebruiker levert daarvoor een voorstel. De eerste ochtend op zee en de masttopwacht blijven losse, ongekoppelde drafts. De geschilderde achtergronden vormen de omgevingen; per scherm legt een JSON-sidecar loopvlakken, hotspots, botsingen, occlusie en overgangen vast.
+Een speelbare vaste 2D-avontuurproef naar *Moby-Dick*. De route begint in de havenstraat van New Bedford en loopt daarna, in romanvolgorde, door de gemeenschappelijke ruimte met Peter Coffin, de slaapkamer waar Ishmael Queequeg ontmoet, de ontbijtruimte, een aparte regenstraat naar de Whaleman’s Chapel, de Chapel zelf, de maandagse packet-overtocht naar Nantucket, de haven en Elijahs waarschuwing, het Pequod-dek en een compacte zeebrug tot aan de eerste walvismelding. De sloepjacht is een afzonderlijke, speelbare Godot-graybox met voorlopige AI-/timingdefaults; de scope en open save-/tuningpunten staan in [`WHALEBOAT_GAME_LOOP_DRAFT.md`](WHALEBOAT_GAME_LOOP_DRAFT.md). De eerste ochtend en de losse masttopwacht blijven ongekoppeld. In de Godot-route start de sloepgraybox nu na de canonieke eerste walvissighting; de terugweg landt op hetzelfde dekcheckpoint en biedt een expliciete nieuwe poging. De geschilderde achtergronden vormen de omgevingen; per scherm legt een JSON-sidecar loopvlakken, hotspots, botsingen, occlusie en overgangen vast.
 
 Zie [`GAME_BIBLE.md`](GAME_BIBLE.md) voor gameplay- en productierichtlijnen, [`GAME_ROADMAP.md`](GAME_ROADMAP.md) voor de verhaallijn, [`ACT_I_FLOW.md`](ACT_I_FLOW.md) voor scènevolgorde, [`BRANCHES_AND_LOGBOOK.md`](BRANCHES_AND_LOGBOOK.md) voor keuzes en logboek, en [`CHARACTER_SPRITESHEET_PROMPTS.md`](CHARACTER_SPRITESHEET_PROMPTS.md) voor de geplande personagesheets.
 
@@ -47,7 +47,37 @@ Open `project.godot` met Godot 4 of start het project vanuit de repositorymap:
 godot --path .
 ```
 
-Besturing: `WASD` of pijltjestoetsen om te bewegen, `Shift` om te rennen, `E`/`Spatie` om te interacteren of een dialoog te sluiten, `1`–`9` om een dialoogkeuze te maken, `J` voor het logboek en `F3` voor de loop-/collisiondebugweergave. Voortgang wordt afzonderlijk opgeslagen onder Godots `user://`-map. De port is op sidecar-/code-integriteit gecontroleerd, maar er is nog geen visuele Godot-engine-playtest uitgevoerd.
+Besturing: `WASD` of pijltjestoetsen om te bewegen, `Shift` om te rennen, `E`/`Spatie` om te interacteren of een dialoog te sluiten, `1`–`9` om een dialoogkeuze te maken, `J` voor het logboek en `F3` voor de loop-/collisiondebugweergave. Voortgang wordt afzonderlijk opgeslagen onder Godots `user://`-map.
+
+De Godot 4.8-engine-smoketest controleert boot, beweging, herberginteractie, flags, scènesprongen en het gemaskeerde water. Op Linux kun je hem uitvoeren met een tijdelijke gebruikersdatamap zodat testsaves je normale save niet wijzigen:
+
+```bash
+mkdir -p /tmp/godot-moby-smoke
+XDG_DATA_HOME=/tmp/godot-moby-smoke godot --headless --path . --script res://tests/godot-runtime-smoke.gd
+```
+
+Deze headless test is geen visuele renderer- of handmatige playtest.
+
+### Sloepjacht-graybox
+
+De losse 3D-graybox staat in `godot/whaleboat-graybox.tscn`; hij is bewust niet ingesteld als adventure-startscène. De voorlopige collision bodies en whale-aimmasker zijn getest. De flow heeft contextuele controls, een echte harpoon aim-ray met een world-space watersplash bij een misser en impactflits bij een treffer, autonome whale timing (Spout → Turn → Sound → zichtbare surface/dive-waarschuwing → herhaalde harpoon window → Tow-vertraging → Exhausted) en een conditionele resolver voor catch, cut, snapped, towed, capsized en escaped. E-hold verlaagt de lijnspanning en laat de crew-brace zien; Q-cut toont eindstukken aan beide lijnankers, apart van een middenlijnbreuk. De uitkomstregels gebruiken tijdelijke graybox-tuningwaarden in de Inspector (lijnspanning, max lijn, bereik); die zijn niet als prompt-exacte balans gevalideerd. Open hem rechtstreeks in Godot 4.8:
+
+```bash
+godot --path . res://godot/whaleboat-graybox.tscn
+```
+
+Vanuit de canonieke Godot-route bevestigt `E` na de eerste walvissighting de dialoog en opent de aparte 3D-jacht. Na een terminale uitkomst verschijnt pas dan een wereldruimte-terugkeerprompt; `Enter` brengt je terug naar het dekcheckpoint, waar de sloep-hotspot een retry biedt. Tijdens de actieve jacht verschijnt geen HUD of ondertiteling. De browserpreview runt de 3D-jacht niet.
+
+De eenvoudige hull-/crew-/walvismaten zijn expliciet graybox-aannames, geen productie-layout. Zie [`WHALEBOAT_GAME_LOOP_DRAFT.md`](WHALEBOAT_GAME_LOOP_DRAFT.md) voor de promptcamera en fasevolgorde en [`WHALEBOAT_LAYOUT_MASKS.md`](WHALEBOAT_LAYOUT_MASKS.md) voor de voorlopige maatvoering/masks. De headless scene-contracttest:
+
+```bash
+XDG_DATA_HOME=/tmp/godot-moby-route-smoke godot --headless --path . --script res://tests/godot-whaleboat-route-integration-smoke.gd
+godot --headless --path . --script res://tests/godot-whaleboat-graybox-smoke.gd
+godot --headless --path . --script res://tests/godot-whaleboat-hunt-flow-smoke.gd
+godot --headless --path . --script res://tests/godot-whaleboat-ai-timing-smoke.gd
+godot --headless --path . --script res://tests/godot-whaleboat-outcome-smoke.gd
+godot --headless --path . --script res://tests/godot-whaleboat-1000-cases.gd
+```
 
 ## Starten
 
@@ -59,7 +89,7 @@ python3 -m http.server 8000 --bind 0.0.0.0
 
 Open daarna `http://localhost:8000`. Gebruik geen `file://`-URL.
 
-Run de gerichte routecontroles met `node tests/adventure-flow.test.js`, `node tests/whaleboat-route-bridge.test.js` en `node tests/scene-reachability.test.js`. Ze controleren de bestaande Act I-route, de overgang via Elijah en de volgorde van vertrek/Ahab/Quarter-Deck tot aan de walvismelding; bereikbaarheid wordt collision-aware over alle scènes gecontroleerd. De sloepgameplay zelf begint pas na het handoff-flag en is nog niet geïmplementeerd.
+Run de gerichte routecontroles met `node tests/adventure-flow.test.js`, `node tests/whaleboat-route-bridge.test.js` en `node tests/scene-reachability.test.js`. Ze controleren de bestaande Act I-route, de overgang via Elijah en de volgorde van vertrek/Ahab/Quarter-Deck tot aan de walvismelding; bereikbaarheid wordt collision-aware over alle scènes gecontroleerd. De Godot-smoke `tests/godot-whaleboat-route-integration-smoke.gd` controleert daarnaast de scenehandoff, checkpointterugkeer en retry. De Godot-route koppelt de canonieke eerste walvissighting aan de aparte 3D-jacht, bewaart voortgang, keert na een terminale uitkomst terug naar het Pequod-dekcheckpoint en biedt daar een retry-hotspot. De losse masttopwacht blijft ongekoppeld. De browserroute blijft een 2D-preview en start geen Godot-runtime; de 3D-jacht is speelbaar in Godot.
 
 ### Scene Layout Editor
 
