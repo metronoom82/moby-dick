@@ -32,6 +32,11 @@ func _run_smoke() -> void:
 	var gray_spout := whale_placeholder.get_node_or_null("SpoutTelegraphPlaceholder") as MeshInstance3D
 	if not _expect(gray_spout != null and whale_placeholder.get_node_or_null("SpoutSplashArt") == null, "default graybox keeps its original spout mesh without production sprite"):
 		return
+	var gray_splash := scene.get("harpoon_splash_disc") as MeshInstance3D
+	if not _expect(gray_splash.mesh is CylinderMesh, "default graybox keeps its original flat harpoon feedback cue"):
+		return
+	if not _expect(whale_placeholder.get_node_or_null("TailFlukeBlockout") != null and whale_placeholder.get_node_or_null("PectoralFinLookdev_port") == null, "production whale-fin geometry stays isolated from the default graybox"):
+		return
 	scene.call("_set_spout_cue", true)
 	if not _expect(gray_spout.visible, "default graybox still displays the mesh telegraph cue"):
 		return
