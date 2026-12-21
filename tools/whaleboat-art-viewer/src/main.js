@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const canvas = document.querySelector('#scene');
+const viewerBaseUrl = new URL(import.meta.env.BASE_URL, window.location.href);
 const status = document.querySelector('#status');
 const error = document.querySelector('#error');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -137,7 +138,7 @@ document.querySelector('[data-cue="harpoon"]').addEventListener('click', (event)
 });
 
 const loader = new GLTFLoader();
-loader.load('/art-preview.glb', async (gltf) => {
+loader.load(new URL('art-preview.glb', viewerBaseUrl).href, async (gltf) => {
   gltfRoot = gltf.scene;
   scene.add(gltfRoot);
   gltfRoot.traverse((object) => {
@@ -177,7 +178,7 @@ loader.load('/art-preview.glb', async (gltf) => {
   wakes = [find('BoatWake_port'), find('BoatWake_starboard')].filter(Boolean);
 
   if (whaleRoot) {
-    const texture = await new THREE.TextureLoader().loadAsync('/spout-splash.png');
+    const texture = await new THREE.TextureLoader().loadAsync(new URL('spout-splash.png', viewerBaseUrl).href);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.magFilter = THREE.NearestFilter;
     texture.minFilter = THREE.LinearMipmapLinearFilter;

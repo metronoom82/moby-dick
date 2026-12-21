@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111b20" />
+    <title>Whaleboat · Godot Art Preview</title>
+    <script type="module" crossorigin src="./assets/index-pTdq4XiW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DQuLKKAm.css">
+  </head>
+  <body>
+    <main class="viewer-shell">
+      <canvas id="scene" aria-label="Interactieve 3D-preview van de Godot-sloepjacht"></canvas>
+      <div class="vignette"></div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Whaleboat art preview home">
+          <span class="brand-mark">M</span>
+          <span><strong>THE WHALEBOAT</strong><small>ART LOOK-DEV · BATCH 01</small></span>
+        </a>
+        <div class="render-tag"><span class="live-dot"></span> GODOT 4.8 GEOMETRIE · BROWSERRENDER</div>
+      </header>
+
+      <section class="title-block">
+        <span class="eyebrow">EERSTE PRODUCTIEPASS</span>
+        <h1>Op de jacht</h1>
+        <p>De modellen en materialen uit de losse Godot-artscene.<br />Sleep om rond te kijken · scroll om in te zoomen.</p>
+      </section>
+
+      <aside class="inspector">
+        <div class="inspector-heading"><span>SCÈNE-INSPECTOR</span><span class="inspector-count">LOOKDEV 01</span></div>
+        <div class="view-controls">
+          <button class="view-button active" data-view="helm">Stuurmansblik <span>95°</span></button>
+          <button class="view-button" data-view="side">Zijaanzicht <span>360°</span></button>
+          <button class="view-button" data-view="deck">Bovenaanzicht <span>3D</span></button>
+        </div>
+        <div class="divider"></div>
+        <p class="control-label">ART-CUES <span>PREVIEW ONLY</span></p>
+        <button class="cue-button active" data-cue="spout"><span class="cue-swatch water"></span>Spuit &amp; waterkring<i></i></button>
+        <button class="cue-button active" data-cue="tow"><span class="cue-swatch rope"></span>Hennep sleeplijn<i></i></button>
+        <button class="cue-button" data-cue="row"><span class="cue-swatch oar"></span>Roeibeweging<i></i></button>
+        <button class="cue-button" data-cue="harpoon"><span class="cue-swatch iron"></span>Test harpoenworp<i></i></button>
+        <div class="divider"></div>
+        <div class="scene-facts">
+          <div><span>CREW</span><strong>04 · naamloos</strong></div>
+          <div><span>WALVIS</span><strong>Spermwalvis · generiek</strong></div>
+          <div><span>STYLE</span><strong>Geschilderde pixelmaterialen</strong></div>
+        </div>
+        <p class="inspector-note">Dit is een interactieve browserweergave van uit Godot geëxporteerde scene-geometrie, geen Godot-runtime-render.</p>
+      </aside>
+
+      <footer class="bottom-bar">
+        <div class="loading-state" id="status"><span class="spinner"></span>SCÈNE LADEN…</div>
+        <div class="footer-mark">NANTUCKET · OPEN WATER <span>—</span> 1841</div>
+      </footer>
+      <div class="error-card" id="error" hidden></div>
+    </main>
+  </body>
+</html>

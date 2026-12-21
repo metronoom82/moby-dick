@@ -8,7 +8,7 @@ This small browser viewer displays a GLB exported from the actual Godot 4.8 look
 - Three.js supplies browser lighting, orbit/zoom, and a few preview-only motion controls (rowing, fin drift, Spout cue, and harpoon throw).
 - The Spout billboard uses the same alpha PNG from the Godot art bundle.
 
-This is **not a Godot runtime capture**: it does not execute Godot physics, scene scripts, the real camera pipeline, or Godot lighting. It is a browser-side presentation of exported geometry/materials to make shape and composition review possible while the sandbox has no display server.
+This is **not a Godot runtime capture**: it does not execute Godot physics, scene scripts, the real camera pipeline, or Godot lighting. It is a browser-side presentation of exported geometry/materials to make shape and composition review possible while the sandbox has no display server. The built static version is included at `static/` and is linked from `scenes.html`, so the art is reachable from the normal scene-review page on the same site origin.
 
 ## Regenerate and run
 
