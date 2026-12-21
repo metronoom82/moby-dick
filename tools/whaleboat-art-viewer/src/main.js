@@ -208,17 +208,23 @@ function render() {
   controls.update();
 
   if (rowing) {
-    const stroke = Math.sin(animationClock * 5.1) * 0.18;
+    // A slower, asymmetric catch-and-recovery stroke about the oarlocks' vertical axis.
     oarPivots.forEach((pivot, index) => {
-      const phase = index % 2 ? 0.42 : 0;
-      pivot.rotation.z = THREE.MathUtils.damp(pivot.rotation.z, stroke * Math.cos(phase), 7, delta);
+      const stationOffset = Math.floor(index / 2) * 0.08;
+      const phase = (animationClock * 0.78 + stationOffset) % 1;
+      const stroke = phase < 0.38
+        ? 0.5 - 0.5 * Math.cos(Math.PI * phase / 0.38)
+        : 0.5 + 0.5 * Math.cos(Math.PI * (phase - 0.38) / 0.62);
+      const side = pivot.name.includes('port') ? -1 : 1;
+      const targetAngle = side * (stroke - 0.5) * 0.25;
+      pivot.rotation.y = THREE.MathUtils.damp(pivot.rotation.y, targetAngle, 5, delta);
     });
     crewFigures.forEach((figure, index) => {
-      figure.rotation.x = Math.sin(animationClock * 5.1 + index * 0.14) * 0.045;
+      figure.rotation.x = Math.sin(animationClock * Math.PI * 1.56 + Math.floor(index / 2) * 0.12) * 0.026;
     });
   } else {
-    oarPivots.forEach((pivot) => { pivot.rotation.z = THREE.MathUtils.damp(pivot.rotation.z, 0, 6, delta); });
-    crewFigures.forEach((figure) => { figure.rotation.x = THREE.MathUtils.damp(figure.rotation.x, 0, 5, delta); });
+    oarPivots.forEach((pivot) => { pivot.rotation.y = THREE.MathUtils.damp(pivot.rotation.y, 0, 4, delta); });
+    crewFigures.forEach((figure) => { figure.rotation.x = THREE.MathUtils.damp(figure.rotation.x, 0, 4, delta); });
   }
   tailParts.forEach((part, index) => {
     const side = index % 2 ? 1 : -1;

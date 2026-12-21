@@ -458,10 +458,10 @@ func _build_crew_placeholders() -> void:
 	crew_group.name = "CrewSilhouettePlaceholders"
 	boat_root.add_child(crew_group)
 	var positions := [
-		Vector3(-0.36, ASSUMED_THWART_HEIGHT_M + 0.72, 0.55),
-		Vector3(0.36, ASSUMED_THWART_HEIGHT_M + 0.72, 0.55),
-		Vector3(-0.36, ASSUMED_THWART_HEIGHT_M + 0.72, -0.95),
-		Vector3(0.36, ASSUMED_THWART_HEIGHT_M + 0.72, -0.95),
+		Vector3(-0.36, ASSUMED_THWART_HEIGHT_M - 0.05, 0.55),
+		Vector3(0.36, ASSUMED_THWART_HEIGHT_M - 0.05, 0.55),
+		Vector3(-0.36, ASSUMED_THWART_HEIGHT_M - 0.05, -0.95),
+		Vector3(0.36, ASSUMED_THWART_HEIGHT_M - 0.05, -0.95),
 	]
 	for index in range(positions.size()):
 		if lookdev_art_enabled:
@@ -499,7 +499,7 @@ func _build_lookdev_crew(parent: Node3D, seat_position: Vector3, crew_index: int
 	torso_mesh.height = 0.94
 	torso.mesh = torso_mesh
 	torso.material_override = coat
-	torso.position = Vector3(0.0, 1.03, 0.0)
+	torso.position = Vector3(0.0, 0.58, 0.0)
 	figure.add_child(torso)
 	crew_pose_nodes.append(torso)
 	var trousers := MeshInstance3D.new()
@@ -509,8 +509,38 @@ func _build_lookdev_crew(parent: Node3D, seat_position: Vector3, crew_index: int
 	trousers_mesh.height = 0.58
 	trousers.mesh = trousers_mesh
 	trousers.material_override = coat_shadow
-	trousers.position = Vector3(0.0, 0.48, 0.02)
+	trousers.position = Vector3(0.0, 0.17, 0.02)
 	figure.add_child(trousers)
+	for side in [-1.0, 1.0]:
+		var thigh := MeshInstance3D.new()
+		thigh.name = "SeatedThigh_%s" % ("port" if side < 0.0 else "starboard")
+		var thigh_mesh := CapsuleMesh.new()
+		thigh_mesh.radius = 0.14
+		thigh_mesh.height = 0.58
+		thigh.mesh = thigh_mesh
+		thigh.material_override = coat_shadow
+		thigh.position = Vector3(side * 0.15, 0.17, -0.27)
+		thigh.rotation.x = PI * 0.5
+		figure.add_child(thigh)
+		var shin := MeshInstance3D.new()
+		shin.name = "LowerLeg_%s" % ("port" if side < 0.0 else "starboard")
+		var shin_mesh := CapsuleMesh.new()
+		shin_mesh.radius = 0.085
+		shin_mesh.height = 0.32
+		shin.mesh = shin_mesh
+		shin.material_override = coat_shadow
+		shin.position = Vector3(side * 0.15, 0.04, -0.55)
+		figure.add_child(shin)
+		var boot := MeshInstance3D.new()
+		boot.name = "DeckBoot_%s" % ("port" if side < 0.0 else "starboard")
+		var boot_mesh := SphereMesh.new()
+		boot_mesh.radial_segments = 8
+		boot_mesh.rings = 4
+		boot.mesh = boot_mesh
+		boot.material_override = coat_shadow
+		boot.scale = Vector3(0.13, 0.08, 0.27)
+		boot.position = Vector3(side * 0.15, -0.01, -0.70)
+		figure.add_child(boot)
 	var head := MeshInstance3D.new()
 	head.name = "HeadSilhouette"
 	var head_mesh := SphereMesh.new()
@@ -518,7 +548,7 @@ func _build_lookdev_crew(parent: Node3D, seat_position: Vector3, crew_index: int
 	head_mesh.height = 0.36
 	head.mesh = head_mesh
 	head.material_override = skin
-	head.position = Vector3(0.0, 1.61, -0.02)
+	head.position = Vector3(0.0, 1.13, -0.02)
 	figure.add_child(head)
 	var cap := MeshInstance3D.new()
 	cap.name = "WoolCap" if crew_index % 2 == 0 else "WatchCap"
@@ -528,7 +558,7 @@ func _build_lookdev_crew(parent: Node3D, seat_position: Vector3, crew_index: int
 	cap_mesh.height = 0.13 if crew_index % 2 == 0 else 0.18
 	cap.mesh = cap_mesh
 	cap.material_override = coat_shadow
-	cap.position = Vector3(0.0, 1.81, 0.0)
+	cap.position = Vector3(0.0, 1.31, 0.0)
 	figure.add_child(cap)
 	for side in [-1.0, 1.0]:
 		var arm := MeshInstance3D.new()
@@ -538,7 +568,7 @@ func _build_lookdev_crew(parent: Node3D, seat_position: Vector3, crew_index: int
 		arm_mesh.height = 0.76
 		arm.mesh = arm_mesh
 		arm.material_override = coat
-		arm.position = Vector3(side * 0.30, 1.10, -0.05)
+		arm.position = Vector3(side * 0.30, 0.62, -0.05)
 		arm.rotation.z = side * deg_to_rad(24.0 + float(crew_index % 2) * 4.0)
 		figure.add_child(arm)
 		var hand := MeshInstance3D.new()
@@ -606,12 +636,13 @@ func _tick_lookdev_rowing(delta: float) -> void:
 		return
 	var row_axis := float(hunt_flow.call("get_row_axis")) if hunt_flow != null else 0.0
 	if not is_zero_approx(row_axis):
-		_lookdev_row_clock += delta * 5.2 * signf(row_axis)
-	var stroke := sin(_lookdev_row_clock) * 0.18 if not is_zero_approx(row_axis) else 0.0
+		_lookdev_row_clock += delta * TAU * 0.78 * signf(row_axis)
 	for index in range(lookdev_oar_pivots.size()):
-		var side_phase := 0.0 if index == 0 else PI * 0.16
 		var pivot := lookdev_oar_pivots[index]
-		pivot.rotation.z = lerpf(pivot.rotation.z, stroke * cos(side_phase), clampf(delta * 8.0, 0.0, 1.0))
+		var side := -1.0 if pivot.name.contains("port") else 1.0
+		var station_offset := 0.12 if index >= 2 else 0.0
+		var target_angle := side * sin(_lookdev_row_clock + station_offset) * 0.13 if not is_zero_approx(row_axis) else 0.0
+		pivot.rotation.y = lerpf(pivot.rotation.y, target_angle, clampf(delta * 5.0, 0.0, 1.0))
 	for index in range(lookdev_crew_figures.size()):
 		var figure := lookdev_crew_figures[index]
 		var target_lean := sin(_lookdev_row_clock + float(index) * 0.16) * 0.045 if not is_zero_approx(row_axis) else 0.0

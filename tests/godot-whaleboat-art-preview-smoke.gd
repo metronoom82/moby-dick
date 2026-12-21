@@ -41,6 +41,12 @@ func _run_smoke() -> void:
 			return
 		if not _expect(crew_hand != null, "crew %d has visible arm/hand pose detail" % (crew_index + 1)):
 			return
+		var deck_boot := crew_figure.get_node_or_null("DeckBoot_port") as MeshInstance3D
+		if not _expect(deck_boot != null and crew_figure.position.y <= 0.6, "crew %d is seated at the thwart with legs/boots, not floating above the boat" % (crew_index + 1)):
+			return
+		var approximate_boot_bottom: float = crew_figure.position.y + deck_boot.position.y - deck_boot.scale.y
+		if not _expect(approximate_boot_bottom >= 0.42 and approximate_boot_bottom <= 0.53, "crew %d boots sit near the boat floor" % (crew_index + 1)):
+			return
 	var oar_port := boat.get_node_or_null("OarPivot_port_1/OarShaft_port") as MeshInstance3D
 	var oar_starboard := boat.get_node_or_null("OarPivot_starboard_2/OarBlade_starboard") as MeshInstance3D
 	var oar_pivots := boat.find_children("OarPivot_*", "Node3D", true, false)
