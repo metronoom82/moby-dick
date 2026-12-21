@@ -1,0 +1,4 @@
+node_modules/
+dist/
+public/art-preview.glb
+public/spout-splash.png

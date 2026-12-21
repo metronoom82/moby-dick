@@ -66,7 +66,7 @@ De losse 3D-graybox staat in `godot/whaleboat-graybox.tscn`; hij is bewust niet 
 godot --path . res://godot/whaleboat-graybox.tscn
 ```
 
-De aparte art-lookdevvariant is `godot/whaleboat-art-preview.tscn`; die toont een getextureerde low-poly sloepschaal, water, ronde henneplijn, walvis met bewegende vinnen, vier anonieme crewvormen en visueel roeiende oars, plus wake-strips en een stowed/visueel geworpen harpoen. De Spout-/watercues gebruiken een pulserende alpha-sprite en ring. Deze vormen en poses zijn procedurele runtime-lookdev, geen definitieve Blender/GLB-assets. De gewone graybox en route gebruiken de art-preview niet als default; alles is headless getest, niet visueel gerenderd of goedgekeurd:
+De aparte art-lookdevvariant is `godot/whaleboat-art-preview.tscn`; die toont een getextureerde low-poly sloepschaal, water, ronde henneplijn, walvis met bewegende vinnen, vier anonieme crewvormen en visueel roeiende oars, plus wake-strips en een stowed/visueel geworpen harpoen. De Spout-/watercues gebruiken een pulserende alpha-sprite en ring. Deze vormen en poses zijn procedurele runtime-lookdev, geen definitieve Blender/GLB-assets. Omdat de sandbox geen displayserver heeft, staat er ook een browserviewer klaar die de actuele Godot-geometrie/materialen exporteert en hier interactief inspecteerbaar maakt. Die viewer is géén Godot-runtime-render en simuleert alleen eenvoudige animaties; zie [`tools/whaleboat-art-viewer/README.md`](tools/whaleboat-art-viewer/README.md). De gewone graybox en route gebruiken de art-preview niet als default:
 
 ```bash
 godot --path . res://godot/whaleboat-art-preview.tscn
