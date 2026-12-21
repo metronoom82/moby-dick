@@ -104,8 +104,22 @@ func _run_smoke() -> void:
 		return
 	if not _expect(not preview.has_node("TerminalRouteReturnPrompt"), "art preview adds no hunt HUD or subtitles"):
 		return
+	preview.call("_on_harpoon_result", true)
+	if not _expect(float(preview.get("_whale_hit_reaction_remaining")) > 0.0, "hit cue starts a brief whale reaction"):
+		return
+	preview.call("_tick_whale_art_motion", 0.1)
+	if not _expect(whale.position.y > 0.0, "hit reaction eases the whale body rather than snapping"):
+		return
+	var whale_before_escape: Vector3 = whale_root.global_position
+	preview.call("_start_whale_escape_art")
+	preview.call("_tick_whale_art_motion", 0.45)
+	if not _expect(whale_root.global_position.distance_to(whale_before_escape) > 0.05, "escape cue animates a short dive and departure"):
+		return
+	preview.call("_tick_whale_art_motion", 0.5)
+	if not _expect(not whale_root.visible, "escape art settles out of view after its short animation"):
+		return
 
-	print("Whaleboat production look-dev smoke passed: curved hull, four crew/oars, wake, stowed/thrown harpoon, rope, whale anatomy, live water cues and unchanged gameplay contracts.")
+	print("Whaleboat production look-dev smoke passed: curved hull, four crew/oars, wake, stowed/thrown harpoon, rope, whale anatomy, live water cues, whale reactions and unchanged gameplay contracts.")
 	quit(0)
 
 

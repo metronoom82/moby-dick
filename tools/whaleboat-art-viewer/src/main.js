@@ -58,6 +58,21 @@ let rowing = false;
 let animationClock = 0;
 let throwState = null;
 let cues = { spout: true, tow: false };
+let whalePose = 'idle';
+let whalePoseTimer = 0;
+let whaleBaseRotation = new THREE.Euler();
+let whaleBaseScale = new THREE.Vector3(1, 1, 1);
+let whaleBasePosition = new THREE.Vector3();
+const poseNotes = {
+  idle: 'Rustige, beheerste beweging aan het oppervlak in de geschilderde look-dev-stijl.',
+  hit: 'Een korte, zachte lichaamsrol en terugslag; verandert geen gameplaystatus.',
+  tow: 'Een krachtiger staartslag en lichte rol suggereren de trekkracht van de lijn.',
+  exhausted: 'Minder staartbeweging en een vermoeide rol aan het wateroppervlak.',
+  cut: 'De walvis draait weg wanneer de lijn wordt doorgesneden.',
+  snapped: 'Een korte wegdraaiing nu de lijn is geknapt.',
+  capsized: 'Een beheerste rol toont de artpose voor kapseizen.',
+  escaped: 'Een korte duik en voorwaartse beweging, daarna een rustige ontsnappingspose.',
+};
 
 function find(name) {
   return gltfRoot?.getObjectByName(name) ?? null;
@@ -110,6 +125,16 @@ function setView(name) {
 
 document.querySelectorAll('.view-button').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
 
+document.querySelectorAll('.pose-button').forEach((button) => button.addEventListener('click', () => {
+  whalePose = button.dataset.pose;
+  whalePoseTimer = whalePose === 'hit' ? 0.7 : 0;
+  document.querySelectorAll('.pose-button').forEach((item) => item.classList.toggle('active', item === button));
+  const note = document.querySelector('#pose-note');
+  if (note) note.textContent = poseNotes[whalePose];
+  if (towLine) towLine.visible = ['tow', 'exhausted'].includes(whalePose) && cues.tow;
+  if (whaleRoot) whaleRoot.visible = true;
+}));
+
 document.querySelector('[data-cue="spout"]').addEventListener('click', (event) => {
   cues.spout = !cues.spout;
   if (spoutSprite) spoutSprite.visible = cues.spout;
@@ -118,7 +143,7 @@ document.querySelector('[data-cue="spout"]').addEventListener('click', (event) =
 });
 document.querySelector('[data-cue="tow"]').addEventListener('click', (event) => {
   cues.tow = !cues.tow;
-  if (towLine) towLine.visible = cues.tow;
+  if (towLine) towLine.visible = cues.tow && ['tow', 'exhausted'].includes(whalePose);
   event.currentTarget.classList.toggle('active', cues.tow);
 });
 document.querySelector('[data-cue="row"]').addEventListener('click', (event) => {
@@ -153,6 +178,11 @@ loader.load(new URL('art-preview.glb', viewerBaseUrl).href, async (gltf) => {
   });
 
   whaleRoot = find('WhaleSilhouettePlaceholder');
+  if (whaleRoot) {
+    whaleBaseRotation.copy(whaleRoot.rotation);
+    whaleBaseScale.copy(whaleRoot.scale);
+    whaleBasePosition.copy(whaleRoot.position);
+  }
   spoutRing = find('SpoutWaterDisturbanceRing');
   towLine = find('TowLinePlaceholder');
   harpoonFlight = find('HarpoonFlightArt');
@@ -226,10 +256,39 @@ function render() {
     oarPivots.forEach((pivot) => { pivot.rotation.y = THREE.MathUtils.damp(pivot.rotation.y, 0, 4, delta); });
     crewFigures.forEach((figure) => { figure.rotation.x = THREE.MathUtils.damp(figure.rotation.x, 0, 4, delta); });
   }
+  if (whaleRoot) {
+    const hitKick = whalePose === 'hit' ? Math.sin(Math.min(1, whalePoseTimer / 0.7) * Math.PI) : 0;
+    if (whalePoseTimer > 0) whalePoseTimer = Math.max(0, whalePoseTimer - delta);
+    if (whalePose === 'hit' && whalePoseTimer <= 0) {
+      whalePose = 'idle';
+      document.querySelectorAll('.pose-button').forEach((item) => item.classList.toggle('active', item.dataset.pose === 'idle'));
+      const note = document.querySelector('#pose-note');
+      if (note) note.textContent = poseNotes.idle;
+    }
+    let roll = hitKick * 0.09;
+    let yaw = 0;
+    let depth = 0;
+    let verticalScale = 1;
+    if (whalePose === 'tow') roll += Math.sin(animationClock * 1.05) * 0.035;
+    if (whalePose === 'exhausted') { roll += 0.13; verticalScale = 0.97; }
+    if (whalePose === 'cut' || whalePose === 'snapped') yaw = 0.32;
+    if (whalePose === 'capsized') roll = 1.05;
+    if (whalePose === 'escaped') { depth = -0.9; verticalScale = 0.68; roll = -0.08; }
+    whaleRoot.rotation.x = THREE.MathUtils.damp(whaleRoot.rotation.x, whaleBaseRotation.x, 2.4, delta);
+    whaleRoot.rotation.y = THREE.MathUtils.damp(whaleRoot.rotation.y, whaleBaseRotation.y + yaw, 2.4, delta);
+    whaleRoot.rotation.z = THREE.MathUtils.damp(whaleRoot.rotation.z, whaleBaseRotation.z + roll, 2.4, delta);
+    whaleRoot.scale.x = THREE.MathUtils.damp(whaleRoot.scale.x, whaleBaseScale.x, 2.4, delta);
+    whaleRoot.scale.y = THREE.MathUtils.damp(whaleRoot.scale.y, whaleBaseScale.y * verticalScale, 2.4, delta);
+    whaleRoot.scale.z = THREE.MathUtils.damp(whaleRoot.scale.z, whaleBaseScale.z, 2.4, delta);
+    whaleRoot.position.y = THREE.MathUtils.damp(whaleRoot.position.y, whaleBasePosition.y + (whalePose === 'escaped' ? -0.5 : 0), 2.4, delta);
+    whaleRoot.position.z = THREE.MathUtils.damp(whaleRoot.position.z, whaleBasePosition.z + depth, 2.4, delta);
+  }
   tailParts.forEach((part, index) => {
     const side = index % 2 ? 1 : -1;
-    part.rotation.x = Math.sin(animationClock * 0.8 + index * 0.35) * 0.065 * side;
-    part.rotation.z = Math.sin(animationClock * 0.65 + index) * 0.025 * side;
+    const strength = whalePose === 'tow' ? 1.5 : (whalePose === 'exhausted' || whalePose === 'escaped' ? 0.35 : 1);
+    const rate = whalePose === 'tow' ? 1.25 : (whalePose === 'exhausted' ? 0.4 : 0.8);
+    part.rotation.x = Math.sin(animationClock * rate + index * 0.35) * 0.065 * side * strength;
+    part.rotation.z = Math.sin(animationClock * rate * 0.8 + index) * 0.025 * side * strength;
   });
   if (spoutSprite && spoutSprite.visible) {
     spoutSprite.position.y = 1.05 + Math.sin(animationClock * 1.7) * 0.07;

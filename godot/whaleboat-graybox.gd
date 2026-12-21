@@ -90,6 +90,7 @@ var _wood_material: StandardMaterial3D
 var _wood_floor_material: StandardMaterial3D
 var _rope_art_material: StandardMaterial3D
 var _whale_art_material: StandardMaterial3D
+var _whale_hit_art_material: StandardMaterial3D
 var _surface_ring_material: StandardMaterial3D
 var _wake_material: StandardMaterial3D
 var _crew_cloth_material: StandardMaterial3D
@@ -106,6 +107,15 @@ var _spout_art_clock := 0.0
 var _spout_cue_scale_factor := 1.0
 var _lookdev_row_clock := 0.0
 var _whale_art_clock := 0.0
+var _whale_hit_reaction_remaining := 0.0
+var _whale_terminal_roll_radians := 0.0
+var _whale_turn_target_yaw := 0.0
+var _whale_turning := false
+var _whale_escape_active := false
+var _whale_escape_elapsed := 0.0
+var _whale_escape_start_position := Vector3.ZERO
+var _whale_escape_direction := Vector3.ZERO
+const WHALE_ESCAPE_ART_DURATION := 0.9
 const SPOUT_ART_BASE_POSITION := Vector3(-0.15, 1.05, 0.0)
 
 
@@ -125,6 +135,10 @@ func _ready() -> void:
 	_build_harpoon_feedback()
 	_build_route_exit_prompt()
 	_exhausted_whale_material = _make_material(Color("#a39f94"))
+	if lookdev_art_enabled and _whale_art_material != null:
+		_exhausted_whale_material = _whale_art_material.duplicate() as StandardMaterial3D
+		_exhausted_whale_material.albedo_color = Color("#a4aaa5")
+		_exhausted_whale_material.roughness = 1.0
 	initial_boat_transform = boat_root.transform
 	var initial_whale := get_node_or_null("WhaleSilhouettePlaceholder") as Node3D
 	if initial_whale != null:
@@ -165,6 +179,9 @@ func _configure_lookdev_art_materials() -> void:
 	_whale_art_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	_whale_art_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_whale_material = _whale_art_material
+	_whale_hit_art_material = _whale_art_material.duplicate() as StandardMaterial3D
+	_whale_hit_art_material.albedo_color = Color("#d1c7b5")
+	_whale_hit_art_material.roughness = 0.94
 	_surface_ring_material = _make_material(Color(0.57, 0.69, 0.70, 0.46))
 	_surface_ring_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_surface_ring_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -1010,8 +1027,15 @@ func _tick_harpoon_feedback(delta: float) -> void:
 			harpoon_water_splash_cue.visible = false
 	if harpoon_hit_flash_remaining > 0.0:
 		harpoon_hit_flash_remaining = maxf(0.0, harpoon_hit_flash_remaining - delta)
-		if harpoon_hit_flash_remaining <= 0.0 and whale_body_placeholder != null:
-			whale_body_placeholder.material_override = _whale_material
+		if harpoon_hit_flash_remaining <= 0.0:
+			_restore_whale_state_material()
+
+
+func _restore_whale_state_material() -> void:
+	if whale_body_placeholder == null:
+		return
+	var is_exhausted := hunt_flow != null and (int(hunt_flow.get("phase")) == 5 or int(hunt_flow.get("last_outcome")) == 0)
+	whale_body_placeholder.material_override = _exhausted_whale_material if is_exhausted else _whale_material
 
 
 func _on_harpoon_result(hit: bool) -> void:
@@ -1020,8 +1044,9 @@ func _on_harpoon_result(hit: bool) -> void:
 		if whale != null:
 			_play_harpoon_splash(whale.global_position, true)
 		if whale_body_placeholder != null:
-			whale_body_placeholder.material_override = _harpoon_hit_material
-			harpoon_hit_flash_remaining = 0.3
+			whale_body_placeholder.material_override = _whale_hit_art_material if lookdev_art_enabled else _harpoon_hit_material
+			harpoon_hit_flash_remaining = 0.42
+			_whale_hit_reaction_remaining = 0.42
 	else:
 		_play_harpoon_splash(_last_harpoon_miss_position, false)
 
@@ -1037,8 +1062,12 @@ func _on_whale_behavior_changed(behavior: int) -> void:
 	if away.length_squared() <= 0.0001:
 		return
 	away = away.normalized()
-	# Whale blockout faces local -X; orient that axis away from the boat.
-	whale.rotation.y = atan2(away.z, -away.x)
+	# Whale blockout faces local -X; art mode eases into the heading instead of snapping.
+	_whale_turn_target_yaw = atan2(away.z, -away.x)
+	if lookdev_art_enabled:
+		_whale_turning = true
+	else:
+		whale.rotation.y = _whale_turn_target_yaw
 
 
 func _set_spout_cue(show_cue: bool, scale_factor: float = 1.0, escape_warning: bool = false) -> void:
@@ -1073,17 +1102,60 @@ func _tick_spout_art(delta: float) -> void:
 
 
 func _tick_whale_art_motion(delta: float) -> void:
-	if not lookdev_art_enabled or whale_tail_nodes.is_empty():
+	if not lookdev_art_enabled:
 		return
 	_whale_art_clock += delta
+	var whale_root := get_node_or_null("WhaleSilhouettePlaceholder") as Node3D
+	if whale_root == null:
+		return
+	if _whale_turning:
+		whale_root.rotation.y = lerp_angle(whale_root.rotation.y, _whale_turn_target_yaw, clampf(delta * 1.7, 0.0, 1.0))
+		if absf(angle_difference(whale_root.rotation.y, _whale_turn_target_yaw)) < 0.01:
+			whale_root.rotation.y = _whale_turn_target_yaw
+			_whale_turning = false
+	if _whale_escape_active:
+		_whale_escape_elapsed = minf(_whale_escape_elapsed + delta, WHALE_ESCAPE_ART_DURATION)
+		var progress := _whale_escape_elapsed / WHALE_ESCAPE_ART_DURATION
+		var ease_out := progress * progress * (3.0 - 2.0 * progress)
+		whale_root.global_position = (
+			_whale_escape_start_position
+			+ _whale_escape_direction * (0.8 * ease_out)
+			+ Vector3(0.0, -1.1 * ease_out, 0.0)
+		)
+		whale_root.scale.y = lerpf(1.0, 0.58, ease_out)
+		if progress >= 1.0:
+			whale_root.visible = false
+			_whale_escape_active = false
+			return
+	var phase := int(hunt_flow.get("phase")) if hunt_flow != null else 0
+	var outcome := int(hunt_flow.get("last_outcome")) if hunt_flow != null else -1
+	var exhausted := phase == 5 or outcome == 0
+	var tow_active := phase == 4
+	if whale_body_placeholder != null:
+		var target_roll := _whale_terminal_roll_radians
+		if exhausted:
+			target_roll = deg_to_rad(11.0)
+		elif tow_active:
+			target_roll += sin(_whale_art_clock * 1.05) * deg_to_rad(2.0)
+		if _whale_hit_reaction_remaining > 0.0:
+			_whale_hit_reaction_remaining = maxf(0.0, _whale_hit_reaction_remaining - delta)
+			var hit_progress := 1.0 - _whale_hit_reaction_remaining / 0.42
+			target_roll += sin(hit_progress * PI) * deg_to_rad(5.0)
+			whale_body_placeholder.position.y = sin(hit_progress * PI) * 0.035
+		else:
+			whale_body_placeholder.position.y = 0.0
+		whale_body_placeholder.rotation.z = lerpf(whale_body_placeholder.rotation.z, target_roll, clampf(delta * 3.2, 0.0, 1.0))
+	if whale_tail_nodes.is_empty():
+		return
 	var behavior := int(hunt_flow.get("whale_behavior")) if hunt_flow != null else 0
-	var tow_factor := 1.0 if hunt_flow != null and int(hunt_flow.get("phase")) in [4, 5] else 0.55
+	var tail_strength := 0.8 if tow_active else (0.22 if exhausted else 0.52)
+	var tail_rate := 1.25 if tow_active else (0.42 if exhausted else 0.78)
 	for index in range(whale_tail_nodes.size()):
 		var node := whale_tail_nodes[index]
 		var direction := -1.0 if index % 2 == 0 else 1.0
-		var motion := sin(_whale_art_clock * (1.35 if behavior == 1 else 0.8) + float(index) * 0.35)
-		node.rotation.x = motion * deg_to_rad(5.0) * tow_factor * direction
-		node.rotation.z = motion * deg_to_rad(2.2) * direction
+		var motion := sin(_whale_art_clock * (1.45 if behavior == 1 else tail_rate) + float(index) * 0.35)
+		node.rotation.x = motion * deg_to_rad(5.0) * tail_strength * direction
+		node.rotation.z = motion * deg_to_rad(2.2) * tail_strength * direction
 
 
 func _on_whale_telegraph_changed(telegraph: StringName) -> void:
@@ -1100,7 +1172,33 @@ func _on_whale_telegraph_changed(telegraph: StringName) -> void:
 				_set_spout_cue(true, 1.35, true)
 
 
+func _start_whale_escape_art() -> void:
+	var whale := get_node_or_null("WhaleSilhouettePlaceholder") as Node3D
+	if whale == null:
+		return
+	whale.visible = true
+	_whale_escape_active = true
+	_whale_escape_elapsed = 0.0
+	_whale_escape_start_position = whale.global_position
+	_whale_escape_direction = whale.global_position - (boat_root.global_position if boat_root != null else global_position)
+	_whale_escape_direction.y = 0.0
+	if _whale_escape_direction.length_squared() > 0.001:
+		_whale_escape_direction = _whale_escape_direction.normalized()
+	else:
+		_whale_escape_direction = Vector3.FORWARD
+	if whale_body_placeholder != null:
+		whale_body_placeholder.visible = true
+		whale_body_placeholder.material_override = _whale_material
+	if tow_line_placeholder != null:
+		tow_line_placeholder.visible = false
+	for segment in snapped_line_segments:
+		segment.visible = false
+	for segment in cut_line_end_segments:
+		segment.visible = false
+
+
 func _on_hunt_outcome_requested(outcome: int) -> void:
+	_whale_terminal_roll_radians = 0.0
 	if tow_line_placeholder != null:
 		tow_line_placeholder.visible = outcome == 3 # Towed retains a visible tether.
 	for segment in snapped_line_segments:
@@ -1114,20 +1212,23 @@ func _on_hunt_outcome_requested(outcome: int) -> void:
 			if whale_body_placeholder != null:
 				whale_body_placeholder.visible = true
 				whale_body_placeholder.material_override = _exhausted_whale_material
+			_whale_terminal_roll_radians = deg_to_rad(8.0)
 		1: # Cut: brief endpoint remnants, distinct from a mid-line snap.
 			_show_cut_line_cue()
+			_whale_hit_reaction_remaining = maxf(_whale_hit_reaction_remaining, 0.26)
 		2: # Snapped: the line breaks at its midpoint.
-			pass
+			_whale_hit_reaction_remaining = maxf(_whale_hit_reaction_remaining, 0.38)
 		3: # Towed
 			pass
 		4: # Capsized: visible blockout pose, no overlay.
 			if boat_root != null:
 				boat_root.rotation.z = PI * 0.5
 		5: # Escaped
-			if whale_body_placeholder != null:
+			_set_spout_cue(false)
+			if lookdev_art_enabled:
+				_start_whale_escape_art()
+			elif whale_body_placeholder != null:
 				whale_body_placeholder.visible = false
-			if spout_placeholder != null:
-				_set_spout_cue(false)
 	if route_exit_prompt != null:
 		route_exit_prompt.text = "JACHT AFGEROND\n%s\nEnter: terug naar het dek" % _outcome_label(outcome)
 		route_exit_prompt.visible = true
@@ -1253,6 +1354,10 @@ func _on_hunt_phase_changed(_previous_phase: int, current_phase: int) -> void:
 	match current_phase:
 		0: # Observing / retry reset
 			_escape_warning_shown = false
+			_whale_escape_active = false
+			_whale_escape_elapsed = 0.0
+			_whale_hit_reaction_remaining = 0.0
+			_whale_terminal_roll_radians = 0.0
 			harpoon_splash_remaining = 0.0
 			harpoon_hit_flash_remaining = 0.0
 			harpoon_water_splash_cue.visible = false
@@ -1274,7 +1379,16 @@ func _on_hunt_phase_changed(_previous_phase: int, current_phase: int) -> void:
 				camera_pitch.rotation.x = 0.0
 				var whale := get_node_or_null("WhaleSilhouettePlaceholder") as Node3D
 				if whale != null:
+					whale.visible = true
 					whale.transform = initial_whale_transform
+				_whale_turning = false
+				_whale_turn_target_yaw = initial_whale_transform.basis.get_euler().y
+				whale_body_placeholder.visible = true
+				if lookdev_art_enabled:
+					whale_body_placeholder.position = Vector3.ZERO
+					whale_body_placeholder.rotation = Vector3.ZERO
+					whale_body_placeholder.scale = Vector3.ONE
+				whale_body_placeholder.material_override = _whale_material
 				_tow_whale_heading = Vector3.ZERO
 				_set_spout_cue(false)
 		1: # Approach
@@ -1482,6 +1596,9 @@ func _update_tow_line(turn_input: float = 0.0) -> void:
 	var warm_color := Color("#d3c8a7").lerp(Color("#e9a13a"), warning_strength)
 	var urgent_color := warm_color.lerp(Color("#bd4035"), clampf(tension_warning * 0.7 + line_limit_warning * 0.45, 0.0, 1.0))
 	if lookdev_art_enabled:
+		warm_color = Color("#c4ad84").lerp(Color("#b58e5b"), warning_strength)
+		urgent_color = warm_color.lerp(Color("#87584a"), clampf(tension_warning * 0.7 + line_limit_warning * 0.45, 0.0, 1.0))
+	if lookdev_art_enabled:
 		var rope_strain := lerpf(1.0, 1.75, tow_line_tension) + warning_strength * pulse * 0.2
 		tow_line_placeholder.scale.x = rope_strain
 		tow_line_placeholder.scale.z = rope_strain
@@ -1490,7 +1607,8 @@ func _update_tow_line(turn_input: float = 0.0) -> void:
 		tow_line_placeholder.scale.x = lerpf(1.0, 2.2, tow_line_tension) + warning_strength * pulse * 0.35
 		tow_line_placeholder.scale.y = lerpf(1.0, 2.2, tow_line_tension) + warning_strength * pulse * 0.35
 	if _tow_line_material != null:
-		_tow_line_material.albedo_color = urgent_color.lerp(Color.WHITE, warning_strength * pulse * 0.28)
+		var glint_strength := 0.12 if lookdev_art_enabled else 0.28
+		_tow_line_material.albedo_color = urgent_color.lerp(Color.WHITE, warning_strength * pulse * glint_strength)
 	if hunt_flow != null and int(hunt_flow.get("phase")) == 4:
 		var boat_lean := tow_line_tension * deg_to_rad(5.0)
 		if not bool(hunt_flow.get("hold_on_held")) and not is_zero_approx(turn_input):
