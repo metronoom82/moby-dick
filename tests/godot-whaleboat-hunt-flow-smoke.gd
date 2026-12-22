@@ -33,8 +33,21 @@ func _run_smoke() -> void:
 	var harpoon_splash := scene.get_node("HarpoonWaterSplashCue") as Node3D
 	var cut_line_end_a := scene.get_node("CutLineEnd_0") as MeshInstance3D
 	var cut_line_end_b := scene.get_node("CutLineEnd_1") as MeshInstance3D
-	var crew_bracer := scene.get_node("WhaleboatGraybox/CrewSilhouettePlaceholders/CrewPlaceholder_01") as MeshInstance3D
+	var crew_bracer := scene.get_node("WhaleboatGraybox/CrewSilhouettePlaceholders/Crew_unnamed_1/WoolCoatSilhouette") as MeshInstance3D
+	var starbuck_actor := scene.get_node("WhaleboatGraybox/CrewSilhouettePlaceholders/Crew_starbuck") as Node3D
+	var queequeg_actor := scene.get_node("WhaleboatGraybox/CrewSilhouettePlaceholders/Crew_queequeg") as Node3D
+	var pause_prompt := scene.get_node("WhaleboatGraybox/LookYaw/LookPitch/HelmsmanFirstPersonCamera/PauseWorldPrompt") as Label3D
+	var help_prompt := scene.get_node("WhaleboatGraybox/LookYaw/LookPitch/HelmsmanFirstPersonCamera/HuntHelpWorldPrompt") as Label3D
 	if not _expect(flow.phase == flow.Phase.APPROACH, "visible initial whale sighting enters approach"):
+		return
+	if not _expect(
+		flow.headsman_station == flow.CrewStation.AFT_STEERING
+		and flow.harpooneer_station == flow.CrewStation.FOREMOST_OAR
+		and not flow.successful_dart_place_change_completed,
+		"pre-dart roles use the book-backed stern/foremost stations without asserting coordinates"
+	):
+		return
+	if not _expect(starbuck_actor != null and queequeg_actor != null and scene.get_node("WhaleboatGraybox/CrewSilhouettePlaceholders").get_child_count() == 5, "demo visibly stages Starbuck and four crew actors"):
 		return
 	if not _expect(calls == [flow.ActiveCall.SPOUT] and spout.visible, "Spout call triggers its world-space placeholder cue"):
 		return
@@ -51,6 +64,10 @@ func _run_smoke() -> void:
 	if not _expect(flow.handle_input(row) and actions.back() == &"row_forward" and is_equal_approx(flow.get_row_axis(), 1.0), "W requests forward rowing during approach"):
 		return
 	var boat := scene.get_node("WhaleboatGraybox") as Node3D
+	var row_oar := scene.get_node("WhaleboatGraybox/OarPivot_unnamed_1") as Node3D
+	scene.call("_tick_lookdev_rowing", 0.25, 0.0)
+	if not _expect(absf(row_oar.rotation.y) > 0.01, "W drives visible oar stroke animation"):
+		return
 	var z_before_row := boat.position.z
 	scene.call("_apply_graybox_drive", 0.5)
 	if not _expect(boat.position.z < z_before_row and scene.get("boat_speed_mps") > 0.0, "forward rowing moves the graybox boat through the world"):
@@ -74,14 +91,31 @@ func _run_smoke() -> void:
 	help.pressed = true
 	if not _expect(flow.handle_input(help) and flow.help_open, "H toggles the help state"):
 		return
+	scene.call("_sync_control_prompts")
+	if not _expect(help_prompt.visible and not pause_prompt.visible, "H opens an on-demand in-world help sheet"):
+		return
+	flow.handle_input(help)
+	scene.call("_sync_control_prompts")
+	if not _expect(not help_prompt.visible, "H closes the help sheet"):
+		return
+	var steering_pivot := scene.get_node("WhaleboatGraybox/StarbuckSteeringOarPivot") as Node3D
+	scene.call("_tick_lookdev_rowing", 0.25, -1.0)
+	if not _expect(steering_pivot.rotation.y < -0.1, "A/D input visibly moves Starbuck's steering oar"):
+		return
 	var escape := InputEventKey.new()
 	escape.keycode = KEY_ESCAPE
 	escape.pressed = true
 	if not _expect(flow.handle_input(escape) and flow.paused, "Esc pauses the hunt flow"):
 		return
+	scene.call("_sync_control_prompts")
+	if not _expect(pause_prompt.visible and not help_prompt.visible, "pause state displays a resume prompt"):
+		return
 	if not _expect(not flow.request_context_action(&"row_forward", true), "pause blocks gameplay actions"):
 		return
 	if not _expect(flow.handle_input(escape) and not flow.paused, "Esc resumes the hunt flow"):
+		return
+	scene.call("_sync_control_prompts")
+	if not _expect(not pause_prompt.visible, "resume returns to the unobstructed hunt view"):
 		return
 	if not _expect(flow.whale_sounds(), "whale sounding enters the Sound phase"):
 		return
@@ -111,6 +145,13 @@ func _run_smoke() -> void:
 		return
 	if not _expect(flow.phase == flow.Phase.HARPOON_WINDOW and misses == [false], "off-target harpoon ray is a miss"):
 		return
+	if not _expect(
+		flow.headsman_station == flow.CrewStation.AFT_STEERING
+		and flow.harpooneer_station == flow.CrewStation.FOREMOST_OAR
+		and not flow.successful_dart_place_change_completed,
+		"a missed throw does not trigger the successful-dart place change"
+	):
+		return
 	if not _expect(harpoon_splash.visible and float(scene.get("harpoon_splash_remaining")) > 0.0, "miss creates a short-lived world-space water splash"):
 		return
 
@@ -121,6 +162,40 @@ func _run_smoke() -> void:
 	camera.force_update_transform()
 	await physics_frame
 	if not _expect(flow.handle_input(left_mouse) and flow.phase == flow.Phase.TOW, "on-target harpoon ray hits the separate whale aim mask and starts Tow"):
+		return
+	if not _expect(
+		flow.headsman_station == flow.CrewStation.BOW
+		and flow.harpooneer_station == flow.CrewStation.AFT_STEERING
+		and flow.successful_dart_place_change_completed,
+		"a confirmed hit triggers the source-backed headsman/harpooneer station change"
+	):
+		return
+	if not _expect(
+		starbuck_actor.get_meta("station") == &"bow"
+		and queequeg_actor.get_meta("station") == &"aft_steering"
+		and scene.get("_crew_station_tween") is Tween,
+		"successful dart visibly begins the temporary Starbuck/Queequeg place swap"
+	):
+		return
+	if not _expect(float(scene.get("queequeg_throw_remaining")) > 0.0, "harpoon attempt animates Queequeg's throwing arm"):
+		return
+	var steering_oar := scene.get_node("WhaleboatGraybox/StarbuckSteeringOarPivot") as Node3D
+	var fore_oar := scene.get_node("WhaleboatGraybox/OarPivot_queequeg") as Node3D
+	if not _expect(
+		steering_oar.visible
+		and steering_oar.get_meta("assigned_crew") == &"queequeg"
+		and fore_oar.get_meta("assigned_crew") == &"starbuck",
+		"after the dart, Queequeg takes the stern steering oar and Starbuck takes the fore oar"
+	):
+		return
+	var flight_art := scene.get_node("HarpoonFlightArt") as Node3D
+	if not _expect(bool(scene.get("queued_harpoon_throw")) and not flight_art.visible, "harpoon art waits for the arm's release beat"):
+		return
+	scene.call("_tick_lookdev_rowing", 0.11, 0.0)
+	if not _expect(flight_art.visible, "harpoon visual releases after the wind-up beat"):
+		return
+	var throw_start: Vector3 = scene.get("harpoon_flight_start")
+	if not _expect(throw_start.distance_to(camera.global_position) > 0.5, "visible harpoon flight begins at Queequeg, not the camera"):
 		return
 	if not _expect(tow_line.visible, "Tow displays its world-space placeholder line"):
 		return
@@ -182,6 +257,19 @@ func _run_smoke() -> void:
 	if not _expect(outcomes == [flow.HuntOutcome.CATCH], "catch is recorded as a distinct outcome"):
 		return
 	if not _expect(flow.retry() and flow.phase == flow.Phase.OBSERVING, "retry resets temporary flow state"):
+		return
+	if not _expect(
+		flow.headsman_station == flow.CrewStation.AFT_STEERING
+		and flow.harpooneer_station == flow.CrewStation.FOREMOST_OAR
+		and not flow.successful_dart_place_change_completed,
+		"retry restores the initial book-backed stations"
+	):
+		return
+	if not _expect(
+		starbuck_actor.position == Vector3(0.0, 0.55, 2.30)
+		and queequeg_actor.position == Vector3(0.30, 0.55, -1.85),
+		"retry returns both temporary demo actors to their AANGENOMEN anchors"
+	):
 		return
 	if not _expect(not tow_line.visible and not spout.visible and whale_body.visible, "retry restores neutral placeholder world state"):
 		return

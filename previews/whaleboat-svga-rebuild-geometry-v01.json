@@ -1,0 +1,238 @@
+{
+  "revision": "whaleboat-svga-rebuild-geometry-v01",
+  "status": "geometry_locked_by_user; keep_coordinates_and_correct_only_art; v03_generation_failed_pixel_fit",
+  "target": {
+    "runtime": "Godot 2D Node2D with real-time hunt behavior",
+    "art_direction": "established SVGA-style pixel-painted maritime art",
+    "canvas_px": [
+      1376,
+      768
+    ],
+    "camera": "true Ishmael POV, aft looking toward bow",
+    "visible_full_body_roster_at_opening": [
+      "queequeg",
+      "unnamed_1",
+      "unnamed_2",
+      "unnamed_3"
+    ],
+    "starbuck": "separate asset/actor; behind camera in the opening forward view",
+    "crew_facing_direction": "USER CONFIRMED: in the opening rowing pose all four forward crew face aft toward Ishmael/camera (backs toward bow); current back-facing cutouts are style references only"
+  },
+  "source": {
+    "composition": "previews/whaleboat-concept-close.png",
+    "layout_map": "WHALEBOAT_CLOSE_LAYOUT_MAP.json",
+    "source_sha256": "d1c08b0d6d4f20805d03a45f3a405c9cdf8717b28ea92d3556f4142bcbf9bc87",
+    "basis": "approved frozen 2D close composition and pixel-map; no physical units",
+    "style_only": [
+      "previews/whaleboat-svga-art-study.png",
+      "assets/queequeg-sprite-sheet.png",
+      "assets/ishmael-sprite-sheet.png"
+    ]
+  },
+  "measured_source_landmarks": {
+    "frame_center_px": [
+      688,
+      384
+    ],
+    "horizon_y_px": {
+      "value": 295,
+      "uncertainty_px": 4
+    },
+    "bow_tip_px": [
+      688,
+      392
+    ],
+    "whale_visual_bounds_px": [
+      548,
+      296,
+      866,
+      379
+    ],
+    "pequod_visual_bounds_px": [
+      925,
+      225,
+      1015,
+      300
+    ],
+    "screen_space_only": true
+  },
+  "derived_hull_inside_edges": {
+    "method": "linear interpolation/extrapolation from the approved map's inner gunwale visual-envelope edges",
+    "port_line_px": [
+      [
+        553,
+        431
+      ],
+      [
+        0,
+        553
+      ]
+    ],
+    "starboard_line_px": [
+      [
+        821,
+        432
+      ],
+      [
+        1375,
+        548
+      ]
+    ],
+    "note": "derived screen-space estimates only; not a complete pixel mask or a world-space camera solve"
+  },
+  "proposed_thwart_stations": [
+    {
+      "station_id": "bow_steerer_1",
+      "role": "queequeg",
+      "center_y_px": 450,
+      "top_face_y_bounds_px": [
+        444,
+        456
+      ],
+      "inside_x_span_px": [
+        467,
+        907
+      ],
+      "span_px": 440,
+      "status": "ASSUMED station depth; span DERIVED from approved hull-envelope lines"
+    },
+    {
+      "station_id": "rower_2",
+      "role": "unnamed_1",
+      "center_y_px": 470,
+      "top_face_y_bounds_px": [
+        463,
+        477
+      ],
+      "inside_x_span_px": [
+        376,
+        1002
+      ],
+      "span_px": 626,
+      "status": "ASSUMED station depth; span DERIVED from approved hull-envelope lines"
+    },
+    {
+      "station_id": "rower_3",
+      "role": "unnamed_2",
+      "center_y_px": 500,
+      "top_face_y_bounds_px": [
+        489,
+        511
+      ],
+      "inside_x_span_px": [
+        240,
+        1146
+      ],
+      "span_px": 906,
+      "status": "ASSUMED station depth; span DERIVED from approved hull-envelope lines"
+    },
+    {
+      "station_id": "rower_4",
+      "role": "unnamed_3",
+      "center_y_px": 540,
+      "top_face_y_bounds_px": [
+        524,
+        556
+      ],
+      "inside_x_span_px": [
+        59,
+        1337
+      ],
+      "span_px": 1278,
+      "status": "ASSUMED station depth; span DERIVED from approved hull-envelope lines"
+    }
+  ],
+  "proposed_actor_envelopes": {
+    "height_reference_px": 260,
+    "height_reference_status": "ASSUMED candidate scale borrowed only as an implementation starting value from the existing 2D prototype; not a measured human dimension or approved final scale",
+    "projection_rule": "candidate visible height = 260 px * station_span_px / 1278 px; relative perspective derived from the four proposed screen spans",
+    "actors": [
+      {
+        "actor": "queequeg",
+        "station_id": "bow_steerer_1",
+        "anchor_px": [
+          740,
+          475
+        ],
+        "u_from_station_center": 0.24,
+        "visible_height_px": 90,
+        "approx_width_px": 40,
+        "status": "ASSUMED visual anchor/height; body remains separate from boat"
+      },
+      {
+        "actor": "unnamed_1",
+        "station_id": "rower_2",
+        "anchor_px": [
+          520,
+          510
+        ],
+        "u_from_station_center": -0.54,
+        "visible_height_px": 127,
+        "approx_width_px": 56,
+        "status": "ASSUMED visual anchor/height; lane chosen to keep center aim corridor open"
+      },
+      {
+        "actor": "unnamed_2",
+        "station_id": "rower_3",
+        "anchor_px": [
+          950,
+          550
+        ],
+        "u_from_station_center": 0.58,
+        "visible_height_px": 184,
+        "approx_width_px": 81,
+        "status": "ASSUMED visual anchor/height; lane chosen to keep center aim corridor open"
+      },
+      {
+        "actor": "unnamed_3",
+        "station_id": "rower_4",
+        "anchor_px": [
+          400,
+          605
+        ],
+        "u_from_station_center": -0.45,
+        "visible_height_px": 260,
+        "approx_width_px": 114,
+        "status": "ASSUMED visual anchor/height; lane chosen to keep center aim corridor open"
+      }
+    ],
+    "starbuck_opening_full_body": false,
+    "ishmael_opening_full_body": false
+  },
+  "interaction_and_occlusion": {
+    "preserve_center_whale_aim_envelope_px": [
+      540,
+      286,
+      874,
+      390
+    ],
+    "current_2d_hit_shape": "keep separate from visual pixels unless user requests gameplay changes",
+    "boat_foreground_mask": "new screen-space 2D occluder needed for the interior foreground and thwart lips; existing close raster alone is baked RGB",
+    "oar_and_hand_sweeps": "User-approved alternating side staging and screen-space sweep estimates; latest art-only phase registration is previews/whaleboat-svga-rebuild/candidates/oar-hand-registration-v01-review.png with estimated hand centers/pivots; visual only, no collision/gameplay."
+  },
+  "art_gate": {
+    "image_generation_allowed": true,
+    "allowed_generation_scope": "isolated, separate character pose candidates facing Ishmael; do not generate another full boat composition",
+    "boat_plate_generation_allowed": false,
+    "controlled_2d_editing_allowed": true,
+    "status": "geometry_locked; fit_basis_user_accepted; faces_toward_camera_confirmed; four_pose_candidates_selected; runtime_blocked",
+    "current_review_state": "all four pose candidates and phase-specific oar/hand registration accepted as art-only bases; estimates remain provisional; runtime integration not approved",
+    "approved_by_user": "2026-12-19: preserve close game framing; redesign interior for four forward crew stations; true POV; five separate crew assets; keep approved pixel geometry and correct only art; crew face Ishmael in opening row",
+    "station_fit_review": "user accepted the v05 fit basis; generation misses and v04-v06 studies are recorded in previews/whaleboat-svga-rebuild/candidates/QA-v02.md through QA-v06.md",
+    "front_facing_pose_candidates_selected": [
+      "queequeg",
+      "unnamed_1",
+      "unnamed_2",
+      "unnamed_3"
+    ],
+    "front_facing_pose_candidate_missing": null,
+    "runtime_integration_allowed": false,
+    "runtime_blockers": [
+      "review phase-specific hand/oar registration and visible overlaps",
+      "create and verify separate boat foreground occlusion masks",
+      "compare final candidates against approved 1376x768 source overlay at 1:1",
+      "obtain explicit user approval before any runtime integration"
+    ],
+    "next": "if requested, draft a separate runtime-integration proposal; do not modify runtime or gameplay without explicit approval"
+  }
+}

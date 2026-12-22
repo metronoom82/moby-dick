@@ -1,0 +1,203 @@
+{
+  "title": "Whaleboat staging redesign \u00b7 v04 larger crew scale",
+  "scope": "standalone look-dev placement pass; measured from the selected empty-boat image landmarks; route handoff unchanged",
+  "assets": [
+    {
+      "asset_id": "WB-REDESIGN-BOAT-01",
+      "subject": "empty boat and four visible rowing thwarts",
+      "path": "previews/whaleboat-staging-redesign/v01-empty-boat.png",
+      "status": "candidate_selected_for_lookdev_only",
+      "selected_option_of_2": 1,
+      "dimensions_px": [
+        1376,
+        768
+      ],
+      "file_size_bytes": 1544288,
+      "sha256": "4187adc37806fec6e9d4a88c6dbc260a7365a722aa489213c3b27c82df9c1cc6",
+      "review_findings": [
+        "Saved candidate visually reviewed: stern-to-bow composition, four distinct crosswise thwarts, separate aft steering/tiller area, and no crew baked into the plate."
+      ],
+      "open_uncertainties": [
+        "AI-generated candidate; selection is not production-art approval.",
+        "Image pixels do not establish boat dimensions, human scale, collision, or historical accuracy."
+      ]
+    },
+    {
+      "asset_id": "WB-REDESIGN-STARBUCK-01",
+      "subject": "Starbuck, stern coxswain",
+      "path": "previews/whaleboat-staging-redesign/v01-starbuck.png",
+      "status": "candidate_selected_for_lookdev_only",
+      "selected_option_of_2": 1,
+      "dimensions_px": [
+        1199,
+        1312
+      ],
+      "file_size_bytes": 1883280,
+      "sha256": "5908d79c5e60494a457ef6c058bde62f9aaafec69d2217dfbe2171e318b4c362",
+      "review_findings": [
+        "Saved candidate visually reviewed: seated aft steering pose with clear hands and bent legs."
+      ],
+      "open_uncertainties": [
+        "AI-generated candidate; selection is not production-art approval.",
+        "Image pixels do not establish boat dimensions, human scale, collision, or historical accuracy."
+      ]
+    },
+    {
+      "asset_id": "WB-REDESIGN-QUEEQUEG-01",
+      "subject": "Queequeg, foremost rower",
+      "path": "previews/whaleboat-staging-redesign/v01-queequeg.png",
+      "status": "candidate_selected_for_lookdev_only",
+      "selected_option_of_2": 2,
+      "dimensions_px": [
+        2048,
+        2048
+      ],
+      "file_size_bytes": 4562702,
+      "sha256": "f99287563271e98cc7b8a7f34c600e84cc8a678929c3df0d193bbfb69ae37974",
+      "review_findings": [
+        "Saved candidate visually reviewed: seated forward rowing pose; face is three-quarter toward the stern camera, appropriate to a seated rower facing aft."
+      ],
+      "open_uncertainties": [
+        "AI-generated candidate; selection is not production-art approval.",
+        "Image pixels do not establish boat dimensions, human scale, collision, or historical accuracy."
+      ]
+    },
+    {
+      "asset_id": "WB-REDESIGN-ROWER-01",
+      "subject": "unnamed rower 1",
+      "path": "previews/whaleboat-staging-redesign/v01-rower-01.png",
+      "status": "candidate_selected_for_lookdev_only",
+      "selected_option_of_2": 1,
+      "dimensions_px": [
+        880,
+        1184
+      ],
+      "file_size_bytes": 1332561,
+      "sha256": "c8bdbc7e89901df03d4f12204151ba8f896e932a4873cabd1c6d6eb8c6a01aa8",
+      "review_findings": [
+        "Saved candidate visually reviewed: separate seated rear-view workman silhouette."
+      ],
+      "open_uncertainties": [
+        "AI-generated candidate; selection is not production-art approval.",
+        "Image pixels do not establish boat dimensions, human scale, collision, or historical accuracy."
+      ]
+    },
+    {
+      "asset_id": "WB-REDESIGN-ROWER-02",
+      "subject": "unnamed rower 2",
+      "path": "previews/whaleboat-staging-redesign/v01-rower-02.png",
+      "status": "candidate_selected_for_lookdev_only",
+      "selected_option_of_2": 2,
+      "dimensions_px": [
+        1024,
+        1536
+      ],
+      "file_size_bytes": 1850938,
+      "sha256": "02c441b7c6684a9967e07ad3efe072cd91b76538fc5774b54e56515dcc4c4096",
+      "review_findings": [
+        "Saved candidate visually reviewed: separate seated rear-view workman silhouette."
+      ],
+      "open_uncertainties": [
+        "AI-generated candidate; selection is not production-art approval.",
+        "Image pixels do not establish boat dimensions, human scale, collision, or historical accuracy."
+      ]
+    },
+    {
+      "asset_id": "WB-REDESIGN-ROWER-03",
+      "subject": "unnamed rower 3",
+      "path": "previews/whaleboat-staging-redesign/v01-rower-03.png",
+      "status": "candidate_selected_for_lookdev_only",
+      "selected_option_of_2": 2,
+      "dimensions_px": [
+        768,
+        1376
+      ],
+      "file_size_bytes": 515049,
+      "sha256": "c73daa658b466d740c52950333ba178c84c03e558f65808b5094830c618ccdc1",
+      "review_findings": [
+        "Saved candidate visually reviewed: separate side/back workman pose; seated/rowing read is less certain than the other four and needs further review."
+      ],
+      "open_uncertainties": [
+        "AI-generated candidate; selection is not production-art approval.",
+        "Image pixels do not establish boat dimensions, human scale, collision, or historical accuracy."
+      ]
+    }
+  ],
+  "processed_candidate_derivatives": [
+    {
+      "path": "previews/whaleboat-staging-redesign/processed/v01-starbuck-hsv-key-alpha-candidate.png",
+      "derived_from": "previews/whaleboat-staging-redesign/v01-starbuck.png",
+      "processing": "Pillow RGB-to-HSV chroma key: H>=0.78, S>=0.28, V>=0.16 -> alpha 0; crop to image bounds; candidate derivative only",
+      "dimensions_px": [
+        966,
+        1229
+      ],
+      "file_size_bytes": 1317354,
+      "sha256": "b7359e388e7b2e4d42b79566e4b34b470db6aecbe0161a0212bfa95282190656",
+      "use": "isolated browser staging preview only; not imported into Godot production/runtime assets"
+    },
+    {
+      "path": "previews/whaleboat-staging-redesign/processed/v01-queequeg-hsv-key-alpha-candidate.png",
+      "derived_from": "previews/whaleboat-staging-redesign/v01-queequeg.png",
+      "processing": "Pillow RGB-to-HSV chroma key: H>=0.78, S>=0.28, V>=0.16 -> alpha 0; crop to image bounds; candidate derivative only",
+      "dimensions_px": [
+        1071,
+        1839
+      ],
+      "file_size_bytes": 2686134,
+      "sha256": "353a20b34c7bed2f565e55ce4f14e1fe3357f9fa1e191565fb2eedaf73891497",
+      "use": "isolated browser staging preview only; not imported into Godot production/runtime assets"
+    },
+    {
+      "path": "previews/whaleboat-staging-redesign/processed/v01-rower-01-hsv-key-alpha-candidate.png",
+      "derived_from": "previews/whaleboat-staging-redesign/v01-rower-01.png",
+      "processing": "Pillow RGB-to-HSV chroma key: H>=0.78, S>=0.28, V>=0.16 -> alpha 0; crop to image bounds; candidate derivative only",
+      "dimensions_px": [
+        724,
+        995
+      ],
+      "file_size_bytes": 826732,
+      "sha256": "1bc6b4cf89925ee844bd881570a896172b681f9133f4211ef2035f24d3cb3ea8",
+      "use": "isolated browser staging preview only; not imported into Godot production/runtime assets"
+    },
+    {
+      "path": "previews/whaleboat-staging-redesign/processed/v01-rower-02-hsv-key-alpha-candidate.png",
+      "derived_from": "previews/whaleboat-staging-redesign/v01-rower-02.png",
+      "processing": "Pillow RGB-to-HSV chroma key: H>=0.78, S>=0.28, V>=0.16 -> alpha 0; crop to image bounds; candidate derivative only",
+      "dimensions_px": [
+        806,
+        1119
+      ],
+      "file_size_bytes": 1011261,
+      "sha256": "243aa4dc06eaa57a10b855b9e24365df9b8d470f85edee4bfd12ca67af9d921d",
+      "use": "isolated browser staging preview only; not imported into Godot production/runtime assets"
+    },
+    {
+      "path": "previews/whaleboat-staging-redesign/processed/v01-rower-03-hsv-key-alpha-candidate.png",
+      "derived_from": "previews/whaleboat-staging-redesign/v01-rower-03.png",
+      "processing": "Pillow RGB-to-HSV chroma key: H>=0.78, S>=0.28, V>=0.16 -> alpha 0; crop to image bounds; candidate derivative only",
+      "dimensions_px": [
+        490,
+        907
+      ],
+      "file_size_bytes": 314284,
+      "sha256": "b76412e9e284e3a5cd70fa9053418c67b964c53afdcf37489b9fef004365e912",
+      "use": "isolated browser staging preview only; not imported into Godot production/runtime assets"
+    }
+  ],
+  "review_status": "selected options visually screened for staging; no candidate approved as production art",
+  "notes": [
+    "Each generated character is an independent file; the boat composition is a separate empty image.",
+    "The browser preview overlays five independent character images on the empty boat plate; it is not a sprite sheet or a Godot runtime.",
+    "V04 enlarges every silhouette by 25% over v03 and repositions the rowers along measured port/starboard station envelopes.",
+    "At this larger scale, limited screen-space occlusion between adjacent depth layers is expected; the strongest overlap is Starbuck in front of the starboard oarsman, who remains on a separate thwart.",
+    "These are screen-space image proportions only, not physical measurements or validated historical dimensions.",
+    "Exactly five crew slots: Queequeg at the forward boatsteerer station; three unnamed oarsmen in port/starboard/port lanes; Starbuck aft at the steering oar; Ishmael remains the invisible camera/player.",
+    "The geometry-first plan is the active source for the next step; the v04 visual composition is retained only for comparison and is not an accepted placement."
+  ],
+  "layout_revision": "v04-large-crew-scale-fit",
+  "measurement_note": "Previous v02-v04 proportions were pixel-space iteration only. They did not derive human scale, camera projection, local seat placement, collision, or occlusion from a geometry contract. Do not use v04 coordinates for new art.",
+  "placement_status": "v04 is a superseded screen-space scale experiment, not a geometry-derived or approved layout",
+  "geometry_first_plan": "previews/whaleboat-staging-redesign/geometry-plan-v01.json",
+  "no_new_asset_generation_until_geometry_gate": true
+}

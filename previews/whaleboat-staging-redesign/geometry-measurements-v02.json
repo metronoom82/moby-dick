@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "revision": "geometry-measurements-v02",
+  "status": "fresh_raster_survey_manual_edge_trace_not_physical_calibration",
+  "source": {
+    "path": "previews/whaleboat-staging-redesign/v01-empty-boat.png",
+    "sha256": "4187adc37806fec6e9d4a88c6dbc260a7365a722aa489213c3b27c82df9c1cc6",
+    "canvas_px": [
+      1376,
+      768
+    ],
+    "coordinate_origin": "top-left pixel corner; x increases right, y increases down",
+    "measurement_basis": "fresh full-resolution raster re-read; coordinates refer to the selected concept plate only"
+  },
+  "limits": {
+    "physical_units": null,
+    "camera_intrinsics": null,
+    "camera_extrinsics": null,
+    "pixel_precision_note": "Coordinate values are pixel-addressable design anchors. Hand-traced painted boundaries have an estimated ±3 px edge uncertainty from antialiasing/texture; centerline anchors ±2 px. This is not subpixel truth or a calibrated blueprint.",
+    "pixel_art_use": "use the recorded source pixels and polygons to align a later art pass to this exact plate; do not infer meters, real boat dimensions, or final character scale"
+  },
+  "global_anchors": {
+    "frame": {
+      "x_min_px": 0,
+      "y_min_px": 0,
+      "x_max_px": 1375,
+      "y_max_px": 767
+    },
+    "sea_horizon_y_px": 124,
+    "bow_inner_stem_tip_px": [
+      688,
+      127
+    ],
+    "boat_centerline_samples_px": [
+      [
+        688,
+        127
+      ],
+      [
+        688,
+        236
+      ],
+      [
+        688,
+        292
+      ],
+      [
+        688,
+        378
+      ],
+      [
+        688,
+        491
+      ],
+      [
+        688,
+        612
+      ]
+    ],
+    "centerline_method": "stem/tiller axis plus bilateral boat structure; use x=688 px as the plate-local symmetry axis"
+  },
+  "thwarts": [
+    {
+      "station_id": "bow_thwart_1",
+      "order_from_camera": 1,
+      "top_face_polygon_px": [
+        [
+          536,
+          227
+        ],
+        [
+          840,
+          227
+        ],
+        [
+          842,
+          246
+        ],
+        [
+          534,
+          246
+        ]
+      ],
+      "centerline_intersection_px": [
+        688,
+        236
+      ],
+      "horizontal_span_px": 308,
+      "surface_depth_px": 19,
+      "edge_uncertainty_px": 3,
+      "occlusion_note": "far/bow-most seat; aft edge blends into bow timbers"
+    },
+    {
+      "station_id": "row_thwart_2",
+      "order_from_camera": 2,
+      "top_face_polygon_px": [
+        [
+          469,
+          282
+        ],
+        [
+          907,
+          282
+        ],
+        [
+          909,
+          302
+        ],
+        [
+          467,
+          302
+        ]
+      ],
+      "centerline_intersection_px": [
+        688,
+        292
+      ],
+      "horizontal_span_px": 442,
+      "surface_depth_px": 20,
+      "edge_uncertainty_px": 3,
+      "occlusion_note": "beam ends blend into the inside hull; retain visible top-face polygon, not the darker support shadow"
+    },
+    {
+      "station_id": "row_thwart_3",
+      "order_from_camera": 3,
+      "top_face_polygon_px": [
+        [
+          354,
+          359
+        ],
+        [
+          1022,
+          359
+        ],
+        [
+          1024,
+          398
+        ],
+        [
+          352,
+          398
+        ]
+      ],
+      "centerline_intersection_px": [
+        688,
+        378
+      ],
+      "horizontal_span_px": 672,
+      "surface_depth_px": 39,
+      "edge_uncertainty_px": 3,
+      "occlusion_note": "lower/front lip and support shadow are not part of the top-face span"
+    },
+    {
+      "station_id": "row_thwart_4",
+      "order_from_camera": 4,
+      "top_face_polygon_px": [
+        [
+          224,
+          472
+        ],
+        [
+          1152,
+          472
+        ],
+        [
+          1152,
+          512
+        ],
+        [
+          224,
+          512
+        ]
+      ],
+      "centerline_intersection_px": [
+        688,
+        492
+      ],
+      "horizontal_span_px": 928,
+      "surface_depth_px": 40,
+      "edge_uncertainty_px": 3,
+      "occlusion_note": "nearest visible thwart; body shadow below the front lip excluded"
+    }
+  ],
+  "aft_steering": {
+    "tiller_axis_x_px": 688,
+    "visible_pivot_center_px": [
+      688,
+      612
+    ],
+    "visible_tiller_shaft_bounds_px": [
+      664,
+      568,
+      712,
+      768
+    ],
+    "confidence_note": "raster reference only; point locates the visible tiller/pivot assembly, not Starbuck's seat or hand reach"
+  },
+  "gunwale_and_hull_profiles": {
+    "status": "sampled reference points for later mask tracing; not a complete silhouette mask",
+    "outer_port_gunwale_px": [
+      [
+        663,
+        125
+      ],
+      [
+        573,
+        200
+      ],
+      [
+        427,
+        300
+      ],
+      [
+        292,
+        400
+      ],
+      [
+        158,
+        500
+      ],
+      [
+        31,
+        600
+      ],
+      [
+        0,
+        624
+      ]
+    ],
+    "outer_starboard_gunwale_px": [
+      [
+        713,
+        125
+      ],
+      [
+        803,
+        200
+      ],
+      [
+        949,
+        300
+      ],
+      [
+        1084,
+        400
+      ],
+      [
+        1218,
+        500
+      ],
+      [
+        1345,
+        600
+      ],
+      [
+        1375,
+        624
+      ]
+    ],
+    "inner_port_hull_edge_px": [
+      [
+        655,
+        137
+      ],
+      [
+        584,
+        210
+      ],
+      [
+        454,
+        305
+      ],
+      [
+        345,
+        405
+      ],
+      [
+        243,
+        505
+      ],
+      [
+        156,
+        600
+      ],
+      [
+        111,
+        650
+      ]
+    ],
+    "inner_starboard_hull_edge_px": [
+      [
+        721,
+        137
+      ],
+      [
+        792,
+        210
+      ],
+      [
+        922,
+        305
+      ],
+      [
+        1031,
+        405
+      ],
+      [
+        1133,
+        505
+      ],
+      [
+        1220,
+        600
+      ],
+      [
+        1265,
+        650
+      ]
+    ],
+    "edge_uncertainty_px": 5
+  },
+  "perspective_readings": {
+    "thwart_span_px_camera_to_bow_order": [
+      928,
+      672,
+      442,
+      308
+    ],
+    "relative_span_against_nearest_thwart": [
+      1,
+      0.724,
+      0.476,
+      0.332
+    ],
+    "same_world_width_assumption": "diagnostic only; the painted beams look like repeated cross-members, but the source image is not a calibrated projection",
+    "station_spacing_screen_y_px": [
+      114,
+      86,
+      54
+    ],
+    "world_station_distances": null
+  },
+  "art_and_placement_gate": {
+    "pixel_aligned_redraw_of_plate": "may use this raster survey as a registration reference after visual review of the overlay",
+    "character_placement_or_scale": "blocked pending a calibrated camera/depth solution and an approved human-to-beam reference",
+    "new_physical_dimensions_or_collision_volumes": "blocked; no physical dimensions are encoded by these pixels",
+    "true_player_pov": "confirmed; camera looks forward from aft, Starbuck remains behind the camera"
+  },
+  "visual_overlay": "previews/whaleboat-staging-redesign/geometry-measurement-overlay-v02.png",
+  "overlay_legend": {
+    "gold": "measured top-face polygons for four thwarts",
+    "teal": "sampled outer gunwale traces",
+    "blue": "sampled inner hull edges",
+    "red": "visible tiller pivot only"
+  }
+}

@@ -19,6 +19,8 @@ body.scene-gallery-page { background:#111514; }
 .scene-card-draft { border-style:dashed; }
 .scene-card-art-preview { border-color:rgba(193,161,108,.62); }
 .scene-card-art-preview::after { position:absolute; top:11px; right:11px; padding:5px 7px; border:1px solid rgba(223,201,153,.55); background:rgba(12,20,22,.72); color:#e3d0a4; content:"INTERACTIEF · 3D"; font:8px var(--mono); letter-spacing:.08em; }
+.scene-card-art-study { border-color:rgba(170,190,191,.58); }
+.scene-card-art-study::after { position:absolute; top:11px; right:11px; padding:5px 7px; border:1px solid rgba(177,198,198,.55); background:rgba(12,20,22,.72); color:#d5e0de; content:"INTERACTIEVE SVGA-TEST"; font:8px var(--mono); letter-spacing:.08em; }
 .art-review-note { margin:12px 0 0; color:var(--muted); font:15px/1.45 var(--serif); }
 .art-review-note a { color:#d8bd87; text-underline-offset:3px; }
 .art-review-note a:hover,.art-review-note a:focus-visible { color:#fff0d0; }

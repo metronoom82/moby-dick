@@ -1,6 +1,8 @@
-# Sloepgraybox — maatvoering en voorlopige masks
+# Legacy record — sloepgraybox layout and provisional masks
 
-**Fase:** 3D-graybox layout-/maskcontract en placeholder-gameplay voltooid. De close / first-person pre-art pixelgrid en visuele mask-bounds zijn door de gebruiker goedgekeurd en bevroren als layoutreferentie; geen productie-art.
+> **Latest scope decision:** the game target is real-time 2D in the established SVGA-style art direction, not 3D. This file is retained as historical technical documentation only. Its 3D world-unit dimensions and assumptions are not the production-art scale. The frozen close pixel layout remains a 2D screen-space reference only; follow `ART_PREPRODUCTION_SKILL.md` for new art.
+
+**Historical phase:** 3D-graybox layout/mask contract and placeholder gameplay were completed. The close/first-person pre-art pixel grid and visual mask bounds were approved and frozen as a layout reference; no production art was approved by that record.
 **Scene:** `godot/whaleboat-graybox.tscn` (`godot/whaleboat-graybox.gd`).
 **Contracttest:** `tests/godot-whaleboat-graybox-smoke.gd`.
 **Browser-preview:** port 4179; standalone WebGL visual proxy, not the Godot runtime. It now uses a depth buffer rather than painter-order face sorting; Godot remains the source of truth for scene physics and final rendering.

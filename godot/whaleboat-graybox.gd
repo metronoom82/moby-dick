@@ -45,6 +45,15 @@ const HULL_STATIONS := [
 	Vector2(ASSUMED_BOAT_LENGTH_M * 0.5, 0.08),
 ]
 
+## Temporary demo-only seat guesses, not measured art anchors. Review in Godot.
+const CREW_DEMO_ANCHORS := [
+	{"id": &"starbuck", "name": "Starbuck", "role": &"headsman", "station": &"aft_steering", "position": Vector3(0.0, 0.55, 2.30), "rows": false},
+	{"id": &"queequeg", "name": "Queequeg", "role": &"harpooneer", "station": &"foremost_oar", "position": Vector3(0.30, 0.55, -1.85), "rows": true},
+	{"id": &"unnamed_1", "name": "Crewman 1", "role": &"unnamed", "station": &"demo_rower", "position": Vector3(-0.32, 0.55, 0.68), "rows": true},
+	{"id": &"unnamed_2", "name": "Crewman 2", "role": &"unnamed", "station": &"demo_rower", "position": Vector3(0.32, 0.55, -0.10), "rows": true},
+	{"id": &"unnamed_3", "name": "Crewman 3", "role": &"unnamed", "station": &"demo_rower", "position": Vector3(-0.30, 0.55, -0.88), "rows": true},
+]
+
 var boat_root: Node3D
 var camera_yaw: Node3D
 var camera_pitch: Node3D
@@ -59,7 +68,14 @@ var snapped_line_segments: Array[MeshInstance3D] = []
 var cut_line_end_segments: Array[MeshInstance3D] = []
 var crew_pose_nodes: Array[MeshInstance3D] = []
 var lookdev_crew_figures: Array[Node3D] = []
+var crew_actor_nodes: Dictionary = {}
+var crew_arm_pivots: Dictionary = {}
+var crew_rig_data: Dictionary = {}
+var crew_initial_positions: Dictionary = {}
+var crew_initial_rotations: Dictionary = {}
+var _crew_station_tween: Tween
 var lookdev_oar_pivots: Array[Node3D] = []
+var starbuck_steering_pivot: Node3D
 var lookdev_wake_meshes: Array[MeshInstance3D] = []
 var whale_tail_nodes: Array[MeshInstance3D] = []
 var spout_water_ring: MeshInstance3D
@@ -68,6 +84,13 @@ var harpoon_flight_art: Node3D
 var harpoon_flight_start := Vector3.ZERO
 var harpoon_flight_end := Vector3.ZERO
 var harpoon_flight_elapsed := 0.0
+var queequeg_throw_remaining := 0.0
+var queequeg_throw_elapsed := 0.0
+var queued_harpoon_throw := false
+var queued_harpoon_throw_origin := Vector3.ZERO
+var queued_harpoon_throw_destination := Vector3.ZERO
+const QUEEQUEG_THROW_DURATION := 0.42
+const QUEEQUEG_THROW_RELEASE_TIME := 0.105
 var cut_line_cue_remaining := 0.0
 var boat_speed_mps := 0.0
 var tow_line_paid_out_m := 0.0
@@ -83,6 +106,8 @@ var harpoon_splash_remaining := 0.0
 var harpoon_hit_flash_remaining := 0.0
 var _last_harpoon_miss_position := Vector3.ZERO
 var route_exit_prompt: Label3D
+var pause_world_prompt: Label3D
+var help_world_prompt: Label3D
 
 var _gray_material: StandardMaterial3D
 var _dark_material: StandardMaterial3D
@@ -106,6 +131,7 @@ var _harpoon_miss_material: StandardMaterial3D
 var _spout_art_clock := 0.0
 var _spout_cue_scale_factor := 1.0
 var _lookdev_row_clock := 0.0
+var _crew_idle_clock := 0.0
 var _whale_art_clock := 0.0
 var _whale_hit_reaction_remaining := 0.0
 var _whale_terminal_roll_radians := 0.0
@@ -218,10 +244,10 @@ func _process(delta: float) -> void:
 	_tick_harpoon_throw_art(delta)
 	_tick_cut_line_cue(delta)
 	_tick_spout_art(delta)
-	_tick_lookdev_rowing(delta)
+	var turn_input := float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A))
+	_tick_lookdev_rowing(delta, turn_input)
 	_tick_whale_art_motion(delta)
 	_update_crew_brace_pose(delta)
-	var turn_input := float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A))
 	apply_boat_turn(turn_input, delta)
 	_apply_graybox_drive(delta)
 	_advance_whale_approach_motion(delta)
@@ -244,6 +270,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if hunt_flow != null:
 		hunt_flow.call("handle_input", event)
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_H, KEY_ESCAPE]:
+		_sync_control_prompts()
 	if (
 		event is InputEventMouseMotion
 		and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
@@ -420,10 +448,11 @@ func _build_boat() -> void:
 		_add_box_collision(boat_root, "ThwartCollision_%02d" % index, thwart_size, thwart_position)
 
 	_build_crew_placeholders()
+	_build_lookdev_oars()
+	_build_lookdev_steering_oar()
 	if lookdev_art_enabled:
-		_build_lookdev_oars()
 		_build_lookdev_wake()
-		_build_lookdev_harpoon_prop()
+	_build_lookdev_harpoon_prop()
 	_build_camera_rig()
 
 
@@ -473,166 +502,469 @@ func _half_width_at(z_position: float) -> float:
 func _build_crew_placeholders() -> void:
 	var crew_group := Node3D.new()
 	crew_group.name = "CrewSilhouettePlaceholders"
+	crew_group.set_meta("staging_status", "AANGENOMEN temporary first-person demo anchors; not production measurements")
 	boat_root.add_child(crew_group)
-	var positions := [
-		Vector3(-0.36, ASSUMED_THWART_HEIGHT_M - 0.05, 0.55),
-		Vector3(0.36, ASSUMED_THWART_HEIGHT_M - 0.05, 0.55),
-		Vector3(-0.36, ASSUMED_THWART_HEIGHT_M - 0.05, -0.95),
-		Vector3(0.36, ASSUMED_THWART_HEIGHT_M - 0.05, -0.95),
-	]
-	for index in range(positions.size()):
-		if lookdev_art_enabled:
-			_build_lookdev_crew(crew_group, positions[index], index)
-			continue
-		var crew := MeshInstance3D.new()
-		crew.name = "CrewPlaceholder_%02d" % (index + 1)
-		var capsule := CapsuleMesh.new()
-		capsule.radius = 0.22
-		capsule.height = 1.34
-		crew.mesh = capsule
-		crew.material_override = _dark_material
-		crew.position = positions[index]
-		crew_group.add_child(crew)
-		crew_pose_nodes.append(crew)
-		crew.set_meta("dimension_status", "unassigned graybox silhouette; no character art or identity")
+	for anchor: Dictionary in CREW_DEMO_ANCHORS:
+		_build_demo_crew_figure(crew_group, anchor)
 
 
-func _build_lookdev_crew(parent: Node3D, seat_position: Vector3, crew_index: int) -> void:
+func _build_demo_crew_figure(parent: Node3D, anchor: Dictionary) -> void:
+	var actor_id: StringName = anchor["id"]
 	var figure := Node3D.new()
-	figure.name = "AnonymousCrewLookdev_%02d" % (crew_index + 1)
-	figure.position = seat_position
-	figure.set_meta("identity", "anonymous; no canonical name assigned")
+	figure.name = "Crew_%s" % String(actor_id)
+	figure.position = anchor["position"]
+	crew_initial_positions[actor_id] = figure.position
+	crew_initial_rotations[actor_id] = figure.rotation
+	figure.set_meta("identity", anchor["name"])
+	figure.set_meta("role", anchor["role"])
+	figure.set_meta("station", anchor["station"])
+	figure.set_meta("anchor_status", "AANGENOMEN temporary demo anchor; review required")
 	parent.add_child(figure)
-	var coat := _crew_cloth_material.duplicate() as StandardMaterial3D
-	var coat_tints := [Color("#c3bcb1"), Color("#aaa996"), Color("#b7aaa0"), Color("#a9b4b0")]
-	coat.albedo_color = coat_tints[crew_index % coat_tints.size()]
-	var coat_shadow := _make_material(coat_tints[crew_index % coat_tints.size()].darkened(0.42))
-	var skin_tints := [Color("#a18d78"), Color("#887b6c"), Color("#967d68"), Color("#aa9278")]
-	var skin := _make_material(skin_tints[crew_index % skin_tints.size()])
+	crew_actor_nodes[actor_id] = figure
+	lookdev_crew_figures.append(figure)
+
+	var coat_colors := {
+		&"starbuck": Color("#303a46"),
+		&"queequeg": Color("#4e5845"),
+		&"unnamed_1": Color("#56564d"),
+		&"unnamed_2": Color("#454c4b"),
+		&"unnamed_3": Color("#5d554a"),
+	}
+	var coat_color: Color = coat_colors.get(actor_id, Color("#555650"))
+	var coat := _make_material(coat_color)
+	if lookdev_art_enabled and _crew_cloth_material != null:
+		coat = _crew_cloth_material.duplicate() as StandardMaterial3D
+		coat.albedo_color = coat_color
+	var trouser := _make_material(coat_color.darkened(0.45))
+	var skin_color := Color("#9c806b") if actor_id == &"queequeg" else Color("#ad957a")
+	var skin := _make_material(skin_color)
+	var dark := _make_material(Color("#282824"))
+
+	if lookdev_art_enabled:
+		_build_rigged_lookdev_crew_figure(figure, actor_id, coat, trouser, skin, dark)
+		return
+
 	var torso := MeshInstance3D.new()
 	torso.name = "WoolCoatSilhouette"
 	var torso_mesh := CapsuleMesh.new()
-	torso_mesh.radius = 0.28
-	torso_mesh.height = 0.94
+	torso_mesh.radius = 0.25
+	torso_mesh.height = 0.88
 	torso.mesh = torso_mesh
 	torso.material_override = coat
-	torso.position = Vector3(0.0, 0.58, 0.0)
+	torso.position = Vector3(0.0, 0.61, 0.015)
 	figure.add_child(torso)
 	crew_pose_nodes.append(torso)
 	var trousers := MeshInstance3D.new()
 	trousers.name = "CanvasTrousers"
 	var trousers_mesh := CapsuleMesh.new()
-	trousers_mesh.radius = 0.20
-	trousers_mesh.height = 0.58
+	trousers_mesh.radius = 0.19
+	trousers_mesh.height = 0.45
 	trousers.mesh = trousers_mesh
-	trousers.material_override = coat_shadow
-	trousers.position = Vector3(0.0, 0.17, 0.02)
+	trousers.material_override = trouser
+	trousers.position = Vector3(0.0, 0.22, -0.015)
 	figure.add_child(trousers)
 	for side in [-1.0, 1.0]:
 		var thigh := MeshInstance3D.new()
 		thigh.name = "SeatedThigh_%s" % ("port" if side < 0.0 else "starboard")
 		var thigh_mesh := CapsuleMesh.new()
-		thigh_mesh.radius = 0.14
-		thigh_mesh.height = 0.58
+		thigh_mesh.radius = 0.12
+		thigh_mesh.height = 0.50
 		thigh.mesh = thigh_mesh
-		thigh.material_override = coat_shadow
-		thigh.position = Vector3(side * 0.15, 0.17, -0.27)
+		thigh.material_override = trouser
+		thigh.position = Vector3(side * 0.13, 0.22, -0.20)
 		thigh.rotation.x = PI * 0.5
 		figure.add_child(thigh)
 		var shin := MeshInstance3D.new()
 		shin.name = "LowerLeg_%s" % ("port" if side < 0.0 else "starboard")
 		var shin_mesh := CapsuleMesh.new()
-		shin_mesh.radius = 0.085
-		shin_mesh.height = 0.32
+		shin_mesh.radius = 0.075
+		shin_mesh.height = 0.34
 		shin.mesh = shin_mesh
-		shin.material_override = coat_shadow
-		shin.position = Vector3(side * 0.15, 0.04, -0.55)
+		shin.material_override = trouser
+		shin.position = Vector3(side * 0.13, 0.08, -0.47)
 		figure.add_child(shin)
 		var boot := MeshInstance3D.new()
 		boot.name = "DeckBoot_%s" % ("port" if side < 0.0 else "starboard")
 		var boot_mesh := SphereMesh.new()
-		boot_mesh.radial_segments = 8
-		boot_mesh.rings = 4
+		boot_mesh.radius = 0.105
 		boot.mesh = boot_mesh
-		boot.material_override = coat_shadow
-		boot.scale = Vector3(0.13, 0.08, 0.27)
-		boot.position = Vector3(side * 0.15, -0.01, -0.70)
+		boot.material_override = dark
+		boot.scale = Vector3(1.0, 0.65, 1.65)
+		boot.position = Vector3(side * 0.13, 0.025, -0.62)
 		figure.add_child(boot)
+		var arm_pivot := Node3D.new()
+		arm_pivot.name = "ArmPivot_%s" % ("port" if side < 0.0 else "starboard")
+		arm_pivot.position = Vector3(side * 0.24, 0.78, -0.04)
+		figure.add_child(arm_pivot)
+		var arm := MeshInstance3D.new()
+		arm.name = "Sleeve"
+		var arm_mesh := CapsuleMesh.new()
+		arm_mesh.radius = 0.085
+		arm_mesh.height = 0.56
+		arm.mesh = arm_mesh
+		arm.material_override = coat
+		arm.rotation.x = PI * 0.5
+		arm.position = Vector3(0.0, -0.17, -0.12)
+		arm_pivot.add_child(arm)
+		var hand := MeshInstance3D.new()
+		hand.name = "Hand"
+		var hand_mesh := SphereMesh.new()
+		hand_mesh.radius = 0.075
+		hand.mesh = hand_mesh
+		hand.material_override = skin
+		hand.position = Vector3(0.0, -0.15, -0.43)
+		arm_pivot.add_child(hand)
+		crew_arm_pivots["%s_%s" % [String(actor_id), "port" if side < 0.0 else "starboard"]] = arm_pivot
 	var head := MeshInstance3D.new()
 	head.name = "HeadSilhouette"
 	var head_mesh := SphereMesh.new()
-	head_mesh.radius = 0.18
-	head_mesh.height = 0.36
+	head_mesh.radius = 0.155
+	head_mesh.height = 0.31
 	head.mesh = head_mesh
 	head.material_override = skin
-	head.position = Vector3(0.0, 1.13, -0.02)
+	head.position = Vector3(0.0, 1.15, 0.02)
 	figure.add_child(head)
 	var cap := MeshInstance3D.new()
-	cap.name = "WoolCap" if crew_index % 2 == 0 else "WatchCap"
+	cap.name = "WoolCap"
 	var cap_mesh := CylinderMesh.new()
-	cap_mesh.top_radius = 0.16 if crew_index % 2 == 0 else 0.2
-	cap_mesh.bottom_radius = 0.21
-	cap_mesh.height = 0.13 if crew_index % 2 == 0 else 0.18
+	cap_mesh.top_radius = 0.15
+	cap_mesh.bottom_radius = 0.18
+	cap_mesh.height = 0.12
 	cap.mesh = cap_mesh
-	cap.material_override = coat_shadow
-	cap.position = Vector3(0.0, 1.31, 0.0)
+	cap.material_override = dark
+	cap.position = Vector3(0.0, 1.32, 0.02)
 	figure.add_child(cap)
+	figure.set_meta("visual_status", "temporary primitive demo rig; production character art not approved")
+
+
+func _add_crew_bone(skeleton: Skeleton3D, bone_name: String, parent_index: int, rest_origin: Vector3) -> int:
+	var bone_index := skeleton.add_bone(bone_name)
+	if parent_index >= 0:
+		skeleton.set_bone_parent(bone_index, parent_index)
+	skeleton.set_bone_rest(bone_index, Transform3D(Basis.IDENTITY, rest_origin))
+	return bone_index
+
+
+func _add_crew_bone_attachment(skeleton: Skeleton3D, bone_name: String, attachment_name: String) -> BoneAttachment3D:
+	var attachment := BoneAttachment3D.new()
+	attachment.name = attachment_name
+	attachment.bone_name = bone_name
+	skeleton.add_child(attachment)
+	return attachment
+
+
+func _add_crew_attachment_mesh(
+	parent: Node3D,
+	mesh_name: String,
+	mesh: Mesh,
+	material: Material,
+	position: Vector3 = Vector3.ZERO,
+	rotation: Vector3 = Vector3.ZERO,
+	scale: Vector3 = Vector3.ONE
+) -> MeshInstance3D:
+	var instance := MeshInstance3D.new()
+	instance.name = mesh_name
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.position = position
+	instance.rotation = rotation
+	instance.scale = scale
+	parent.add_child(instance)
+	return instance
+
+
+func _make_painterly_tunic_mesh(actor_id: StringName) -> ArrayMesh:
+	var broadness := 1.12 if actor_id == &"queequeg" else 1.0
+	var rings := [
+		Vector3(0.22 * broadness, -0.54, 0.145),
+		Vector3(0.265 * broadness, -0.38, 0.17),
+		Vector3(0.235 * broadness, -0.16, 0.15),
+		Vector3(0.24 * broadness, 0.02, 0.16),
+		Vector3(0.315 * broadness, 0.20, 0.175),
+		Vector3(0.29 * broadness, 0.30, 0.15),
+		Vector3(0.17 * broadness, 0.36, 0.125),
+	]
+	const RADIAL_SEGMENTS := 10
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for ring_index in range(rings.size() - 1):
+		var lower: Vector3 = rings[ring_index]
+		var upper: Vector3 = rings[ring_index + 1]
+		for segment in range(RADIAL_SEGMENTS):
+			var angle_a := TAU * float(segment) / float(RADIAL_SEGMENTS)
+			var angle_b := TAU * float(segment + 1) / float(RADIAL_SEGMENTS)
+			var a0 := Vector3(cos(angle_a) * lower.x, lower.y, sin(angle_a) * lower.z)
+			var a1 := Vector3(cos(angle_b) * lower.x, lower.y, sin(angle_b) * lower.z)
+			var b0 := Vector3(cos(angle_a) * upper.x, upper.y, sin(angle_a) * upper.z)
+			var b1 := Vector3(cos(angle_b) * upper.x, upper.y, sin(angle_b) * upper.z)
+			var shade := 0.87 + 0.055 * sin(float(segment) * 1.7 + float(ring_index) * 0.8)
+			var facet_tint := Color(shade, shade * 0.985, shade * 0.95, 1.0)
+			_add_painterly_triangle(surface, a0, b0, b1, Vector2(float(segment) / RADIAL_SEGMENTS, float(ring_index) / (rings.size() - 1)), Vector2(float(segment) / RADIAL_SEGMENTS, float(ring_index + 1) / (rings.size() - 1)), Vector2(float(segment + 1) / RADIAL_SEGMENTS, float(ring_index + 1) / (rings.size() - 1)), facet_tint)
+			_add_painterly_triangle(surface, a0, b1, a1, Vector2(float(segment) / RADIAL_SEGMENTS, float(ring_index) / (rings.size() - 1)), Vector2(float(segment + 1) / RADIAL_SEGMENTS, float(ring_index + 1) / (rings.size() - 1)), Vector2(float(segment + 1) / RADIAL_SEGMENTS, float(ring_index) / (rings.size() - 1)), facet_tint.darkened(0.035))
+	surface.generate_normals()
+	return surface.commit()
+
+
+func _make_back_yoke_mesh() -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var left_top := Vector3(-0.22, 0.21, 0.153)
+	var right_top := Vector3(0.22, 0.21, 0.153)
+	var right_bottom := Vector3(0.245, -0.035, 0.16)
+	var left_bottom := Vector3(-0.245, -0.035, 0.16)
+	_add_painterly_triangle(surface, left_top, right_bottom, right_top, Vector2(0.0, 0.0), Vector2(1.0, 1.0), Vector2(1.0, 0.0), Color.WHITE)
+	_add_painterly_triangle(surface, left_top, left_bottom, right_bottom, Vector2(0.0, 0.0), Vector2(0.0, 1.0), Vector2(1.0, 1.0), Color.WHITE)
+	surface.generate_normals()
+	return surface.commit()
+
+
+func _add_painterly_triangle(
+	surface: SurfaceTool,
+	a: Vector3,
+	b: Vector3,
+	c: Vector3,
+	uv_a: Vector2,
+	uv_b: Vector2,
+	uv_c: Vector2,
+	color: Color
+) -> void:
+	for vertex_data in [[a, uv_a], [b, uv_b], [c, uv_c]]:
+		surface.set_color(color)
+		surface.set_uv(vertex_data[1])
+		surface.add_vertex(vertex_data[0])
+
+
+func _build_rigged_lookdev_crew_figure(
+	figure: Node3D,
+	actor_id: StringName,
+	coat: Material,
+	trouser: Material,
+	skin: Material,
+	dark: Material
+) -> void:
+	var skeleton := Skeleton3D.new()
+	skeleton.name = "CrewSkeleton"
+	figure.add_child(skeleton)
+	var bones: Dictionary = {}
+	bones["root"] = _add_crew_bone(skeleton, "root", -1, Vector3(0.0, 0.18, 0.0))
+	bones["spine"] = _add_crew_bone(skeleton, "spine", bones["root"], Vector3(0.0, 0.28, 0.0))
+	bones["chest"] = _add_crew_bone(skeleton, "chest", bones["spine"], Vector3(0.0, 0.29, 0.0))
+	bones["neck"] = _add_crew_bone(skeleton, "neck", bones["chest"], Vector3(0.0, 0.31, 0.0))
+	bones["head"] = _add_crew_bone(skeleton, "head", bones["neck"], Vector3(0.0, 0.12, 0.0))
 	for side in [-1.0, 1.0]:
-		var arm := MeshInstance3D.new()
-		arm.name = "Sleeve_%s" % ("port" if side < 0 else "starboard")
-		var arm_mesh := CapsuleMesh.new()
-		arm_mesh.radius = 0.11
-		arm_mesh.height = 0.76
-		arm.mesh = arm_mesh
-		arm.material_override = coat
-		arm.position = Vector3(side * 0.30, 0.62, -0.05)
-		arm.rotation.z = side * deg_to_rad(24.0 + float(crew_index % 2) * 4.0)
-		figure.add_child(arm)
-		var hand := MeshInstance3D.new()
-		hand.name = "Hand_%s" % ("port" if side < 0 else "starboard")
+		var side_name := "port" if side < 0.0 else "starboard"
+		var upper_key := "upper_%s" % side_name
+		var fore_key := "fore_%s" % side_name
+		var hand_key := "hand_%s" % side_name
+		var upper_index := _add_crew_bone(skeleton, "upper_arm_%s" % side_name, bones["chest"], Vector3(side * 0.24, 0.16, 0.0))
+		var fore_index := _add_crew_bone(skeleton, "forearm_%s" % side_name, upper_index, Vector3(side * 0.29, 0.0, 0.0))
+		var hand_index := _add_crew_bone(skeleton, "hand_%s" % side_name, fore_index, Vector3(side * 0.26, 0.0, 0.0))
+		bones[upper_key] = upper_index
+		bones[fore_key] = fore_index
+		bones[hand_key] = hand_index
+		var thigh_index := _add_crew_bone(skeleton, "thigh_%s" % side_name, bones["root"], Vector3(side * 0.13, 0.08, -0.04))
+		var shin_index := _add_crew_bone(skeleton, "shin_%s" % side_name, thigh_index, Vector3(0.0, -0.12, -0.29))
+		var foot_index := _add_crew_bone(skeleton, "foot_%s" % side_name, shin_index, Vector3(0.0, -0.17, 0.0))
+		bones["thigh_%s" % side_name] = thigh_index
+		bones["shin_%s" % side_name] = shin_index
+		bones["foot_%s" % side_name] = foot_index
+
+	var chest_attachment := _add_crew_bone_attachment(skeleton, "chest", "ChestAttachment")
+	var tunic_mesh := _make_painterly_tunic_mesh(actor_id)
+	var tunic_material := coat.duplicate() as StandardMaterial3D
+	tunic_material.vertex_color_use_as_albedo = true
+	tunic_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	tunic_material.roughness = 1.0
+	_add_crew_attachment_mesh(chest_attachment, "WoolCoatSilhouette", tunic_mesh, tunic_material, Vector3(0.0, -0.13, 0.0))
+	var back_seam := BoxMesh.new()
+	back_seam.size = Vector3(0.014, 0.47, 0.012)
+	_add_crew_attachment_mesh(chest_attachment, "HandStitchedBackSeam", back_seam, dark, Vector3(0.0, -0.20, 0.166))
+	if actor_id == &"queequeg":
+		var yoke_material := _make_material(Color("#887761"))
+		yoke_material.roughness = 1.0
+		yoke_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_add_crew_attachment_mesh(chest_attachment, "QueequegCanvasBackYoke", _make_back_yoke_mesh(), yoke_material)
+		var yoke_stitch := BoxMesh.new()
+		yoke_stitch.size = Vector3(0.012, 0.24, 0.009)
+		_add_crew_attachment_mesh(chest_attachment, "YokeCenterStitch", yoke_stitch, dark, Vector3(0.0, 0.055, 0.168))
+	var collar_mesh := CylinderMesh.new()
+	collar_mesh.top_radius = 0.135
+	collar_mesh.bottom_radius = 0.17
+	collar_mesh.height = 0.075
+	collar_mesh.radial_segments = 10
+	_add_crew_attachment_mesh(chest_attachment, "WoolRaisedCollar", collar_mesh, dark, Vector3(0.0, 0.235, 0.0))
+	var waist_attachment := _add_crew_bone_attachment(skeleton, "spine", "WaistAttachment")
+	var waist := CylinderMesh.new()
+	waist.top_radius = 0.22
+	waist.bottom_radius = 0.20
+	waist.height = 0.09
+	waist.radial_segments = 10
+	_add_crew_attachment_mesh(waist_attachment, "CanvasWaistband", waist, trouser, Vector3(0.0, -0.04, 0.0))
+	var belt_mesh := CylinderMesh.new()
+	belt_mesh.top_radius = 0.225
+	belt_mesh.bottom_radius = 0.225
+	belt_mesh.height = 0.045
+	belt_mesh.radial_segments = 10
+	_add_crew_attachment_mesh(waist_attachment, "PlainClothBelt", belt_mesh, dark, Vector3(0.0, 0.01, 0.0))
+	if actor_id == &"unnamed_3":
+		var coat_tail := CylinderMesh.new()
+		coat_tail.top_radius = 0.23
+		coat_tail.bottom_radius = 0.27
+		coat_tail.height = 0.30
+		coat_tail.radial_segments = 10
+		_add_crew_attachment_mesh(chest_attachment, "TemporaryLongCoatTail", coat_tail, coat, Vector3(0.0, -0.43, 0.0))
+	var pelvis_attachment := _add_crew_bone_attachment(skeleton, "root", "PelvisAttachment")
+	var pelvis_mesh := CapsuleMesh.new()
+	pelvis_mesh.radius = 0.18
+	pelvis_mesh.height = 0.38
+	_add_crew_attachment_mesh(pelvis_attachment, "CanvasTrousers", pelvis_mesh, trouser, Vector3(0.0, -0.01, -0.02))
+	var head_attachment := _add_crew_bone_attachment(skeleton, "head", "HeadAttachment")
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.145
+	head_mesh.height = 0.29
+	head_mesh.radial_segments = 8
+	head_mesh.rings = 5
+	_add_crew_attachment_mesh(head_attachment, "HeadSilhouette", head_mesh, skin)
+	if actor_id == &"queequeg":
+		var hair_mesh := SphereMesh.new()
+		hair_mesh.radius = 0.15
+		hair_mesh.height = 0.20
+		hair_mesh.radial_segments = 8
+		hair_mesh.rings = 4
+		_add_crew_attachment_mesh(head_attachment, "ShortHairSilhouette", hair_mesh, dark, Vector3(0.0, 0.08, 0.025), Vector3.ZERO, Vector3(1.0, 0.78, 0.92))
+	else:
+		var cap_mesh := CylinderMesh.new()
+		cap_mesh.top_radius = 0.135 if actor_id == &"starbuck" else 0.15
+		cap_mesh.bottom_radius = 0.17
+		cap_mesh.height = 0.11
+		cap_mesh.radial_segments = 10
+		_add_crew_attachment_mesh(head_attachment, "WoolCap", cap_mesh, dark, Vector3(0.0, 0.16, 0.0))
+		if actor_id == &"starbuck":
+			var cap_brim := BoxMesh.new()
+			cap_brim.size = Vector3(0.31, 0.025, 0.12)
+			_add_crew_attachment_mesh(head_attachment, "PlainCapBrim", cap_brim, dark, Vector3(0.0, 0.135, -0.09))
+
+	for side in [-1.0, 1.0]:
+		var side_name := "port" if side < 0.0 else "starboard"
+		var upper_attachment := _add_crew_bone_attachment(skeleton, "upper_arm_%s" % side_name, "ArmPivot_%s" % side_name)
+		var upper_sleeve := CylinderMesh.new()
+		upper_sleeve.top_radius = 0.075
+		upper_sleeve.bottom_radius = 0.095
+		upper_sleeve.height = 0.38
+		upper_sleeve.radial_segments = 8
+		_add_crew_attachment_mesh(upper_attachment, "UpperSleeve", upper_sleeve, coat, Vector3(side * 0.15, 0.0, 0.0), Vector3(0.0, 0.0, -side * PI * 0.5))
+		var fore_attachment := _add_crew_bone_attachment(skeleton, "forearm_%s" % side_name, "ForearmAttachment_%s" % side_name)
+		var fore_sleeve := CylinderMesh.new()
+		fore_sleeve.top_radius = 0.065
+		fore_sleeve.bottom_radius = 0.08
+		fore_sleeve.height = 0.32
+		fore_sleeve.radial_segments = 8
+		_add_crew_attachment_mesh(fore_attachment, "ForeSleeve", fore_sleeve, coat, Vector3(side * 0.12, 0.0, 0.0), Vector3(0.0, 0.0, -side * PI * 0.5))
+		var cuff_mesh := CylinderMesh.new()
+		cuff_mesh.top_radius = 0.084
+		cuff_mesh.bottom_radius = 0.084
+		cuff_mesh.height = 0.055
+		cuff_mesh.radial_segments = 8
+		_add_crew_attachment_mesh(fore_attachment, "WoolCuff", cuff_mesh, dark, Vector3(side * 0.23, 0.0, 0.0), Vector3(0.0, 0.0, -side * PI * 0.5))
+		var hand_attachment := _add_crew_bone_attachment(skeleton, "hand_%s" % side_name, "HandAttachment_%s" % side_name)
 		var hand_mesh := SphereMesh.new()
-		hand_mesh.radius = 0.095
-		hand_mesh.height = 0.17
-		hand.mesh = hand_mesh
-		hand.material_override = skin
-		hand.position = arm.position + Vector3(side * 0.02, -0.37, -0.04)
-		figure.add_child(hand)
-	figure.set_meta("lookdev_status", "anonymous, clothed crew silhouette; no named/canonical character identity")
-	lookdev_crew_figures.append(figure)
+		hand_mesh.radius = 0.065
+		_add_crew_attachment_mesh(hand_attachment, "Hand", hand_mesh, skin)
+		var thigh_attachment := _add_crew_bone_attachment(skeleton, "thigh_%s" % side_name, "ThighAttachment_%s" % side_name)
+		var thigh_mesh := CapsuleMesh.new()
+		thigh_mesh.radius = 0.115
+		thigh_mesh.height = 0.42
+		_add_crew_attachment_mesh(thigh_attachment, "SeatedThigh", thigh_mesh, trouser, Vector3(0.0, -0.06, -0.14), Vector3(-PI * 0.5, 0.0, 0.0))
+		var shin_attachment := _add_crew_bone_attachment(skeleton, "shin_%s" % side_name, "ShinAttachment_%s" % side_name)
+		var shin_mesh := CapsuleMesh.new()
+		shin_mesh.radius = 0.073
+		shin_mesh.height = 0.33
+		_add_crew_attachment_mesh(shin_attachment, "LowerLeg", shin_mesh, trouser, Vector3(0.0, -0.14, 0.0))
+		var foot_attachment := _add_crew_bone_attachment(skeleton, "foot_%s" % side_name, "FootAttachment_%s" % side_name)
+		var boot_mesh := CapsuleMesh.new()
+		boot_mesh.radius = 0.075
+		boot_mesh.height = 0.30
+		boot_mesh.radial_segments = 8
+		boot_mesh.rings = 4
+		_add_crew_attachment_mesh(foot_attachment, "DeckBoot", boot_mesh, dark, Vector3(0.0, -0.025, -0.08), Vector3(PI * 0.5, 0.0, 0.0), Vector3(1.05, 0.72, 1.0))
+		var boot_sole := BoxMesh.new()
+		boot_sole.size = Vector3(0.16, 0.035, 0.28)
+		_add_crew_attachment_mesh(foot_attachment, "BootSole", boot_sole, dark, Vector3(0.0, -0.065, -0.08))
+
+	var default_arm_angle := deg_to_rad(34.0)
+	for side in [-1.0, 1.0]:
+		var side_name := "port" if side < 0.0 else "starboard"
+		var upper_index: int = bones["upper_%s" % side_name]
+		var fore_index: int = bones["fore_%s" % side_name]
+		skeleton.set_bone_pose_rotation(upper_index, Quaternion(Vector3.BACK, -side * default_arm_angle))
+		skeleton.set_bone_pose_rotation(fore_index, Quaternion(Vector3.BACK, side * deg_to_rad(8.0)))
+	var rig_record := {"skeleton": skeleton, "bones": bones}
+	crew_rig_data[actor_id] = rig_record
+	figure.set_meta("rig_status", "temporary Skeleton3D with bone-attached meshes; not a final skin-weighted production model")
+	figure.set_meta("visual_status", "v02-inspired textured faceted-cloth 3D look-dev; generated images remain references, not runtime assets")
+	figure.set_meta("silhouette_variation_status", "temporary noncanonical shape variation; no unnamed crew identity is established")
+	figure.set_meta("crew_rig_bone_count", skeleton.get_bone_count())
 
 
 func _build_lookdev_oars() -> void:
-	var row_stations := [0.55, -0.95]
-	for station_index in range(row_stations.size()):
-		for side in [-1.0, 1.0]:
-			var side_name := "port" if side < 0.0 else "starboard"
-			var pivot := Node3D.new()
-			pivot.name = "OarPivot_%s_%d" % [side_name, station_index + 1]
-			pivot.position = Vector3(side * 0.52, 0.78, row_stations[station_index])
-			boat_root.add_child(pivot)
-			var shaft := MeshInstance3D.new()
-			shaft.name = "OarShaft_%s" % side_name
-			var shaft_mesh := CylinderMesh.new()
-			shaft_mesh.top_radius = 0.032
-			shaft_mesh.bottom_radius = 0.05
-			shaft_mesh.height = 2.15
-			shaft_mesh.radial_segments = 8
-			shaft.mesh = shaft_mesh
-			shaft.material_override = _wood_material
-			shaft.position = Vector3(side * 0.86, 0.0, 0.0)
-			shaft.rotation.z = PI * 0.5
-			pivot.add_child(shaft)
-			var blade := MeshInstance3D.new()
-			blade.name = "OarBlade_%s" % side_name
-			var blade_mesh := BoxMesh.new()
-			blade_mesh.size = Vector3(0.24, 0.055, 0.58)
-			blade.mesh = blade_mesh
-			blade.material_override = _wood_floor_material
-			blade.position = Vector3(side * 1.88, -0.02, 0.0)
-			blade.rotation.y = side * deg_to_rad(9.0)
-			pivot.add_child(blade)
-			pivot.set_meta("animation", "row stroke follows existing player row input; visual only")
-			lookdev_oar_pivots.append(pivot)
+	for anchor: Dictionary in CREW_DEMO_ANCHORS:
+		if not bool(anchor["rows"]):
+			continue
+		var side := signf(float(anchor["position"].x))
+		if is_zero_approx(side):
+			side = 1.0
+		var side_name := "port" if side < 0.0 else "starboard"
+		var pivot := Node3D.new()
+		pivot.name = "OarPivot_%s" % String(anchor["id"])
+		pivot.position = Vector3(side * 0.50, 0.78, anchor["position"].z)
+		pivot.set_meta("anchor_status", "AANGENOMEN temporary demo oarlock")
+		boat_root.add_child(pivot)
+		var wood_material: Material = _wood_material if lookdev_art_enabled else _gray_material
+		var blade_material: Material = _wood_floor_material if lookdev_art_enabled else _dark_material
+		var shaft := MeshInstance3D.new()
+		shaft.name = "OarShaft_%s" % String(anchor["id"])
+		var shaft_mesh := CylinderMesh.new()
+		shaft_mesh.top_radius = 0.032
+		shaft_mesh.bottom_radius = 0.05
+		shaft_mesh.height = 2.15
+		shaft_mesh.radial_segments = 8
+		shaft.mesh = shaft_mesh
+		shaft.material_override = wood_material
+		shaft.position = Vector3(side * 0.86, 0.0, 0.0)
+		shaft.rotation.z = PI * 0.5
+		pivot.add_child(shaft)
+		var blade := MeshInstance3D.new()
+		blade.name = "OarBlade_%s" % String(anchor["id"])
+		var blade_mesh := BoxMesh.new()
+		blade_mesh.size = Vector3(0.24, 0.055, 0.58)
+		blade.mesh = blade_mesh
+		blade.material_override = blade_material
+		blade.position = Vector3(side * 1.88, -0.02, 0.0)
+		blade.rotation.y = side * deg_to_rad(9.0)
+		pivot.add_child(blade)
+		pivot.set_meta("assigned_crew", anchor["id"])
+		pivot.set_meta("animation", "row stroke follows W/S; visual only")
+		lookdev_oar_pivots.append(pivot)
+
+
+func _build_lookdev_steering_oar() -> void:
+	starbuck_steering_pivot = Node3D.new()
+	starbuck_steering_pivot.name = "StarbuckSteeringOarPivot"
+	starbuck_steering_pivot.position = Vector3(0.0, 0.96, 2.48)
+	starbuck_steering_pivot.set_meta("assigned_crew", &"starbuck")
+	starbuck_steering_pivot.set_meta("anchor_status", "AANGENOMEN temporary demo steering anchor")
+	boat_root.add_child(starbuck_steering_pivot)
+	var steering_material: Material = _wood_material if lookdev_art_enabled else _gray_material
+	var handle := MeshInstance3D.new()
+	handle.name = "SteeringOarHandle"
+	var handle_mesh := CylinderMesh.new()
+	handle_mesh.top_radius = 0.045
+	handle_mesh.bottom_radius = 0.06
+	handle_mesh.height = 1.85
+	handle.mesh = handle_mesh
+	handle.material_override = steering_material
+	handle.rotation.z = PI * 0.5
+	starbuck_steering_pivot.add_child(handle)
 
 
 func _build_lookdev_wake() -> void:
@@ -648,28 +980,104 @@ func _build_lookdev_wake() -> void:
 		lookdev_wake_meshes.append(wake)
 
 
-func _tick_lookdev_rowing(delta: float) -> void:
-	if not lookdev_art_enabled or lookdev_oar_pivots.is_empty():
+func _tick_lookdev_rowing(delta: float, turn_input: float = 0.0) -> void:
+	if lookdev_oar_pivots.is_empty():
 		return
+	_crew_idle_clock += delta
 	var row_axis := float(hunt_flow.call("get_row_axis")) if hunt_flow != null else 0.0
+	var place_change_done := hunt_flow != null and bool(hunt_flow.get("successful_dart_place_change_completed"))
+	var steering_actor: StringName = &"queequeg" if place_change_done else &"starbuck"
+	var foremost_oar_actor: StringName = &"starbuck" if place_change_done else &"queequeg"
+	var active_rowers: Array[StringName] = [&"unnamed_1", &"unnamed_2", &"unnamed_3", foremost_oar_actor]
 	if not is_zero_approx(row_axis):
-		_lookdev_row_clock += delta * TAU * 0.78 * signf(row_axis)
+		_lookdev_row_clock += delta * TAU * 0.95 * signf(row_axis)
 	for index in range(lookdev_oar_pivots.size()):
 		var pivot := lookdev_oar_pivots[index]
-		var side := -1.0 if pivot.name.contains("port") else 1.0
-		var station_offset := 0.12 if index >= 2 else 0.0
-		var target_angle := side * sin(_lookdev_row_clock + station_offset) * 0.13 if not is_zero_approx(row_axis) else 0.0
+		var phase_offset := float(index) * 0.18
+		var target_angle := sin(_lookdev_row_clock + phase_offset) * 0.18 if not is_zero_approx(row_axis) else 0.0
 		pivot.rotation.y = lerpf(pivot.rotation.y, target_angle, clampf(delta * 5.0, 0.0, 1.0))
-	for index in range(lookdev_crew_figures.size()):
-		var figure := lookdev_crew_figures[index]
-		var target_lean := sin(_lookdev_row_clock + float(index) * 0.16) * 0.045 if not is_zero_approx(row_axis) else 0.0
-		figure.rotation.x = lerpf(figure.rotation.x, target_lean, clampf(delta * 5.0, 0.0, 1.0))
+	for anchor: Dictionary in CREW_DEMO_ANCHORS:
+		var actor_id: StringName = anchor["id"]
+		var figure: Node3D = crew_actor_nodes.get(actor_id)
+		if figure == null:
+			continue
+		var crew_index := lookdev_crew_figures.find(figure)
+		var actor_phase := _lookdev_row_clock + float(crew_index) * 0.16
+		var is_rowing := active_rowers.has(actor_id)
+		var rowing_lean := sin(actor_phase) * 0.055 if is_rowing and not is_zero_approx(row_axis) else 0.0
+		var idle_breath := sin(_crew_idle_clock * 0.8 + float(crew_index) * 0.3) * 0.02
+		var rig_record: Dictionary = crew_rig_data.get(actor_id, {})
+		if not rig_record.is_empty():
+			var skeleton: Skeleton3D = rig_record["skeleton"]
+			var bones: Dictionary = rig_record["bones"]
+			skeleton.set_bone_pose_rotation(bones["spine"], Quaternion(Vector3.RIGHT, rowing_lean + idle_breath))
+			var head_yaw := sin(_crew_idle_clock * 0.8 + float(lookdev_crew_figures.find(figure)) * 0.3) * 0.06
+			var whale_root := get_node_or_null("WhaleSilhouettePlaceholder") as Node3D
+			if whale_root != null:
+				var local_whale_target := figure.to_local(whale_root.global_position)
+				head_yaw += clampf(atan2(local_whale_target.x, -local_whale_target.z), -0.22, 0.22)
+			skeleton.set_bone_pose_rotation(bones["head"], Quaternion(Vector3.UP, head_yaw))
+			var leg_drive := cos(actor_phase) * 0.16 if is_rowing and not is_zero_approx(row_axis) else 0.0
+			var arm_swing := sin(actor_phase) * 0.32 if is_rowing and not is_zero_approx(row_axis) else turn_input * 0.12 if actor_id == steering_actor else 0.0
+			for side in [-1.0, 1.0]:
+				var side_name := "port" if side < 0.0 else "starboard"
+				skeleton.set_bone_pose_rotation(bones["thigh_%s" % side_name], Quaternion(Vector3.RIGHT, leg_drive))
+				skeleton.set_bone_pose_rotation(bones["shin_%s" % side_name], Quaternion(Vector3.RIGHT, -leg_drive * 0.55))
+				skeleton.set_bone_pose_rotation(bones["foot_%s" % side_name], Quaternion(Vector3.RIGHT, leg_drive * 0.18))
+			for side in [-1.0, 1.0]:
+				var side_name := "port" if side < 0.0 else "starboard"
+				var upper_index: int = bones["upper_%s" % side_name]
+				var fore_index: int = bones["fore_%s" % side_name]
+				var rest_angle := deg_to_rad(34.0)
+				var rest_rotation := Quaternion(Vector3.BACK, -side * rest_angle)
+				var swing := arm_swing if side < 0.0 else -arm_swing
+				skeleton.set_bone_pose_rotation(upper_index, rest_rotation * Quaternion(Vector3.RIGHT, swing))
+				skeleton.set_bone_pose_rotation(fore_index, Quaternion(Vector3.BACK, side * deg_to_rad(8.0 + absf(swing) * 5.0)))
+		else:
+			figure.rotation.x = lerpf(figure.rotation.x, rowing_lean, clampf(delta * 5.0, 0.0, 1.0))
+	if starbuck_steering_pivot != null:
+		starbuck_steering_pivot.rotation.y = lerpf(
+			starbuck_steering_pivot.rotation.y,
+			turn_input * 0.34,
+			clampf(delta * 4.0, 0.0, 1.0)
+		)
+	if queequeg_throw_remaining > 0.0:
+		queequeg_throw_elapsed = minf(QUEEQUEG_THROW_DURATION, queequeg_throw_elapsed + delta)
+		if queued_harpoon_throw and queequeg_throw_elapsed >= QUEEQUEG_THROW_RELEASE_TIME:
+			queued_harpoon_throw = false
+			_play_harpoon_throw_art(queued_harpoon_throw_origin, queued_harpoon_throw_destination)
+		var throw_fraction := clampf(queequeg_throw_elapsed / QUEEQUEG_THROW_DURATION, 0.0, 1.0)
+		var throw_pose := _sample_queequeg_throw_pose(throw_fraction)
+		var queequeg_rig: Dictionary = crew_rig_data.get(&"queequeg", {})
+		if not queequeg_rig.is_empty():
+			var skeleton: Skeleton3D = queequeg_rig["skeleton"]
+			var bones: Dictionary = queequeg_rig["bones"]
+			var rest_rotation := Quaternion(Vector3.BACK, -deg_to_rad(34.0))
+			skeleton.set_bone_pose_rotation(bones["upper_starboard"], rest_rotation * Quaternion(Vector3.RIGHT, throw_pose))
+			skeleton.set_bone_pose_rotation(bones["fore_starboard"], Quaternion(Vector3.BACK, deg_to_rad(8.0 + absf(throw_pose) * 12.0)))
+			skeleton.set_bone_pose_rotation(bones["hand_starboard"], Quaternion(Vector3.RIGHT, -throw_pose * 0.16))
+		elif crew_arm_pivots.get("queequeg_starboard") != null:
+			(crew_arm_pivots["queequeg_starboard"] as Node3D).rotation.x = throw_pose
+		queequeg_throw_remaining = maxf(0.0, QUEEQUEG_THROW_DURATION - queequeg_throw_elapsed)
 	if _wake_material != null:
 		var wake_speed := clampf(absf(boat_speed_mps) / GRAYBOX_MAX_FORWARD_SPEED_MPS, 0.0, 1.0)
 		_wake_material.albedo_color.a = lerpf(0.07, 0.22, wake_speed)
 
 
+func _sample_queequeg_throw_pose(progress: float) -> float:
+	var t := clampf(progress, 0.0, 1.0)
+	if t < 0.25:
+		return lerpf(0.0, -0.82, smoothstep(0.0, 0.25, t))
+	if t < 0.42:
+		return lerpf(-0.82, 0.72, smoothstep(0.25, 0.42, t))
+	if t < 0.70:
+		return lerpf(0.72, 0.38, smoothstep(0.42, 0.70, t))
+	return lerpf(0.38, 0.0, smoothstep(0.70, 1.0, t))
+
+
 func _build_lookdev_harpoon_prop() -> void:
+	var prop_wood: Material = _wood_material if lookdev_art_enabled else _gray_material
+	var prop_metal: Material = _harpoon_metal_material if lookdev_art_enabled else _dark_material
 	var harpoon := Node3D.new()
 	harpoon.name = "HarpoonStowedArt"
 	harpoon.position = Vector3(0.18, 0.79, -2.05)
@@ -683,7 +1091,7 @@ func _build_lookdev_harpoon_prop() -> void:
 	shaft_mesh.height = 1.9
 	shaft_mesh.radial_segments = 8
 	shaft.mesh = shaft_mesh
-	shaft.material_override = _wood_material
+	shaft.material_override = prop_wood
 	shaft.rotation.x = -PI * 0.5
 	shaft.position.z = -0.78
 	harpoon.add_child(shaft)
@@ -692,7 +1100,7 @@ func _build_lookdev_harpoon_prop() -> void:
 	var head_mesh := PrismMesh.new()
 	head_mesh.size = Vector3(0.16, 0.17, 0.42)
 	head.mesh = head_mesh
-	head.material_override = _harpoon_metal_material
+	head.material_override = prop_metal
 	head.rotation.x = -PI * 0.5
 	head.position.z = -1.78
 	harpoon.add_child(head)
@@ -702,7 +1110,7 @@ func _build_lookdev_harpoon_prop() -> void:
 		var barb_mesh := BoxMesh.new()
 		barb_mesh.size = Vector3(0.27, 0.035, 0.055)
 		barb.mesh = barb_mesh
-		barb.material_override = _harpoon_metal_material
+		barb.material_override = prop_metal
 		barb.position = Vector3(side * 0.12, 0.0, -1.68)
 		barb.rotation.y = side * deg_to_rad(18.0)
 		harpoon.add_child(barb)
@@ -712,7 +1120,7 @@ func _build_lookdev_harpoon_prop() -> void:
 		var bracket_mesh := BoxMesh.new()
 		bracket_mesh.size = Vector3(0.13, 0.12, 0.24)
 		bracket.mesh = bracket_mesh
-		bracket.material_override = _wood_floor_material
+		bracket.material_override = prop_wood
 		bracket.position = Vector3(0.0, -0.12, bracket_z)
 		harpoon.add_child(bracket)
 	harpoon.set_meta("status", "visual stowed prop; harpoon gameplay remains the existing aim ray")
@@ -753,6 +1161,48 @@ func _build_camera_rig() -> void:
 	camera_pitch.add_child(player_camera)
 	player_camera.set_meta("fov_contract", "horizontal FOV in degrees, KEEP_WIDTH")
 	player_camera.set_meta("camera_status", "prompt-defined eye offset; boat dimensions/seat spacing remain graybox assumptions")
+	_build_control_prompts()
+
+
+func _build_control_prompts() -> void:
+	pause_world_prompt = Label3D.new()
+	pause_world_prompt.name = "PauseWorldPrompt"
+	pause_world_prompt.text = "GEPAUZEERD\nEsc · hervatten"
+	pause_world_prompt.position = Vector3(0.0, 0.42, -2.2)
+	pause_world_prompt.font_size = 38
+	pause_world_prompt.outline_size = 8
+	pause_world_prompt.pixel_size = 0.0035
+	pause_world_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pause_world_prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	pause_world_prompt.modulate = Color("#f2e6cd")
+	pause_world_prompt.no_depth_test = true
+	pause_world_prompt.visible = false
+	player_camera.add_child(pause_world_prompt)
+
+	help_world_prompt = Label3D.new()
+	help_world_prompt.name = "HuntHelpWorldPrompt"
+	help_world_prompt.text = "BESTURING\nW/S · roeien / lijn halen-vieren\nA/D · sloep sturen\nMuis · kijken / richten\nRMB vasthouden + LMB · harpoen\nE · lijn houden  ·  Q · lijn kappen\n1/2 · bemanningsselectie  ·  MMB · verrekijker\nEsc · pauze  ·  H · sluiten"
+	help_world_prompt.position = Vector3(0.0, 0.18, -2.2)
+	help_world_prompt.font_size = 27
+	help_world_prompt.outline_size = 7
+	help_world_prompt.pixel_size = 0.0032
+	help_world_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	help_world_prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	help_world_prompt.modulate = Color("#f2e6cd")
+	help_world_prompt.no_depth_test = true
+	help_world_prompt.visible = false
+	player_camera.add_child(help_world_prompt)
+
+
+func _sync_control_prompts() -> void:
+	if hunt_flow == null:
+		return
+	var paused := bool(hunt_flow.get("paused"))
+	var help_open := bool(hunt_flow.get("help_open"))
+	if pause_world_prompt != null:
+		pause_world_prompt.visible = paused and not help_open
+	if help_world_prompt != null:
+		help_world_prompt.visible = help_open
 
 
 func _build_route_exit_prompt() -> void:
@@ -1257,6 +1707,9 @@ func _outcome_slug(outcome: int) -> String:
 
 func _on_player_action_requested(action: StringName, _value: Variant) -> void:
 	if action == &"harpoon_attempt":
+		queequeg_throw_elapsed = 0.0
+		queequeg_throw_remaining = QUEEQUEG_THROW_DURATION
+		queued_harpoon_throw = false
 		_resolve_harpoon_attempt()
 
 
@@ -1272,11 +1725,15 @@ func _tick_harpoon_throw_art(delta: float) -> void:
 		harpoon_flight_art.look_at(harpoon_flight_art.global_position + travel.normalized(), Vector3.UP)
 	if progress >= 1.0:
 		harpoon_flight_art.visible = false
+		if harpoon_stowed_art != null:
+			harpoon_stowed_art.visible = true
 
 
 func _play_harpoon_throw_art(origin: Vector3, destination: Vector3) -> void:
-	if not lookdev_art_enabled or harpoon_flight_art == null:
+	if harpoon_flight_art == null:
 		return
+	if harpoon_stowed_art != null:
+		harpoon_stowed_art.visible = false
 	harpoon_flight_start = origin
 	harpoon_flight_end = destination
 	harpoon_flight_elapsed = 0.0
@@ -1304,8 +1761,25 @@ func _resolve_harpoon_attempt() -> void:
 	else:
 		_last_harpoon_miss_position = _water_point_along_ray(origin, direction)
 		impact_position = _last_harpoon_miss_position
-	_play_harpoon_throw_art(origin, impact_position)
+	var throw_origin := _get_queequeg_throw_origin()
+	_queue_harpoon_throw_art(throw_origin, impact_position)
 	hunt_flow.call("resolve_harpoon_attempt", harpoon_hit)
+
+
+func _queue_harpoon_throw_art(origin: Vector3, destination: Vector3) -> void:
+	queued_harpoon_throw_origin = origin
+	queued_harpoon_throw_destination = destination
+	queued_harpoon_throw = true
+	if queequeg_throw_remaining <= 0.0:
+		queequeg_throw_elapsed = 0.0
+		queequeg_throw_remaining = QUEEQUEG_THROW_DURATION
+
+
+func _get_queequeg_throw_origin() -> Vector3:
+	var queequeg: Node3D = crew_actor_nodes.get(&"queequeg")
+	if queequeg == null:
+		return player_camera.global_position
+	return queequeg.to_global(Vector3(0.0, 0.92, -0.48))
 
 
 func _water_point_along_ray(origin: Vector3, direction: Vector3) -> Vector3:
@@ -1350,7 +1824,61 @@ func _on_active_call_issued(active_call: int) -> void:
 				whale_body_placeholder.rotation.z = deg_to_rad(14.0)
 
 
-func _on_hunt_phase_changed(_previous_phase: int, current_phase: int) -> void:
+func _animate_crew_station_swap() -> void:
+	var starbuck: Node3D = crew_actor_nodes.get(&"starbuck")
+	var queequeg: Node3D = crew_actor_nodes.get(&"queequeg")
+	if starbuck == null or queequeg == null:
+		return
+	if _crew_station_tween != null and _crew_station_tween.is_running():
+		_crew_station_tween.kill()
+	_crew_station_tween = create_tween().set_parallel(true)
+	_crew_station_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_crew_station_tween.tween_property(starbuck, "position", crew_initial_positions[&"queequeg"], 0.85)
+	_crew_station_tween.tween_property(queequeg, "position", crew_initial_positions[&"starbuck"], 0.85)
+	if starbuck_steering_pivot != null:
+		starbuck_steering_pivot.visible = true
+		starbuck_steering_pivot.set_meta("assigned_crew", &"queequeg")
+	var foremost_oar: Node3D = boat_root.get_node_or_null("OarPivot_queequeg")
+	if foremost_oar != null:
+		foremost_oar.set_meta("assigned_crew", &"starbuck")
+	starbuck.set_meta("station", &"bow")
+	queequeg.set_meta("station", &"aft_steering")
+
+
+func _reset_demo_crew_stations() -> void:
+	if _crew_station_tween != null and _crew_station_tween.is_running():
+		_crew_station_tween.kill()
+	for actor_id in crew_actor_nodes:
+		var actor: Node3D = crew_actor_nodes[actor_id]
+		actor.position = crew_initial_positions[actor_id]
+		actor.rotation = crew_initial_rotations[actor_id]
+		for anchor: Dictionary in CREW_DEMO_ANCHORS:
+			if anchor["id"] == actor_id:
+				actor.set_meta("station", anchor["station"])
+	if starbuck_steering_pivot != null:
+		starbuck_steering_pivot.visible = true
+	queequeg_throw_remaining = 0.0
+	queequeg_throw_elapsed = 0.0
+	queued_harpoon_throw = false
+	if starbuck_steering_pivot != null:
+		starbuck_steering_pivot.visible = true
+		starbuck_steering_pivot.set_meta("assigned_crew", &"starbuck")
+	var foremost_oar: Node3D = boat_root.get_node_or_null("OarPivot_queequeg") if boat_root != null else null
+	if foremost_oar != null:
+		foremost_oar.set_meta("assigned_crew", &"queequeg")
+	if harpoon_stowed_art != null:
+		harpoon_stowed_art.visible = true
+	if harpoon_flight_art != null:
+		harpoon_flight_art.visible = false
+	_sync_control_prompts()
+
+
+func _on_hunt_phase_changed(previous_phase: int, current_phase: int) -> void:
+	if current_phase == 4 and previous_phase == 3:
+		_animate_crew_station_swap()
+	if current_phase == 0:
+		_reset_demo_crew_stations()
+	_sync_control_prompts()
 	match current_phase:
 		0: # Observing / retry reset
 			_escape_warning_shown = false
@@ -1370,7 +1898,7 @@ func _on_hunt_phase_changed(_previous_phase: int, current_phase: int) -> void:
 			for segment in cut_line_end_segments:
 				segment.visible = false
 			cut_line_cue_remaining = 0.0
-			if _previous_phase == 6 and boat_root != null:
+			if previous_phase == 6 and boat_root != null:
 				boat_root.transform = initial_boat_transform
 				boat_speed_mps = 0.0
 				tow_line_paid_out_m = 0.0
@@ -1475,6 +2003,19 @@ func _update_crew_brace_pose(delta: float) -> void:
 		and bool(hunt_flow.get("hold_on_held"))
 	)
 	var target_pose := deg_to_rad(11.0) if brace_active else 0.0
+	if not crew_rig_data.is_empty():
+		if not brace_active:
+			return # Rowing and idle poses are authored in the rig tick above.
+		var rig_index := 0
+		for rig_record: Dictionary in crew_rig_data.values():
+			var skeleton: Skeleton3D = rig_record["skeleton"]
+			var bones: Dictionary = rig_record["bones"]
+			var current_rotation := skeleton.get_bone_pose_rotation(bones["spine"])
+			var idle_breath := sin(_crew_idle_clock * 0.8 + float(rig_index) * 0.3) * 0.02
+			var target_rotation := Quaternion(Vector3.RIGHT, deg_to_rad(11.0) + idle_breath)
+			skeleton.set_bone_pose_rotation(bones["spine"], current_rotation.slerp(target_rotation, clampf(delta * 1.8, 0.0, 1.0)))
+			rig_index += 1
+		return
 	for crew in crew_pose_nodes:
 		crew.rotation.x = move_toward(crew.rotation.x, target_pose, delta * 1.8)
 

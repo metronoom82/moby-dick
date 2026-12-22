@@ -1,0 +1,160 @@
+{
+  "canvas_px": [
+    1376,
+    768
+  ],
+  "background": "previews/whaleboat-staging-redesign/v01-empty-boat.png",
+  "landmarks_px": {
+    "row_thwart_1": {
+      "x_range": [
+        535,
+        841
+      ],
+      "y": 236
+    },
+    "row_thwart_2": {
+      "x_range": [
+        470,
+        906
+      ],
+      "y": 292
+    },
+    "row_thwart_3": {
+      "x_range": [
+        355,
+        1020
+      ],
+      "y": 379
+    },
+    "row_thwart_4": {
+      "x_range": [
+        240,
+        1136
+      ],
+      "y": 490
+    },
+    "aft_steering_station": {
+      "x_range": [
+        526,
+        850
+      ],
+      "y": 620
+    }
+  },
+  "staging_is_screen_space_only": true,
+  "crew_stations": [
+    {
+      "station": 1,
+      "crew_id": "queequeg",
+      "role": "bow boatsteerer",
+      "lane": "centerline",
+      "seat_landmark": "row_thwart_1",
+      "anchor_px": [
+        718,
+        236
+      ],
+      "height_px": 166,
+      "seat_fraction_from_sprite_top": 0.58,
+      "reference_drop_px": 56,
+      "next_boundary": "next crew station",
+      "height_growth_from_v03_percent": 25,
+      "sprite": "previews/whaleboat-staging-redesign/processed/v01-queequeg-hsv-key-alpha-candidate.png"
+    },
+    {
+      "station": 2,
+      "crew_id": "unnamed_1",
+      "role": "port oarsman",
+      "lane": "port",
+      "seat_landmark": "row_thwart_2",
+      "anchor_px": [
+        575,
+        292
+      ],
+      "height_px": 273,
+      "seat_fraction_from_sprite_top": 0.6,
+      "reference_drop_px": 87,
+      "next_boundary": "next crew station",
+      "height_growth_from_v03_percent": 25,
+      "sprite": "previews/whaleboat-staging-redesign/processed/v01-rower-01-hsv-key-alpha-candidate.png",
+      "lane_fraction_of_half_span": 0.518
+    },
+    {
+      "station": 3,
+      "crew_id": "unnamed_2",
+      "role": "starboard oarsman",
+      "lane": "starboard",
+      "seat_landmark": "row_thwart_3",
+      "anchor_px": [
+        894,
+        379
+      ],
+      "height_px": 348,
+      "seat_fraction_from_sprite_top": 0.6,
+      "reference_drop_px": 111,
+      "next_boundary": "next crew station",
+      "height_growth_from_v03_percent": 25,
+      "sprite": "previews/whaleboat-staging-redesign/processed/v01-rower-02-hsv-key-alpha-candidate.png",
+      "lane_fraction_of_half_span": 0.621
+    },
+    {
+      "station": 4,
+      "crew_id": "unnamed_3",
+      "role": "port oarsman",
+      "lane": "port",
+      "seat_landmark": "row_thwart_4",
+      "anchor_px": [
+        385,
+        490
+      ],
+      "height_px": 369,
+      "seat_fraction_from_sprite_top": 0.56,
+      "reference_drop_px": 130,
+      "next_boundary": "next crew station",
+      "height_growth_from_v03_percent": 25,
+      "sprite": "previews/whaleboat-staging-redesign/processed/v01-rower-03-hsv-key-alpha-candidate.png",
+      "lane_fraction_of_half_span": 0.676
+    },
+    {
+      "station": "stern",
+      "crew_id": "starbuck",
+      "role": "aft coxswain",
+      "lane": "centerline",
+      "seat_landmark": "aft_steering_station",
+      "anchor_px": [
+        688,
+        620
+      ],
+      "height_px": 411,
+      "seat_fraction_from_sprite_top": 0.64,
+      "reference_drop_px": 148,
+      "next_boundary": "canvas bottom",
+      "height_growth_from_v03_percent": 25,
+      "sprite": "previews/whaleboat-staging-redesign/processed/v01-starbuck-hsv-key-alpha-candidate.png"
+    }
+  ],
+  "revision": "v04-large-crew-scale-fit",
+  "measurement_basis": {
+    "reference": "the empty-boat concept plate at 1376x768 px",
+    "method": "Legacy v04 experiment only: the previous height and x values were adjusted by screen-space heuristics. They are retained for comparison, not as measured geometry, collision-tested placement, or production data.",
+    "prior_v03_heights_px": [
+      133,
+      218,
+      278,
+      295,
+      329
+    ],
+    "size_scale_from_v03": 1.25,
+    "vertical_reference_drops_px": [
+      56,
+      87,
+      111,
+      130,
+      148
+    ],
+    "physical_units": "none; the source illustration has no real-world scale reference, so these are image-relative proportions only",
+    "lane_rule": "Keep Starbuck on the measured tiller centerline x=688 px and Queequeg within 30 px of the bow centerline. Place the alternating rowers on their measured port/starboard oar sides; adjust each center for sprite aspect ratio and local thwart span.",
+    "legacy_note": "Do not use seat-to-seat vertical gaps as a human-scale calibration. Do not use these actor anchors to generate new art."
+  },
+  "layout_status": "legacy_visual_scale_experiment_not_geometry_approved",
+  "superseded_by": "previews/whaleboat-staging-redesign/geometry-plan-v01.json"
+}

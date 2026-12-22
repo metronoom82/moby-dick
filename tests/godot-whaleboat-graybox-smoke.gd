@@ -16,6 +16,15 @@ func _run_smoke() -> void:
 	var camera := scene.get_node_or_null("WhaleboatGraybox/LookYaw/LookPitch/HelmsmanFirstPersonCamera") as Camera3D
 	var thwart := scene.get_node_or_null("WhaleboatGraybox/ThwartPlaceholder_02") as MeshInstance3D
 	var boat := scene.get_node_or_null("WhaleboatGraybox") as Node3D
+	var crew_stage := scene.get_node_or_null("WhaleboatGraybox/CrewSilhouettePlaceholders") as Node3D
+	if not _expect(crew_stage != null and crew_stage.get_child_count() == 5, "temporary demo shows Starbuck plus four forward crew actors"):
+		return
+	if not _expect(str(crew_stage.get_meta("staging_status", "")).begins_with("AANGENOMEN"), "temporary crew staging is explicitly labeled as assumed"):
+		return
+	if not _expect(scene.get_node_or_null("WhaleboatGraybox/StarbuckSteeringOarPivot") != null, "Starbuck has a visible steering oar"):
+		return
+	if not _expect(scene.find_children("OarPivot_*", "Node3D", true, false).size() == 4, "four rowers each have a visible oar pivot"):
+		return
 	if not _expect(camera != null and camera.current, "first-person camera is active"):
 		return
 	if not _expect(is_equal_approx(camera.fov, 95.0), "prompt horizontal FOV is set"):

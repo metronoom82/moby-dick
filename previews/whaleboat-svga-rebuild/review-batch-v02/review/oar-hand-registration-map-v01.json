@@ -1,0 +1,270 @@
+{
+  "revision": "whaleboat-svga-oar-hand-registration-v01",
+  "status": "art-only screen-space review proposal; estimates only; not production, collision, or runtime",
+  "canvas_px": [
+    1376,
+    768
+  ],
+  "source_oar": "previews/whaleboat-svga-rebuild/candidates/oar-sprite-candidate-v01-alpha.png",
+  "phase_reviews": {
+    "catch": "previews/whaleboat-svga-rebuild/candidates/oar-hand-registration-catch-v01.png",
+    "drive": "previews/whaleboat-svga-rebuild/candidates/oar-hand-registration-drive-v01.png",
+    "finish": "previews/whaleboat-svga-rebuild/candidates/oar-hand-registration-finish-v01.png",
+    "recovery": "previews/whaleboat-svga-rebuild/candidates/oar-hand-registration-recovery-v01.png"
+  },
+  "summary_review": "previews/whaleboat-svga-rebuild/candidates/oar-hand-registration-v01-review.png",
+  "method": "hand-pair center is connected to the assumed pivot; oar shaft is extended outward to the image edge. Source width narrowed to 55% for this view. Actor pose is placed at locked anchor and visible height; thwarts overlay the crew/oars.",
+  "actors": [
+    {
+      "actor": "queequeg",
+      "oar_side": "starboard",
+      "oarlock_pivot_px_assumed": [
+        919,
+        450
+      ],
+      "phases": {
+        "catch": {
+          "hand_pair_center_px_estimate": [
+            751,
+            424
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 8.8,
+          "oar_length_px_estimate": 631,
+          "edge_endpoint_px_estimate": [
+            1375,
+            521
+          ]
+        },
+        "drive": {
+          "hand_pair_center_px_estimate": [
+            740,
+            431
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 6.06,
+          "oar_length_px_estimate": 639,
+          "edge_endpoint_px_estimate": [
+            1375,
+            498
+          ]
+        },
+        "finish": {
+          "hand_pair_center_px_estimate": [
+            740,
+            442
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 2.56,
+          "oar_length_px_estimate": 636,
+          "edge_endpoint_px_estimate": [
+            1375,
+            470
+          ]
+        },
+        "recovery": {
+          "hand_pair_center_px_estimate": [
+            751,
+            424
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 8.8,
+          "oar_length_px_estimate": 631,
+          "edge_endpoint_px_estimate": [
+            1375,
+            521
+          ]
+        }
+      }
+    },
+    {
+      "actor": "unnamed_1",
+      "oar_side": "port",
+      "oarlock_pivot_px_assumed": [
+        364,
+        470
+      ],
+      "phases": {
+        "catch": {
+          "hand_pair_center_px_estimate": [
+            518,
+            438
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 168.26,
+          "oar_length_px_estimate": 529,
+          "edge_endpoint_px_estimate": [
+            0,
+            546
+          ]
+        },
+        "drive": {
+          "hand_pair_center_px_estimate": [
+            520,
+            448
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 171.97,
+          "oar_length_px_estimate": 525,
+          "edge_endpoint_px_estimate": [
+            0,
+            521
+          ]
+        },
+        "finish": {
+          "hand_pair_center_px_estimate": [
+            520,
+            460
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 176.33,
+          "oar_length_px_estimate": 521,
+          "edge_endpoint_px_estimate": [
+            0,
+            493
+          ]
+        },
+        "recovery": {
+          "hand_pair_center_px_estimate": [
+            518,
+            438
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 168.26,
+          "oar_length_px_estimate": 529,
+          "edge_endpoint_px_estimate": [
+            0,
+            546
+          ]
+        }
+      }
+    },
+    {
+      "actor": "unnamed_2",
+      "oar_side": "starboard",
+      "oarlock_pivot_px_assumed": [
+        1158,
+        500
+      ],
+      "phases": {
+        "catch": {
+          "hand_pair_center_px_estimate": [
+            931,
+            424
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 18.51,
+          "oar_length_px_estimate": 468,
+          "edge_endpoint_px_estimate": [
+            1375,
+            573
+          ]
+        },
+        "drive": {
+          "hand_pair_center_px_estimate": [
+            950,
+            439
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 16.34,
+          "oar_length_px_estimate": 443,
+          "edge_endpoint_px_estimate": [
+            1375,
+            564
+          ]
+        },
+        "finish": {
+          "hand_pair_center_px_estimate": [
+            950,
+            458
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 11.42,
+          "oar_length_px_estimate": 434,
+          "edge_endpoint_px_estimate": [
+            1375,
+            544
+          ]
+        },
+        "recovery": {
+          "hand_pair_center_px_estimate": [
+            931,
+            424
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 18.51,
+          "oar_length_px_estimate": 468,
+          "edge_endpoint_px_estimate": [
+            1375,
+            573
+          ]
+        }
+      }
+    },
+    {
+      "actor": "unnamed_3",
+      "oar_side": "port",
+      "oarlock_pivot_px_assumed": [
+        47,
+        540
+      ],
+      "phases": {
+        "catch": {
+          "hand_pair_center_px_estimate": [
+            388,
+            438
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 163.35,
+          "oar_length_px_estimate": 405,
+          "edge_endpoint_px_estimate": [
+            0,
+            554
+          ]
+        },
+        "drive": {
+          "hand_pair_center_px_estimate": [
+            400,
+            459
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 167.08,
+          "oar_length_px_estimate": 410,
+          "edge_endpoint_px_estimate": [
+            0,
+            551
+          ]
+        },
+        "finish": {
+          "hand_pair_center_px_estimate": [
+            400,
+            485
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 171.14,
+          "oar_length_px_estimate": 405,
+          "edge_endpoint_px_estimate": [
+            0,
+            547
+          ]
+        },
+        "recovery": {
+          "hand_pair_center_px_estimate": [
+            388,
+            438
+          ],
+          "hand_center_source": "catch: earlier mapped cutout; drive/finish: manual screen-space estimate from accepted pose comparison; recovery reuses catch",
+          "screen_angle_to_pivot_deg_estimate": 163.35,
+          "oar_length_px_estimate": 405,
+          "edge_endpoint_px_estimate": [
+            0,
+            554
+          ]
+        }
+      }
+    }
+  ],
+  "uncertainty": "Only catch hand centers come from the earlier screen-space estimate; drive/finish centers are manually estimated in screen space from the review sheet. No hand-contact pixels, physical oar lengths, phase timing, or collision clearance are measured.",
+  "gameplay_collision": "unchanged; this drawing does not feed hitboxes, aim, input, timing, or route behavior",
+  "review_gate": "user review of hand attachment, blade scale, overlap and visible sweep before further 2D oar/pose refinement; runtime integration still requires separate explicit approval"
+}

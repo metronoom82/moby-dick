@@ -1,5 +1,9 @@
 # Instructions for AI coding agents
 
+## Mandatory art-preproduction gate — main game and staging
+
+Before making, commissioning, generating, revising, or integrating any visual art for the main game, a scene rebuild, graybox/look-dev, staging preview, or experimental candidate, follow [`ART_PREPRODUCTION_SKILL.md`](ART_PREPRODUCTION_SKILL.md). This is a standing project rule; staging/concept/preview work is not exempt. Measure and document the source, camera/view, coordinate mapping, scale evidence, relevant collision/interaction/occlusion and motion envelopes, and uncertainty first; inspect a native-resolution overlay and pass the applicable review gate before writing or submitting an art-generation prompt. Never derive gameplay geometry from newly generated art or label uncalibrated pixels as physical dimensions. If critical references or calibration are missing, stop at a blocked measurement plan rather than guessing or generating. Keep generated work as non-production candidates until visual comparison, applicable checks, and user approval are complete. Do not change gameplay, canon, routes, or user-approved camera decisions as part of art work unless explicitly requested.
+
 When a task concerns scene layout, character scale, hotspots, collision, foreground occlusion, or the layout editor:
 
 1. Read [`SCENE_LAYOUT_AGENT_PROMPT.md`](SCENE_LAYOUT_AGENT_PROMPT.md); inspect the route, neighboring scene JSON, available art, and the target background before layout changes.
@@ -12,7 +16,8 @@ When a task concerns scene layout, character scale, hotspots, collision, foregro
 ## Godot project and whaleboat slice
 
 - Moby-Dick development uses the existing Godot project (`project.godot`) and the verified Godot **4.8 stable** runtime. See [`GODOT_ENGINE_DECISION.md`](GODOT_ENGINE_DECISION.md) for the verification record and smoke-test command. Do not substitute Beacon9 or rebuild the engine from source without an explicit reason and user approval.
-- The whaleboat work sequence is fixed: approved-prompt graybox → measured dimensions plus collision, occlusion, and interaction masks → gameplay loop with placeholders → only after a playtest and approval, production art. Keep both sloep concepts; do not pick a production composition unasked.
+- **Current user decision for the whaleboat:** the game is a real-time **2D** game in the established SVGA-style art direction; do not make 3D production art or use the old 3D graybox world-unit assumptions as the art scale. The existing 3D graybox/proposal is a legacy technical record, not the current visual target. Preserve the existing hunt behavior/routes unless the user explicitly asks to change them.
+- The whaleboat art workflow is: approved 2D view/layout → measured source-pixel geometry and separate visual/collision/interaction/occlusion contracts → placeholder staging and visual review → only after the applicable review gate, production 2D art. Keep both sloep concepts; do not pick a different composition unasked.
 - Preserve the four active calls/signals **Spout, Sound, Tow, Exhausted**. **Turn** is whale behavior, not a fifth call. Consult [`WHALEBOAT_GAME_LOOP_DRAFT.md`](WHALEBOAT_GAME_LOOP_DRAFT.md); the older `ACT_II_GAMEPLAY_MECHANICS.md` is not binding where it conflicts.
 - Do not invent missing master-prompt details. The user supplied the definitive `MOBYDICK_MASTER.md` handoff in chat on 2026-12-19 after it was not found in the repository/Drive. Its project-relevant camera, controls, gameplay scope, and open decisions are now summarized in [`WHALEBOAT_GAME_LOOP_DRAFT.md`](WHALEBOAT_GAME_LOOP_DRAFT.md). Check available sources before asking about a detail the user says is in that prompt; MCP entries remain a longlist, not installation permission.
 

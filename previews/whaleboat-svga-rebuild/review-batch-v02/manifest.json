@@ -1,0 +1,343 @@
+{
+  "revision": "whaleboat-svga-crew-review-batch-v02",
+  "status": "review-only; not production/runtime",
+  "canvas_px": [
+    1376,
+    768
+  ],
+  "style_contract": "Follow the user's recent selected designs/current SVGA 2D pixel-painted line consistently. Human whaleboat crew only; no zombies and no ultra-realistic style shift. No new generative art in this package.",
+  "resampling": "same scale-to-locked-visible-height workflow as accepted 1:1 candidate review; alpha canvas bottom-center anchored",
+  "recovery_contract": "Recovery PNGs are exact file copies of each actor catch frame as loop return; no unique recovery drawing is asserted.",
+  "actors": [
+    {
+      "id": "queequeg",
+      "label": "Queequeg",
+      "station": "bow_steerer_1",
+      "locked_anchor_px": [
+        740,
+        475
+      ],
+      "locked_visible_height_px": 90,
+      "oar_side": "starboard",
+      "frames": {
+        "catch": {
+          "file": "crew/queequeg/catch.png",
+          "size_px": [
+            180,
+            90
+          ],
+          "visible_character_height_px": 90,
+          "bottom_center_anchor_px": [
+            90,
+            90
+          ],
+          "source_candidate": "../candidates/queequeg-rowing-front-v01-alpha.png",
+          "sha256": "a90d492a74e5412a34a92a1bdeac2d2e0aa52a9902e73f7ba9e4d45a3d9d376f"
+        },
+        "drive": {
+          "file": "crew/queequeg/drive.png",
+          "size_px": [
+            180,
+            90
+          ],
+          "visible_character_height_px": 90,
+          "bottom_center_anchor_px": [
+            90,
+            90
+          ],
+          "source_candidate": "../candidates/queequeg-cycle-drive-v02-alpha.png",
+          "sha256": "5d048d9786828fc4a34ca94ec790b66c9772f13f868725fbe0e33e99bfb62462"
+        },
+        "finish": {
+          "file": "crew/queequeg/finish.png",
+          "size_px": [
+            180,
+            90
+          ],
+          "visible_character_height_px": 90,
+          "bottom_center_anchor_px": [
+            90,
+            90
+          ],
+          "source_candidate": "../candidates/queequeg-cycle-finish-v02-alpha.png",
+          "sha256": "290c763c4a72eaaed0963a09b1fb777e4a47f7d29f8174ce613d3b759848fe41"
+        },
+        "recovery": {
+          "file": "crew/queequeg/recovery.png",
+          "size_px": [
+            180,
+            90
+          ],
+          "visible_character_height_px": 90,
+          "bottom_center_anchor_px": [
+            90,
+            90
+          ],
+          "source_candidate": "../candidates/queequeg-rowing-front-v01-alpha.png",
+          "sha256": "a90d492a74e5412a34a92a1bdeac2d2e0aa52a9902e73f7ba9e4d45a3d9d376f"
+        }
+      },
+      "recovery_alias": "catch"
+    },
+    {
+      "id": "unnamed-01",
+      "label": "Unnamed rower 01",
+      "station": "rower_2",
+      "locked_anchor_px": [
+        520,
+        510
+      ],
+      "locked_visible_height_px": 127,
+      "oar_side": "port",
+      "frames": {
+        "catch": {
+          "file": "crew/unnamed-01/catch.png",
+          "size_px": [
+            254,
+            127
+          ],
+          "visible_character_height_px": 127,
+          "bottom_center_anchor_px": [
+            127,
+            127
+          ],
+          "source_candidate": "../candidates/unnamed-rower-01-rowing-front-v01-alpha.png",
+          "sha256": "d8102877b5ee732478ed1ffbaa685175865388b4d88383b50e622812ac571147"
+        },
+        "drive": {
+          "file": "crew/unnamed-01/drive.png",
+          "size_px": [
+            254,
+            127
+          ],
+          "visible_character_height_px": 127,
+          "bottom_center_anchor_px": [
+            127,
+            127
+          ],
+          "source_candidate": "../candidates/unnamed-rower-01-cycle-drive-v03-alpha.png",
+          "sha256": "9c9ff20477e08f9c627c0064b167be7db3c8b99ca8b3e94c998ffcbf3aeb7f6f"
+        },
+        "finish": {
+          "file": "crew/unnamed-01/finish.png",
+          "size_px": [
+            254,
+            127
+          ],
+          "visible_character_height_px": 127,
+          "bottom_center_anchor_px": [
+            127,
+            127
+          ],
+          "source_candidate": "../candidates/unnamed-rower-01-cycle-finish-v03-alpha.png",
+          "sha256": "0ff8f5c3379ed6435662597382963186cac78dbe5fca0a6358aa2f9911acf653"
+        },
+        "recovery": {
+          "file": "crew/unnamed-01/recovery.png",
+          "size_px": [
+            254,
+            127
+          ],
+          "visible_character_height_px": 127,
+          "bottom_center_anchor_px": [
+            127,
+            127
+          ],
+          "source_candidate": "../candidates/unnamed-rower-01-rowing-front-v01-alpha.png",
+          "sha256": "d8102877b5ee732478ed1ffbaa685175865388b4d88383b50e622812ac571147"
+        }
+      },
+      "recovery_alias": "catch"
+    },
+    {
+      "id": "unnamed-02",
+      "label": "Unnamed rower 02",
+      "station": "rower_3",
+      "locked_anchor_px": [
+        950,
+        550
+      ],
+      "locked_visible_height_px": 184,
+      "oar_side": "starboard",
+      "frames": {
+        "catch": {
+          "file": "crew/unnamed-02/catch.png",
+          "size_px": [
+            368,
+            184
+          ],
+          "visible_character_height_px": 184,
+          "bottom_center_anchor_px": [
+            184,
+            184
+          ],
+          "source_candidate": "../candidates/unnamed-rower-02-rowing-front-v02-alpha.png",
+          "sha256": "b007d7eddb8cc419b1fc5562793da85bd9d55af5841e50af4b862eea26f9e636"
+        },
+        "drive": {
+          "file": "crew/unnamed-02/drive.png",
+          "size_px": [
+            368,
+            184
+          ],
+          "visible_character_height_px": 184,
+          "bottom_center_anchor_px": [
+            184,
+            184
+          ],
+          "source_candidate": "../candidates/unnamed-rower-02-cycle-drive-v04-alpha.png",
+          "sha256": "0e4a8eea747092a62c463548f71f2db73df9c783e2821a78d40871e3112c2cfd"
+        },
+        "finish": {
+          "file": "crew/unnamed-02/finish.png",
+          "size_px": [
+            368,
+            184
+          ],
+          "visible_character_height_px": 184,
+          "bottom_center_anchor_px": [
+            184,
+            184
+          ],
+          "source_candidate": "../candidates/unnamed-rower-02-cycle-finish-v02-alpha.png",
+          "sha256": "b9f94354d8f8cd3d4a016c26cf3c1851602ab0d665de4f5f0782c3949a603df8"
+        },
+        "recovery": {
+          "file": "crew/unnamed-02/recovery.png",
+          "size_px": [
+            368,
+            184
+          ],
+          "visible_character_height_px": 184,
+          "bottom_center_anchor_px": [
+            184,
+            184
+          ],
+          "source_candidate": "../candidates/unnamed-rower-02-rowing-front-v02-alpha.png",
+          "sha256": "b007d7eddb8cc419b1fc5562793da85bd9d55af5841e50af4b862eea26f9e636"
+        }
+      },
+      "recovery_alias": "catch"
+    },
+    {
+      "id": "unnamed-03",
+      "label": "Unnamed rower 03",
+      "station": "rower_4",
+      "locked_anchor_px": [
+        400,
+        605
+      ],
+      "locked_visible_height_px": 260,
+      "oar_side": "port",
+      "frames": {
+        "catch": {
+          "file": "crew/unnamed-03/catch.png",
+          "size_px": [
+            520,
+            260
+          ],
+          "visible_character_height_px": 260,
+          "bottom_center_anchor_px": [
+            260,
+            260
+          ],
+          "source_candidate": "../candidates/unnamed-rower-03-rowing-front-v01-alpha.png",
+          "sha256": "def7f083c9ac3ced860cbe1951d06a2c8c62865a743215a9418d0fdd8d45fe9f"
+        },
+        "drive": {
+          "file": "crew/unnamed-03/drive.png",
+          "size_px": [
+            520,
+            260
+          ],
+          "visible_character_height_px": 260,
+          "bottom_center_anchor_px": [
+            260,
+            260
+          ],
+          "source_candidate": "../candidates/unnamed-rower-03-cycle-drive-v02-alpha.png",
+          "sha256": "666658564ee97757db54971e3c75d83afd9747ffce3e2d450f10e3d4eaab9c18"
+        },
+        "finish": {
+          "file": "crew/unnamed-03/finish.png",
+          "size_px": [
+            520,
+            260
+          ],
+          "visible_character_height_px": 260,
+          "bottom_center_anchor_px": [
+            260,
+            260
+          ],
+          "source_candidate": "../candidates/unnamed-rower-03-cycle-finish-v01-alpha.png",
+          "sha256": "4a6462555c66f8140cee120a9ec39fc545f0d00a9f9c1a74d5cdcca1750c290a"
+        },
+        "recovery": {
+          "file": "crew/unnamed-03/recovery.png",
+          "size_px": [
+            520,
+            260
+          ],
+          "visible_character_height_px": 260,
+          "bottom_center_anchor_px": [
+            260,
+            260
+          ],
+          "source_candidate": "../candidates/unnamed-rower-03-rowing-front-v01-alpha.png",
+          "sha256": "def7f083c9ac3ced860cbe1951d06a2c8c62865a743215a9418d0fdd8d45fe9f"
+        }
+      },
+      "recovery_alias": "catch"
+    }
+  ],
+  "oar": {
+    "file": "oar/wooden-oar-v01.png",
+    "status": "separate review candidate; not baked into crew sprites",
+    "oar_side_assignment": "Q starboard; unnamed 01 port; unnamed 02 starboard; unnamed 03 port (user-approved visual staging only)"
+  },
+  "oar_registration": {
+    "map": "review/oar-hand-registration-map-v01.json",
+    "summary": "review/oar-hand-registration-overview.png",
+    "phases": {
+      "catch": "review/oar-hand-registration-catch-v01.png",
+      "drive": "review/oar-hand-registration-drive-v01.png",
+      "finish": "review/oar-hand-registration-finish-v01.png",
+      "recovery": "review/oar-hand-registration-recovery-v01.png"
+    },
+    "status": "user-accepted art-only basis; hand/pivot estimates provisional"
+  },
+  "foreground_masks": {
+    "review_preview": "review/boat-foreground-mask-preview-v02.png",
+    "combined": "review/boat-foreground-occlusion-mask-v02.png",
+    "art_layer": "review/boat-foreground-art-v02.png",
+    "layers": [
+      {
+        "id": "gunwales",
+        "file": "review/boat-foreground-gunwale-mask-v02.png",
+        "white": "port/starboard gunwale bands"
+      },
+      {
+        "id": "bow-stem",
+        "file": "review/boat-foreground-bow-stem-mask-v02.png",
+        "white": "bow stem estimate"
+      },
+      {
+        "id": "thwart-lips",
+        "file": "review/boat-foreground-thwart-mask-v02.png",
+        "white": "four locked thwart strips"
+      }
+    ],
+    "status": "visual-only hard-edge candidates from screen-space estimates; not collision/physics masks"
+  },
+  "review": {
+    "phase_selector": "index.html",
+    "pose_board": "review/all-crew-pose-cycles-v01-review.png",
+    "mask_preview": "review/boat-foreground-mask-preview-v02.png",
+    "scene_composites": "review/oar-hand-registration-overview.png"
+  },
+  "user_visual_review": {
+    "outcome": "looks good",
+    "scope": "accepted as an art-only review basis; not final production art or runtime approval",
+    "mask_edges": "screen-space estimates only"
+  }
+}

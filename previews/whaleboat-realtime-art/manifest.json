@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "project": "Moby-Dick whaleboat hunt",
+  "scope": {
+    "runtime": "Godot 4.8 real-time first-person hunt only",
+    "adventure": "remains point-and-click; no scenes, routes, exits, or gameplay systems in scope",
+    "reference_canvas_px": [
+      1376,
+      768
+    ],
+    "reference_path": "previews/whaleboat-concept-close.png",
+    "reference_role": "frozen composition reference only; not scale, model, collision, or hitbox evidence",
+    "style_reference_path": "previews/whaleboat-lookdev-batch-1.png",
+    "style_reference_role": "style only; do not copy composition, subject identity, crew count, or geometry"
+  },
+  "acceptance_contract": {
+    "visible_crew_count": 5,
+    "crew": [
+      "Starbuck",
+      "Queequeg",
+      "unnamed rower 1",
+      "unnamed rower 2",
+      "unnamed rower 3"
+    ],
+    "ishmael": "invisible first-person player/camera; no separate avatar or foreground head",
+    "pre_successful_dart": "Starbuck steers at stern; Queequeg rows the foremost oar",
+    "post_successful_dart_and_whale_run": "only then do Starbuck and Queequeg exchange stations",
+    "generated_images": "individual concept candidates only; not sprites, rigs, animation, or production assets"
+  },
+  "assets": [
+    {
+      "asset_id": "WB-CHR-SB-01",
+      "prompt_id": "WB-CHR-SB-01-v1",
+      "subject": "Starbuck, headsman",
+      "output_path": "previews/whaleboat-realtime-art/candidates/crew/starbuck-back-v01.png",
+      "status": "needs_correction",
+      "references": [
+        {
+          "path": "previews/whaleboat-lookdev-batch-1.png",
+          "role": "style only"
+        }
+      ],
+      "intended_format": "PNG",
+      "background": "solid opaque neutral gray",
+      "alpha_required": false,
+      "dimensions_px": [
+        1024,
+        1536
+      ],
+      "file_size_bytes": 1892233,
+      "sha256": "ae3ca88ca5217baf1a16efbbae61724cb1072a95e89315f87c4ead4e8de98fd7",
+      "review_findings": [
+        "PNG opens; one full-body figure on an opaque neutral background.",
+        "Visual review: arms hang relaxed rather than the brief's neutral A-pose; style is more realistic/high-detail than the intended controlled pixel/brush look."
+      ],
+      "open_uncertainties": [
+        "exact clothing and facial details are not specified",
+        "concept is not a model or rig",
+        "User selected an image-generator option; this is not explicit production-art approval."
+      ],
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "selected_option_of_2": 1
+    },
+    {
+      "asset_id": "WB-CHR-Q-01",
+      "prompt_id": "WB-CHR-Q-01-v1",
+      "subject": "Queequeg, harpooneer",
+      "output_path": "previews/whaleboat-realtime-art/candidates/crew/queequeg-back-v01.png",
+      "status": "needs_correction",
+      "references": [
+        {
+          "path": "previews/whaleboat-lookdev-batch-1.png",
+          "role": "style only"
+        }
+      ],
+      "intended_format": "PNG",
+      "background": "solid opaque neutral gray",
+      "alpha_required": false,
+      "dimensions_px": [
+        1776,
+        2368
+      ],
+      "file_size_bytes": 2870423,
+      "sha256": "f27d2a624bcbef0197f8ab5f04b21b93dce33820ea2900f52b525285803e2062",
+      "review_findings": [
+        "PNG opens; one full-body figure on an opaque neutral background.",
+        "Visual review: arms hang relaxed rather than the brief's neutral A-pose; hood/utility accessories read as potentially modern and need period-art review."
+      ],
+      "open_uncertainties": [
+        "exact outfit and visual identity details remain candidate choices",
+        "concept is not a model or rig",
+        "User selected an image-generator option; this is not explicit production-art approval."
+      ],
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "selected_option_of_2": 2
+    },
+    {
+      "asset_id": "WB-CHR-U1-01",
+      "prompt_id": "WB-CHR-U1-01-v1",
+      "subject": "unnamed rower 1",
+      "output_path": "previews/whaleboat-realtime-art/candidates/crew/unnamed-rower-01-v01.png",
+      "status": "needs_correction",
+      "references": [
+        {
+          "path": "previews/whaleboat-lookdev-batch-1.png",
+          "role": "style only"
+        }
+      ],
+      "intended_format": "PNG",
+      "background": "solid opaque neutral gray",
+      "alpha_required": false,
+      "dimensions_px": [
+        1776,
+        2368
+      ],
+      "file_size_bytes": 3434413,
+      "sha256": "13c980a7f05462dd991a2a1fcad44f1607908abac4f267fdee2778fbcc2b48cf",
+      "review_findings": [
+        "PNG opens; one full-body figure on an opaque neutral background.",
+        "Visual review: arms hang relaxed rather than the brief's neutral A-pose; silhouette is not sufficiently distinct from other selected crew candidates yet."
+      ],
+      "open_uncertainties": [
+        "no name, individual identity, or seat assignment is established",
+        "concept is not a model or rig",
+        "User selected an image-generator option; this is not explicit production-art approval."
+      ],
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "selected_option_of_2": 2
+    },
+    {
+      "asset_id": "WB-CHR-U2-01",
+      "prompt_id": "WB-CHR-U2-01-v1",
+      "subject": "unnamed rower 2",
+      "output_path": "previews/whaleboat-realtime-art/candidates/crew/unnamed-rower-02-v01.png",
+      "status": "needs_correction",
+      "references": [
+        {
+          "path": "previews/whaleboat-lookdev-batch-1.png",
+          "role": "style only"
+        }
+      ],
+      "intended_format": "PNG",
+      "background": "solid opaque neutral gray",
+      "alpha_required": false,
+      "dimensions_px": [
+        1344,
+        1792
+      ],
+      "file_size_bytes": 880952,
+      "sha256": "ec7ebc01980a6c830f73585b888186e1e9538d49b62ea2d3ea0a1de2609f4e18",
+      "review_findings": [
+        "PNG opens; one full-body figure on an opaque neutral background.",
+        "Visual review: this is a T-pose, not the requested neutral A-pose. It may help a modeling discussion, but does not pass the image brief as written."
+      ],
+      "open_uncertainties": [
+        "no name, individual identity, or seat assignment is established",
+        "concept is not a model or rig",
+        "User selected an image-generator option; this is not explicit production-art approval."
+      ],
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "selected_option_of_2": 2
+    },
+    {
+      "asset_id": "WB-CHR-U3-01",
+      "prompt_id": "WB-CHR-U3-01-v1",
+      "subject": "unnamed rower 3",
+      "output_path": "previews/whaleboat-realtime-art/candidates/crew/unnamed-rower-03-v01.png",
+      "status": "needs_correction",
+      "references": [
+        {
+          "path": "previews/whaleboat-lookdev-batch-1.png",
+          "role": "style only"
+        }
+      ],
+      "intended_format": "PNG",
+      "background": "solid opaque neutral gray",
+      "alpha_required": false,
+      "dimensions_px": [
+        1120,
+        2240
+      ],
+      "file_size_bytes": 1289998,
+      "sha256": "1110152d8491360b948c9e4c9618743fea427785ce8d93ad321a034456c21547",
+      "review_findings": [
+        "PNG opens; one full-body figure on an opaque neutral background.",
+        "Visual review: arms hang relaxed rather than the brief's neutral A-pose; style and distinction from the other unnamed crew need review."
+      ],
+      "open_uncertainties": [
+        "no name, individual identity, or seat assignment is established",
+        "concept is not a model or rig",
+        "User selected an image-generator option; this is not explicit production-art approval."
+      ],
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "selected_option_of_2": 1
+    },
+    {
+      "asset_id": "WB-CHR-SB-01-V02",
+      "prompt_id": "WB-CHR-SB-01-v2",
+      "subject": "Starbuck, headsman",
+      "output_path": "previews/whaleboat-realtime-art/candidates/crew/starbuck-back-v02.png",
+      "status": "candidate_reviewed",
+      "references": [
+        {
+          "path": "previews/whaleboat-lookdev-batch-1.png",
+          "role": "style only"
+        }
+      ],
+      "intended_format": "PNG",
+      "background": "solid opaque neutral gray",
+      "alpha_required": false,
+      "dimensions_px": [
+        848,
+        1264
+      ],
+      "file_size_bytes": 456057,
+      "sha256": "b4510ffcf4f0c0d5531964000f4d4745cd9513d46db875ee779745d5ef13a8eb",
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "selected_option_of_2": 2,
+      "review_findings": [
+        "PNG opens; one complete figure on an opaque neutral background; hands and boots are visible.",
+        "Visual screen: arms are now in a relaxed A-like pose; muted painterly treatment. Costume remains a candidate choice, not a canonical source."
+      ],
+      "open_uncertainties": [
+        "visual design remains a candidate; not a rig or runtime asset",
+        "historical costume detail beyond the approved textual brief remains open",
+        "Candidate selection is not explicit production approval; no model, rig, or animation has been made."
+      ]
+    },
+    {
+      "asset_id": "WB-CHR-Q-01-V02",
+      "prompt_id": "WB-CHR-Q-01-v2",
+      "subject": "Queequeg, harpooneer",
+      "output_path": "previews/whaleboat-realtime-art/candidates/crew/queequeg-back-v02.png",
+      "status": "candidate_reviewed",
+      "references": [
+        {
+          "path": "previews/whaleboat-lookdev-batch-1.png",
+          "role": "style only"
+        }
+      ],
+      "intended_format": "PNG",
+      "background": "solid opaque neutral gray",
+      "alpha_required": false,
+      "dimensions_px": [
+        768,
+        1376
+      ],
+      "file_size_bytes": 577183,
+      "sha256": "dee4faca8025269f691691be1e96f235e30b009d97a63f767e8ca4029316901b",
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "selected_option_of_2": 2,
+      "review_findings": [
+        "PNG opens; one complete figure on an opaque neutral background; hands and boots are visible.",
+        "Visual screen: arms are separated from the torso in a relaxed pose; angle reads more side/three-quarter than straight rear. No exact tattoo or costume source is established."
+      ],
+      "open_uncertainties": [
+        "visual design remains a candidate; not a rig or runtime asset",
+        "historical costume detail beyond the approved textual brief remains open",
+        "Candidate selection is not explicit production approval; no model, rig, or animation has been made."
+      ]
+    },
+    {
+      "asset_id": "WB-CHR-U1-01-V02",
+      "prompt_id": "WB-CHR-U1-01-v2",
+      "subject": "unnamed rower 1",
+      "output_path": "previews/whaleboat-realtime-art/candidates/crew/unnamed-rower-01-v02.png",
+      "status": "candidate_reviewed",
+      "references": [
+        {
+          "path": "previews/whaleboat-lookdev-batch-1.png",
+          "role": "style only"
+        }
+      ],
+      "intended_format": "PNG",
+      "background": "solid opaque neutral gray",
+      "alpha_required": false,
+      "dimensions_px": [
+        1776,
+        2368
+      ],
+      "file_size_bytes": 3128028,
+      "sha256": "9ea2d8a9c6cc9b322755d49f792bca34ccd905bb325c2f5fe9596c912b1d3843",
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "selected_option_of_2": 1,
+      "review_findings": [
+        "PNG opens; one complete figure on an opaque neutral background; hands and boots are visible.",
+        "Visual screen: relaxed A-like arm pose and readable workwear silhouette. This rower remains unnamed; no seat or identity is inferred."
+      ],
+      "open_uncertainties": [
+        "visual design remains a candidate; not a rig or runtime asset",
+        "historical costume detail beyond the approved textual brief remains open",
+        "Candidate selection is not explicit production approval; no model, rig, or animation has been made."
+      ]
+    },
+    {
+      "asset_id": "WB-CHR-U2-01-V02",
+      "prompt_id": "WB-CHR-U2-01-v2",
+      "subject": "unnamed rower 2",
+      "output_path": "previews/whaleboat-realtime-art/candidates/crew/unnamed-rower-02-v02.png",
+      "status": "candidate_reviewed",
+      "references": [
+        {
+          "path": "previews/whaleboat-lookdev-batch-1.png",
+          "role": "style only"
+        }
+      ],
+      "intended_format": "PNG",
+      "background": "solid opaque neutral gray",
+      "alpha_required": false,
+      "dimensions_px": [
+        1120,
+        2240
+      ],
+      "file_size_bytes": 1291796,
+      "sha256": "9f92bac39418a066bdc3a23c30d6fc63750b6693da2807d215d5199bf3b1d213",
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "selected_option_of_2": 2,
+      "review_findings": [
+        "PNG opens; one complete figure on an opaque neutral background; hands and boots are visible.",
+        "Visual screen: arms are below horizontal rather than a T-pose; stronger pixel texture than the other candidates, so cross-character style consistency still needs later review."
+      ],
+      "open_uncertainties": [
+        "visual design remains a candidate; not a rig or runtime asset",
+        "historical costume detail beyond the approved textual brief remains open",
+        "Candidate selection is not explicit production approval; no model, rig, or animation has been made."
+      ]
+    },
+    {
+      "asset_id": "WB-CHR-U3-01-V02",
+      "prompt_id": "WB-CHR-U3-01-v2",
+      "subject": "unnamed rower 3",
+      "output_path": "previews/whaleboat-realtime-art/candidates/crew/unnamed-rower-03-v02.png",
+      "status": "candidate_reviewed",
+      "references": [
+        {
+          "path": "previews/whaleboat-lookdev-batch-1.png",
+          "role": "style only"
+        }
+      ],
+      "intended_format": "PNG",
+      "background": "solid opaque neutral gray",
+      "alpha_required": false,
+      "dimensions_px": [
+        1120,
+        2240
+      ],
+      "file_size_bytes": 1353489,
+      "sha256": "7eb8175e6200324eef8e2ee891cf75557ca28de8bee5d4a5c769c68a9746d8de",
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "selected_option_of_2": 2,
+      "review_findings": [
+        "PNG opens; one complete figure on an opaque neutral background; hands and boots are visible.",
+        "Visual screen: relaxed A-like pose and a distinct long-coat silhouette. Clothing is a temporary visual choice only."
+      ],
+      "open_uncertainties": [
+        "visual design remains a candidate; not a rig or runtime asset",
+        "historical costume detail beyond the approved textual brief remains open",
+        "Candidate selection is not explicit production approval; no model, rig, or animation has been made."
+      ]
+    },
+    {
+      "asset_id": "WB-2D-WHALE-01-v1",
+      "prompt_id": "WB-2D-WHALE-01-v1",
+      "subject": "sperm whale, left-facing surfacing side view",
+      "output_path": "assets/whaleboat/whale-sperm-side-candidate.png",
+      "status": "candidate_reviewed",
+      "references": [],
+      "intended_format": "PNG",
+      "background": "flat electric-magenta chroma-key background",
+      "alpha_required": false,
+      "dimensions_px": [
+        1280,
+        720
+      ],
+      "file_size_bytes": 600213,
+      "sha256": "ecdc681a97261d99e864d0a63709cd3134936a0084fef3179650d7318e30ffec",
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "review_findings": [
+        "Saved image visually reviewed. Separate 2D sprite concept, not a collage or production asset."
+      ],
+      "open_uncertainties": [
+        "AI candidate only; period accuracy and pixel-art fit require further review.",
+        "No sprite-scale or collision dimensions inferred from the image.",
+        "Alpha runtime derivative was generated by chroma-key processing and validated in Godot, but is still a look-dev candidate."
+      ]
+    },
+    {
+      "asset_id": "WB-2D-ROWER-U1-v2",
+      "prompt_id": "WB-2D-ROWER-U1-v2",
+      "subject": "unnamed rower 1, rear-facing seated pose",
+      "output_path": "assets/whaleboat/crew/unnamed-rower-01-candidate-v02.png",
+      "status": "candidate_reviewed",
+      "references": [],
+      "intended_format": "PNG",
+      "background": "flat electric-magenta chroma-key background",
+      "alpha_required": false,
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "file_size_bytes": 599465,
+      "sha256": "44dd6c46525bb17d2eccdf6b45ef581da0f5b2538e7f6a6a86b65a50b54b769d",
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "review_findings": [
+        "Saved image visually reviewed. Separate 2D sprite concept, not a collage or production asset."
+      ],
+      "open_uncertainties": [
+        "AI candidate only; period accuracy and pixel-art fit require further review.",
+        "No sprite-scale or collision dimensions inferred from the image.",
+        "Alpha runtime derivative was generated by chroma-key processing and validated in Godot, but is still a look-dev candidate."
+      ]
+    },
+    {
+      "asset_id": "WB-2D-ROWER-U2-v3",
+      "prompt_id": "WB-2D-ROWER-U2-v3",
+      "subject": "unnamed rower 2, rear-facing seated on a thwart",
+      "output_path": "assets/whaleboat/crew/unnamed-rower-02-candidate-v03.png",
+      "status": "candidate_reviewed",
+      "references": [],
+      "intended_format": "PNG",
+      "background": "flat electric-magenta chroma-key background",
+      "alpha_required": false,
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "file_size_bytes": 743680,
+      "sha256": "8f31794342b8a1243bbebed35e0534d2a1fb70daf695478087ce129078e53cd5",
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "review_findings": [
+        "Saved image visually reviewed. Separate 2D sprite concept, not a collage or production asset."
+      ],
+      "open_uncertainties": [
+        "AI candidate only; period accuracy and pixel-art fit require further review.",
+        "No sprite-scale or collision dimensions inferred from the image.",
+        "Alpha runtime derivative was generated by chroma-key processing and validated in Godot, but is still a look-dev candidate."
+      ]
+    },
+    {
+      "asset_id": "WB-2D-ROWER-U3-v3",
+      "prompt_id": "WB-2D-ROWER-U3-v3",
+      "subject": "unnamed rower 3, rear-facing seated on a thwart",
+      "output_path": "assets/whaleboat/crew/unnamed-rower-03-candidate-v03.png",
+      "status": "candidate_reviewed",
+      "references": [],
+      "intended_format": "PNG",
+      "background": "flat electric-magenta chroma-key background",
+      "alpha_required": false,
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "file_size_bytes": 663114,
+      "sha256": "1507d94ede9caade1c85776a52c9902738ebaacc3db8db86f9b5663c277411b2",
+      "has_alpha_channel": false,
+      "transparent_pixels": false,
+      "review_findings": [
+        "Saved image visually reviewed. Separate 2D sprite concept, not a collage or production asset."
+      ],
+      "open_uncertainties": [
+        "AI candidate only; period accuracy and pixel-art fit require further review.",
+        "No sprite-scale or collision dimensions inferred from the image.",
+        "Alpha runtime derivative was generated by chroma-key processing and validated in Godot, but is still a look-dev candidate."
+      ]
+    }
+  ],
+  "notes": [
+    "Planned outputs are separate image files, never a collage or sprite sheet.",
+    "Do not copy a generated candidate into assets/ or use it at runtime without explicit review and Godot validation.",
+    "Actual image dimensions, alpha status, byte size, and SHA-256 must be filled from the saved file after generation.",
+    "All five selected files passed PNG readability, dimensions, and hash checks. They remain previews only; review found pose/style/period-character issues, so their status is needs_correction, not approved_for_use.",
+    "v02 correction pass uses new versioned paths and must not overwrite v01. Explicit A-pose and historical workwear requirements are emphasized; inspect each saved image before any later modeling use.",
+    "v02 outputs passed PNG readability and pixel/alpha inspection and received a concept-level visual screen. Status candidate_reviewed means candidate only; it does not authorize production integration.",
+    "Approved to apply the 2D art direction after user authorization; the newly generated individual whale/rower images and Starbuck crop are visible look-dev candidates only, not production approval or size/collision evidence.",
+    "The native Node2D hunt remains directly startable as look-dev; canonical route handoff still resolves to the existing 3D graybox and route JSON/exits remain unchanged. The legacy scenePath is mapped by the existing route bridge."
+  ],
+  "runtime_derivatives": [
+    {
+      "path": "assets/whaleboat/whale-sperm-side-alpha-candidate.png",
+      "derived_from": "assets/whaleboat/whale-sperm-side-candidate.png",
+      "processing": "ImageMagick magenta chroma key, 8% fuzz, trim; RGBA output",
+      "dimensions_px": [
+        1086,
+        382
+      ],
+      "file_size_bytes": 345886,
+      "sha256": "256c2e92304aec4772b45b084237e584738910d8a7d74d1421246741c1d83c50",
+      "runtime_use": "native 2D look-dev only; candidate, not production-approved"
+    },
+    {
+      "path": "assets/whaleboat/crew/processed/unnamed-rower-01-alpha-candidate.png",
+      "derived_from": "assets/whaleboat/crew/unnamed-rower-01-candidate-v02.png",
+      "processing": "ImageMagick magenta chroma key, 8% fuzz, trim; RGBA output",
+      "dimensions_px": [
+        476,
+        712
+      ],
+      "file_size_bytes": 344795,
+      "sha256": "50d93d5ab133d12019262665f4d8f348039a8f72c57696aa0a864c01d48d687c",
+      "runtime_use": "native 2D look-dev only; candidate, not production-approved"
+    },
+    {
+      "path": "assets/whaleboat/crew/processed/unnamed-rower-02-alpha-candidate.png",
+      "derived_from": "assets/whaleboat/crew/unnamed-rower-02-candidate-v03.png",
+      "processing": "ImageMagick magenta chroma key, 8% fuzz, trim; RGBA output",
+      "dimensions_px": [
+        902,
+        994
+      ],
+      "file_size_bytes": 560263,
+      "sha256": "509598555c6f3aeb479608b1e60718e04b38e3b0f3216c850aaa13b17836f304",
+      "runtime_use": "native 2D look-dev only; candidate, not production-approved"
+    },
+    {
+      "path": "assets/whaleboat/crew/processed/unnamed-rower-03-alpha-candidate.png",
+      "derived_from": "assets/whaleboat/crew/unnamed-rower-03-candidate-v03.png",
+      "processing": "ImageMagick magenta chroma key, 12% fuzz, trim; RGBA output",
+      "dimensions_px": [
+        765,
+        901
+      ],
+      "file_size_bytes": 443966,
+      "sha256": "a9d65cc6b155b2bbfaf48a5d2a5e397a8cd5684a0350a0d3bac1e470dfa13ae5",
+      "runtime_use": "native 2D look-dev only; candidate, not production-approved"
+    },
+    {
+      "path": "assets/whaleboat/crew/processed/starbuck-stern-back-alpha-candidate.png",
+      "derived_from": "previews/whaleboat-crew-starbuck-stern-back-alpha-candidate.png",
+      "processing": "ImageMagick crop 617x661+323+62; source alpha preserved",
+      "dimensions_px": [
+        617,
+        661
+      ],
+      "file_size_bytes": 574560,
+      "sha256": "6ea7c2581472a37f4c7f7a815eb6846b1cc55a9664ec585b448e4fa513c3af71",
+      "runtime_use": "native 2D look-dev only; candidate, not production-approved"
+    }
+  ]
+}

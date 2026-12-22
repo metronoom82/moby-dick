@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1376" height="768" viewBox="0 0 1376 768">
+  <defs>
+    <pattern id="minor" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width=".6"/></pattern>
+    <pattern id="major" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#071015" stroke-opacity=".42" stroke-width="1.2"/></pattern>
+    <style>
+      .label{font:700 13px sans-serif;paint-order:stroke;stroke:#101820;stroke-width:3px;stroke-linejoin:round;fill:#fff}
+      .small{font:600 11px sans-serif;paint-order:stroke;stroke:#101820;stroke-width:3px;stroke-linejoin:round;fill:#fff}
+      .banner{font:700 15px sans-serif;fill:#fff}
+    </style>
+  </defs>
+  <image href="whaleboat-concept-close.png" x="0" y="0" width="1376" height="768"/>
+  <rect width="1376" height="768" fill="url(#minor)"/>
+  <rect width="1376" height="768" fill="url(#major)"/>
+  <rect x="12" y="12" width="489" height="62" rx="5" fill="#101820" fill-opacity=".9"/>
+  <text x="25" y="36" class="banner">2D SVGA PRE-ART LAYOUT · PROPOSAL / NOT LOCKED</text>
+  <text x="25" y="57" class="small">Native frame 1376×768 · 4 forward crew · Starbuck behind camera · no 3D scale</text>
+
+  <line x1="688" y1="392" x2="688" y2="700" stroke="#5ce3d0" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="699" y="690" class="small">centerline x=688</text>
+
+  <rect x="540" y="286" width="334" height="104" fill="#39e6e6" fill-opacity=".08" stroke="#53e5ec" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="548" y="280" class="small">preserve whale aim envelope (existing 2D guide)</text>
+
+  <!-- Assumed station depths; spans are derived from the approved hull-envelope lines. -->
+  <g fill="#ffc76b" fill-opacity=".22" stroke="#ffd27c" stroke-width="3">
+    <polygon points="467,444 907,444 907,456 467,456"/>
+    <polygon points="376,463 1003,463 1003,477 376,477"/>
+    <polygon points="240,489 1146,489 1146,511 240,511"/>
+    <polygon points="59,524 1337,524 1337,556 59,556"/>
+  </g>
+  <g class="small" fill="#ffe3ae">
+    <text x="474" y="441">S1 · Q · 440 px (derived)</text>
+    <text x="382" y="460">S2 · U1 · 626 px (derived)</text>
+    <text x="247" y="486">S3 · U2 · 906 px (derived)</text>
+    <text x="66" y="521">S4 · U3 · 1278 px (derived)</text>
+  </g>
+
+  <!-- Assumed visible full-body bounding boxes; not character art or approved exact poses. -->
+  <g fill="#ff5c8a" fill-opacity=".10" stroke="#ff78a1" stroke-width="2" stroke-dasharray="7 5">
+    <rect x="720" y="385" width="40" height="90"/>
+    <rect x="492" y="383" width="56" height="127"/>
+    <rect x="910" y="366" width="81" height="184"/>
+    <rect x="343" y="345" width="114" height="260"/>
+  </g>
+  <g class="label">
+    <text x="763" y="410">Q</text>
+    <text x="555" y="412">U1</text>
+    <text x="997" y="396">U2</text>
+    <text x="462" y="374">U3</text>
+  </g>
+  <g class="small">
+    <text x="765" y="428">90 px · assumed</text>
+    <text x="555" y="430">127 px · derived from assumed 260 px near reference</text>
+    <text x="997" y="414">184 px · derived from assumed 260 px near reference</text>
+    <text x="462" y="392">260 px · assumed near reference</text>
+  </g>
+
+  <rect x="866" y="699" width="498" height="55" rx="5" fill="#101820" fill-opacity=".9"/>
+  <text x="880" y="722" class="small">Goud = proposed bench planes · rose = assumed full-body envelopes</text>
+  <text x="880" y="741" class="small">Green = preserve aim corridor · player I = camera · no full-body Starbuck</text>
+</svg>

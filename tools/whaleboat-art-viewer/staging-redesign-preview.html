@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17242a">
+  <title>Sloep · grotere stationindeling v04</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background:#10191d; color:#e7e0d2; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px clamp(14px,3vw,42px) 36px; }
+    main { max-width:1500px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; gap:24px; align-items:end; margin:0 0 18px; }
+    h1 { margin:0; font:600 clamp(24px,3vw,38px)/1.08 Georgia,serif; letter-spacing:.01em; }
+    .eyebrow { color:#c0a77d; text-transform:uppercase; font:600 11px/1.2 ui-monospace,monospace; letter-spacing:.14em; margin:0 0 8px; }
+    .status { color:#b7c2c0; font-size:13px; text-align:right; max-width:360px; }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:18px; align-items:start; }
+    .visual { min-width:0; }
+    canvas { display:block; width:100%; height:auto; aspect-ratio:1376 / 768; border:1px solid #5c5549; background:#293a40; image-rendering:auto; }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:10px 0 0; color:#adb7b5; font-size:13px; }
+    button { color:#f1e8d7; background:#28383c; border:1px solid #7e755f; border-radius:5px; padding:8px 12px; font:500 13px inherit; cursor:pointer; }
+    button:hover { background:#36494c; }
+    .legend { border:1px solid #514b40; background:#192428; padding:16px; }
+    .legend h2 { margin:0 0 12px; font:600 18px Georgia,serif; }
+    ol { list-style:none; counter-reset:crew; padding:0; margin:0; }
+    li { counter-increment:crew; position:relative; padding:0 0 13px 34px; margin:0 0 12px; border-bottom:1px solid #303a39; }
+    li:last-child { border:0; margin:0; padding-bottom:0; }
+    li::before { content:counter(crew); position:absolute; left:0; top:0; width:23px; height:23px; display:grid; place-items:center; border:1px solid #bca47a; color:#ead8b7; border-radius:50%; font:600 12px ui-monospace,monospace; }
+    li strong { display:block; color:#f0e7d8; font-size:14px; }
+    li span { display:block; margin-top:3px; color:#adb7b5; font-size:12px; line-height:1.35; }
+    .note { color:#b7c2c0; font-size:12px; line-height:1.5; margin:17px 0 0; }
+    .candidate { margin-top:16px; padding:10px; border-left:3px solid #c49755; background:#292820; color:#e3d5ba; font-size:11px; line-height:1.45; }
+    @media (max-width:950px) { .layout { grid-template-columns:1fr; } .legend { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .legend h2 { grid-column:1/-1; } .note,.candidate { margin-top:0; } }
+    @media (max-width:600px) { header { display:block; } .status { text-align:left; margin-top:10px; } .legend { display:block; } .note,.candidate { margin-top:14px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="eyebrow">Whaleboat · oude schaalproef · v04</p><h1>Niet geometrisch gevalideerde plaatsing</h1></div>
+    <div class="status" id="status">Laadt de losse kandidaatbeelden…</div>
+  </header>
+  <div class="layout">
+    <section class="visual" aria-label="Nieuwe sloep- en crewindeling">
+      <canvas id="stage" width="1376" height="768" aria-label="Lege sloepcompositie met vijf afzonderlijke personagekandidaten op hun stations"></canvas>
+      <div class="toolbar">
+        <span>Statische stagingproxy · geen Godot-runtime of gameplay</span>
+        <button id="toggle-stations" type="button" aria-pressed="false">Toon stationpunten</button>
+      </div>
+    </section>
+    <aside class="legend">
+      <h2>Van boeg naar hek</h2>
+      <ol>
+        <li><strong>Queequeg</strong><span>Boegstation · op de lengte-as, op de voorste doft</span></li>
+        <li><strong>Naamloze roeier 1</strong><span>Tweede doft · bakboordspoor</span></li>
+        <li><strong>Naamloze roeier 2</strong><span>Derde doft · stuurboordspoor</span></li>
+        <li><strong>Naamloze roeier 3</strong><span>Vierde doft · bakboordspoor</span></li>
+        <li><strong>Starbuck</strong><span>Achterste stuurplek · gecentreerd bij de stuurriem</span></li>
+      </ol>
+      <p class="note">Dit is de oude v04-pixelproef. De maten en actor-x-posities zijn niet afgeleid uit een cameramodel, boot-lokale kaart, bezettingsvolume of occlusionmask; ze zijn geen goedgekeurde plaatsing.</p>
+      <div class="candidate"><a href="/staging-geometry-plan.html">Open eerst het geometry-first meetplan</a>. Er wordt geen nieuwe karakter- of bootart gemaakt tot camera, schaal, seat mapping, collision en occlusion zijn vastgelegd.</div>
+    </aside>
+  </div>
+</main>
+<script type="module" src="/staging-redesign-preview.js"></script>
+</body>
+</html>

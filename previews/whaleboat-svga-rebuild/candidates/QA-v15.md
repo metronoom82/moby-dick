@@ -1,0 +1,13 @@
+# Review batch v02 — 1–5 complete
+
+- **1. Curated pose package:** `previews/whaleboat-svga-rebuild/review-batch-v02/crew/` contains four separate crew folders, each with catch/drive/finish/recovery PNGs on fixed-size transparent canvases. Recovery is a loop alias to catch. Files are review copies, not production art.
+- **2. Manifest:** `review-batch-v02/manifest.json` records source candidates, hashes, phase paths, locked visible heights/bottom-center anchors, station IDs, oar sides, mask paths, review images, and review-only status.
+- **3. Occlusion-mask candidate layers:** gunwale bands, bow stem, and thwart lips are split into binary v02 masks; the union mask and masked RGBA art are also provided. The colored 1:1 preview is `boat-foreground-mask-preview-v02.png`. This uses the same 1376×768 map and locked thwart bands; edges remain estimated from baked RGB and polygons. It is not collision.
+- **4. Interactive review packet:** `review-batch-v02/index.html` has tabs for isolated crew phase selection, full-scene oar/hand phases, and separate mask-layer viewing. It reads the manifest for actor data. It is a static review page, not a Godot runtime/controller.
+- **5. Style QA (authorized conditionally):** no new image generation was used in this batch. The existing selected human rower/oar/boat candidates were reused in the current SVGA-style pixel-painted line, with muted maritime palette and fixed raster proportions. No zombie figures or ultra-realistic style shifts were introduced. The review page states this style lock; the user's selected recent designs remain authoritative.
+- Redundant `*-alpha-trim-alpha.png` scratch duplicates were removed from the candidate folder; raw sources, selected alpha cutouts, and substantive review history were retained.
+- No station/anchor, gameplay, route, canon, collision, or runtime files were changed.
+
+**Review outcome:** the user visually reviewed the v02 review page and said it looks good. This accepts the packet as an **art-only review basis**, not as final production art or runtime approval. Mask edges and placement remain visual estimates.
+
+**Validation executed:** `node --test tests/whaleboat-review-batch.test.js tests/whaleboat-svga-rebuild-layout.test.js` passed (3/3 tests). JSON parsing passed for the batch manifest, layer contract, geometry plan, and oar/hand registration map. `git diff --check` passed for the batch documentation, manifests, review page, plan/QA notes, and test. The static server returned HTTP 200 for the review page, manifest, representative crew/oar/mask images, and all 16 crew-phase PNGs. An automated full-browser rendering check was not run; the page remains for human visual review.

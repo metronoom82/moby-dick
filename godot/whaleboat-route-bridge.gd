@@ -1,7 +1,7 @@
 extends Node
 
-## Explicit boundary between the fixed-screen route and the standalone 3D hunt.
-## Only a route checkpoint and the terminal outcome cross this boundary.
+## Explicit boundary between the fixed-screen route and the existing 3D graybox hunt.
+## The native 2D hunt remains directly startable as a look-dev prototype; route handoff stays unchanged.
 
 const HUNT_SCENE := "res://godot/whaleboat-graybox.tscn"
 const ROUTE_SCENE := "res://godot/main.tscn"
@@ -15,7 +15,7 @@ var last_outcome := ""
 func begin_hunt(route_scene_id: String, route_spawn_id: String, scene_path: String = HUNT_SCENE) -> Error:
 	if hunt_active:
 		return ERR_BUSY
-	if route_scene_id != "pequod-voyage-bridge" or scene_path != HUNT_SCENE:
+	if route_scene_id != "pequod-voyage-bridge" or scene_path not in ["", HUNT_SCENE]:
 		return ERR_INVALID_PARAMETER
 	return_scene_id = route_scene_id
 	return_spawn_id = route_spawn_id

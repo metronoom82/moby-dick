@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a1e" />
+  <title>Sloepjacht · Workspace-speeltest</title>
+</head>
+<body class="playtest-body">
+  <main class="playtest-shell">
+    <canvas id="playtest-scene" aria-label="Interactieve workspace-speeltest van de sloepjacht"></canvas>
+    <img id="svga-stage" class="svga-stage" alt="" aria-hidden="true" hidden />
+    <div class="screen-vignette"></div>
+    <div class="reticle" aria-hidden="true"><i></i><b></b></div>
+    <header class="test-header">
+      <div><span class="test-mark">M</span><span><b>THE WHALEBOAT</b><small>LIVE 3D LOOKDEV · AUTO-ROW BUILD 03</small></span></div>
+      <div class="proxy-warning"><i></i> BROWSER-TESTHARNESS · GEEN GODOT-RUNTIME</div>
+    </header>
+    <aside class="test-panel">
+      <div class="panel-head"><span>JACHTSTATUS</span><span id="phase-chip">APPROACH</span></div>
+      <h1 id="call-title">Spout</h1>
+      <p id="call-description">Een walvis is vooruit gezien. Roei aan en houd de walvis in het zicht.</p>
+      <div class="readout"><span>FASETIJD</span><b id="phase-time">0.0 s</b></div>
+      <div class="readout"><span>LIJN / SPANNING</span><b id="line-readout">—</b></div>
+      <div class="readout"><span>GEBEURTENISSEN</span><b id="event-count">1</b></div>
+      <div class="event-log" id="event-log" aria-live="polite"></div>
+      <div class="test-controls">
+        <button id="focus-button" class="primary">Muisfocus · optioneel</button>
+        <button id="help-button">Hulp · H</button>
+        <button id="pause-button">Pauze · Esc</button>
+        <button id="style-toggle">Bekijk 2D artstijl</button>
+        <button id="retry-button" hidden>Retry</button>
+        <button id="return-button" hidden>Terug naar dekcheckpoint</button>
+      </div>
+      <div class="touch-controls" aria-label="Alternatieve speeltestbediening">
+        <button data-hold-key="KeyW">W · Roei / haal in</button>
+        <button data-hold-key="KeyS">S · Vier uit</button>
+        <button data-hold-key="KeyA">A · Bakboord</button>
+        <button data-hold-key="KeyD">D · Stuurboord</button>
+        <button id="brace-button">Vasthouden · RMB / E</button>
+        <button id="throw-button" class="primary">Werp harpoen</button>
+      </div>
+      <p class="panel-foot">Sleep in beeld om te kijken; bediening werkt ook zonder muisvangst.</p>
+      <p class="panel-foot">Ankers: <strong>AANGENOMEN</strong> · alleen tijdelijke demo-opstelling</p>
+    </aside>
+    <div id="start-overlay" class="center-overlay start-overlay">
+      <div class="overlay-card">
+        <span class="eyebrow">PEQUOD · DEKCHECKPOINT</span>
+        <h2>Sloepjacht</h2>
+        <p>De bemanning roeit automatisch in deze live demo. De bedieningsknoppen staan rechts al in beeld; druk erop of gebruik W/S/A/D en de eerste invoer start meteen de interactieve proef. Je kunt ook op Sloep te water klikken. Sleep in beeld om te kijken; muisfocus is optioneel. Startopstelling: Starbuck stuurt en Queequeg roeit voorin; na een treffer terwijl de walvis de sloep meetrekt wisselen hun stations.</p>
+        <button id="start-button" class="primary">Sloep te water · interactieve proxy</button>
+      </div>
+    </div>
+    <div id="help-overlay" class="center-overlay" hidden>
+      <div class="overlay-card compact">
+        <span class="eyebrow">BESTURING</span>
+        <h2>Jouw intentie · crew voert uit</h2>
+        <ul>
+          <li><b>W / S</b> — roeien / lijn inhalen-vieren</li>
+          <li><b>A / D</b> — sloep draaien; Starbuck stuurt vóór de dart, Queequeg na de Tow-wissel</li>
+          <li><b>Sleep in beeld</b> — kijken en richten; muisfocus is optioneel</li>
+          <li><b>Schermknoppen</b> — alternatief voor toetsenbord en aanraking</li>
+          <li><b>RMB vasthouden + LMB</b> — harpoenpoging; Queequeg werpt</li>
+          <li><b>E vasthouden</b> — lijn houden / crew bracet</li>
+          <li><b>Q</b> — lijn kappen; <b>Esc</b> — pauzeren</li>
+          <li><b>H</b> — hulp tonen/verbergen; <b>Enter</b> — retry na terugkeer</li>
+        </ul>
+        <button id="close-help" class="primary">Verder</button>
+      </div>
+    </div>
+    <div id="pause-overlay" class="center-overlay" hidden>
+      <div class="overlay-card compact"><span class="eyebrow">PAUZE</span><h2>Jacht gepauzeerd</h2><p>Esc om verder te gaan.</p><button id="resume-button" class="primary">Hervatten</button></div>
+    </div>
+    <div id="style-reference" class="style-reference" hidden>
+      <div class="style-reference-card">
+        <span class="eyebrow">BEVROREN PRE-ART · 1376 × 768</span>
+        <h2>Geschilderde adventure-pixelart</h2>
+        <img src="/whaleboat-concept-close.png" alt="2D sloepjacht-compositie als stijlreferentie" />
+        <p>Dit toont de bestaande close-compositie en beoogde 2D-stijl. Het is een statische referentie zonder bemanning; niet de spelruntime of geïntegreerde crew-art.</p>
+        <button id="close-style-reference" class="primary">Terug naar interactieve graybox-proxy</button>
+      </div>
+    </div>
+    <div id="result-overlay" class="center-overlay" hidden>
+      <div class="overlay-card compact"><span class="eyebrow">UITKOMST</span><h2 id="result-title">Jacht afgerond</h2><p id="result-copy"></p><button id="checkpoint-button" class="primary">Terug naar dekcheckpoint</button><button id="result-retry-button">Opnieuw uitvaren</button></div>
+    </div>
+    <footer class="test-footer"><span id="runtime-status">Godot-geometrie laden…</span><span>WASD · MUIS · RMB+LMB · E · Q · H · ESC</span></footer>
+    <div id="load-error" class="load-error" hidden></div>
+  </main>
+  <script type="module" src="/src/playtest.js"></script>
+</body>
+</html>

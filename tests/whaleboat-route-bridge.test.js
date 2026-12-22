@@ -49,6 +49,10 @@ function clickObject(game, objectId) {
 }
 function continueDialogue(game) { game.closeDialogue(); }
 
+const routeBridgeSource = fs.readFileSync(path.join(root, 'godot/whaleboat-route-bridge.gd'), 'utf8');
+assert.match(routeBridgeSource, /const HUNT_SCENE := "res:\/\/godot\/whaleboat-graybox\.tscn"/);
+assert.doesNotMatch(routeBridgeSource, /change_scene_to_file\(\s*"res:\/\/godot\/whaleboat-svga-2d-prototype\.tscn"/);
+
 const harbor = scene('nantucket-harbor');
 const shipChoice = harbor.objects.find(object => object.id === 'pequod-gangplank');
 const pequodOption = shipChoice.choices.find(choice => choice.label === 'Pequod');

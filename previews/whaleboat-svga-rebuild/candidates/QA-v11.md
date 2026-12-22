@@ -1,0 +1,8 @@
+# Unnamed rower 02 pose-cycle candidate — v03
+
+- After the user accepted the isolated four-angle oar study, one rowing pose-cycle test was made for the selected unnamed rower 02 only. The review sheet is `unnamed-rower-02-cycle-v03-review.png`; each tile is normalized to the locked 184 px body height and placed on a common baseline for comparison.
+- Distinct keyed pose candidates: catch/forward reach (`...cycle-catch-v02-alpha.png`), drive/hands pulled to sternum (`...cycle-drive-v04-alpha.png`), and finish/hands low (`...cycle-finish-v02-alpha.png`). The recovery tile currently reuses the catch pose as the loop-return frame; a distinct intermediate recovery pose was not achieved in this batch. The first generation batch mostly reproduced the same reach pose, so it is not evidence of four distinct production frames.
+- Magenta keying used a 40% ImageMagick fuzz tolerance and trim; edge quality remains candidate-level and needs explicit review. Clothing/identity, body-scale consistency, hand contact with the separate oar, and pose readability are not fully validated.
+- This is a review composite only. It does not make a runtime animation, move station anchors, merge the oar into the character, or change gameplay/collision/routes/canon.
+- **Review outcome:** the user accepted this partial sequence as a usable basis, including catch-return as the recovery loop point. This is not approval of final art or runtime animation.
+- **Next:** extend this three-unique-pose pattern to Queequeg and unnamed rowers 01/03 when image generation is available, preserving each selected identity and fixed actor height/anchor. Prompt guidance is in `PROMPTS-v06.md`. Keep outputs isolated, review hand contact and alpha edges, and do not integrate at runtime.

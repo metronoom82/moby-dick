@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whaleboat 2D art review · batch v02</title>
+<style>
+  :root { color-scheme: dark; --sea:#152832; --panel:#1b3541; --edge:#416171; --ink:#edf3f2; --muted:#b6c9cc; --oak:#a77b4e; --gold:#d7ad73; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:linear-gradient(#10212b,#172d38); color:var(--ink); font:15px/1.45 system-ui,sans-serif; }
+  header { padding:22px clamp(16px,4vw,44px); border-bottom:1px solid var(--edge); background:#0d1b23; }
+  h1 { margin:0 0 5px; font-size:clamp(21px,3vw,32px); letter-spacing:.02em; }
+  header p { margin:0; color:var(--muted); max-width:1000px; }
+  .ribbon { color:#f2d7ae; font-weight:650; }
+  main { max-width:1500px; margin:auto; padding:18px clamp(12px,3vw,32px) 36px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+  button,select { color:var(--ink); background:#203c49; border:1px solid #557482; border-radius:7px; padding:9px 13px; font:inherit; }
+  button { cursor:pointer; }
+  button[aria-pressed="true"],button.active { background:#865f38; border-color:#dbb17a; color:#fff8eb; }
+  button:hover,select:focus-visible,button:focus-visible { outline:2px solid #e5c08a; outline-offset:2px; }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+  .card { background:rgba(26,52,64,.96); border:1px solid var(--edge); border-radius:10px; padding:16px; margin:0 0 16px; box-shadow:0 8px 28px #07111755; }
+  .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:8px 0 14px; }
+  label { color:var(--muted); font-weight:650; }
+  .stage { display:grid; place-items:center; min-height:300px; overflow:auto; border:1px solid #385562; border-radius:8px; padding:12px; background-color:#101d24; background-image:linear-gradient(45deg,#263e49 25%,transparent 25%),linear-gradient(-45deg,#263e49 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#263e49 75%),linear-gradient(-45deg,transparent 75%,#263e49 75%); background-size:24px 24px; background-position:0 0,0 12px,12px -12px,-12px 0; }
+  .stage img { display:block; max-width:100%; height:auto; image-rendering:pixelated; }
+  #crewSprite { object-fit:contain; }
+  .scene-stage { background:#0f2029; }
+  .scene-stage img { width:min(100%,1376px); }
+  .mask-stage img { width:min(100%,1376px); }
+  .meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:8px; margin-top:12px; }
+  .meta div { background:#10232c; border:1px solid #304c59; border-radius:6px; padding:9px 11px; }
+  .meta small { display:block; color:var(--muted); }
+  .note { color:var(--muted); max-width:1000px; }
+  .warn { border-left:4px solid var(--gold); padding:9px 12px; background:#30291f; color:#f7e5c5; }
+  footer { max-width:1500px; margin:auto; padding:0 24px 22px; color:#9fb7bd; font-size:13px; }
+  @media(max-width:600px){ .card{padding:11px}.stage{min-height:220px;padding:6px}.toolbar button{flex:1 1 42%} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Whaleboat · 2D crew art review</h1>
+  <p>Review-only package for the selected SVGA-style pixel-painted direction. Keeps the locked close frame, station heights, and separate crew/oar assets.</p>
+  <p class="ribbon">Style guard: follow the user's recent selected designs consistently — no ultra-realistic style shifts, no zombies.</p>
+</header>
+<main>
+  <nav aria-label="Review sections">
+    <button class="tab active" data-tab="crewPanel" aria-pressed="true">Crew pose selector</button>
+    <button class="tab" data-tab="oarPanel" aria-pressed="false">Oar / hand phases</button>
+    <button class="tab" data-tab="maskPanel" aria-pressed="false">Foreground masks</button>
+  </nav>
+
+  <section id="crewPanel" class="tab-panel active">
+    <div class="card">
+      <h2>Isolated crew frames</h2>
+      <p class="note">Choose one crew member and phase. The sprite is enlarged for inspection; its native art height and bottom-center anchor remain in <code>manifest.json</code>. Recovery returns to catch. No oar is baked into a character.</p>
+      <div class="toolbar">
+        <label for="actorSelect">Crew</label><select id="actorSelect" aria-label="Choose crew member"></select>
+        <button class="phaseButton" data-phase="catch" aria-pressed="true">Catch</button>
+        <button class="phaseButton" data-phase="drive" aria-pressed="false">Drive</button>
+        <button class="phaseButton" data-phase="finish" aria-pressed="false">Finish</button>
+        <button class="phaseButton" data-phase="recovery" aria-pressed="false">Recovery ↺ catch</button>
+      </div>
+      <div class="stage"><img id="crewSprite" alt="Selected front-facing rowing pose candidate"></div>
+      <div id="crewMeta" class="meta"></div>
+    </div>
+    <div class="card">
+      <h3>All-crew comparison</h3>
+      <div class="stage scene-stage"><img src="review/all-crew-pose-cycles-v01-review.png" alt="Four-rower pose-cycle comparison at locked visible heights"></div>
+    </div>
+  </section>
+
+  <section id="oarPanel" class="tab-panel">
+    <div class="card">
+      <h2>Phase-specific oar / hand registration</h2>
+      <p class="note">Select a phase to compare. Full-size scene files are 1376×768; hand centers in drive/finish and pivots are provisional screen-space estimates. This is not collision or timing data.</p>
+      <div class="toolbar">
+        <button class="oarButton" data-phase="catch" aria-pressed="true">Catch</button>
+        <button class="oarButton" data-phase="drive" aria-pressed="false">Drive</button>
+        <button class="oarButton" data-phase="finish" aria-pressed="false">Finish</button>
+        <button class="oarButton" data-phase="recovery" aria-pressed="false">Recovery</button>
+      </div>
+      <div class="stage scene-stage"><img id="oarScene" alt="Oar and hand registration proposal"></div>
+      <div class="warn">Visual proposal only. Do not use these pixels as a hitbox, aim mask, or proof of physical clearance.</div>
+      <p><a href="review/oar-hand-registration-map-v01.json">Open the screen-space estimate map</a></p>
+    </div>
+  </section>
+
+  <section id="maskPanel" class="tab-panel">
+    <div class="card">
+      <h2>Foreground / occlusion mask candidates</h2>
+      <p class="note">These are separate visual layers estimated from the fixed screen-space envelopes. White means opaque in grayscale masks. The colored preview separates gunwale bands, bow stem, and thwart lips.</p>
+      <div class="toolbar">
+        <button class="maskButton active" data-src="review/boat-foreground-mask-preview-v02.png" data-label="Color overlay preview" aria-pressed="true">Color overlay</button>
+        <button class="maskButton" data-src="review/boat-foreground-occlusion-mask-v02.png" data-label="Combined grayscale mask" aria-pressed="false">Combined mask</button>
+        <button class="maskButton" data-src="review/boat-foreground-gunwale-mask-v02.png" data-label="Gunwale bands" aria-pressed="false">Gunwales</button>
+        <button class="maskButton" data-src="review/boat-foreground-bow-stem-mask-v02.png" data-label="Bow stem" aria-pressed="false">Bow stem</button>
+        <button class="maskButton" data-src="review/boat-foreground-thwart-mask-v02.png" data-label="Thwart lips" aria-pressed="false">Thwarts</button>
+      </div>
+      <div class="stage mask-stage"><img id="maskImage" src="review/boat-foreground-mask-preview-v02.png" alt="Colored foreground occlusion mask candidate"></div>
+      <p id="maskLabel" class="note">Color overlay preview</p>
+      <div class="warn">Mask edges are estimated from a baked source and hard polygon bands. Art occlusion only: never collision data. Review at 1:1 before any use.</div>
+    </div>
+  </section>
+</main>
+<footer>Batch v02 · user-approved art-only basis · fixed geometry preserved · no runtime animation/controller, gameplay, routes, canon, or collision changes.</footer>
+<script>
+let manifest={actors:[]};
+let phase='catch';
+const actorSelect=document.getElementById('actorSelect');
+function populateActors(){
+  actorSelect.replaceChildren();
+  for(const actor of manifest.actors){const option=document.createElement('option');option.value=actor.id;option.textContent=actor.label;actorSelect.append(option)}
+  updateCrew();
+}
+function updateCrew(){
+  if(!manifest.actors.length)return;
+  const a=manifest.actors.find(x=>x.id===actorSelect.value)||manifest.actors[0];
+  const frame=a.frames[phase];
+  const img=document.getElementById('crewSprite');
+  img.src=frame.file; img.style.height=`${Math.min(a.locked_visible_height_px*2,520)}px`; img.style.maxWidth='none';
+  img.alt=`${a.label}, ${phase} pose candidate, shown enlarged; native height ${a.locked_visible_height_px} pixels`;
+  document.getElementById('crewMeta').innerHTML=`<div><small>Native visible height</small>${a.locked_visible_height_px}px</div><div><small>Bottom-center anchor (game view)</small>${a.locked_anchor_px[0]}, ${a.locked_anchor_px[1]}</div><div><small>Proposed visual oar side</small>${a.oar_side}</div><div><small>Asset status</small>Review candidate only</div>`;
+}
+actorSelect.addEventListener('change',updateCrew);
+fetch('./manifest.json').then(r=>{if(!r.ok)throw new Error('manifest not found');return r.json()}).then(data=>{manifest=data;populateActors()}).catch(err=>{document.getElementById('crewMeta').textContent='Could not load manifest.json: '+err.message});
+for(const b of document.querySelectorAll('.phaseButton'))b.addEventListener('click',()=>{phase=b.dataset.phase;document.querySelectorAll('.phaseButton').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));updateCrew()});
+for(const b of document.querySelectorAll('.oarButton'))b.addEventListener('click',()=>{document.querySelectorAll('.oarButton').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.getElementById('oarScene').src=`review/oar-hand-registration-${b.dataset.phase}-v01.png`});
+for(const b of document.querySelectorAll('.maskButton'))b.addEventListener('click',()=>{document.querySelectorAll('.maskButton').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});document.getElementById('maskImage').src=b.dataset.src;document.getElementById('maskImage').alt=b.dataset.label;document.getElementById('maskLabel').textContent=b.dataset.label});
+for(const b of document.querySelectorAll('.tab'))b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});document.querySelectorAll('.tab-panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+updateCrew();
+</script>
+</body>
+</html>

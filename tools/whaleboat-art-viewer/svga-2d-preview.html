@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101820" />
+  <title>Sloepjacht · SVGA-stijl 2D-preview</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#0a1117; color:#e9e4d8; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% -20%, #25323a 0%, #101820 52%, #091016 100%); }
+    .shell { max-width:1560px; margin:0 auto; padding:20px clamp(12px,2vw,28px) 24px; }
+    .masthead { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
+    .brand { display:flex; align-items:center; gap:13px; }
+    .mark { display:grid; place-items:center; width:42px; height:42px; border:1px solid #65706d; border-radius:50%; color:#e2c78c; font-family:Georgia,serif; font-size:21px; }
+    h1 { margin:0; font:600 clamp(20px,2.5vw,29px)/1.1 Georgia,serif; letter-spacing:.02em; }
+    .sub { display:block; margin-top:5px; color:#96a1a2; font-size:11px; letter-spacing:.15em; text-transform:uppercase; }
+    .runtime { border:1px solid #9d7850; border-radius:999px; padding:8px 12px; color:#e2c78c; font-size:11px; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
+    .workspace { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:16px; align-items:start; }
+    .scene-card,.side-card { border:1px solid #35444b; background:#101a20; box-shadow:0 18px 50px #0005; }
+    .scene-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border-bottom:1px solid #35444b; color:#aebabb; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+    .scene-head strong { color:#e7d39e; font-weight:600; }
+    .canvas-wrap { position:relative; width:100%; aspect-ratio:1376 / 768; overflow:hidden; background:#101820; }
+    canvas { display:block; width:100%; height:100%; image-rendering:pixelated; cursor:crosshair; }
+    .scene-foot { display:flex; justify-content:space-between; gap:12px; padding:9px 14px; color:#899697; font-size:11px; }
+    .side-card { padding:16px; }
+    .side-card h2 { margin:0 0 12px; color:#e4d5af; font:600 17px Georgia,serif; }
+    .facts { display:grid; gap:9px; margin:0 0 16px; }
+    .fact { padding:9px 10px; border-left:2px solid #9d7850; background:#17232a; }
+    .fact b { display:block; margin-bottom:3px; color:#e7e1d3; font-size:12px; }
+    .fact span { color:#a3adae; font-size:11px; line-height:1.45; }
+    .phase-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:10px 0 14px; }
+    button { min-height:36px; border:1px solid #4a5b61; border-radius:4px; padding:7px 9px; background:#1a272e; color:#dce0d8; font:inherit; font-size:11px; font-weight:500; line-height:1.2; cursor:pointer; transition:background .14s,border-color .14s,transform .14s; }
+    button:hover { border-color:#c6aa6e; background:#27363d; }
+    button:active { transform:translateY(1px); }
+    button.active { border-color:#d4b871; background:#3a3427; color:#f0dfb4; }
+    button.primary { width:100%; margin:4px 0; border-color:#b99a60; background:#665533; color:#fff1c8; }
+    .divider { height:1px; margin:14px 0; background:#344249; }
+    .controls { color:#a5b0ae; font-size:11px; line-height:1.7; }
+    kbd { border:1px solid #536168; border-radius:3px; padding:1px 5px; background:#202d34; color:#f1e5c8; font:10px ui-monospace,monospace; }
+    .proxy-note { margin:15px 0 0; color:#bdab7d; font-size:10px; line-height:1.5; }
+    .status { min-height:30px; color:#c6d1ce; font-size:11px; line-height:1.45; }
+    @media(max-width:940px) { .workspace { grid-template-columns:1fr; } .side-card { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; } .side-card h2,.proxy-note { grid-column:1/-1; } }
+    @media(max-width:600px) { .masthead { align-items:flex-start; flex-direction:column; } .runtime { white-space:normal; } .side-card { display:block; } .scene-foot { flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand"><span class="mark">M</span><span><h1>Sloepjacht</h1><span class="sub">Boekstaging · speelbare SVGA-stijl preview</span></span></div>
+      <div class="runtime">Browserpreview · geen Godot-runtime</div>
+    </header>
+    <section class="workspace">
+      <div class="scene-card">
+        <div class="scene-head"><span>Pequod · eerste walvisjacht</span><strong id="phase-label">Spout · nadering</strong></div>
+        <div class="canvas-wrap"><canvas id="scene" width="1376" height="768" aria-label="SVGA-stijl sloepcompositie met vijf crew en muisrichtpunt"></canvas></div>
+        <div class="scene-foot"><span id="crew-status">5 zichtbaar · Starbuck achterin · Queequeg voorste riem</span><span>1376 × 768 artboard · 2D Sprite2D-look-dev</span></div>
+      </div>
+      <aside class="side-card">
+        <h2>Boekstaging</h2>
+        <div class="facts">
+          <div class="fact"><b>Vóór de dart</b><span>Starbuck stuurt vanaf de achtersteven. Queequeg roeit aan de voorste riem.</span></div>
+          <div class="fact"><b>Na een rake dart</b><span>Pas wanneer de walvis de sloep meetrekt, wisselen Starbuck en Queequeg van plek.</span></div>
+          <div class="fact"><b>Perspectief</b><span>Ishmael is de onzichtbare speler/camera; er staan vijf zichtbare crewfiguren.</span></div>
+        </div>
+        <strong style="font-size:11px;letter-spacing:.1em;color:#9eaaa9;text-transform:uppercase">Fasebeeld bekijken</strong>
+        <div class="phase-buttons" id="phase-buttons">
+          <button data-phase="spout" class="active">Spout</button>
+          <button data-phase="sound">Sound / duik</button>
+          <button data-phase="harpoon">Harpoenvenster</button>
+          <button data-phase="tow">Tow</button>
+          <button data-phase="exhausted">Exhausted</button>
+          <button data-phase="cut">Lijn gekapt</button>
+          <button data-phase="snapped">Lijn gebroken</button>
+          <button data-phase="escaped">Ontsnapt</button>
+        </div>
+        <button id="dart-button" class="primary">Simuleer rake dart + walvis trekt</button>
+        <button id="reset-button" style="width:100%;margin-top:7px">Reset naar vóór de dart</button>
+        <div class="divider"></div>
+        <div class="status" id="status">Beweeg de muis over de scène; houd RMB vast en klik LMB in het harpoenvenster om een rake dart te simuleren.</div>
+        <div class="controls"><b>W/S</b> roeien of lijn beheren · <b>A/D</b> sturen · <b>RMB + LMB</b> harpoenpoging · <b>E</b> lijn houden · <b>Q</b> lijn kappen</div>
+        <p class="proxy-note">Browserproxy met dezelfde scèneplaat en individuele 2D-spritebestanden als de Godot-look-dev; W/S en A/D tonen zichtbare beweging. De proxy voert geen Godot-scripts of echte Godot-physics uit. Voor de native 2D-speeltest start je de scène rechtstreeks in Godot 4.8.</p>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="/svga-2d-preview.js"></script>
+</body>
+</html>

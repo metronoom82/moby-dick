@@ -1,6 +1,6 @@
 # Scene-layout design prompt for AI agents
 
-Use the following prompt for work on scenes in **The Pequod**. This is project guidance, not a request to invent new story content.
+Use the following prompt for work on scenes in **The Pequod**. This is project guidance, not a request to invent new story content. The project-wide [`ART_PREPRODUCTION_SKILL.md`](ART_PREPRODUCTION_SKILL.md) is mandatory for all main-game and staging art; apply it together with this scene-specific prompt before writing any generation prompt.
 
 ---
 

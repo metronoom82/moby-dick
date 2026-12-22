@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162126">
+  <title>Sloepjacht · roeicyclus</title>
+  <style>
+    :root { color-scheme: dark; font-family: Georgia, 'Times New Roman', serif; background: #11191c; color: #e7e2d5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% 0%, #28363a, #11191c 70%); }
+    main { width: min(1480px, 100%); margin: auto; padding: clamp(18px, 3vw, 42px); }
+    a { color: #cbb88b; }
+    .back { display: inline-block; margin-bottom: 12px; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; text-decoration: none; }
+    .back:hover { color: #fff0d0; text-decoration: underline; }
+    .eyebrow, .meta, .caption, .controls label, button, .note { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .eyebrow { color: #c6b58d; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 6px 0 8px; font-size: clamp(28px, 4vw, 46px); font-weight: 400; letter-spacing: -.025em; }
+    .intro { max-width: 850px; margin: 0 0 20px; color: #aab4b2; font-size: 15px; line-height: 1.55; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 310px); gap: 22px; align-items: start; }
+    figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid rgba(224, 218, 199, .2); background: #263236; box-shadow: 0 24px 70px rgba(0,0,0,.3); }
+    .visual { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #253237; }
+    .visual img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .caption { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; border-top: 1px solid rgba(224,218,199,.12); background: #182226; color: #d9d5c9; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .caption span:last-child { color: #9ba8a6; text-align: right; }
+    aside { position: sticky; top: 18px; padding: 17px; border: 1px solid rgba(224,218,199,.15); background: rgba(19,29,33,.96); }
+    h2 { margin: 0 0 8px; color: #dfd7c4; font-size: 17px; font-weight: 400; }
+    .meta { margin: 0 0 15px; color: #8e9d9a; font-size: 10px; line-height: 1.5; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    button { min-height: 38px; padding: 8px; border: 1px solid rgba(210,207,192,.18); background: #1b282c; color: #c5ceca; font-size: 11px; cursor: pointer; }
+    button:hover, button:focus-visible { border-color: rgba(198,181,141,.65); color: #f0e9d7; outline: none; }
+    button[aria-pressed="true"] { border-color: #a9976c; background: #30372f; color: #efe4c6; }
+    .timeline { display: block; margin: 16px 0 6px; color: #c0ad7d; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    input[type="range"] { display: block; width: 100%; margin: 10px 0; accent-color: #b6a072; }
+    .timeline-meta { display: flex; justify-content: space-between; color: #849391; font: 9px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .speed { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; color: #aab4b2; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    select { padding: 6px; border: 1px solid rgba(210,207,192,.18); background: #1b282c; color: #e7e2d5; font: inherit; }
+    .description { min-height: 52px; margin: 13px 0 0; padding-top: 11px; border-top: 1px solid rgba(224,218,199,.12); color: #aab4b2; font-size: 12px; line-height: 1.5; }
+    .note { margin: 16px 0 0; color: #758582; font-size: 9px; line-height: 1.55; }
+    @media (max-width: 850px) { .layout { grid-template-columns: 1fr; } aside { position: static; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../scenes.html">← Terug naar scenebrowser</a>
+    <div class="eyebrow">Look-dev · handgeschilderde SVGA-game-art</div>
+    <h1>Sloepjacht · roeicyclus</h1>
+    <p class="intro">Eerste testbare frame-voor-frame bootanimatie: acht geschilderde houdingen van de catch via drive en release naar recovery. Gebruik afspelen of scrubben om de timing en poseovergangen te beoordelen. Dit staat los van de gameplayroute en laat de bestaande 3D-preview ongemoeid.</p>
+    <div class="layout">
+      <figure>
+        <div class="visual"><img id="frame" src="whaleboat-svga-boat-cycle/01-catch-reach.png" alt="Roeicyclus, frame 1: catch en reach"></div>
+        <figcaption class="caption"><span id="frame-title">Catch · reach</span><span id="frame-count">01 / 08</span></figcaption>
+      </figure>
+      <aside aria-label="Bediening roeicyclus">
+        <h2>Frame-test</h2>
+        <p class="meta">Geschilderde tussenposes · preview only</p>
+        <div class="controls">
+          <button id="play" type="button" aria-pressed="false">▶ Afspelen</button>
+          <button id="pause" type="button">Ⅱ Pauze</button>
+          <button id="previous" type="button">← Vorige</button>
+          <button id="next" type="button">Volgende →</button>
+          <button id="reset" type="button">↺ Naar begin</button>
+          <button id="open-image" type="button">↗ Open frame</button>
+        </div>
+        <label class="timeline" for="scrubber">Cyclus · handmatig scrubben</label>
+        <input id="scrubber" type="range" min="0" max="7" value="0" step="1" aria-label="Kies animatieframe">
+        <div class="timeline-meta"><span>Catch</span><span>Recovery → catch</span></div>
+        <label class="speed" for="speed">Framesnelheid
+          <select id="speed"><option value="360">Langzaam · 2,8 fps</option><option value="220" selected>Normaal · 4,5 fps</option><option value="140">Snel · 7,1 fps</option></select>
+        </label>
+        <p id="description" class="description" aria-live="polite"></p>
+        <p class="note">De eerste acht poseframes zijn een look-dev test, geen definitieve character animation. Crewposities en camera blijven als referentie vast; geen wijzigingen aan gameplay of collision.</p>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const frames = [
+      { title: 'Catch · reach', file: 'whaleboat-svga-boat-cycle/01-catch-reach.png', description: 'Voorwaartse reach en de blades naderen het water; beginhouding van de cyclus.' },
+      { title: 'Blades · entry', file: 'whaleboat-svga-boat-cycle/02-blades-enter.png', description: 'De bladen gaan het water in op de catch; de bemanning zet de drive in.' },
+      { title: 'Power · drive', file: 'whaleboat-svga-boat-cycle/03-power-drive.png', description: 'De roeiers zetten kracht; armen, benen en rug beginnen de riemen naar achter te drijven.' },
+      { title: 'Mid-drive', file: 'whaleboat-svga-boat-cycle/04-mid-drive.png', description: 'Midden in de haal: de handles komen naar het lichaam en de bladen blijven in het water.' },
+      { title: 'Finish · release', file: 'whaleboat-svga-boat-cycle/05-finish-release.png', description: 'Einde van de haal; de bladen komen vrij en de riemen worden uitgezet.' },
+      { title: 'Recovery', file: 'whaleboat-svga-boat-cycle/06-recovery.png', description: 'De riemen zijn gefetherd; armen strekken en de bemanning beweegt naar voren.' },
+      { title: 'Forward · reach', file: 'whaleboat-svga-boat-cycle/07-forward-reach.png', description: 'Late recovery: de bladen naderen de catchpositie, nog net boven het water.' },
+      { title: 'Square · catch', file: 'whaleboat-svga-boat-cycle/08-square-catch.png', description: 'De blades zijn gesquared en klaar om opnieuw in te zetten; de cyclus loopt terug naar frame 1.' },
+    ];
+    const image = document.querySelector('#frame');
+    const title = document.querySelector('#frame-title');
+    const count = document.querySelector('#frame-count');
+    const description = document.querySelector('#description');
+    const scrubber = document.querySelector('#scrubber');
+    const playButton = document.querySelector('#play');
+    const speed = document.querySelector('#speed');
+    let current = 0;
+    let timer = null;
+    let imageVersion = 0;
+
+    function setFrame(index) {
+      current = (index + frames.length) % frames.length;
+      const frame = frames[current];
+      const version = ++imageVersion;
+      const preload = new Image();
+      preload.onload = () => { if (version === imageVersion) image.src = preload.src; };
+      preload.onerror = () => { if (version === imageVersion) description.textContent = `Frame niet geladen: ${frame.file}`; };
+      preload.src = frame.file;
+      image.alt = `Handgeschilderd SVGA-pixelartframe ${current + 1}: ${frame.title}`;
+      title.textContent = frame.title;
+      count.textContent = `${String(current + 1).padStart(2, '0')} / ${frames.length}`;
+      description.textContent = frame.description;
+      scrubber.value = String(current);
+    }
+    function stop() {
+      if (timer !== null) window.clearInterval(timer);
+      timer = null;
+      playButton.setAttribute('aria-pressed', 'false');
+    }
+    function play() {
+      stop();
+      playButton.setAttribute('aria-pressed', 'true');
+      timer = window.setInterval(() => setFrame(current + 1), Number(speed.value));
+    }
+    document.querySelector('#play').addEventListener('click', play);
+    document.querySelector('#pause').addEventListener('click', stop);
+    document.querySelector('#previous').addEventListener('click', () => { stop(); setFrame(current - 1); });
+    document.querySelector('#next').addEventListener('click', () => { stop(); setFrame(current + 1); });
+    document.querySelector('#reset').addEventListener('click', () => { stop(); setFrame(0); });
+    document.querySelector('#open-image').addEventListener('click', () => window.open(frames[current].file, '_blank', 'noopener'));
+    scrubber.addEventListener('input', () => { stop(); setFrame(Number(scrubber.value)); });
+    speed.addEventListener('change', () => { if (timer !== null) play(); });
+    setFrame(0);
+  </script>
+</body>
+</html>

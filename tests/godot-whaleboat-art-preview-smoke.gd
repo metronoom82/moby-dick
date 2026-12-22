@@ -31,27 +31,108 @@ func _run_smoke() -> void:
 	if not _expect(whale.material_override.albedo_texture != null, "neutral whale-skin pixel texture is assigned"):
 		return
 	var crew := boat.get_node_or_null("CrewSilhouettePlaceholders")
-	if not _expect(crew != null and crew.get_child_count() == 4, "preview contains four anonymous seated crew figures"):
+	if not _expect(crew != null and crew.get_child_count() == 5, "preview stages Starbuck plus four crew ahead"):
 		return
-	for crew_index in range(4):
-		var crew_figure := crew.get_node_or_null("AnonymousCrewLookdev_%02d" % (crew_index + 1))
-		var crew_torso := crew_figure.get_node_or_null("WoolCoatSilhouette") as MeshInstance3D if crew_figure != null else null
-		var crew_hand := crew_figure.get_node_or_null("Hand_port") as MeshInstance3D if crew_figure != null else null
-		if not _expect(crew_torso != null and crew_torso.material_override.albedo_texture != null, "crew %d has textured wool clothing" % (crew_index + 1)):
+	var crew_skeletons := crew.find_children("CrewSkeleton", "Skeleton3D", true, false)
+	if not _expect(crew_skeletons.size() == 5, "look-dev crew uses five separate real-time Skeleton3D rigs"):
+		return
+	for actor_id in [&"starbuck", &"queequeg", &"unnamed_1", &"unnamed_2", &"unnamed_3"]:
+		var crew_figure := crew.get_node_or_null("Crew_%s" % String(actor_id)) as Node3D
+		if not _expect(crew_figure != null and crew_figure.get_meta("anchor_status", "").begins_with("AANGENOMEN"), "crew %s uses a clearly labeled temporary anchor" % String(actor_id)):
 			return
-		if not _expect(crew_hand != null, "crew %d has visible arm/hand pose detail" % (crew_index + 1)):
+		var skeleton := crew_figure.get_node_or_null("CrewSkeleton") as Skeleton3D if crew_figure != null else null
+		if not _expect(skeleton != null and skeleton.get_bone_count() >= 17, "crew %s has a humanoid skeleton with articulated arms and seated legs" % String(actor_id)):
 			return
-		var deck_boot := crew_figure.get_node_or_null("DeckBoot_port") as MeshInstance3D
-		if not _expect(deck_boot != null and crew_figure.position.y <= 0.6, "crew %d is seated at the thwart with legs/boots, not floating above the boat" % (crew_index + 1)):
+		var crew_torso := crew_figure.get_node_or_null("CrewSkeleton/ChestAttachment/WoolCoatSilhouette") as MeshInstance3D if crew_figure != null else null
+		var crew_hand := crew_figure.get_node_or_null("CrewSkeleton/HandAttachment_port/Hand") as MeshInstance3D if crew_figure != null else null
+		if not _expect(crew_torso != null and crew_torso.mesh is ArrayMesh and crew_torso.material_override.albedo_texture != null, "crew %s has a custom faceted tunic mesh with textured wool" % String(actor_id)):
 			return
-		var approximate_boot_bottom: float = crew_figure.position.y + deck_boot.position.y - deck_boot.scale.y
-		if not _expect(approximate_boot_bottom >= 0.42 and approximate_boot_bottom <= 0.53, "crew %d boots sit near the boat floor" % (crew_index + 1)):
+		if not _expect(str(crew_figure.get_meta("visual_status", "")).contains("faceted-cloth"), "crew %s uses the refreshed painted-look look-dev path" % String(actor_id)):
 			return
-	var oar_port := boat.get_node_or_null("OarPivot_port_1/OarShaft_port") as MeshInstance3D
-	var oar_starboard := boat.get_node_or_null("OarPivot_starboard_2/OarBlade_starboard") as MeshInstance3D
+		if actor_id == &"queequeg":
+			var back_yoke := crew_figure.get_node_or_null("CrewSkeleton/ChestAttachment/QueequegCanvasBackYoke") as MeshInstance3D
+			if not _expect(back_yoke != null and back_yoke.mesh is ArrayMesh, "Queequeg has a layered canvas back yoke from the approved style reference"):
+				return
+		if not _expect(crew_hand != null, "crew %s has visible bone-attached hand detail" % String(actor_id)):
+			return
+		var deck_boot := crew_figure.get_node_or_null("CrewSkeleton/FootAttachment_port/DeckBoot") as MeshInstance3D
+		if not _expect(deck_boot != null and crew_figure.position.y <= 0.6, "crew %s is seated at the thwart with articulated legs/boots, not floating above the boat" % String(actor_id)):
+			return
+	var flow := preview.get("hunt_flow") as Node
+	var steering_pivot := boat.get_node("StarbuckSteeringOarPivot") as Node3D
+	var fore_oar_pivot := boat.get_node("OarPivot_queequeg") as Node3D
+	if not _expect(
+		steering_pivot.get_meta("assigned_crew") == &"starbuck"
+		and fore_oar_pivot.get_meta("assigned_crew") == &"queequeg",
+		"initial steering/fore-oar props are assigned to the book-backed crew stations"
+	):
+		return
+	preview.call("_animate_crew_station_swap")
+	if not _expect(
+		steering_pivot.visible
+		and steering_pivot.get_meta("assigned_crew") == &"queequeg"
+		and fore_oar_pivot.get_meta("assigned_crew") == &"starbuck",
+		"the post-dart visual swap keeps the steering oar visible and reassigns both stations"
+	):
+		return
+	flow.set("successful_dart_place_change_completed", true)
+	var aft_steerer_skeleton := boat.get_node("CrewSilhouettePlaceholders/Crew_queequeg/CrewSkeleton") as Skeleton3D
+	var steering_arm_bone := aft_steerer_skeleton.find_bone("upper_arm_port")
+	var steering_arm_before := aft_steerer_skeleton.get_bone_pose_rotation(steering_arm_bone)
+	preview.call("_tick_lookdev_rowing", 0.1, 1.0)
+	var steering_arm_after := aft_steerer_skeleton.get_bone_pose_rotation(steering_arm_bone)
+	if not _expect(absf(steering_arm_before.dot(steering_arm_after)) < 0.999, "after the dart, A/D steering animates Queequeg at the stern"):
+		return
+	flow.set("successful_dart_place_change_completed", false)
+	preview.call("_reset_demo_crew_stations")
+	var rowing_skeleton := boat.get_node("CrewSilhouettePlaceholders/Crew_unnamed_1/CrewSkeleton") as Skeleton3D
+	var upper_arm_bone := rowing_skeleton.find_bone("upper_arm_port")
+	var arm_before_row := rowing_skeleton.get_bone_pose_rotation(upper_arm_bone)
+	var thigh_bone := rowing_skeleton.find_bone("thigh_port")
+	var thigh_before_row := rowing_skeleton.get_bone_pose_rotation(thigh_bone)
+	var spine_bone := rowing_skeleton.find_bone("spine")
+	var spine_before_row := rowing_skeleton.get_bone_pose_rotation(spine_bone)
+	flow.set("phase", 1)
+	flow.set("_held_keys", {KEY_W: true})
+	preview.call("_tick_lookdev_rowing", 0.1, 0.0)
+	preview.call("_update_crew_brace_pose", 0.1)
+	var arm_after_row := rowing_skeleton.get_bone_pose_rotation(upper_arm_bone)
+	var thigh_after_row := rowing_skeleton.get_bone_pose_rotation(thigh_bone)
+	var spine_after_row := rowing_skeleton.get_bone_pose_rotation(spine_bone)
+	if not _expect(absf(arm_before_row.dot(arm_after_row)) < 0.999, "W rowing input animates a real crew skeleton arm bone"):
+		return
+	if not _expect(absf(thigh_before_row.dot(thigh_after_row)) < 0.9999, "W rowing input also drives a subtle seated leg/foot stroke"):
+		return
+	if not _expect(absf(spine_before_row.dot(spine_after_row)) < 0.9999, "rower torso cycle survives brace-pose updates"):
+		return
+	flow.set("_held_keys", {})
+	var idle_head_bone := rowing_skeleton.find_bone("head")
+	var idle_head_before := rowing_skeleton.get_bone_pose_rotation(idle_head_bone)
+	preview.call("_tick_lookdev_rowing", 0.6, 0.0)
+	var idle_head_after := rowing_skeleton.get_bone_pose_rotation(idle_head_bone)
+	if not _expect(absf(idle_head_before.dot(idle_head_after)) < 0.999999, "crew head pose scans subtly while idle"):
+		return
+	var queequeg_skeleton := boat.get_node("CrewSilhouettePlaceholders/Crew_queequeg/CrewSkeleton") as Skeleton3D
+	var throw_bone := queequeg_skeleton.find_bone("upper_arm_starboard")
+	var arm_before_throw := queequeg_skeleton.get_bone_pose_rotation(throw_bone)
+	var throw_windup: float = preview.call("_sample_queequeg_throw_pose", 0.25)
+	var throw_release: float = preview.call("_sample_queequeg_throw_pose", 0.42)
+	var throw_follow_through: float = preview.call("_sample_queequeg_throw_pose", 0.55)
+	var throw_rest: float = preview.call("_sample_queequeg_throw_pose", 1.0)
+	if not _expect(throw_windup < 0.0 and throw_release > 0.6 and throw_follow_through > 0.0 and absf(throw_rest) < 0.001, "throw has distinct wind-up, release, follow-through and recovery beats"):
+		return
+	flow.set("_held_keys", {})
+	preview.set("queequeg_throw_elapsed", 0.21)
+	preview.set("queequeg_throw_remaining", 0.21)
+	preview.call("_tick_lookdev_rowing", 0.01, 0.0)
+	var arm_after_throw := queequeg_skeleton.get_bone_pose_rotation(throw_bone)
+	if not _expect(absf(arm_before_throw.dot(arm_after_throw)) < 0.999, "harpoon throw cue animates Queequeg's skeleton arm"):
+		return
+	var oar_port := boat.get_node_or_null("OarPivot_unnamed_1/OarShaft_unnamed_1") as MeshInstance3D
+	var oar_starboard := boat.get_node_or_null("OarPivot_queequeg/OarBlade_queequeg") as MeshInstance3D
 	var oar_pivots := boat.find_children("OarPivot_*", "Node3D", true, false)
 	var wakes := boat.find_children("BoatWake_*", "MeshInstance3D", true, false)
-	if not _expect(oar_pivots.size() == 4 and oar_port != null and oar_starboard != null, "four port/starboard oars are built across both rowing benches"):
+	if not _expect(oar_pivots.size() == 4 and oar_port != null and oar_starboard != null, "four temporary demo rowers each have a moving oar"):
 		return
 	if not _expect(wakes.size() == 2, "subtle port/starboard wake strips are isolated to art mode"):
 		return
@@ -63,11 +144,15 @@ func _run_smoke() -> void:
 	if not _expect(flight_harpoon != null and not flight_harpoon.visible, "throwing spear is a separate hidden visual, not a physics projectile"):
 		return
 	var player_camera := preview.get("player_camera") as Camera3D
-	preview.call("_play_harpoon_throw_art", player_camera.global_position, player_camera.global_position + Vector3(0.0, 0.0, -6.0))
-	if not _expect(flight_harpoon.visible, "harpoon throw cue starts from the helmsman camera"):
+	var queequeg_origin: Vector3 = preview.call("_get_queequeg_throw_origin")
+	var queequeg: Node3D = preview.get("crew_actor_nodes").get(&"queequeg")
+	if not _expect(queequeg_origin.distance_to(player_camera.global_position) > 0.5, "visual throw origin is separated from the player's camera aim ray"):
+		return
+	preview.call("_play_harpoon_throw_art", queequeg_origin, player_camera.global_position + Vector3(0.0, 0.0, -6.0))
+	if not _expect(flight_harpoon.visible and not preview.get("harpoon_stowed_art").visible, "harpoon throw cue launches from Queequeg while aim remains player-controlled"):
 		return
 	preview.call("_tick_harpoon_throw_art", 1.0)
-	if not _expect(not flight_harpoon.visible, "harpoon throw cue resolves quickly and hides"):
+	if not _expect(not flight_harpoon.visible and preview.get("harpoon_stowed_art").visible, "harpoon throw cue resolves quickly and returns the stowed prop"):
 		return
 	var line := preview.get("tow_line_placeholder") as MeshInstance3D
 	if not _expect(line != null and line.material_override.albedo_texture != null and line.mesh is CylinderMesh, "textured hemp is modeled as a round rope in art mode"):
@@ -119,7 +204,7 @@ func _run_smoke() -> void:
 	if not _expect(not whale_root.visible, "escape art settles out of view after its short animation"):
 		return
 
-	print("Whaleboat production look-dev smoke passed: curved hull, four crew/oars, wake, stowed/thrown harpoon, rope, whale anatomy, live water cues, whale reactions and unchanged gameplay contracts.")
+	print("Whaleboat look-dev smoke passed: five temporary Skeleton3D crew rigs, W/S bone animation, Queequeg throw bone, four rowers/oars, Starbuck steering, hull, rope, whale cues and gameplay contracts.")
 	quit(0)
 
 

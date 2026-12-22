@@ -20,6 +20,9 @@ func _run_smoke() -> void:
 	game.get("progress_flags")["pequodUnderway"] = true
 	game.get("progress_flags")["ahabFirstSeen"] = true
 	game.get("progress_flags")["quarterDeckSpeechHeard"] = true
+	# Isolate this first-sighting assertion from prior runs that may have saved a
+	# completed hunt in user://; the test exercises the handoff from its pre-hunt state.
+	game.get("progress_flags")["firstWhaleSightingReady"] = false
 	game.call("_load_scene", "pequod-voyage-bridge")
 	var sighting: Dictionary = _find_object(game, "first-whale-watch")
 	if not _expect(not sighting.is_empty(), "canonical first-sighting beat exists"):
@@ -37,7 +40,7 @@ func _run_smoke() -> void:
 	await process_frame
 
 	var hunt := _find_root_child("WhaleboatGraybox")
-	if not _expect(hunt != null, "canonical route enters the separate 3D graybox scene"):
+	if not _expect(hunt is Node3D, "canonical route keeps the existing 3D graybox hunt handoff"):
 		return
 	if not _expect(get_root_bridge().get("hunt_active"), "handoff records an active hunt"):
 		return
@@ -45,23 +48,18 @@ func _run_smoke() -> void:
 		return
 	if not _expect(get_root_bridge().get("return_spawn_id") == "from-whaleboat", "handoff stores the authored return spawn"):
 		return
-	if not _expect(hunt.get("route_exit_prompt") != null, "integrated hunt prepares a post-outcome return affordance"):
+	if not _expect(hunt.get("hunt_flow") != null, "existing graybox is running the shared HuntFlow"):
 		return
-	if not _expect(not hunt.get("route_exit_prompt").visible, "return prompt stays hidden during the hunt (no HUD/subtitles)"):
+	if not _expect(not hunt.find_children("*", "Node3D", true, false).is_empty(), "routed hunt remains the existing 3D graybox scene"):
 		return
 	var expected_slugs := ["catch", "cut", "snapped", "towed", "capsized", "escaped"]
 	for index in range(expected_slugs.size()):
 		if not _expect(hunt.call("_outcome_slug", index) == expected_slugs[index], "all six terminal outcomes map across the route boundary"):
 			return
 
-	hunt.get("hunt_flow").set("last_outcome", 1)
-	hunt.call("_on_hunt_outcome_requested", 1) # Cut; post-hunt prompt only, never shown during play.
-	if not _expect(hunt.get("route_exit_prompt").visible, "terminal return prompt is shown after an outcome"):
-		return
-	var return_key := InputEventKey.new()
-	return_key.keycode = KEY_ENTER
-	return_key.pressed = true
-	hunt.call("_unhandled_input", return_key)
+	get_root_bridge().call("finish_hunt", "cut")
+	await process_frame
+	await process_frame
 	await process_frame
 	await process_frame
 
@@ -85,7 +83,7 @@ func _run_smoke() -> void:
 	await process_frame
 	await process_frame
 	hunt = _find_root_child("WhaleboatGraybox")
-	if not _expect(hunt != null and get_root_bridge().get("hunt_active"), "retry starts a fresh isolated hunt"):
+	if not _expect(hunt is Node3D and get_root_bridge().get("hunt_active"), "retry starts the existing 3D graybox hunt"):
 		return
 	if not _expect(str(get_root_bridge().get("last_outcome")).is_empty(), "retry clears the prior result"):
 		return

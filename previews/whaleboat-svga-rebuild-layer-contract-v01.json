@@ -1,0 +1,139 @@
+{
+  "revision": "whaleboat-svga-rebuild-layer-contract-v01",
+  "status": "screen_space_visual_occlusion_candidates_v02; separate_from_gameplay_collision; user_review_pending",
+  "coordinate_space": "1376x768 source pixels; origin top-left; x right; y down; no physical units",
+  "source_authority": "WHALEBOAT_CLOSE_LAYOUT_MAP.json and previews/whaleboat-svga-rebuild-geometry-v01.json",
+  "layer_order_back_to_front": [
+    "frozen_close_background (1376x768; no transformation)",
+    "registered boat plate and interior base (candidate art)",
+    "separate oar shafts/blades (visual candidates; estimated hand/pivot placement)",
+    "individual crew sprites sorted by locked station depth (candidate phase assets)",
+    "boat foreground gunwale/bow-stem masks (v02 visual extraction candidate)",
+    "separate thwart-lip foreground strip layer (v02 candidate)",
+    "interaction and collision shapes (separate Godot 2D gameplay layer; unchanged)"
+  ],
+  "foreground_mask": {
+    "mask_path": "previews/whaleboat-svga-rebuild/candidates/boat-foreground-occlusion-mask-v02.png",
+    "masked_source_pixels_path": "previews/whaleboat-svga-rebuild/candidates/boat-foreground-art-v02.png",
+    "review_preview_path": "previews/whaleboat-svga-rebuild/candidates/boat-foreground-mask-preview-v02.png",
+    "white_is_opaque_foreground": true,
+    "regions": {
+      "port_gunwale_band_px": [
+        [
+          0,
+          533
+        ],
+        [
+          548,
+          410
+        ],
+        [
+          677,
+          387
+        ],
+        [
+          682,
+          405
+        ],
+        [
+          553,
+          431
+        ],
+        [
+          0,
+          553
+        ]
+      ],
+      "starboard_gunwale_band_px": [
+        [
+          696,
+          389
+        ],
+        [
+          824,
+          410
+        ],
+        [
+          1375,
+          527
+        ],
+        [
+          1375,
+          548
+        ],
+        [
+          821,
+          432
+        ],
+        [
+          694,
+          408
+        ]
+      ],
+      "bow_stem_bounds_px": [
+        670,
+        388,
+        704,
+        553
+      ],
+      "thwart_bounds_px": [
+        [
+          467,
+          444,
+          907,
+          456
+        ],
+        [
+          376,
+          463,
+          1002,
+          477
+        ],
+        [
+          240,
+          489,
+          1146,
+          511
+        ],
+        [
+          59,
+          524,
+          1337,
+          556
+        ]
+      ]
+    },
+    "status": "binary screen-space mask candidates split by component; derived from frozen pixel envelopes and registered plate; source is baked RGB, so edges are estimates, not pixel-perfect and not collision",
+    "separate_layer_masks": {
+      "gunwales": "previews/whaleboat-svga-rebuild/candidates/boat-foreground-gunwale-mask-v02.png",
+      "bow_stem": "previews/whaleboat-svga-rebuild/candidates/boat-foreground-bow-stem-mask-v02.png",
+      "thwart_lips": "previews/whaleboat-svga-rebuild/candidates/boat-foreground-thwart-mask-v02.png"
+    }
+  },
+  "crew_to_oar_mapping": {
+    "status": "USER-ACCEPTED_ART_ONLY_BASIS; registration estimates remain provisional",
+    "user_confirmed_opening_pose": "four forward crew face aft toward Ishmael/camera; backs toward bow",
+    "available_selected_pose_candidates": [
+      "queequeg",
+      "unnamed_1",
+      "unnamed_2",
+      "unnamed_3"
+    ],
+    "missing_selected_pose_candidate": null,
+    "hand_landmarks_px": "catch centers use earlier map; drive/finish centers manually estimated in oar-hand-registration-map-v01.json",
+    "oarlock_landmarks_px": "assumed pivots in oar-hand-registration-map-v01.json",
+    "sweep_envelopes_px": "screen-space visual proposals in oar-hand-registration-map-v01.json",
+    "reason": "current maps and preview are art-only; user accepted as visual basis but no measurements, collision, timing, or runtime are authorized"
+  },
+  "gameplay_separation": {
+    "hunt_route_or_timing_changes": false,
+    "collision_changes": false,
+    "existing_whale_area2d": "leave unchanged and independent of visual art",
+    "art_occlusion_is_not_collision": true
+  },
+  "review_tools": {
+    "crew_asset_manifest": "previews/whaleboat-svga-rebuild/review-batch-v02/manifest.json",
+    "interactive_phase_selector": "previews/whaleboat-svga-rebuild/review-batch-v02/index.html",
+    "candidate_directory": "previews/whaleboat-svga-rebuild/review-batch-v02/"
+  }
+}

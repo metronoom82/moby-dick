@@ -1,0 +1,326 @@
+{
+  "revision": "whaleboat-svga-rebuild-oar-map-v01",
+  "status": "screen_space_oar_art_placement_draft_for_review; not measured; not collision; not gameplay",
+  "canvas_px": [
+    1376,
+    768
+  ],
+  "geometry_source": "previews/whaleboat-svga-rebuild-geometry-v01.json (user-locked station rows, spans, actor anchors/heights)",
+  "pose_source": "selected front-facing cutouts in previews/whaleboat-svga-rebuild/candidates/; all four face Ishmael/camera",
+  "transform": "uniform scale = locked visible_height_px / alpha_cutout_height_px; actor top-left = (anchor_x - scaled_width/2, anchor_y - visible_height_px); actor anchor_px remains the locked bottom-center screen anchor",
+  "oar_side_assignment": {
+    "pattern": "alternating starboard/port by station, starting starboard at Queequeg",
+    "status": "USER-APPROVED as a visual staging assumption only; not physical measurement or gameplay data"
+  },
+  "actors": [
+    {
+      "actor": "queequeg",
+      "station_id": "bow_steerer_1",
+      "asset": "queequeg-rowing-front-v01-alpha.png",
+      "alpha_cutout_px": [
+        478,
+        758
+      ],
+      "locked_anchor_px": [
+        740,
+        475
+      ],
+      "locked_height_px": 90,
+      "scale": 0.11873,
+      "hand_pair_local_bounds_px": [
+        238,
+        288,
+        432,
+        366
+      ],
+      "hand_pair_screen_bounds_px_estimate": [
+        740,
+        419,
+        763,
+        429
+      ],
+      "hand_pair_screen_center_px_estimate": [
+        751,
+        424
+      ],
+      "oarlock_side": "starboard",
+      "oarlock_pivot_px_assumed": [
+        919,
+        450
+      ],
+      "blade_sweep_envelope_px_assumed": [
+        [
+          919,
+          450
+        ],
+        [
+          1375,
+          420
+        ],
+        [
+          1375,
+          498
+        ],
+        [
+          919,
+          480
+        ]
+      ]
+    },
+    {
+      "actor": "unnamed_1",
+      "station_id": "rower_2",
+      "asset": "unnamed-rower-01-rowing-front-v01-alpha.png",
+      "alpha_cutout_px": [
+        820,
+        1692
+      ],
+      "locked_anchor_px": [
+        520,
+        510
+      ],
+      "locked_height_px": 127,
+      "scale": 0.07506,
+      "hand_pair_local_bounds_px": [
+        113,
+        665,
+        640,
+        800
+      ],
+      "hand_pair_screen_bounds_px_estimate": [
+        498,
+        433,
+        537,
+        443
+      ],
+      "hand_pair_screen_center_px_estimate": [
+        518,
+        438
+      ],
+      "oarlock_side": "port",
+      "oarlock_pivot_px_assumed": [
+        364,
+        470
+      ],
+      "blade_sweep_envelope_px_assumed": [
+        [
+          0,
+          430
+        ],
+        [
+          364,
+          452
+        ],
+        [
+          364,
+          492
+        ],
+        [
+          0,
+          525
+        ]
+      ]
+    },
+    {
+      "actor": "unnamed_2",
+      "station_id": "rower_3",
+      "asset": "unnamed-rower-02-rowing-front-v02-alpha.png",
+      "alpha_cutout_px": [
+        990,
+        1955
+      ],
+      "locked_anchor_px": [
+        950,
+        550
+      ],
+      "locked_height_px": 184,
+      "scale": 0.09412,
+      "hand_pair_local_bounds_px": [
+        40,
+        500,
+        555,
+        720
+      ],
+      "hand_pair_screen_bounds_px_estimate": [
+        907,
+        413,
+        956,
+        434
+      ],
+      "hand_pair_screen_center_px_estimate": [
+        931,
+        424
+      ],
+      "oarlock_side": "starboard",
+      "oarlock_pivot_px_assumed": [
+        1158,
+        500
+      ],
+      "blade_sweep_envelope_px_assumed": [
+        [
+          1158,
+          500
+        ],
+        [
+          1375,
+          463
+        ],
+        [
+          1375,
+          557
+        ],
+        [
+          1158,
+          530
+        ]
+      ]
+    },
+    {
+      "actor": "unnamed_3",
+      "station_id": "rower_4",
+      "asset": "unnamed-rower-03-rowing-front-v01-alpha.png",
+      "alpha_cutout_px": [
+        727,
+        1377
+      ],
+      "locked_anchor_px": [
+        400,
+        605
+      ],
+      "locked_height_px": 260,
+      "scale": 0.18882,
+      "hand_pair_local_bounds_px": [
+        80,
+        400,
+        520,
+        580
+      ],
+      "hand_pair_screen_bounds_px_estimate": [
+        347,
+        421,
+        430,
+        455
+      ],
+      "hand_pair_screen_center_px_estimate": [
+        388,
+        438
+      ],
+      "oarlock_side": "port",
+      "oarlock_pivot_px_assumed": [
+        47,
+        540
+      ],
+      "blade_sweep_envelope_px_assumed": [
+        [
+          0,
+          500
+        ],
+        [
+          47,
+          522
+        ],
+        [
+          47,
+          606
+        ],
+        [
+          0,
+          620
+        ]
+      ]
+    }
+  ],
+  "clearance_check": {
+    "approved_whale_aim_bounds_px": [
+      540,
+      286,
+      874,
+      390
+    ],
+    "assumed_min_oar_blade_y_px": 420,
+    "visual_clearance_px_below_aim_bounds": 30,
+    "status": "screen-envelope check only; the estimated boxes do not prove physical clearance or change the gameplay aim/collision shape"
+  },
+  "uncertainty": {
+    "hand_local_bounds": "manually estimated from selected generated alpha rasters; candidate pixels, approximately \u00b18\u201316 source px before scaling",
+    "oarlock_positions": "ASSUMED near the outside of derived inboard thwart spans; no calibrated oarlock reference exists",
+    "blade_sweeps": "ASSUMED broad visual regions for 2D animation; no motion capture or phase-specific sweep data measured",
+    "side_assignment": "User approved alternating starboard/port visual staging: Queequeg starboard, unnamed 01 port, unnamed 02 starboard, unnamed 03 port. This does not authorize production/runtime integration.",
+    "collision": "unchanged and kept in its own Godot 2D shape; no pixel mask drives gameplay"
+  },
+  "gate": {
+    "user_review_required": false,
+    "visual_proposal_reviewed": true,
+    "runtime_integration_allowed": false,
+    "next": "if requested, draft a separate runtime-integration proposal for review; do not modify runtime, animation timing, collision, gameplay, routes, or canon without explicit approval",
+    "placement_study_user_accepted": true,
+    "stroke_phase_study_user_accepted": true,
+    "rower_02_cycle_basis_user_accepted": true,
+    "crew_pose_direction_user_accepted": true,
+    "pose_batch_user_accepted": true,
+    "oar_hand_registration_user_accepted": true
+  },
+  "placement_study": {
+    "preview": "previews/whaleboat-svga-rebuild/candidates/oar-placement-v01-review.png",
+    "source_sprite": "previews/whaleboat-svga-rebuild/candidates/oar-sprite-candidate-v01-alpha.png",
+    "method": "one isolated candidate per estimated hand center; axis approximately follows hand-to-assumed-pivot vector; individual screen-edge lengths; sprite width scaled to 55% for this perspective study",
+    "length_px_estimate_by_actor": {
+      "queequeg": 630,
+      "unnamed_1": 530,
+      "unnamed_2": 468,
+      "unnamed_3": 405
+    },
+    "status": "USER-ACCEPTED as a usable visual basis only; no physical or gameplay data"
+  },
+  "stroke_phase_study": {
+    "preview": "previews/whaleboat-svga-rebuild/candidates/oar-stroke-phase-study-v01.png",
+    "phases": [
+      {
+        "name": "catch",
+        "screen_angle_deg_estimate": -10
+      },
+      {
+        "name": "drive",
+        "screen_angle_deg_estimate": -3
+      },
+      {
+        "name": "finish",
+        "screen_angle_deg_estimate": 8
+      },
+      {
+        "name": "recovery",
+        "screen_angle_deg_estimate": 14
+      }
+    ],
+    "status": "USER-ACCEPTED as an illustrative isolated motion direction only; no measured timing or runtime animation"
+  },
+  "rower_02_pose_cycle_candidate": {
+    "review": "previews/whaleboat-svga-rebuild/candidates/unnamed-rower-02-cycle-v03-review.png",
+    "status": "USER-ACCEPTED as a usable basis; catch/drive/finish distinct; recovery reuses catch as loop return; still non-production",
+    "body_height_px_per_tile": 184,
+    "oar_separate": true,
+    "runtime_animation": false
+  },
+  "crew_pose_cycle_expansion": {
+    "review": "previews/whaleboat-svga-rebuild/candidates/all-crew-pose-cycles-v01-review.png",
+    "plan": "previews/whaleboat-svga-rebuild/candidates/PLAN-v01.md",
+    "qa": "previews/whaleboat-svga-rebuild/candidates/QA-v13.md",
+    "status": "USER-ACCEPTED as a non-production basis",
+    "locked_visible_heights_px": {
+      "queequeg": 90,
+      "unnamed_1": 127,
+      "unnamed_2": 184,
+      "unnamed_3": 260
+    },
+    "recovery": "catch pose reused as loop return for all actors",
+    "unnamed_1_revision": "drive v03 and finish v03 generated; confirm their visible distinction at 127 px",
+    "runtime_animation": false
+  },
+  "oar_hand_registration": {
+    "review": "previews/whaleboat-svga-rebuild/candidates/oar-hand-registration-v01-review.png",
+    "map": "previews/whaleboat-svga-rebuild/candidates/oar-hand-registration-map-v01.json",
+    "qa": "previews/whaleboat-svga-rebuild/candidates/QA-v14.md",
+    "status": "USER-ACCEPTED as an art-only basis; estimated hand/pivot/length values remain provisional",
+    "runtime_integration_allowed": false
+  }
+}

@@ -10,7 +10,9 @@ signal whale_behavior_changed(behavior: WhaleBehavior)
 signal whale_telegraph_changed(telegraph: StringName)
 signal player_action_requested(action: StringName, value: Variant)
 signal harpoon_result(hit: bool)
+signal crew_station_changed(role: StringName, station: CrewStation)
 signal outcome_requested(outcome: HuntOutcome)
+signal process_tick(delta: float)
 
 
 enum Phase {
@@ -25,6 +27,7 @@ enum Phase {
 
 enum ActiveCall { SPOUT, SOUND, TOW, EXHAUSTED }
 enum WhaleBehavior { NONE, TURN }
+enum CrewStation { AFT_STEERING, FOREMOST_OAR, BOW }
 enum HuntOutcome { CATCH, CUT, SNAPPED, TOWED, CAPSIZED, ESCAPED }
 
 @export_group("Whale AI — graybox tuning defaults")
@@ -42,6 +45,10 @@ enum HuntOutcome { CATCH, CUT, SNAPPED, TOWED, CAPSIZED, ESCAPED }
 
 var phase: Phase = Phase.OBSERVING
 var whale_behavior: WhaleBehavior = WhaleBehavior.NONE
+## Book-backed role/station state only; exact actor anchors and visuals remain OPEN.
+var headsman_station: CrewStation = CrewStation.AFT_STEERING
+var harpooneer_station: CrewStation = CrewStation.FOREMOST_OAR
+var successful_dart_place_change_completed := false
 var brace_held := false
 var paused := false
 var help_open := false
@@ -59,6 +66,7 @@ var _exhaustion_warning_sent := false
 func _process(delta: float) -> void:
 	if automatic_whale_ai:
 		advance_whale_ai(delta)
+	process_tick.emit(delta)
 
 
 ## Public deterministic step also lets headless tests advance the same AI clock.
@@ -163,6 +171,14 @@ func resolve_harpoon_attempt(hit: bool) -> bool:
 		return true
 	if not _transition_from([Phase.HARPOON_WINDOW], Phase.TOW):
 		return false
+	# Chapter LIX: only after a successful dart and the whale's run do
+	# headsman and harpooneer change places. These are semantic stations;
+	# no image/world coordinates are asserted here.
+	headsman_station = CrewStation.BOW
+	harpooneer_station = CrewStation.AFT_STEERING
+	successful_dart_place_change_completed = true
+	crew_station_changed.emit(&"headsman", headsman_station)
+	crew_station_changed.emit(&"harpooneer", harpooneer_station)
 	active_call_issued.emit(ActiveCall.TOW)
 	return true
 
@@ -211,6 +227,9 @@ func retry() -> bool:
 	last_outcome = -1
 	_held_keys.clear()
 	whale_behavior = WhaleBehavior.NONE
+	headsman_station = CrewStation.AFT_STEERING
+	harpooneer_station = CrewStation.FOREMOST_OAR
+	successful_dart_place_change_completed = false
 	return _transition_from([Phase.RESOLUTION], Phase.OBSERVING)
 
 
