@@ -8,7 +8,7 @@
 **Repository:** `metronoom82/moby-dick`
 **Pushstatus:** de volledige snapshot en deze overdrachtsbestanden zijn gepusht naar `origin/arena/3f7cce9c-moby-dick`; remote en lokale HEAD kwamen direct na de push overeen. De werkboom was schoon na de commit.
 
-**Google Drive-overdracht:** [Map](https://drive.google.com/drive/folders/1cGukWp6vPGnwfg2Z5qjun-oWmo3oztUO) · [Rapport](https://docs.google.com/document/d/1tVqF50yS_AlJBn3LPSmaRgL-Jre_zKmRF_q-di73Drc/edit?usp=drivesdk) · [Prompt](https://docs.google.com/document/d/1xzIzPSFEMLQsy9JgfL4R2T_WYtneLNagzMrN-wkPUJ8/edit?usp=drivesdk)
+**Google Drive-overdracht:** [Map](https://drive.google.com/drive/folders/1cGukWp6vPGnwfg2Z5qjun-oWmo3oztUO) · [Rapport](https://docs.google.com/document/d/1tVqF50yS_AlJBn3LPSmaRgL-Jre_zKmRF_q-di73Drc/edit?usp=drivesdk) · [Prompt](https://docs.google.com/document/d/1xzIzPSFEMLQsy9JgfL4R2T_WYtneLNagzMrN-wkPUJ8/edit?usp=drivesdk) · [Praktische lessen](https://docs.google.com/document/d/1NdcfJoz1D65G46zTDtDCM9strLa-iqqD8ioE-7AUWqY/edit?usp=drivesdk)
 
 ## 1. Samenvatting
 
@@ -32,7 +32,7 @@ De volledige whaleboat-QA-wrapper is uitgevoerd: alle negen Godot-headless check
 
 - Uitgebreide scene-art, kandidaten, bron-/normalisatiebestanden, grids en layout-overlays onder `previews/art-redesign/`.
 - Herzieningen en aanvullende scènes/kandidaten voor onder meer Nantucket, New Bedford, de Chapel, Spouter Inn, de Pequod en masthead watch; scèneverzameling in `scenes.html` en `scene-gallery.css` bijgewerkt.
-- Werknotities en overdrachtsdocumentatie, waaronder `ART_PREPRODUCTION_SKILL.md`, `WHALEBOAT_REALTIME_ASSET_BRIEF.md`, `SCENE_LAYOUT_AGENT_PROMPT.md`, `WHALEBOAT_ART_PROPOSAL.md`, `WHALEBOAT_LAYOUT_MASKS.md` en `GAME_REG_HANDOFF.md`.
+- Werknotities en overdrachtsdocumentatie, waaronder `ART_PREPRODUCTION_SKILL.md`, `GAME_BUILD_LEARNINGS.md` (praktische prompt-, geometrie-, MCP-/tool-, preview-, test- en handofflessen), `WHALEBOAT_REALTIME_ASSET_BRIEF.md`, `SCENE_LAYOUT_AGENT_PROMPT.md`, `WHALEBOAT_ART_PROPOSAL.md`, `WHALEBOAT_LAYOUT_MASKS.md` en `GAME_REG_HANDOFF.md`.
 - Boekbronbestanden `herman-melville-moby-dick.pdf` en `.txt` zijn aanwezig als referentiemateriaal.
 - Bestaande scene-route-aanpassingen en de bijbehorende regressie-/reachabilitytests zijn onderdeel van de brede werkboom; zie §4 voor de actuele testresultaten en §5 voor browsercontrole die nog handmatig kan zijn.
 

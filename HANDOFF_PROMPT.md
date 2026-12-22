@@ -1,6 +1,6 @@
 # Overdrachtsprompt — Moby-Dick repository
 
-Kopieer deze prompt als startinstructie voor een volgende AI-/ontwikkelsessie. Lees daarnaast `HANDOFF_REPORT.md` en de bronbestanden die daar worden genoemd; dit prompt is geen vervanging voor de repository als bron van waarheid. Drive-kopieën staan in de [Moby Dick — Handoff-map](https://drive.google.com/drive/folders/1cGukWp6vPGnwfg2Z5qjun-oWmo3oztUO).
+Kopieer deze prompt als startinstructie voor een volgende AI-/ontwikkelsessie. Lees daarnaast `HANDOFF_REPORT.md`, `GAME_BUILD_LEARNINGS.md` en de bronbestanden die daar worden genoemd; dit prompt is geen vervanging voor de repository als bron van waarheid. Drive-kopieën staan in de [Moby Dick — Handoff-map](https://drive.google.com/drive/folders/1cGukWp6vPGnwfg2Z5qjun-oWmo3oztUO), met [praktische lessen](https://docs.google.com/document/d/1NdcfJoz1D65G46zTDtDCM9strLa-iqqD8ioE-7AUWqY/edit?usp=drivesdk).
 
 ---
 
@@ -8,7 +8,7 @@ Je neemt de Moby-Dick-game repository over op de bestaande actieve branch `arena
 
 ## Eerst lezen en verifiëren
 
-1. Lees `HANDOFF_REPORT.md`, `GAME_REG_HANDOFF.md`, `README.md`, `WHALEBOAT_GAME_LOOP_DRAFT.md`, `WHALEBOAT_LAYOUT_MASKS.md` en de relevante QA-/planbestanden.
+1. Lees `HANDOFF_REPORT.md`, `HANDOFF_PROMPT.md`, `GAME_BUILD_LEARNINGS.md`, `GAME_REG_HANDOFF.md`, `README.md`, `WHALEBOAT_GAME_LOOP_DRAFT.md`, `WHALEBOAT_LAYOUT_MASKS.md` en de relevante QA-/planbestanden.
 2. Inspecteer `git status`, `git log`, branch en remote voordat je iets wijzigt. De omvangrijke workspace-snapshot (273 gewijzigde paden vóór de twee handoffdocs; circa 429 MB niet-getrackte data) is al in commit `a7e31e92fa4c02bf97542e23bc10c78dac84f8a2` gepusht. Als de werkboom schoon is en remote overeenkomt, maak geen dubbele commit; verwijder, hernoem of normaliseer geen bestaande bestanden en maak geen dubbele art/scratchbestanden.
 3. De volledige QA-wrapper is in deze sessie daadwerkelijk groen: `tools/run-whaleboat-qa.sh` (9 Godot headless scripts, JS syntax, 21 Node-tests en diff-check). Dat is geen volledige browser- of handmatige gameplayvalidatie. Herhaal alleen als nodig; noteer feitelijk wat je opnieuw hebt gedraaid.
 4. GitHub-authenticatie is via Arena geregeld. Vraag nooit om wachtwoorden, PATs, OAuth-tokens of 2FA. Bij authfout: meld dat GitHub in Arena opnieuw gekoppeld moet worden.
