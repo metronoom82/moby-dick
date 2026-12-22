@@ -5,7 +5,7 @@ Deze lijst vat de herbruikbare werkwijzen samen die in de huidige scene-, route-
 ## De kortste versie: wat bouwde het makkelijkst?
 
 1. **Beperk eerst de taak.** Leg vast wat wel en niet verandert, welke bestanden leidend zijn, waar de uitkomst komt en hoe we weten dat hij klaar is.
-2. **Meet en plan vóór kunst of code.** Leg camera, canvas, coördinaten, ankers en stationposities eerst vast. Behandel onzekere waarden expliciet als aannames.
+2. **Leg de meettool uit én meet vóór art.** Noem in de prompt waar de tool in de repo staat, wat hij doet, hoe je hem veilig start en wat de uitvoer betekent; leg daarna camera, canvas, coördinaten, ankers en stations vast. Behandel onzekere waarden expliciet als aannames.
 3. **Scheid verantwoordelijkheden.** Zichtbare contour, collision, interactie, occlusie, diepte en gameplay zijn verschillende contracten. Houd ze in aparte data/laagjes.
 4. **Werk incrementeel en toon een preview vroeg.** Maak een kleine, statische of geïsoleerde proef vóór je een groot systeem integreert.
 5. **Maak elke beslissing overdraagbaar.** Zet vaste keuzes, herkomst, bestandslocaties, scope en teststatus in de repo; vertrouw niet op chatgeheugen.
@@ -24,6 +24,7 @@ Een prompt werkte het best als een uitvoerbare mini-specificatie, met duidelijke
 - **Vaste randvoorwaarden:** canvas, camera, stijl, identiteit, route, stations en onveranderlijke systemen.
 - **Aannames en uitsluitingen:** wat mag niet worden verzonnen of gewijzigd?
 - **Deliverables:** exacte paden en bestandsnamen, inclusief manifest/QA wanneer relevant.
+- **Toolinstructie:** waar de meet-/layouttool staat, hoe die werkt, welke opdracht/GUI je gebruikt, welke inputs en outputs verwacht worden, of er wordt geschreven, hoe je eerst een dry-run/preview doet en welke beperkingen gelden.
 - **Acceptatie:** concrete meetpunten, tests, HTTP-paden of visuele review.
 - **Stopcondities:** wat moet eerst worden opgehelderd en wanneer moet de agent stoppen?
 
@@ -34,6 +35,8 @@ Een korte, harde scope is nuttiger dan een lange algemene wens. Bijvoorbeeld: �
 - Noem bronbeelden **per rol**: compositie, stijl, identiteit of maatbron. Eén afbeelding mag niet onbedoeld tegelijk stijl- én geometrieautoriteit worden.
 - Formuleer positieve én negatieve eisen. Bijvoorbeeld “één menselijke roeier” plus “geen extra crew, zombie, collage, spritesheet of ingebakken oar”.
 - Geef exacte outputpaden en behoud versies. “Sla op als v02; overschrijf v01 niet” voorkomt stil verlies van reviewhistorie.
+- Leg bij meetwerk altijd de tool uit in de prompt: **repo-pad**, doel, inputs, output, commando om te starten, werkdirectory, veilige preview/`--dry-run`, of de tool bestanden wijzigt en bekende beperkingen. Neem niet aan dat een volgende AI de tool al kent of op dezelfde plek heeft geïnstalleerd.
+- Geef niet alleen een pad maar ook een bruikbaar voorbeeld. In deze repo is de CLI `tools/scene_layout.py` (start vanuit de repo-root met `python3 tools/scene_layout.py ...`); de visuele editor staat op `tools/scene-layout-editor.html`. Laat eerst `list`/`inspect`/`validate` of `--dry-run` zien en leg uit hoe je de preview controleert voordat je een schrijvende opdracht uitvoert.
 - Vraag niet om “pixel perfect” zonder raster, coördinatencontract en manier om pixels te controleren.
 - Geef bij elk onbekend punt aan: **MEASURED**, **DERIVED** of **ASSUMED**. Een prompt mag een aanname niet veranderen in een feit.
 - Beschrijf wat een test níét bewijst. Headless groen is geen visuele goedkeuring.
@@ -57,6 +60,9 @@ WEL / NIET WIJZIGEN:
 DELIVERABLES:
 [exacte paden, versies, manifest, QA]
 
+MEET-/LAYOUTTOOL:
+[repo-pad; doel; hoe te starten; werkdirectory; input/output; dry-run/preview; schrijft de tool iets; bekende beperkingen]
+
 AANNAMES EN ONZEKERHEDEN:
 [label measured / derived / assumed; stop waar bewijs ontbreekt]
 
@@ -70,6 +76,18 @@ EINDRAPPORT:
 ---
 
 ## 2. Meetbare geometrie vóór art
+
+### Prompt moet ook uitleggen hoe de meettool werkt en waar die staat
+
+Een meetinstructie is pas bruikbaar voor een volgende AI als die niet alleen zegt “meet dit”, maar ook de bestaande tool uitlegt. Vermeld:
+
+- **Pad in de repository:** bijvoorbeeld `tools/scene_layout.py` (CLI) en `tools/scene-layout-editor.html` (visuele editor). Zeg vanuit welke directory je de opdracht uitvoert: hier is dat de repository-root.
+- **Doel en grenzen:** welke scène/asset de tool inspecteert of wijzigt; welke data hij wel/niet aanpast; geen collision-, art- of routewijziging impliceren als de taak alleen meten is.
+- **Gebruik:** een concrete veilige startvolgorde, zoals `python3 tools/scene_layout.py list`, daarna `inspect <scene-id>` en `validate`; voor edits eerst een `--dry-run`.
+- **Input en output:** scene-id/object-id/coordinaatbestanden die nodig zijn, wat de preview/diff toont, waar output wordt opgeslagen en welke velden veranderd kunnen worden.
+- **Veiligheid en beperkingen:** waarschuw of de opdracht schrijft, hoe je terugdraait/controleert, welke dependencies vereist zijn en dat een overlay of berekende waarde geen fysieke meting of visuele goedkeuring is.
+
+Voorbeeldprompt: “De scene-layouttool staat in `tools/scene_layout.py`; voer alles uit vanaf de repo-root met Python 3. Gebruik eerst `list`, `inspect <scene-id>` en `validate` om de huidige JSON en coördinaten te lezen. Gebruik bij een voorgestelde wijziging eerst `--dry-run` en toon de diff/overlay; schrijf pas na scopecontrole. De visuele editor staat op `tools/scene-layout-editor.html`. De tool werkt in canvaspixels, niet in wereldmeters; collision, interactie en occlusie blijven aparte velden. Rapporteer exact welke waarden gemeten, afgeleid of aangenomen zijn.”
 
 ### Wat werkte
 
