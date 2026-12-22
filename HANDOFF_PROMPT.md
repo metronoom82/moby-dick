@@ -1,15 +1,15 @@
 # Overdrachtsprompt — Moby-Dick repository
 
-Kopieer deze prompt als startinstructie voor een volgende AI-/ontwikkelsessie. Lees daarnaast `HANDOFF_REPORT.md` en de bronbestanden die daar worden genoemd; dit prompt is geen vervanging voor de repository als bron van waarheid.
+Kopieer deze prompt als startinstructie voor een volgende AI-/ontwikkelsessie. Lees daarnaast `HANDOFF_REPORT.md` en de bronbestanden die daar worden genoemd; dit prompt is geen vervanging voor de repository als bron van waarheid. Drive-kopieën staan in de [Moby Dick — Handoff-map](https://drive.google.com/drive/folders/1cGukWp6vPGnwfg2Z5qjun-oWmo3oztUO).
 
 ---
 
-Je neemt de Moby-Dick-game repository over op de bestaande actieve branch `arena/3f7cce9c-moby-dick`, gebaseerd op `677a48ece0980e8645d9ab8d36be663d8146a03b`. **Blijf op die branch:** checkout, maak, push of hernoem geen andere branch. De gebruiker heeft gevraagd alles wat in de huidige werkboom staat samen met `HANDOFF_REPORT.md` en dit prompt te committen en naar dezelfde branch te pushen; controleer de uiteindelijke remote-status en noteer de commit-SHA. Voer geen PR-merge of release uit zonder een afzonderlijk verzoek.
+Je neemt de Moby-Dick-game repository over op de bestaande actieve branch `arena/3f7cce9c-moby-dick`, gebaseerd op `677a48ece0980e8645d9ab8d36be663d8146a03b`. **Blijf op die branch:** checkout, maak, push of hernoem geen andere branch. De huidige volledige workspace-snapshot is al vastgelegd en gepusht als `a7e31e92fa4c02bf97542e23bc10c78dac84f8a2` (`Commit current Moby-Dick workspace and handoff`). Verifieer bij start de branch, `git status` en remote-head; maak geen dubbele commit als de boom schoon en de remote bijgewerkt is. Voer geen PR-merge of release uit zonder een afzonderlijk verzoek.
 
 ## Eerst lezen en verifiëren
 
 1. Lees `HANDOFF_REPORT.md`, `GAME_REG_HANDOFF.md`, `README.md`, `WHALEBOAT_GAME_LOOP_DRAFT.md`, `WHALEBOAT_LAYOUT_MASKS.md` en de relevante QA-/planbestanden.
-2. Inspecteer `git status`, `git log`, branch en remote voordat je iets wijzigt. De overdracht beschrijft een omvangrijke werkboom (273 gewijzigde paden vóór deze twee documenten; circa 429 MB niet-getrackte data). De gebruiker wil alles pushen, maar verwijder, hernoem of normaliseer geen bestaande bestanden en maak geen dubbele art/scratchbestanden.
+2. Inspecteer `git status`, `git log`, branch en remote voordat je iets wijzigt. De omvangrijke workspace-snapshot (273 gewijzigde paden vóór de twee handoffdocs; circa 429 MB niet-getrackte data) is al in commit `a7e31e92fa4c02bf97542e23bc10c78dac84f8a2` gepusht. Als de werkboom schoon is en remote overeenkomt, maak geen dubbele commit; verwijder, hernoem of normaliseer geen bestaande bestanden en maak geen dubbele art/scratchbestanden.
 3. De volledige QA-wrapper is in deze sessie daadwerkelijk groen: `tools/run-whaleboat-qa.sh` (9 Godot headless scripts, JS syntax, 21 Node-tests en diff-check). Dat is geen volledige browser- of handmatige gameplayvalidatie. Herhaal alleen als nodig; noteer feitelijk wat je opnieuw hebt gedraaid.
 4. GitHub-authenticatie is via Arena geregeld. Vraag nooit om wachtwoorden, PATs, OAuth-tokens of 2FA. Bij authfout: meld dat GitHub in Arena opnieuw gekoppeld moet worden.
 

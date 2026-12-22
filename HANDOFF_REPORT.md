@@ -3,9 +3,12 @@
 **Versie:** overdracht van de huidige workspace naar de volgende sessie
 **Branch:** `arena/3f7cce9c-moby-dick` (actief; blijf op deze branch)
 **Base:** `677a48ece0980e8645d9ab8d36be663d8146a03b` (`main`)
-**HEAD vóór deze overdracht:** `604e9967602671a3dbd024de455e6db66ef4f552`
+**HEAD vóór de overdrachtscommit:** `604e9967602671a3dbd024de455e6db66ef4f552`
+**Overdrachtscommit (reeds gepusht):** `a7e31e92fa4c02bf97542e23bc10c78dac84f8a2`
 **Repository:** `metronoom82/moby-dick`
-**Status:** alle bestaande staged, unstaged en untracked wijzigingen zijn bedoeld om samen met dit rapport en `HANDOFF_PROMPT.md` te worden vastgelegd en naar dezelfde branch te pushen, conform expliciet verzoek van de gebruiker. De exacte uiteindelijke commit-SHA hoort bij de pushbevestiging.
+**Pushstatus:** de volledige snapshot en deze overdrachtsbestanden zijn gepusht naar `origin/arena/3f7cce9c-moby-dick`; remote en lokale HEAD kwamen direct na de push overeen. De werkboom was schoon na de commit.
+
+**Google Drive-overdracht:** [Map](https://drive.google.com/drive/folders/1cGukWp6vPGnwfg2Z5qjun-oWmo3oztUO) · [Rapport](https://docs.google.com/document/d/1tVqF50yS_AlJBn3LPSmaRgL-Jre_zKmRF_q-di73Drc/edit?usp=drivesdk) · [Prompt](https://docs.google.com/document/d/1xzIzPSFEMLQsy9JgfL4R2T_WYtneLNagzMrN-wkPUJ8/edit?usp=drivesdk)
 
 ## 1. Samenvatting
 
@@ -18,10 +21,10 @@ De volledige whaleboat-QA-wrapper is uitgevoerd: alle negen Godot-headless check
 ## 2. Overdrachtsstatus en Git
 
 - Werk alleen op branch `arena/3f7cce9c-moby-dick`; maak of checkout geen andere branch en hernoem deze niet.
-- De gebruikerstoezegging om alles te pushen betreft alle wijzigingen die al in de huidige werkboom staan, plus deze overdrachtsbestanden. Commit en push uitsluitend naar de genoemde branch.
+- De gebruikerstoezegging om alles te pushen is uitgevoerd voor de bestaande werkboom plus deze overdrachtsbestanden; commit `a7e31e92fa4c02bf97542e23bc10c78dac84f8a2` staat op de genoemde branch.
 - Push is niet hetzelfde als PR-merge. Er is geen PR-merge of release aangevraagd.
 - De werkboom bevat al bestaande gameplay-, scene-route-, collision-/graybox- en runtimegerelateerde wijzigingen. Ze worden in deze overdracht als bestaande branchinhoud gerapporteerd, niet als nieuwe toestemming om die systemen verder te wijzigen.
-- Controleer na de push de actuele SHA en remote-status. Meld bij authenticatiefouten dat de GitHub-verbinding in Arena opnieuw gekoppeld moet worden; vraag nooit om credentials in chat.
+- Verifieer bij overname dat lokale HEAD en remote op de genoemde commit staan. Meld bij latere authenticatiefouten dat de GitHub-verbinding in Arena opnieuw gekoppeld moet worden; vraag nooit om credentials in chat.
 
 ## 3. Inhoudelijke werkgebieden
 
@@ -87,7 +90,7 @@ Uitgevoerd commando: `tools/run-whaleboat-qa.sh` — exitcode 0.
 
 ## 6. Aanbevolen vervolgstappen voor de volgende sessie
 
-1. Controleer dat de push op `arena/3f7cce9c-moby-dick` is aangekomen en noteer de uiteindelijke commit-SHA.
+1. Verifieer dat lokale HEAD en `origin/arena/3f7cce9c-moby-dick` nog overeenkomen met `a7e31e92fa4c02bf97542e23bc10c78dac84f8a2`.
 2. Open `GAME_REG_HANDOFF.md`, `README.md`, `WHALEBOAT_GAME_LOOP_DRAFT.md` en relevante QA-bestanden om per subsystem de resterende handmatige controle vast te stellen.
 3. Voer alleen de expliciet benodigde browser-/gameplayvalidatie uit; documenteer de omgeving, exacte route, input en resultaat. Geen interactie claimen zonder die daadwerkelijk te doen.
 4. Houd de whaleboat art-only batch als geaccepteerde reviewbasis, niet als productiegoedkeuring. Vraag eerst om afzonderlijke toestemming alvorens de genoemde beschermde systemen te wijzigen of kandidaten te integreren.
