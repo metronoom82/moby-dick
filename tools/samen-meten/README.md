@@ -154,6 +154,13 @@ stut? Daarom is er `/roeicyclus.html` — bereikbaar via de knop rechtsboven in 
   proefspeelpagina volgde eerst de lagen (alle mannen, dan alle riemen) en zette daarmee een verre riem
   over een dichte schouder. De volgorde van `bouw()` is de dieptevolgorde: aanhouden, ook als er lagen
   bijkomen.
+- **Naspeelbaar, niet beloofd:** `test_werk_getekend_van_ver_naar_dichtbij` leest de zeven werkbestanden
+  en `test_cyclus_volgt_dezelfde_diepte` de opbouw van `cyclus` — verwissel twee stukken, dan faalt hij
+  met `beeld 1: riem-roeier-1 wordt over roeier-2 heen getekend`. In de browser gemeten met een eigen
+  diff (een riem verbergen, de ondoorzichtige silhouetpixels van elke nadere man vergelijken): vóór de
+  fix 2080 px verre riem over een nadere man, erna 18 px; het meetprogramma zelf staat op 13 px. Die
+  rest zijn anti-alias-randjes langs een schouder — zacht alpha-deksel dat de rierb erdoor laat schemeren,
+  geen verkeerde laag.
 
 Het eerste antwoord, bij 40 px deining over 2600 px golflengte (slag én golfplaats doorgetheren): het
 blad van roeier 3 — de man die het dichtst bij jou zit, wiens riem tot de beeldrand doorloopt — ligt in

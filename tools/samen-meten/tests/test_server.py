@@ -82,6 +82,41 @@ class Test(unittest.TestCase):
         self.assertEqual(json.dumps(self.w.doc(1)), voor)
         self.assertEqual(server.Werk(self.t.name).doc(1), self.w.doc(1))
 
+    def test_werk_getekend_van_ver_naar_dichtbij(self):
+        """Het programma tekent op de volgorde van de stukken. Een verre roeispaan moet dus vóór de
+        nadere roeier in de lijst staan — anders ligt hij over zijn schouder, zoals de speler zag."""
+        staties = ["queequeg", "roeier-1", "roeier-2", "roeier-3"]
+        for n in range(1, 8):
+            pad = server.HIER / "werk" / f"beeld-{n}.json"
+            if not pad.exists():
+                continue
+            ids = [i["id"] for i in json.loads(pad.read_text("utf-8"))["items"]]
+            if "boot" not in ids or staties[0] not in ids:
+                continue
+            self.assertLess(ids.index("boot"), min(ids.index(s) for s in staties if s in ids),
+                            f"beeld {n}: de boot moet onder de bemanning liggen")
+            for k, man in enumerate(staties):
+                if man not in ids:
+                    continue
+                for nadere in staties[k + 1:]:
+                    if nadere not in ids:
+                        continue
+                    for stuk in (man, f"riem-{man}"):
+                        if stuk in ids:
+                            self.assertLess(ids.index(stuk), ids.index(nadere),
+                                            f"beeld {n}: {stuk} wordt over {nadere} heen getekend")
+
+    def test_cyclus_volgt_dezelfde_diepte(self):
+        """De proefspeelpagina tekent op de volgorde van `cyclus`: ver naar dichtbij, man per man."""
+        doc = {"beeld": 1, "items": [{"id": "boot", "soort": "beeld", "laag": "Boot", "beeld": "boot",
+                                      "punten": [[-5, 452], [1371, 928]], "status": "akkoord", "extra": {}}]}
+        import zet_riemen as z
+        ids = list(z.cyclus(doc)["fasen"][0]["stukken"])
+        for k, man in enumerate(["queequeg", "roeier-1", "roeier-2", "roeier-3"]):
+            self.assertLess(ids.index(man), ids.index(f"riem-{man}"), f"{man}: zijn riem hoort ná zijn lijf")
+            for nadere in ["queequeg", "roeier-1", "roeier-2", "roeier-3"][k + 1:]:
+                self.assertLess(ids.index(f"riem-{man}"), ids.index(nadere), f"riem-{man} ligt over {nadere}")
+
     def test_golf_moet_boven_de_boot_uit_torenten(self):
         doc = {"items": [{"id": "boot", "soort": "beeld", "punten": [[-5, 440], [1371, 916]], "extra": {"leeg_boven": .117}},
                          {"id": "golf-top", "soort": "lijn", "punten": [[0, 300], [930, 63]]}]}

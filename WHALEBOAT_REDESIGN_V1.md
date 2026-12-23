@@ -552,7 +552,10 @@ deining waar je op stut. Die twee lopen niet door elkaar: de hoogte op de knop i
 En nog een les uit het kijken: de twee bovenste roeispanen hoorden *achter* de onderste roeiers te
 liggen, niet ervóór. Het meetprogramma deed dat al op de volgorde van de items, de proefspeelpagina
 werkte per laag en zette een verre riem over een dichte schouder. Op de vraag van de speler heen tekent ook daar alles
-van ver naar dichtbij, man per man — de dieptevolgorde van `bouw()` is de volgorde van het beeld.
+van ver naar dichtbij, man per man — de dieptevolgorde van `bouw()` is de volgorde van het beeld. Gemeten,
+niet beloofd: met een diff in de browser (riem verbergen, silhouetpixels van de nadere mannen vergelijken)
+was dat 2080 px tekenende riem over een lijf, nu 18 px; het meetprogramma zelf stond al op 13 px. De
+volgorde is vastgelegd in `test_werk_getekend_van_ver_naar_dichtbij` en `test_cyclus_volgt_dezelfde_diepte`.
 
 Of 10 % droog speelt als knullig, of juist als het ademen van de boot, is kijken en spelen — geen
 rekensom. Dat is jouw beurt: `roeicyclus.html`, beeld 1, en dan de hoogte optrekken tot het blad loslaat.
