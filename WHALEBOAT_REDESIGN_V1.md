@@ -223,7 +223,23 @@ Alles bestaat uit losse lagen die we steeds hergebruiken. Zo zijn er geen losse 
 
 ---
 
-## Maten van beeld 2, de golf boven je
+## Nieuwe lagen, eerst gemeten, toen getekend
+
+Alle zeven beelden staan nu in `tools/samen-meten/werk/`. Wat er ontbrak, is gemaakt uit art die al in git stond,
+op de maten die eerst in het programma gemeten zijn. Lijst met maten en bron: `tools/samen-meten/README.md`.
+
+- Beeld 3: `groen-water.png` en drie `spuit.png`. De walvis zelf is er niet, alleen het verkleurde water.
+- Beeld 4: `walvis-dicht.png` (1729 bij 286 px, bodem op de waterlijn), `queequeg-staat.png` (177 px hoog,
+  1,56 × zijn zittende maat, van achteren), `harpoen.png` (303 px, punt in zijn hand) en `regen.png`.
+  Zijn riem ligt nu vast in de dol, blad uit het water, zoals in het boek.
+- Beeld 5: `boot-om.png` op een onrustige zee, vier mannen als `*-water.png` (bovenste 58% van hun figuur)
+  en `golf-voor.png` als water dat over je heen komt. **Tijdelijke art**: de omslaande boot wordt nieuw
+  getekend op deze maten, en de mannen in het water hebben dan armen die iets vasthouden.
+- Beeld 6: `lantaarn.png` bij de boeg, lichtcirkel van 520 px gemeten in het beeld.
+- Beeld 7: de Pequod als vlak uit de pixels, boot en bemanning als in beeld 1.
+- Overal open: de boot zelf. Dat is jouw keuze uit het programma.
+
+# Maten van beeld 2, de golf boven je
 
 Gemeten in `tools/samen-meten/art/zee-2.png`, de zee van dit beeld zonder boot:
 

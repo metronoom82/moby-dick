@@ -91,6 +91,18 @@ class Test(unittest.TestCase):
         doc["items"][1]["punten"] = [[0, 300], [930, 280]]
         self.assertFalse(server.controles(doc)[-1]["ok"])
 
+    def test_tekening_erbij_hangen(self):
+        self.w.doe(1, [{"wat": "nieuw", "id": "kast", "naam": "Kast", "laag": "Boot", "soort": "beeld",
+                        "punten": [[0, 0], [10, 10]]}], "agent")
+        self.assertNotIn("beeld", self.it("kast"))
+        self.w.doe(1, [{"wat": "status", "id": "kast", "status": "akkoord"}], "agent")
+        with self.assertRaises(server.Fout):
+            self.w.doe(1, [{"wat": "plaatje", "id": "kast", "beeld": "bestaat-niet"}], "agent")
+        with self.assertRaises(server.Fout):
+            self.w.doe(1, [{"wat": "plaatje", "id": "kast", "beeld": "boot"}], "jij")
+        self.w.doe(1, [{"wat": "plaatje", "id": "kast", "beeld": "boot"}], "agent")
+        self.assertEqual((self.it("kast")["beeld"], self.it("kast")["status"]), ("boot", "open"))
+
     def test_http(self):
         s = server.maak("127.0.0.1", 0, self.t.name + "/h", self.t.name + "/sleutel")
         threading.Thread(target=s.serve_forever, daemon=True).start()

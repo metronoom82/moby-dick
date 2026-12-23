@@ -153,6 +153,22 @@ class Werk:
             it.pop("opmerking", None)
             return f"{it['naam']}: verplaatst"
 
+        if wat == "plaatje":
+            if wie != "agent":
+                raise Fout("Alleen de agent hangt een tekening aan")
+            naam_ = a.get("beeld")
+            if not isinstance(naam_, str) or not ID.fullmatch(naam_) or not (HIER / "art" / f"{naam_}.png").exists():
+                raise Fout("Tekening bestaat niet")
+            if it.get("beeld") == naam_:
+                return None
+            it["beeld"] = naam_
+            if it["status"] != "later":
+                it.update(status="open", status_door=None)
+            it["versies"][wie] = rev
+            if a.get("reden"):
+                it["status_reden"] = tekst(a["reden"])
+            return f"{it['naam']}: tekening erbij, opnieuw kijken"
+
         if wat == "status":
             st = a.get("status")
             if st not in ("open", "akkoord", "later"):

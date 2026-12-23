@@ -1,0 +1,263 @@
+{
+ "beeld": 5,
+ "naam": "De klap",
+ "maat": [
+  1365,
+  768
+ ],
+ "rev": 5,
+ "items": [
+  {
+   "id": "boot-om",
+   "naam": "Omlagende sloep",
+   "laag": "Boot",
+   "soort": "beeld",
+   "punten": [
+    [
+     -5,
+     90
+    ],
+    [
+     1371,
+     611
+    ]
+   ],
+   "reden": "De omslaande boot uit de bestaande art, als losse laag op een onrustige zee.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 5
+   },
+   "extra": {},
+   "beeld": "boot-om",
+   "status_reden": "Omslaande sloep uit de bestaande art, als losse laag. Tijdelijk: wordt nieuw getekend op deze maat."
+  },
+  {
+   "id": "water-voor",
+   "naam": "Water voor de boot",
+   "laag": "Golven",
+   "soort": "beeld",
+   "punten": [
+    [
+     0,
+     467
+    ],
+    [
+     1365,
+     768
+    ]
+   ],
+   "reden": "De voorkant van de golf, losgesneden op de rand van de boot in beeld 2.",
+   "herkomst": "gemeten",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 5
+   },
+   "extra": {},
+   "beeld": "golf-voor",
+   "status_reden": "Op de gemeten plek gezet."
+  },
+  {
+   "id": "regen",
+   "naam": "Regen",
+   "laag": "Golven",
+   "soort": "beeld",
+   "punten": [
+    [
+     0,
+     0
+    ],
+    [
+     1365,
+     768
+    ]
+   ],
+   "reden": "Zelfde regellaag als in beeld 4.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 5
+   },
+   "extra": {},
+   "beeld": "regen",
+   "status_reden": "Regen als losse laag over het hele beeld, uit de opbouw van storyboard v2."
+  },
+  {
+   "id": "queequeg-water",
+   "naam": "Queequeg in het water",
+   "laag": "Bemanning",
+   "soort": "beeld",
+   "punten": [
+    [
+     233,
+     571
+    ],
+    [
+     267,
+     640
+    ]
+   ],
+   "reden": "Bovenste deel van zijn gewone figuur, 58% van de hoogte. Hij drijft.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 5
+   },
+   "extra": {},
+   "beeld": "queequeg-water",
+   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld."
+  },
+  {
+   "id": "roeier-1-water",
+   "naam": "Roeier-1 in het water",
+   "laag": "Bemanning",
+   "soort": "beeld",
+   "punten": [
+    [
+     534,
+     528
+    ],
+    [
+     586,
+     640
+    ]
+   ],
+   "reden": "Bovenste deel van zijn gewone figuur, 58% van de hoogte. Hij drijft.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 5
+   },
+   "extra": {},
+   "beeld": "roeier-1-water",
+   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld."
+  },
+  {
+   "id": "roeier-2-water",
+   "naam": "Roeier-2 in het water",
+   "laag": "Bemanning",
+   "soort": "beeld",
+   "punten": [
+    [
+     951,
+     456
+    ],
+    [
+     1049,
+     640
+    ]
+   ],
+   "reden": "Bovenste deel van zijn gewone figuur, 58% van de hoogte. Hij drijft.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 5
+   },
+   "extra": {},
+   "beeld": "roeier-2-water",
+   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld."
+  },
+  {
+   "id": "roeier-3-water",
+   "naam": "Roeier-3 in het water",
+   "laag": "Bemanning",
+   "soort": "beeld",
+   "punten": [
+    [
+     1144,
+     312
+    ],
+    [
+     1316,
+     640
+    ]
+   ],
+   "reden": "Bovenste deel van zijn gewone figuur, 58% van de hoogte. Hij drijft.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 5
+   },
+   "extra": {},
+   "beeld": "roeier-3-water",
+   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld."
+  },
+  {
+   "id": "drijf-plek",
+   "naam": "Bereik van de boot",
+   "laag": "Boot",
+   "soort": "vlak",
+   "punten": [
+    [
+     40,
+     580
+    ],
+    [
+     1320,
+     580
+    ],
+    [
+     1320,
+     760
+    ],
+    [
+     40,
+     760
+    ]
+   ],
+   "reden": "Alles waar je je aan vast kunt houden. Beginwaarde, pas vast na het proefspelen.",
+   "herkomst": "voorstel",
+   "status": "later",
+   "status_door": "agent",
+   "versies": {
+    "agent": 5
+   },
+   "extra": {},
+   "status_reden": "Wat bereikbaar is na de klap moet je in het spel voelen. Pas vast na het proefspelen."
+  }
+ ],
+ "log": [
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:55:22Z",
+   "tekst": "Omlagende sloep: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:55:22Z",
+   "tekst": "Water voor de boot: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:55:22Z",
+   "tekst": "Regen: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:55:22Z",
+   "tekst": "Queequeg in het water: neergezet (en 3 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:55:22Z",
+   "tekst": "Bereik van de boot: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:55:22Z",
+   "tekst": "Omlagende sloep: tekening erbij, opnieuw kijken (en 6 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:55:34Z",
+   "tekst": "Omlagende sloep: goedgekeurd (en 7 onderdelen die erbij horen)"
+  }
+ ]
+}
