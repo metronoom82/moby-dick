@@ -549,6 +549,11 @@ tilt het eerst uit het water. En in beeld 6 en 7 is het Queequeg, want daar roei
 kant en langer. De gemeten golflijnen van een beeld zijn overigens de muur van een brekende golf — geen
 deining waar je op stut. Die twee lopen niet door elkaar: de hoogte op de knop is altijd een proefwaarde.
 
+En nog een les uit het kijken: de twee bovenste roeispanen hoorden *achter* de onderste roeiers te
+liggen, niet ervóór. Het meetprogramma deed dat al op de volgorde van de items, de proefspeelpagina
+werkte per laag en zette een verre riem over een dichte schouder. Op de vraag van de speler heen tekent ook daar alles
+van ver naar dichtbij, man per man — de dieptevolgorde van `bouw()` is de volgorde van het beeld.
+
 Of 10 % droog speelt als knullig, of juist als het ademen van de boot, is kijken en spelen — geen
 rekensom. Dat is jouw beurt: `roeicyclus.html`, beeld 1, en dan de hoogte optrekken tot het blad loslaat.
 

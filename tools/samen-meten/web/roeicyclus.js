@@ -193,10 +193,10 @@ function teken() {
   if (bg.klaar) pen.drawImage(bg.img, 0, 0);
   const m = opdeining(moment(fase()));
   if (data.vast.walvis) kunst({ ...data.vast.walvis, Kunst: [[data.vast.walvis.beeld, 1]] });
-  const g = ['Boot', 'Bemanning', 'Riemen'];                // zijn eigen stukken, tussen de zijnen
-  const rang = id => (data.meer && id in data.meer) ? 0 : 1;
-  for (const laag of g)
-    for (const id of Object.keys(m).sort((a, b) => rang(a) - rang(b))) if (m[id].laag === laag) kunst(m[id]);
+  /* Achtereens, zoals `bouw` ze geeft: boot, dan per man van ver naar dichtbij — bank, lijf, riem.
+     Zo verdwijnt een verre roeispan achter de roeier die dichterbij zit, in plaats van ervóór. */
+  const rang = id => id === 'boot' ? 0 : (data.meer && id in data.meer ? 1 : 2);
+  for (const id of Object.keys(m).sort((a, b) => rang(a) - rang(b))) kunst(m[id]);
   water();
   for (const id in m) if (m[id].laag === 'Golven') kunst(m[id]);
   const r = meter(m);

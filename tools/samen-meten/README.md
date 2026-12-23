@@ -148,6 +148,12 @@ stut? Daarom is er `/roeicyclus.html` — bereikbaar via de knop rechtsboven in 
 - Beeld 4 roeit met drie man: Queequeg staat en werpt. `OVERSLAAN` haalt hem uit de poses en `meer`
   geeft zijn eigen doos en art terug, zodat hij mee over de golven gaat zonder terug de riem in te rollen.
 - Beeld 5 heeft geen cyclus: daar ligt de sloep om. De pagina zegt dat, de knop staat uit.
+- **Volgorde van tekenen: van ver naar dichtbij, per man.** Eerst de boot, dan bank, lijf en riem van de
+  voorste man, en zo verder naar achteren — dus de twee bovenste roeispanen liggen *achter* de onderste
+  roeiers, niet ervóór. Het meetprogramma doet dit al op de volgorde van de items in `werk/`; de
+  proefspeelpagina volgde eerst de lagen (alle mannen, dan alle riemen) en zette daarmee een verre riem
+  over een dichte schouder. De volgorde van `bouw()` is de dieptevolgorde: aanhouden, ook als er lagen
+  bijkomen.
 
 Het eerste antwoord, bij 40 px deining over 2600 px golflengte (slag én golfplaats doorgetheren): het
 blad van roeier 3 — de man die het dichtst bij jou zit, wiens riem tot de beeldrand doorloopt — ligt in
