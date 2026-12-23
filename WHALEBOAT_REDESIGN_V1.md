@@ -429,6 +429,23 @@ vuist, de riem rust in de dol.
 
 Beeld 1, onderdeel `boot`: **"Ja, deze sloep"** (22-12-2026). De speler gaf dit in de chat; ik heb het door zijn eigen kant van de API in het programma gezet, niet door de agent-sleutel. Daarmee is de vraag gesloten en staat zijn naam eronder.
 
+## Fase per beeld — goedgekeurd door de speler
+
+Beeld 1 en 7 op `vooruit` (bij het uitvaren vangen de bladen net het water; aan het eind glijdt de boot uit,
+bladen plat), beeld 2, 3, 4 en 6 op `trek` (volle slag: door de golf, de walvis vlakbij, werpen, lijn
+uitlopend). De indeling is van de agent en staat in `ANKER` in `tools/samen-meten/zet_riemen.py`; de speler
+schreef **"akoord"** (22-12-2026). Daarmee is de vraag gesloten en is de binding vast: `zet_riemen.py`
+hangt de art van die fase aan elke man (`plaatje`) en meet hand, dol en riem in dezelfden art. Verandert de
+fase, dan bewegen tekening én metingen samen — nooit een van beide alleen.
+
+## Open: de doos van de werparm in beeld 4
+
+Queequeg staat daar op **0,579 × de verhouding van zijn eigen tekening** (doos 65 × 177 bij een art van
+118 × 186): de speler klaagde beide aanbiedingen van de agent af en koos zijn eigen plek, en met die keuze
+kwam het vierkant van de hangende armen mee. Zijn ijzer hangt er wél goed in (0,5 px van de gemeten vuist,
+breedte 24,9 uit de art), dus het is alleen de vorm. Het aanbod staat opnieuw klaar: hij blijft staan waar
+hij staat, de doos wordt 118 × 186 rond dezelfde heup, en het ijzer schuift 2 px mee.
+
 ## Maten van beeld 1
 
 De plek van sloep, bemanning, riemen, walvis, golven, harpoen en lijn staat in `tools/samen-meten/werk/beeld-1.json` en `werk/beeld-2.json`. Bekijken en verschuiven kan met `tools/samen-meten/`. Bij verschil met het storyboard gelden deze maten.
