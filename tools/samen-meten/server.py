@@ -23,6 +23,7 @@ FRAMES = REPO / "previews" / "whaleboat-redesign-v2"
 B, H = 1365, 768
 SCENES = ["De achtervolging", "Golf boven je", "Stilte", "De walvis komt boven", "De klap", "Lantaarn", "De Pequod"]
 LAGEN = ["Boot", "Bemanning", "Riemen", "Walvis", "Golven", "Harpoen", "Lijn", "Vragen"]
+EXTRA = {"hand", "heup", "breed", "doft", "man", "dol", "bij", "leeg_boven"}
 SOORTEN = {"beeld": (2, 2), "lijn": (2, 60), "vlak": (3, 60), "punt": (1, 1), "riem": (3, 3)}
 ID = re.compile(r"[a-z0-9-]{1,40}")
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".png": "image/png"}
@@ -169,6 +170,29 @@ class Werk:
                 it["status_reden"] = tekst(a["reden"])
             return f"{it['naam']}: tekening erbij, opnieuw kijken"
 
+        if wat == "extra":
+            if wie != "agent":
+                raise Fout("Alleen de agent zet maten")
+            v = a.get("extra")
+            if not isinstance(v, dict) or not set(v) <= EXTRA or not v:
+                raise Fout("Maat klopt niet")
+            for k, w in v.items():
+                if k in ("hand",):
+                    if not isinstance(w, list) or len(w) != 2 or not all(isinstance(q, (int, float)) for q in w):
+                        raise Fout("Hand klopt niet")
+                elif k in ("heup", "breed", "leeg_boven"):
+                    if not isinstance(w, (int, float)):
+                        raise Fout("Maat moet een getal zijn")
+                elif k not in ("doft", "man", "dol", "bij"):
+                    raise Fout("Maat klopt niet")
+                elif not isinstance(w, str) or not ID.fullmatch(w):
+                    raise Fout("Verwijzing klopt niet")
+            it["extra"] = {**it.get("extra", {}), **v}
+            if not a.get("mee"):
+                it.update(status="open", status_door=None)
+            it["versies"][wie] = rev
+            return f"{it['naam']}: maat aangepast"
+
         if wat == "status":
             st = a.get("status")
             if st not in ("open", "akkoord", "later"):
@@ -289,9 +313,9 @@ def controles(doc):
                 t = max(0, min(1, ((hx - gx) * (px - gx) + (hy - gy) * (py - gy)) / max(1, (px - gx) ** 2 + (py - gy) ** 2)))
                 af = math.hypot(gx + t * (px - gx) - hx, gy + t * (py - gy) - hy)
                 meld(af < .06 * (y1 - y0), i["id"], f"{man['naam']} heeft zijn riem in handen")
-                if boot:
+                if boot and i.get("beeld") == "riem":      # gilt voor riemen; een werpspieg hangt aan dezelfde man
                     m = (boot["punten"][0][0] + boot["punten"][1][0]) / 2
-                    meld((hx - m) * (px - m) < 0, i["id"], f"{man['naam']} zit tegenover zijn dol")
+                    meld(abs(hx - m) < abs(px - m), i["id"], f"{man['naam']} zit binnenboord van zijn dol")
             if dol:
                 p = dol["punten"]
                 cx, cy = (p[0][0] + p[-1][0]) / 2, (p[0][1] + p[-1][1]) / 2

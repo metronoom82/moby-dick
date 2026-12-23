@@ -19,14 +19,16 @@ python3 -m unittest discover -s tools/samen-meten/tests
 ## Beelden
 
 Beeld 1 tot en met 7 zijn gemeten. Beeld 3 tot en met 7 hebben nog alleen het storyboardbeeld als achtergrond.
-Beeld 5, de klap, houdt het storyboardbeeld: daar is geen losse art voor de omslaande boot.
+Beeld 5, de klap, is opnieuw gebouwd: `omslag.png` als kenterende romp en vier mannen die zich vasthouden.
 
 Draaien en bewegen tussen twee houdingen is nog niet gemacht. De boot staat nu overal recht.
 
 ## Eerst meten, dan tekenen
 
 Een stuk art dat nog niet bestond, gaat eerst als leeg vak in het programma: de maat, de plek en de reden.
-Daarna komt er met de actie `plaatje` een tekening aan vast. Het log houdt beide stappen apart, dus is te zien
+Daarna komt er met de actie `plaatje` een tekening aan vast, en met de actie `extra` een aangepaste maat
+(`hand`, `heup`, `breed`, `doft`, `man`, `dol`, `bij`, `leeg_boven`) — alleen door de agent, en beide zetten
+het onderdeel terug op `open`. Het log houdt beide stappen apart, dus is te zien
 dat er gemeten is vóórdat er getekend is. `begin_beelden.py 4` zet de maten, `begin_beelden.py 4 --teken` hangt
 de tekeningen eraan. De nieuwe lagen staan in `art/` en zijn allemaal gemaakt uit art die al in git stond:
 
@@ -44,6 +46,23 @@ de tekeningen eraan. De nieuwe lagen staan in `art/` en zijn allemaal gemaakt ui
 | `omslag.png` | 1375 × 264 | **getekend**, niet geknipt: bocht van de kiel op de maten van `boot.png` (162 px/m, romp 1,63 m = 264 px), hout uit `weathered-oak-albedo.png`, seewering gemengd met de kleur van `zee-5.png` |
 | `boot-om.png` | 1376 × 521 | `capsized.png`, het oude stuk: een **volle** sloep met drie geschilderde mannen. Vervangen door `omslag.png`; het bestand blijft staan als bewijs van waarom die laag niet kon werken |
 | `*-water.png` | 66 × 100 tot 212 × 306 | Zijn eigen romp, armen en vuisten uit de rijfiguur, geknipt op 62% (`water_bouw` in `maten.json`), 2 px blokken zoals de bemanning, roze contour uit de kandidaten weggehaald |
+| `riem.png` | 49 × 1143 | **nieuw getekend**, op echte maten: 4,9 m lang, greep 1,35 m binnenboord, blad 0,85 × 0,20 m, schacht 0,05 m, 238 px op de meter. De as ligt in het midden van de breedte, want `app.js` tekent de riem gecentreerd op de lijn greep→blad. De onderste helft van het blad zit in het water: daar loopt de alpha terug en staat schuim. De vorige `riem.png` was een uitvergroot detail uit het storyboard; als hele riem uitgerekt maakte dat van elk blad een plat roeispaan van 300 px |
+
+## Riemen en bemanning in de ongeschonden boot
+
+`sloep.py` zet bank, man, dol en riem uit `art/maten.json`. De regels:
+
+- Een roeier zit in het midden van zijn eigen bank en leunt 0,55 × zijn breedte naar de kant waar hij trekt.
+  Precies op de aslijn schuift hij in dit perspectief volledig achter zijn voorman.
+- De dol ligt op zijn zij, op de verschansing boven zijn bank (`rand_lijn` in `maten.json`; twee van de
+  vier staan ook echt in de tekening en wijken 17 px af).
+- De riem gaat door zijn vuisten en door zijn dol. De hoek die hij op het scherm maakt is 4 tot 7 graden;
+  de oude storyboardtekening doet 8 graden, gemeten buiten de boot aan beide bladen.
+- De riem is 4,9 m, maar wordt niet langer getekend dan het beeld toelaat: `breed` volgt de brede/lange
+  verhouding van `riem.png`, dus het blad rekkt niet mee.
+
+Waar deze maten achteraf veranderden: `python3 tools/samen-meten/zet_riemen.py 1 2 3 4 6 7 --doen --akkoord`.
+Beeld 4 slaat Queequeg over, want daar staat hij op en werpt. Beeld 5 slaat over: daar ligt de boot om.
 
 ## Bestanden
 

@@ -317,6 +317,31 @@ Gemeten in `tools/samen-meten/art/zee-2.png`, de zee van dit beeld zonder boot:
 
 Het programma rekent na: "De golf steekt 433 px boven de rand van de boot uit (grens 300 px)."
 
+# De roeiers in de ongeschonden boot, opnieuw gezet
+
+De speler vond de roeiers in de boot knullig. Dat was terecht, en het zat op drie plekken:
+
+1. **Het blad was opgerekt.** `riem.png` was een detail uit het storyboard: blad plus een stuk schacht.
+   Die als riem van 4,9 m over de hele lijn uitrekken gaf een plat roeispaan van 300 px, en een schoft
+   van 4 px breed. `riem.png` is nu getekend op echte maten (4,9 m, blad 0,85 × 0,20 m, schacht 0,05 m,
+   238 px op de meter), met de as in het midden en de onderste helft van het blad in het water.
+2. **De maten van de riem werden los van de tekening gezet.** `breed` was `.13 × hoogte`, een gok. Nu volgt
+   de breedte de verhouding van de tekening zelf, dus niets rekkt meer.
+3. **De mannen stonden verspreid en hun handen raakten de schoft niet.** Ze kregen plaatsen uit het oude
+   storyboard (x 560 tot 935), terwijl dolken aan de overkant stonden: de schoft liep dwars door de boot
+   en 850 px buiten beeld. Nu: bank, man, dol en riem uit dezelfden meting. De man zit in het midden van
+   zijn bank, leunt 0,55 × zijn breedte naar zijn eigen kant, en de riem loopt door zijn vuisten door zijn
+   dol, 4 tot 7 graden naar beneden — de oude tekening doet 8 graden, gemeten aan beide bladen buiten de boot.
+
+Een riem van 4,9 m past bij de dichtstbijzijnde man niet in beeld (2780 px). Dan wordt hij tot de rand
+getekend; het blad blijft zo zichtbaar, zoals in de oude tekening.
+
+Controles bijgezet: `zit tegenover zijn dol` is `zit binnenboord van zijn dol` (abs. afstand tot de aslijn),
+want een roeier die in het midden zit, voldeed aan de oude teken niet. De regel geldt alleen voor riemen, niet voor de
+werpspieg van Queequeg. Nieuwe actie `extra` in het programma, om maten na te zetten zonder het onderdeel
+opnieuw te maken. 11 unittests, 149 van 149 meetkundige controles groen, Chromium-capture van beeld 1, 2,
+4 zonder console-fouten.
+
 ## Keuze van de sloep — door de speler
 
 Beeld 1, onderdeel `boot`: **"Ja, deze sloep"** (22-12-2026). De speler gaf dit in de chat; ik heb het door zijn eigen kant van de API in het programma gezet, niet door de agent-sleutel. Daarmee is de vraag gesloten en staat zijn naam eronder.

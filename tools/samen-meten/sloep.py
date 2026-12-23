@@ -8,16 +8,36 @@ nog eenmaal overheen, de maat van de boot in dit beeld.
 """
 import math
 
-# art-id, naam, midden x in het beeld, hand als deel van de figuur, sleutel van de dol, reden
+# art-id, naam, bank in de boot, boord van zijn riem, sleutel van de dol, reden
 MANNEN = [
-    ("queequeg", "Queequeg", 640, (.50, .37), "queequeg",
+    ("queequeg", "Queequeg", 0, "sterboord", "queequeg", (.50, .37),
      "Boek: de harpoenier trekt de voorste riem, vlak bij de boeg, met zijn rug naar de walvis."),
-    ("roeier-1", "Roeier 1", 782, (.50, .45), "bakboord-voor", "Tweede van voren. Riem aan bakboord."),
-    ("roeier-2", "Roeier 2", 560, (.41, .36), "stuurboord-achter", "Derde van voren. Riem aan stuurboord."),
-    ("roeier-3", "Roeier 3", 935, (.48, .36), "roeier-3", "Het dichtst bij jou. Riem aan bakboord."),
+    ("roeier-1", "Roeier 1", 1, "bakboord", "bakboord-voor", (.50, .45), "Tweede van voren. Riem aan bakboord."),
+    ("roeier-2", "Roeier 2", 2, "sterboord", "stuurboord-achter", (.41, .36), "Derde van voren. Riem aan stuurboord."),
+    ("roeier-3", "Roeier 3", 3, "bakboord", "roeier-3", (.48, .36), "Het dichtst bij jou. Riem aan bakboord."),
 ]
+B, D = 1365, 768               # het beeld: hier mag het blad niet buiten vallen
+
+
+def tot_rand(x, y, ux, uy, marge=40):
+    """Hoe ver een lijn vanaf (x, y) in richting (ux, uy) binnen het beeld blijft."""
+    k = []
+    if abs(ux) > 1e-6:
+        k.append(((B - marge) - x) / ux if ux > 0 else (marge - x) / ux)
+    if abs(uy) > 1e-6:
+        k.append(((D - marge) - y) / uy if uy > 0 else (marge - y) / uy)
+    return min(k) if k else 1e9
 HEUP = .56                     # heup op deel van de zittende figuur, met het oog bepaald
 R = 11                         # straal van een dol die nog getekend moet worden
+
+
+def rand_y(M, x):
+    """y van de verschansing (bovenrand van de boeg) op dibb x, uit de getraceerde lijn van de boot."""
+    p = M["rand_lijn"]
+    for (x0, y0), (x1, y1) in zip(p, p[1:]):
+        if x0 <= x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / max(1, x1 - x0)
+    return p[-1][1]
 
 
 def bouwen(M, P, nieuw, KM, houding="trek", boot_rede=None):
@@ -26,44 +46,56 @@ def bouwen(M, P, nieuw, KM, houding="trek", boot_rede=None):
     P(x, y)    zet een punt in de boot van 1376 bij 768 om naar een punt in het beeld
     nieuw(...) maakt een item, zoals in begin_beeld_N.py
     """
-    dollen = {
-        "bakboord-voor": [P(*M["dollen"][1][:2]), P(M["dollen"][1][2], M["dollen"][1][3] + 3)],
-        "stuurboord-achter": [P(*M["dollen"][4][:2]), P(M["dollen"][4][2], M["dollen"][4][3] + 3)],
-        "queequeg": [P(938 - R, 252 - R), P(938 + R, 252 + R)],
-        "roeier-3": [P(122 - R, 484 - R), P(122 + R, 484 + R)],
-    }
+    # Dolken: op de rand van de boot, loodrecht boven zijn eigen bank. De rand is getraceerd uit
+    # de pixels van boot.png (`rand_lijn` in maten.json); twee van de vier staan ook echt in de
+    # tekening en die maten (M["dollen"]) zijn de controle: ze wijken er 17 px van af.
+    dollen = {}
+    for id_, titel, k, zijde, dol, _hand, _ in MANNEN:
+        x0, t, x1, b = M["doften"][k]
+        px_ = x1 if zijde == "sterboord" else x0
+        py_ = rand_y(M, px_) - 8                          # de dol ligt op de rand, iets binnenboord
+        dollen[dol] = [P(px_ - R, py_ - R), P(px_ + R, py_ + R)]
     naam_van = {"queequeg": "Queequeg", "bakboord-voor": "roeier 1", "stuurboord-achter": "roeier 2", "roeier-3": "roeier 3"}
 
     boot = [nieuw("boot", "Boot", "Boot", "beeld", [P(0, 0), P(1376, 768)],
                    boot_rede or "De lege sloep die we al hadden, lager gezet. Zo blijft er vooral zee in beeld.",
                    beeld="boot", leeg_boven=round(M["dollen"][0][1] / 768, 3))]
     banken, mensen, riemen = [], [], []
-    for k, (id_, titel, mx, hand, dol, reden) in enumerate(MANNEN):
+    for k, (id_, titel, zit, zijde, dol, hand, reden) in enumerate(MANNEN):
         x0, t, x1, b = M["doften"][k]
+        p0, p1 = P(x0, t), P(x1, b)
         banken.append(nieuw(f"doft-{k + 1}", f"Bank van {titel.replace('Roeier', 'roeier')}", "Boot", "beeld",
-                            [P(x0, t), P(x1, b)],
+                            [p0, p1],
                             "Voorste bank, gemeten in de tekening." if not k else
                             "Gemeten in de tekening. Ligt voor de benen van de man erachter.",
                             "gemeten", f"doft-{k + 1}", bij="boot"))
         w, h = (v * KM for v in M["bemanning"][f"{id_}-{houding}"])
-        p0, p1 = P(x0, t), P(x1, b)
+        # Een roeier zit in het midden van zijn bank en leunt naar de kant waar hij trekt. Zet je hem
+        # precies op de aslijn, dan schuift hij in dit perspectief volledig achter zijn voorman.
+        mx = round((p0[0] + p1[0]) / 2 + (.55 * w if zijde == "sterboord" else -.55 * w), 1)
         top = p0[1] + (p1[1] - p0[1]) * .45 - HEUP * h
         mensen.append(nieuw(id_, titel, "Bemanning", "beeld", [[round(mx - w / 2, 1), round(top, 1)],
                                                               [round(mx + w / 2, 1), round(top + h, 1)]],
-                            reden, beeld=f"{id_}-{houding}", bij="boot", doft=f"doft-{k + 1}", heup=HEUP, hand=list(hand)))
+                            reden, beeld=f"{id_}-{houding}", bij="boot", doft=f"doft-{k + 1}", heup=HEUP,
+                            hand=list(hand)))
         hx, hy = mx - w / 2 + hand[0] * w, top + hand[1] * h
         dx = (dollen[dol][0][0] + dollen[dol][1][0]) / 2
         dy = (dollen[dol][0][1] + dollen[dol][1][1]) / 2
-        lengte = 4.9 / 1.35 * h          # riem van 4,9 m naast een zittende man van 1,35 m
         ax, ay = dx - hx, dy - hy
         u = math.hypot(ax, ay) or 1
-        ux, uy = ax / u, ay / u
+        ux, uy = ax / u, ay / u                          # 4 tot 7 graden, de hoek van de oude tekening is 8
         gx, gy = hx - ux * .10 * h, hy - uy * .10 * h     # greep iets voor de handen, zoals in de rijcyclus
+        # Riem van 4,9 m naast een zittende man van 1,35 m. Past die niet in het beeld, dan loopt hij
+        # tot aan de rand: het blad moet te zien blijven, zoals in de oude storyboardtekening.
+        lengte = 4.9 / 1.35 * h
+        getekend = min(lengte, max(lengte * .35, tot_rand(gx, gy, ux, uy)))
+        ar, ah = M["riem"]
         riemen.append(nieuw(f"riem-{id_}", f"Riem van {titel.replace('Roeier', 'roeier')}", "Riemen", "riem",
                             [[round(gx, 1), round(gy, 1)], [round(dx, 1), round(dy, 1)],
-                             [round(gx + ux * lengte, 1), round(gy + uy * lengte, 1)]],
-                            "Lengte berekend: 4,9 meter naast een zittende man van 1,35 meter.", beeld="riem",
-                            bij="boot", man=id_, dol=f"dol-{dol}", breed=round(.13 * h, 1)))
+                             [round(gx + ux * getekend, 1), round(gy + uy * getekend, 1)]],
+                            f"Lengte van 4,9 m; hier {getekend / lengte:.0%} daarvan, anders valt het blad "
+                            "buiten beeld. Greep in zijn handen, door zijn dol.", beeld="riem",
+                            bij="boot", man=id_, dol=f"dol-{dol}", breed=round(getekend * ar / ah, 1)))
     dol_items = [nieuw(f"dol-{k}", f"Dol van {naam_van[k]}", "Riemen", "beeld", v,
                         "Staat al in de tekening." if k in ("bakboord-voor", "stuurboord-achter")
                         else "Ontbreekt in de tekening. Moet er op deze plek bij.",

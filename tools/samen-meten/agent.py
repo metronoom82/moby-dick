@@ -41,7 +41,7 @@ class Agent:
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("wat", choices=["lijst", "zet", "akkoord", "later", "open", "beslis", "verwerkt", "weg", "plaatje"])
+    p.add_argument("wat", choices=["lijst", "zet", "akkoord", "later", "open", "beslis", "verwerkt", "weg", "plaatje", "extra"])
     p.add_argument("id", nargs="?")
     p.add_argument("rest", nargs="*")
     p.add_argument("--reden", default="")
@@ -65,6 +65,8 @@ if __name__ == "__main__":
         ag.doe({"wat": "zet", "id": a.id, "punten": [[float(v) for v in r.split(",")] for r in a.rest], "reden": a.reden})
     elif a.wat == "plaatje":
         ag.doe({"wat": "plaatje", "id": a.id, "beeld": a.rest[0], "reden": a.reden})
+    elif a.wat == "extra":
+        ag.doe({"wat": "extra", "id": a.id, "extra": json.loads(a.rest[0])})
     elif a.wat == "beslis":
         ag.doe({"wat": "beslis", "id": a.id, "tekst": a.rest[0], "opties": a.rest[1:]})
     elif a.wat == "verwerkt":

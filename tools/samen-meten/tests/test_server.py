@@ -103,6 +103,38 @@ class Test(unittest.TestCase):
         self.w.doe(1, [{"wat": "plaatje", "id": "kast", "beeld": "boot"}], "agent")
         self.assertEqual((self.it("kast")["beeld"], self.it("kast")["status"]), ("boot", "open"))
 
+    def test_extra_van_de_agent(self):
+        self.w.doe(1, [{"wat": "nieuw", "id": "riem-x", "naam": "Riem", "laag": "Riemen", "soort": "riem",
+                        "punten": [[1, 1], [2, 2], [3, 3]]}], "agent")
+        self.w.doe(1, [{"wat": "status", "id": "riem-x", "status": "akkoord"}], "agent")
+        self.w.doe(1, [{"wat": "extra", "id": "riem-x", "extra": {"breed": 24}}], "agent")
+        self.assertEqual(self.it("riem-x")["extra"]["breed"], 24)
+        self.assertEqual(self.it("riem-x")["status"], "open")            # een nieuwe maat is nieuw werk
+        with self.assertRaises(server.Fout):
+            self.w.doe(1, [{"wat": "extra", "id": "riem-x", "extra": {"kleur": "blauw"}}], "agent")
+        with self.assertRaises(server.Fout):
+            self.w.doe(1, [{"wat": "extra", "id": "riem-x", "extra": {"breed": "groot"}}], "agent")
+        with self.assertRaises(server.Fout):
+            self.w.doe(1, [{"wat": "extra", "id": "riem-x", "extra": {"hand": [1, 2, 3]}}], "agent")
+        self.w.doe(1, [{"wat": "status", "id": "riem-x", "status": "akkoord"}], "agent")
+        with self.assertRaises(server.Fout):
+            self.w.doe(1, [{"wat": "extra", "id": "riem-x", "extra": {"breed": 30}}], "jij")
+
+    def test_riem_ligt_binnenboord(self):
+        doc = {"items": [
+            {"id": "boot", "naam": "Boot", "soort": "beeld", "punten": [[0, 0], [1000, 700]], "laag": "Boot"},
+            {"id": "man", "naam": "Roeier", "soort": "beeld", "punten": [[460, 100], [540, 300]],
+             "laag": "Bemanning", "extra": {"hand": [.5, .4], "heup": .5}},
+            {"id": "riem", "naam": "Riem", "soort": "riem", "beeld": "riem",
+             "punten": [[500, 180], [700, 200], [900, 220]], "laag": "Riemen",
+             "extra": {"man": "man", "breed": 20}},
+        ]}
+        def dolcheck():
+            return [x for x in server.controles(doc) if "binnenboord" in x["tekst"]]
+        self.assertTrue(dolcheck()[0]["ok"], dolcheck()[0]["tekst"])    # man in het midden, dol aan de rand
+        doc["items"][1]["punten"] = [[700, 100], [780, 300]]            # hij zit aan de outside van zijn dol
+        self.assertFalse(dolcheck()[0]["ok"])
+
     def test_http(self):
         s = server.maak("127.0.0.1", 0, self.t.name + "/h", self.t.name + "/sleutel")
         threading.Thread(target=s.serve_forever, daemon=True).start()

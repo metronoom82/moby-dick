@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 31,
+ "rev": 32,
  "items": [
   {
    "id": "golf-top",
@@ -547,7 +547,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 13
+    "agent": 32
    },
    "beeld": "doft-1",
    "extra": {
@@ -562,20 +562,20 @@
    "soort": "beeld",
    "punten": [
     [
-     599.6,
+     688.1,
      510.0
     ],
     [
-     680.4,
+     768.9,
      644.2
     ]
    ],
-   "reden": "Boek: de harpoenier trekt de voorste riem, vlak bij de boeg, met zijn rug naar de walvis.",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 32
    },
    "beeld": "queequeg-vooruit",
    "extra": {
@@ -587,7 +587,22 @@
      0.37
     ]
    },
-   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter)."
+   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter).",
+   "vorig": {
+    "punten": [
+     [
+      599.6,
+      510.0
+     ],
+     [
+      680.4,
+      644.2
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "riem-queequeg",
@@ -596,33 +611,52 @@
    "soort": "riem",
    "punten": [
     [
-     626.7,
-     558.0
+     715.1,
+     560.4
     ],
     [
-     933.0,
-     596.2
+     833.0,
+     554.0
     ],
     [
-     1109.9,
-     618.3
+     1201.3,
+     534.1
     ]
    ],
-   "reden": "Lengte berekend: 4,9 meter naast een zittende man van 1,35 meter.",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 21
+    "agent": 32
    },
    "beeld": "riem",
    "extra": {
     "bij": "boot",
     "man": "queequeg",
     "dol": "dol-queequeg",
-    "breed": 17.4
+    "breed": 20.9
    },
-   "status_reden": "Recht, in de handen en in de dol."
+   "status_reden": "Recht, in de handen en in de dol.",
+   "vorig": {
+    "punten": [
+     [
+      626.7,
+      558.0
+     ],
+     [
+      933.0,
+      596.2
+     ],
+     [
+      1109.9,
+      618.3
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "doft-2",
@@ -644,7 +678,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 14
+    "agent": 32
    },
    "beeld": "doft-2",
    "extra": {
@@ -659,20 +693,20 @@
    "soort": "beeld",
    "punten": [
     [
-     736.4,
+     587.3,
      511.9
     ],
     [
-     827.6,
+     678.5,
      706.2
     ]
    ],
-   "reden": "Tweede van voren. Riem aan bakboord.",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 18
+    "agent": 32
    },
    "beeld": "roeier-1-vooruit",
    "extra": {
@@ -684,7 +718,22 @@
      0.45
     ]
    },
-   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter)."
+   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter).",
+   "vorig": {
+    "punten": [
+     [
+      736.4,
+      511.9
+     ],
+     [
+      827.6,
+      706.2
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "riem-roeier-1",
@@ -693,33 +742,52 @@
    "soort": "riem",
    "punten": [
     [
-     801.4,
-     598.1
+     652.3,
+     600.9
     ],
     [
-     349.5,
-     625.7
+     455.0,
+     585.0
     ],
     [
-     97.3,
-     641.1
+     40.0,
+     551.4
     ]
    ],
-   "reden": "Lengte berekend: 4,9 meter naast een zittende man van 1,35 meter.",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 22
+    "agent": 32
    },
    "beeld": "riem",
    "extra": {
     "bij": "boot",
     "man": "roeier-1",
     "dol": "dol-bakboord-voor",
-    "breed": 25.3
+    "breed": 26.3
    },
-   "status_reden": "Recht, in de handen en in de dol."
+   "status_reden": "Recht, in de handen en in de dol.",
+   "vorig": {
+    "punten": [
+     [
+      801.4,
+      598.1
+     ],
+     [
+      349.5,
+      625.7
+     ],
+     [
+      97.3,
+      641.1
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "doft-3",
@@ -741,7 +809,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 15
+    "agent": 32
    },
    "beeld": "doft-3",
    "extra": {
@@ -756,20 +824,20 @@
    "soort": "beeld",
    "punten": [
     [
-     491.2,
+     689.9,
      515.8
     ],
     [
-     628.8,
+     827.5,
      792.8
     ]
    ],
-   "reden": "Derde van voren. Riem aan stuurboord.",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 19
+    "agent": 32
    },
    "beeld": "roeier-2-vooruit",
    "extra": {
@@ -781,7 +849,22 @@
      0.36
     ]
    },
-   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter)."
+   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter).",
+   "vorig": {
+    "punten": [
+     [
+      491.2,
+      515.8
+     ],
+     [
+      628.8,
+      792.8
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "riem-roeier-2",
@@ -790,33 +873,52 @@
    "soort": "riem",
    "punten": [
     [
-     520.0,
-     613.2
+     718.6,
+     614.6
     ],
     [
-     1093.0,
-     661.0
+     1011.0,
+     624.3
     ],
     [
-     1521.7,
-     696.8
+     1325.0,
+     634.7
     ]
    ],
-   "reden": "Lengte berekend: 4,9 meter naast een zittende man van 1,35 meter.",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 23
+    "agent": 32
    },
    "beeld": "riem",
    "extra": {
     "bij": "boot",
     "man": "roeier-2",
     "dol": "dol-stuurboord-achter",
-    "breed": 36.0
+    "breed": 26.0
    },
-   "status_reden": "Recht, in de handen en in de dol."
+   "status_reden": "Recht, in de handen en in de dol.",
+   "vorig": {
+    "punten": [
+     [
+      520.0,
+      613.2
+     ],
+     [
+      1093.0,
+      661.0
+     ],
+     [
+      1521.7,
+      696.8
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "doft-4",
@@ -838,7 +940,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 16
+    "agent": 32
    },
    "beeld": "doft-4",
    "extra": {
@@ -853,20 +955,20 @@
    "soort": "beeld",
    "punten": [
     [
-     831.8,
+     468.3,
      519.6
     ],
     [
-     1038.2,
+     674.7,
      923.8
     ]
    ],
-   "reden": "Het dichtst bij jou. Riem aan bakboord.",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 20
+    "agent": 32
    },
    "beeld": "roeier-3-vooruit",
    "extra": {
@@ -878,7 +980,22 @@
      0.36
     ]
    },
-   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter)."
+   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter).",
+   "vorig": {
+    "punten": [
+     [
+      831.8,
+      519.6
+     ],
+     [
+      1038.2,
+      923.8
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "riem-roeier-3",
@@ -887,33 +1004,52 @@
    "soort": "riem",
    "punten": [
     [
-     971.1,
-     661.4
+     607.7,
+     662.9
     ],
     [
-     117.0,
-     740.1
+     223.0,
+     684.2
     ],
     [
-     -489.8,
-     796.0
+     40.0,
+     694.3
     ]
    ],
-   "reden": "Lengte berekend: 4,9 meter naast een zittende man van 1,35 meter.",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 24
+    "agent": 32
    },
    "beeld": "riem",
    "extra": {
     "bij": "boot",
     "man": "roeier-3",
     "dol": "dol-roeier-3",
-    "breed": 52.5
+    "breed": 24.4
    },
-   "status_reden": "Recht, in de handen en in de dol."
+   "status_reden": "Recht, in de handen en in de dol.",
+   "vorig": {
+    "punten": [
+     [
+      971.1,
+      661.4
+     ],
+     [
+      117.0,
+      740.1
+     ],
+     [
+      -489.8,
+      796.0
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "dol-bakboord-voor",
@@ -922,25 +1058,40 @@
    "soort": "beeld",
    "punten": [
     [
-     331,
-     613.0
+     444,
+     578.1
     ],
     [
-     368,
-     638.4
+     466,
+     591.8
     ]
    ],
-   "reden": "Staat al in de tekening.",
-   "herkomst": "gemeten",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
+   "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 25
+    "agent": 32
    },
    "extra": {
     "bij": "boot"
    },
-   "status_reden": "Gemeten in de tekening."
+   "status_reden": "Gemeten in de tekening.",
+   "vorig": {
+    "punten": [
+     [
+      331,
+      613.0
+     ],
+     [
+      368,
+      638.4
+     ]
+    ],
+    "herkomst": "gemeten",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "dol-stuurboord-achter",
@@ -949,25 +1100,40 @@
    "soort": "beeld",
    "punten": [
     [
-     1073,
-     646.5
+     1000,
+     617.5
     ],
     [
-     1113,
-     675.6
+     1022,
+     631.1
     ]
    ],
-   "reden": "Staat al in de tekening.",
-   "herkomst": "gemeten",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
+   "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 26
+    "agent": 32
    },
    "extra": {
     "bij": "boot"
    },
-   "status_reden": "Gemeten in de tekening."
+   "status_reden": "Gemeten in de tekening.",
+   "vorig": {
+    "punten": [
+     [
+      1073,
+      646.5
+     ],
+     [
+      1113,
+      675.6
+     ]
+    ],
+    "herkomst": "gemeten",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "dol-queequeg",
@@ -976,25 +1142,40 @@
    "soort": "beeld",
    "punten": [
     [
-     922,
-     589.4
+     822,
+     547.2
     ],
     [
-     944,
-     603.1
+     844,
+     560.8
     ]
    ],
-   "reden": "Ontbreekt in de tekening. Moet er op deze plek bij.",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 27
+    "agent": 32
    },
    "extra": {
     "bij": "boot"
    },
-   "status_reden": "Zelfde plek als in beeld 1. Moet nog getekend worden."
+   "status_reden": "Zelfde plek als in beeld 1. Moet nog getekend worden.",
+   "vorig": {
+    "punten": [
+     [
+      922,
+      589.4
+     ],
+     [
+      944,
+      603.1
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "dol-roeier-3",
@@ -1003,25 +1184,40 @@
    "soort": "beeld",
    "punten": [
     [
-     106,
-     733.3
+     212,
+     677.4
     ],
     [
-     128,
-     746.9
+     234,
+     691.0
     ]
    ],
-   "reden": "Ontbreekt in de tekening. Moet er op deze plek bij.",
+   "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 28
+    "agent": 32
    },
    "extra": {
     "bij": "boot"
    },
-   "status_reden": "Zelfde plek als in beeld 1. Moet nog getekend worden."
+   "status_reden": "Zelfde plek als in beeld 1. Moet nog getekend worden.",
+   "vorig": {
+    "punten": [
+     [
+      106,
+      733.3
+     ],
+     [
+      128,
+      746.9
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   }
  ],
  "log": [
@@ -1219,6 +1415,11 @@
    "wie": "agent",
    "tijd": "2026-12-23T00:58:41Z",
    "tekst": "Boot: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T01:43:29Z",
+   "tekst": "Bank van Queequeg: goedgekeurd (en 31 onderdelen die erbij horen)"
   }
  ]
 }

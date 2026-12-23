@@ -8,6 +8,8 @@ import sys
 
 import numpy as np
 from PIL import Image
+import math
+
 from scipy import ndimage as ni
 
 sys.dont_write_bytecode = True
@@ -96,11 +98,72 @@ def scenery():
 
 
 def oar():
-    im = Image.open("previews/whaleboat-svga-rebuild/review-batch-v02/oar/wooden-oar-v01.png").convert("RGBA")
-    px = np.asarray(im).astype(float)
-    pink = (px[..., 0] > px[..., 1] + 45) & (px[..., 2] > px[..., 1] + 25)
-    a = ((px[..., 3] > 128) & ~pink).astype(float)
-    save(sb.tone(px[..., :3], .8, .75, (1, 1, 1), 1), a, "riem.png")
+    """De riem, 4,9 m lang, op echte verhoudingen getekend.
+
+    De oude `riem.png` was een uitvergroot detail uit het storyboard: blade plus een stuk
+    schacht. Die als hele riem over 4,9 m uitrekken maakt van elk blad een plat roeispaan
+    van 300 px, en dat was het eerste wat in de ongeslagen boot knullig oogde.
+
+    Maten van een walvisvaartriem: 4,9 m totaal, 1,35 m binnenboord, blad 0,85 m lang en
+    0,20 m breed, schacht 0,05 m. De tekening is 1166 px hoog, dus 238 px op de meter.
+    De as ligt precies in het midden, want `app.js` tekent de riem gecentreerd op de lijn
+    van greep naar blad. De onderste helft van het blad zit in het water: daar loopt de
+    alpha terug en staat schuim.
+    """
+    mpm, H, as_ = 238, 1166, 28
+    W = round(.20 * mpm) + 12
+    eik = np.asarray(Image.open("assets/whaleboat/textures/weathered-oak-albedo.png").convert("RGB")).astype(float)
+    donker = np.median(eik[eik.mean(-1) < np.percentile(eik, 25)], 0)
+    licht = np.median(eik[eik.mean(-1) > np.percentile(eik, 75)], 0)
+    rgb = np.zeros((H, W, 3))
+    a = np.zeros((H, W))
+    yy = np.arange(H)
+
+    def helft(y):
+        """Halve breedte van de riem op hoogte y: greep, schacht, binding, blad."""
+        if y < 40:
+            return 9 - y / 40 * 1.5
+        if y < 900:
+            return 6 + 3 * np.exp(-(y - 40) / 260)
+        if y < 940:
+            return 8.5                                   # binding, waar het blad aanzet
+        t = (y - 940) / (0.85 * mpm)
+        if t >= 1:
+            return 0.0
+        return .5 * .20 * mpm * math.sqrt(max(0., 1 - (t - .45) ** 2 / .55 ** 2))
+
+    breed = np.array([helft(float(y)) for y in yy])
+    kor = sb.blocks((H, W), 17, 3, 5)
+    for y in range(H):
+        b = int(round(breed[y]))
+        if b <= 0:
+            continue
+        x0, x1 = max(0, as_ - b), min(W, as_ + b + 1)
+        r = (np.arange(x0, x1) - as_) / b                      # -1..1 over de breedte
+        z = np.abs(r)[:, None]
+        kn = kor[y, x0:x1][:, None]
+        rgb[y, x0:x1] = (licht[None, :] * (1 - z * .20) * (1 + .28 * kn)
+                         + np.where(z > .45, donker[None, :] * .40, 0.0))
+        a[y, x0:x1] = 1
+    omtrek = np.zeros((H, W))
+    for y in range(H):
+        b = int(round(breed[y]))
+        if b <= 0:
+            continue
+        for x in (as_ - b, as_ + b):
+            if 0 <= x < W:
+                omtrek[y, x] = 1
+    rgb = np.where(omtrek[..., None] > 0, rgb * .38, rgb)
+    a = np.clip(a + omtrek, 0, 1)
+    water = 1046                                             # waar het blad het water raakt
+    z = np.clip((yy - water) / (H - water), 0, 1)
+    a = np.where((yy > water)[:, None], a * (1 - .70 * z[:, None]), a)           # het onderste deel zit onder water
+    n2 = sb.blocks((H, W), 23, 5, 4)
+    schuim = (np.abs(yy[:, None] - water) <= 7) & (a > 0) & (n2 > .40)
+    rgb = np.where(schuim[..., None], rgb * .3 + np.array((214, 228, 230)) * .7, rgb)
+    ys, xs = np.nonzero(a > 0)
+    save(rgb[ys.min():ys.max() + 1, xs.min():xs.max() + 1], a[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "riem.png")
+    return [int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)]
 
 
 def measure(im, a):
@@ -468,10 +531,12 @@ DOFT_X = [(540, 838), (460, 916), (360, 1016), (228, 1152)]      # ends of the t
 
 if __name__ == "__main__":
     whale_box = scenery()
-    oar()
+    rverh = oar()
     im, a = boat()
     save(im, a.astype(float), "boot.png")
     m = measure(im, a)
+    m["riem"] = rverh
+    m["rand_lijn"] = [[int(x), int(y)] for x, y in RIM]
     m["doften"] = [[x0, t, x1, b + 1] for (x0, x1), (t, b) in zip(DOFT_X, m["doften"])]
     for k, (x0, t, x1, b) in enumerate(m["doften"], 1):
         save(im[t:b, x0:x1], np.ones((b - t, x1 - x0)), f"doft-{k}.png")
