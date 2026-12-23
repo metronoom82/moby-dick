@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 30,
+ "rev": 48,
  "items": [
   {
    "id": "horizon",
@@ -306,15 +306,15 @@
    ],
    "reden": "Staat in de hand van Queequeg, punt richting de rug van de walvis. Staaf van 2,6 m, ijzer erop.",
    "herkomst": "jij",
-   "status": "akkoord",
-   "status_door": "jij",
+   "status": "open",
+   "status_door": null,
    "versies": {
-    "agent": 9,
+    "agent": 43,
     "jij": 26
    },
    "extra": {
     "man": "queequeg",
-    "breed": 13
+    "breed": 24.9
    },
    "beeld": "harpoen",
    "status_reden": "Staaf van 303 px bij een staande man van 177 px, punt in de hand van Queequeg.",
@@ -341,19 +341,19 @@
     "door": "agent",
     "punten": [
      [
-      702.3,
-      561.6
+      604.8,
+      484.6
      ],
      [
-      843.0,
-      526.4
+      745.5,
+      449.4
      ],
      [
-      983.6,
-      491.1
+      886.1,
+      414.1
      ]
     ],
-    "reden": "In zijn rechterhand, op de maat die `handpunt` in maten.json meet."
+    "reden": "Door zijn rechtervuist op 35 % van de kont, gemeten uit `None`; richting en lengte van jouw drie punten."
    }
   },
   {
@@ -490,7 +490,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 30
+    "agent": 48
    },
    "beeld": "doft-1",
    "extra": {
@@ -518,7 +518,7 @@
    "status": "open",
    "status_door": null,
    "versies": {
-    "agent": 9,
+    "agent": 32,
     "jij": 24
    },
    "extra": {
@@ -526,12 +526,12 @@
     "doft": null,
     "heup": 0.56,
     "hand": [
-     0.74,
-     0.3
+     0.727,
+     0.025
     ]
    },
-   "beeld": "queequeg-staat",
-   "status_reden": "Staand, van achteren, 177 px hoog: 1,56 keer zijn zittende maat uit dezelfden art.",
+   "beeld": "queequeg-werp",
+   "status_reden": "Er is een werparm: hij gooit, dus hij staat niet met hangende armen. Kroon tot zool dezelfde 177 px, gemeten uit de gekozen kandidaat.",
    "vorig": {
     "punten": [
      [
@@ -546,6 +546,20 @@
     "herkomst": "voorstel",
     "status": "akkoord",
     "status_door": "agent"
+   },
+   "strijd": {
+    "door": "agent",
+    "punten": [
+     [
+      617.5,
+      455.3
+     ],
+     [
+      735.5,
+      641.3
+     ]
+    ],
+    "reden": "Zelfde heup, zelfde voetgrond — de doos is breder omdat zijn arm omhoog gaat. Klik op Queequeg en kies de agent, anders blijft hij in de smalle doos geknepen."
    }
   },
   {
@@ -555,8 +569,8 @@
    "soort": "riem",
    "punten": [
     [
-     839.1,
-     629.8
+     840.2,
+     630.0
     ],
     [
      1014.4,
@@ -572,7 +586,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 28
+    "agent": 42
    },
    "beeld": "riem",
    "extra": {
@@ -585,16 +599,16 @@
    "vorig": {
     "punten": [
      [
-      815.4,
-      647.9
+      830.2,
+      628.6
      ],
      [
-      933.0,
-      626.2
+      1014.4,
+      654.5
      ],
      [
-      1292.7,
-      560.2
+      1325.0,
+      698.1
      ]
     ],
     "herkomst": "voorstel",
@@ -622,7 +636,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 30
+    "agent": 48
    },
    "beeld": "doft-2",
    "extra": {
@@ -665,7 +679,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 30
+    "agent": 48
    },
    "beeld": "roeier-1-vooruit",
    "extra": {
@@ -718,7 +732,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 30
+    "agent": 48
    },
    "beeld": "riem",
    "extra": {
@@ -768,7 +782,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 30
+    "agent": 48
    },
    "beeld": "doft-3",
    "extra": {
@@ -796,7 +810,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 30
+    "agent": 48
    },
    "beeld": "roeier-2-vooruit",
    "extra": {
@@ -849,7 +863,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 30
+    "agent": 48
    },
    "beeld": "riem",
    "extra": {
@@ -899,7 +913,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 30
+    "agent": 48
    },
    "beeld": "doft-4",
    "extra": {
@@ -927,7 +941,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 30
+    "agent": 48
    },
    "beeld": "roeier-3-vooruit",
    "extra": {
@@ -980,7 +994,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 30
+    "agent": 48
    },
    "beeld": "riem",
    "extra": {
@@ -1377,6 +1391,131 @@
   {
    "wie": "agent",
    "tijd": "2026-12-23T03:05:44Z",
+   "tekst": "Bank van Queequeg: goedgekeurd (en 9 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:42:01Z",
+   "tekst": "Queequeg: tekening erbij, opnieuw kijken (en 3 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:42:41Z",
+   "tekst": "Queequeg: maat aangepast (en 3 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:16Z",
+   "tekst": "Riem van Queequeg: verplaatst"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:16Z",
+   "tekst": "Riem van Queequeg: maat aangepast"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:16Z",
+   "tekst": "Harpoen: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:16Z",
+   "tekst": "Harpoen: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:16Z",
+   "tekst": "Bank van Queequeg: goedgekeurd (en 9 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:38Z",
+   "tekst": "Harpoen: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:38Z",
+   "tekst": "Harpoen: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:38Z",
+   "tekst": "Bank van Queequeg: goedgekeurd (en 9 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:54Z",
+   "tekst": "Riem van Queequeg: verplaatst"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:54Z",
+   "tekst": "Riem van Queequeg: maat aangepast"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:54Z",
+   "tekst": "Harpoen: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:43:54Z",
+   "tekst": "Riem van Queequeg: goedgekeurd (en 10 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:44:36Z",
+   "tekst": "Riem van Queequeg: verplaatst"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:44:36Z",
+   "tekst": "Riem van Queequeg: maat aangepast"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:44:36Z",
+   "tekst": "Harpoen: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:44:36Z",
+   "tekst": "Riem van Queequeg: goedgekeurd (en 10 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:45:58Z",
+   "tekst": "Harpoen: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:45:58Z",
+   "tekst": "Harpoen: maat aangepast"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:45:58Z",
+   "tekst": "Bank van Queequeg: goedgekeurd (en 9 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:48:37Z",
+   "tekst": "Harpoen: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:48:37Z",
+   "tekst": "Bank van Queequeg: goedgekeurd (en 9 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:52:42Z",
+   "tekst": "Harpoen: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T03:52:42Z",
    "tekst": "Bank van Queequeg: goedgekeurd (en 9 onderdelen die erbij horen)"
   }
  ]

@@ -35,7 +35,8 @@ de tekeningen eraan. De nieuwe lagen staan in `art/` en zijn allemaal gemaakt ui
 | Laag | Maat | Gemaakt van |
 |---|---|---|
 | `queequeg-staat.png` | 65 × 177 | Cel 1-0 uit `assets/queequeg-sprite-sheet.png`, op de maat 1,56 × zijn zittende hoogte |
-| `harpoen.png` | 303 × 26 | Getekend: steel in de houtkleur van `riem.png`, ijzer in de donkerste kleur van `harpoon-iron-albedo.png` |
+| `harpoen.png` | 26 × 303 | Getekend: steel in de houtkleur van `riem.png`, ijzer in de donkerste kleur van `harpoon-iron-albedo.png`. **Staand**, kop naar +y, want `app.js` tekent een riem-achtig stuk in een doos `breed × lengte` langs de as; liggend (303 × 26) werd het een bruine lap van 25 bij 290 px dwars over het dek |
+| `queequeg-werp.png` | 118 × 186 (lichaam 177) | `previews/whaleboat-werp-arm-v01/queequeg-werp-v01.png`, door de speler gekozen: dezelfde man, van achteren, rechterarm opgeheven. Kroon tot zool op zijn 177 px, broek overgezet naar `queequeg-staat.png`, 2 px blokken |
 | `walvis-dicht.png` | 1729 × 286 | `whale-sperm-side-alpha-candidate.png`, afgesneden op de waterlijn, schuim eronder |
 | `spuit.png` | 110 × 147 | Dezelfden walvis, alleen de blaas |
 | `lantaarn.png` | 56 × 90 | `spouter-inn-common-room.png` |
@@ -78,6 +79,17 @@ valt, krijgt de hoek van de tekening (8 graden) en laat zijn riem bij de rand.
 
 Waar deze maten achteraf veranderden: `python3 tools/samen-meten/zet_riemen.py 1 2 3 4 6 7 --doen --akkoord`.
 Beeld 4 slaat Queequeg over, want daar staat hij op en werpt. Beeld 5 slaat over: daar ligt de boot om.
+
+In beeld 4 hangt het ijzer aan zijn **werparm** (`queequeg-werp.png`), niet aan zijn hangende vuist:
+
+- `kroon` in `maten.json` zegt hoeveel van zijn doos boven de schedel uitsteekt — bij de werparm 5,4 %.
+  `werp_riem()` haalt zijn lichaam uit `doos × (1 − kroon)`, anders werd zijn riem 5 % langer omdat hij
+  zijn arm opsteekt.
+- `heuppunt` verplaatst die doos: hij gaat breder, niet lager. Voetgrond blijft dek.
+- `harpoen()` schuift de lijn van de speler (richting en lengte blijven de zijne) zodat hij door de vuist
+  gaat op `GREEP = 0,35` van de kont, en zet `breed` uit de art zelf: 26/303 × de getekende lengte.
+- De doos en de tekening gaan allebei naar de speler als strijd — `plaatje` is van de agent, `zet` op een
+  stuk van `jij` niet. Tot die klik staat de werparm in de smalle doos en is hij geknepen.
 
 ## Bestanden
 

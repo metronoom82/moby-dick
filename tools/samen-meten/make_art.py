@@ -20,6 +20,7 @@ OUT = "tools/samen-meten/art/"
 STORY = "previews/whaleboat-redesign-v2/"
 STA = "previews/whaleboat-svga-states/"
 CAND = "previews/whaleboat-svga-rebuild/candidates/"
+WERP = "previews/whaleboat-werp-arm-v01/"   # door de speler gekozen kandidaat, geen productie-art
 
 
 def save(rgb, alpha, name):
@@ -87,6 +88,92 @@ def vuisten(im, zij=None, band=(.26, .52)):
         v = x >= np.quantile(x, .66) if zij > 0 else x <= np.quantile(x, .34)
         x, y = x[v], y[v]
     return [round(float(x.mean()) / w, 3), round(float(y.mean()) / h, 3)]
+
+
+def werp(hoog=177):
+    """De werpende Queequeg, uit de gekozen kandidaat: ontdaan van magenta, op zijn maat, 2 px blokken.
+
+    De maat is niet de doos maar het lichaam: kroon tot zool is dezelfde 177 px als `queequeg-staat.png`,
+    want hij verandert van houding, niet van lengte. De opgeheven arm steekt daarboven uit, dus de doos
+    wordt hoger dan die van de staande figuur. De broek van de kandidaat is witter dan die van de sheet
+    (178,163,147 tegen 123,101,80), dus die ene kleur wordt overgezet; huid en haar blijven zoals ze zijn.
+    """
+    im = np.asarray(Image.open(WERP + "queequeg-werp-v01.png").convert("RGB")).astype(float)
+    r, g, b = im[..., 0], im[..., 1], im[..., 2]
+    m = ~((r > 135) & (b > 105) & (g < r * .78))            # het keying-vlak
+    m = ni.binary_fill_holes(ni.binary_opening(m, iterations=1))
+    lab, n = ni.label(m)
+    m = lab == (int(np.argmax(ni.sum(m, lab, range(1, n + 1)))) + 1)     # alleen de man, geen vlekken
+    roos = m & (b > g + 12) & (r > g + 30)                  # roze frange van de overgang
+    im[..., 2] = np.where(roos, np.minimum(b, g + 12), b)
+    im[..., 0] = np.where(roos, np.minimum(r, g + 42), r)
+    ys, xs = np.nonzero(m)
+    im, m = im[ys.min():ys.max() + 1, xs.min():xs.max() + 1], m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    donker = (im[..., 0] < 70) & (im[..., 1] < 62) & (im[..., 2] < 60) & m
+    lh, nh = ni.label(donker)
+    hy, _ = np.nonzero(lh == (int(np.argmax(ni.sum(donker, lh, range(1, nh + 1)))) + 1))
+    kroon = int(hy.min())
+    s = hoog / (im.shape[0] - kroon)                        # lichaam, niet doos
+    HW, HH = int(round(im.shape[1] * s)), int(round(im.shape[0] * s))
+    px = np.asarray(Image.fromarray(np.clip(im, 0, 255).astype("uint8"), "RGB").resize((HW, HH), Image.LANCZOS)).astype(float)
+    al = np.asarray(Image.fromarray((m * 255).astype("uint8"), "L").resize((HW, HH), Image.LANCZOS)).astype(float) / 255.
+    # De broek van de kandidaat is witter dan die van de sheet (178,163,147 tegen 128,89,60 gemeten over
+    # dezelfde mask). Een verzonnen kleur is er geen: het doel is de broek van `queequeg-staat.png` zelf,
+    # met dezelfde mask gemeten. Huid en haar blijven zoals ze zijn — die vallen binnen de set.
+    broek = (al > .5) & (px[..., 0] > 110) & (px[..., 0] > px[..., 2] + 18) & ((px[..., 0] - px[..., 2]) < 95)
+    staat = np.asarray(Image.open(OUT + "queequeg-staat.png").convert("RGBA")).astype(float)
+    sa = staat[..., 3] > 110
+    sbroek = (sa & (staat[..., 0] > 110) & (staat[..., 0] > staat[..., 2] + 18)
+              & ((staat[..., 0] - staat[..., 2]) < 95))
+    if broek.sum() > 200 and sbroek.sum() > 200:
+        px[broek] = np.clip(px[broek] + (staat[..., :3][sbroek].mean(0) - px[broek].mean(0)), 0, 255)
+    rgb = sb.tone(px, .92, .78, (.98, 1, 1.02), 1.05)
+    out = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), al * 255]).astype("uint8"), "RGBA")
+    hw = (out.width // 2, out.height // 2)
+    out = out.resize(hw, Image.LANCZOS).resize((hw[0] * 2, hw[1] * 2), Image.NEAREST)
+    out.save(OUT + "queequeg-werp.png", optimize=True)
+    return ([out.width, out.height], werp_vuist(out), heup(out),
+            round((kroon * s) / out.height, 3))       # zijn kroon in de doos: de arm steekt erboven uit
+
+
+def werp_vuist(im):
+    """De opgeheven rechtervuist: het hoogste deel van de huid aan zijn rechterkant, boven de schouder."""
+    px = np.asarray(im).astype(float)
+    r, g, b, a = (px[..., i] for i in range(4))
+    h, w = a.shape
+    haar = (a > 110) & (r < 70) & (g < 62) & (b < 60)
+    huid = (a > 110) & (r > 95) & (r > g + 10) & (g >= b - 6) & (r - b > 18)
+    ys, _ = np.nonzero(haar)
+    schouder = ys.min() + .45 * (ys.max() - ys.min()) if len(ys) else .3 * h
+    Y, X = np.meshgrid(np.arange(h), np.arange(w), indexing="ij")
+    v = huid & (Y <= schouder + 6) & (X > .5 * w)
+    yy, xx = np.nonzero(v)
+    if len(yy) < 12:
+        return None
+    top = yy <= yy.min() + .12 * (yy.max() - yy.min())    # de vuist, niet de onderarm eronder
+    return [round(float(xx[top].mean()) / w, 3), round(float(yy[top].mean()) / h, 3)]
+
+
+def heup(im):
+    """Waar zijn heup in de doos zit: het zwaartepunt van de romp, tussen schouder en broekspijpen."""
+    px = np.asarray(im.convert("RGBA")).astype(float)
+    a = px[..., 3]
+    h, w = a.shape
+    y0, y1 = int(.45 * h), int(.62 * h)
+    band = a[y0:y1] > 110
+    Y, X = np.meshgrid(np.arange(y0, y1), np.arange(w), indexing="ij")
+    if not band.sum():
+        return None
+    return [round(float(X[band].mean()) / w, 3), round(float(Y[band].mean()) / h, 3)]
+
+
+def kroonpunt(im):
+    """De bovenste rij van het donkerste haar, als fractie van de doos: bij een figuur met hangende
+    armen is de doos zelf al zijn kroon, bij de werparm niet. Bijna nul, en dat is de meet."""
+    px = np.asarray(im.convert("RGBA")).astype(float)
+    haar = (px[..., 3] > 110) & (px[..., 0] < 78) & (px[..., 1] < 70) & (px[..., 2] < 68)
+    yy = np.nonzero(haar.any(1))[0]
+    return round(float(yy.min()) / px.shape[0], 3) if len(yy) else 0.0
 
 
 def crew():
@@ -501,8 +588,13 @@ def lagen():
     haak = (cc >= lang - 60) & (cc <= lang - 40) & (rr >= mid + 3) & (rr <= mid + 3 + (cc - (lang - 60)))
     canvas[haak] = donker + 14
     alphas[haak] = 1
+    # de tekenaar van een riem-achtig stuk schaaft de art in een doos van `breed x lengte` op de as van
+    # de steel (app.js: drawImage(img, -br/2, 0, br, l) na een rotatie), precies zoals riem.png 49 x 1143
+    # hoog staat. Een liggende 303 x 26 wordt dan een band van 25 px breed en 290 lang: het ijzer van
+    # Queequeg was op het toneel een bruine lap. Dus: over de as draaien, kop naar +y.
+    canvas, alphas = np.transpose(canvas, (1, 0, 2)), alphas.T
     save(canvas, alphas, "harpoen.png")
-    out["harpoen"] = [lang, dik]
+    out["harpoen"] = [dik, lang]
     w_, a_, _ = sb.whale(1.6)
     hh, ww = a_.shape
     yy, xx = np.mgrid[:hh, :ww]
@@ -583,9 +675,14 @@ if __name__ == "__main__":
         save(im[t:b, x0:x1], np.ones((b - t, x1 - x0)), f"doft-{k}.png")
     twee, rest = gronden()
     maten, handpunt = crew()
+    staat = Image.open(OUT + "queequeg-staat.png").convert("RGBA")
+    heuppunt = {"queequeg-staat": heup(staat)}
+    kroon = {"queequeg-staat": kroonpunt(staat)}
+    maat, handpunt["queequeg-werp"], heuppunt["queequeg-werp"], kroon["queequeg-werp"] = werp()
+    maten["queequeg-werp"] = maat
     handpunt["queequeg-staat"] = vuisten(Image.open(OUT + "queequeg-staat.png").convert("RGBA"),
                                          zij=1, band=(.40, .66))
-    m.update(walvis=whale_box, bemanning=maten, handpunt=handpunt, zee_2=twee, zee_rest=rest, benodigd=lagen())
+    m.update(walvis=whale_box, bemanning=maten, handpunt=handpunt, heuppunt=heuppunt, kroon=kroon, zee_2=twee, zee_rest=rest, benodigd=lagen())
     with open(OUT + "maten.json", "w") as f:
         json.dump(m, f, indent=1)
     print(json.dumps(m))

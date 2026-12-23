@@ -161,7 +161,7 @@ In het boek is deze walvis oud, blind en gewond, en na alle moeite zinkt hij. De
 | Walvis dichtbij | `assets/whaleboat/whale-sperm-side-alpha-candidate.png` | Ja, na correctie van de blauwe kleur en roze randen | Natte huid, schuim en beweging |
 | Pequod uit de mist | `assets/nantucket-harbor.png` | Romp en boeg | Boeg recht van voren |
 | Lantaarn | `assets/spouter-inn-common-room.png` | Ja | Queequeg die hem omhoog houdt |
-| Queequeg met harpoen | Niets gevonden | | Opstaan, richten, werpen |
+| Queequeg met harpoen | `previews/whaleboat-werp-arm-v01/queequeg-werp-v01.png` | Ja — door de speler gekozen uit twee kandidaten (22-12-2026) | Opstaan, richten, werpen; in `art/` als `queequeg-werp.png` |
 
 ## Gekozen
 
@@ -282,9 +282,9 @@ Alle zeven beelden staan nu in `tools/samen-meten/werk/`. Wat er ontbrak, is gem
 op de maten die eerst in het programma gemeten zijn. Lijst met maten en bron: `tools/samen-meten/README.md`.
 
 - Beeld 3: `groen-water.png` en drie `spuit.png`. De walvis zelf is er niet, alleen het verkleurde water.
-- Beeld 4: `walvis-dicht.png` (1729 bij 286 px, bodem op de waterlijn), `queequeg-staat.png` (177 px hoog,
-  1,56 × zijn zittende maat, van achteren), `harpoen.png` (303 px, punt in zijn hand) en `regen.png`.
-  Zijn riem ligt nu vast in de dol, blad uit het water, zoals in het boek.
+- Beeld 4: `walvis-dicht.png` (1729 bij 286 px, bodem op de waterlijn), `queequeg-werp.png` (doos 118 × 186,
+  lichaam 177 px — hij werpt, dus staat hij niet meer met hangende armen), `harpoen.png` (26 × 303) en
+  `regen.png`. Zijn riem ligt nu vast in de dol, blad uit het water, zoals in het boek.
 - Beeld 5 is opnieuw gebouwd. De oude `boot-om.png` was een uitsnede uit `capsized.png`: een **volle**
   sloep met daarin drie geschilderde mannen. Daarmee dreven er in dit beeld zeven mensen rond, en geen
   enkele hield iets vast. Dat is de redenen waarom het beeld nergens op sloeg. Nu:
@@ -360,11 +360,31 @@ getekend; het blad blijft zo zichtbaar, zoals in de oude tekening.
    zijn band .40-.66 in plaats van .26-.52, en de meting landt op de knokkels van beide handen (0,165 en
    0,763 van de breedte), in de zoom nagekeken.
 
-Daarnaast is er iets dat meten niet oplost: **er is geen werparm.** De bemanning is expres zonder attributen
-geknipt — `PROMPTS-v04.md` zegt "no boat, bench, oar, rope, harpoon, props" — en `queequeg-staat.png` is een
-figuur van achteren met hangende armen. Het ijzer start nu op zijn vuist en wijst opwaarts naar de walvis,
-wat leest als "gereed", niet als "werpend". Een werpende Queequeg is een **nieuw artstuk**: een prompt, een
-kandidaat, en jouw goedkeuring. Geen maat die ik in de bestaande cel kan zetten.
+7. **Het ijzer stond op zijn hangende vuist, want de werparm bestond niet.** De bemanning is expres zonder
+   attributen geknipt — `PROMPTS-v04.md` zegt "no boat, bench, oar, rope, harpoon, props" — en
+   `queequeg-staat.png` is een figuur van achteren met hangende armen: zijn handpunt valt op (0,805 ; 0,568),
+   heuphoogte. Daar kon geen worp uit voortkomen. Er staat nu een eigen stuk:
+   `previews/whaleboat-werp-arm-v01/queequeg-werp-v01.png`, twee kandidaten, de speler koos de tweede.
+   Met de muis gemeten, niet geschat: magenta keying, grootste vloeiend vlak, donkerste haarcluster als
+   kroon — kroon tot zool 1907 px in de kandidaat, terugschaalt op precies dezelfde 177 px als de staande
+   figuur (hij verandert van houding, niet van lengte), 2 px blokken zoals de rest van de bemanning, en
+   zijn broek naar de broek van `queequeg-staat.png` met dezelfden mask (178,163,147 was te witter dan
+   128,89,60). In `art/` heet hij `queequeg-werp.png`: doos 118 × 186, vuist op (0,727 ; 0,025) — een
+   kophoogte boven zijn kroon.
+
+   - **`kroon` in `maten.json`**: hoe hoog zijn schedel in de doos zit. Bij hangende armen is de doos zelf
+     zijn kroon (0,000), bij de werparm steekt de arm 5,4 % boven de kop uit. `werp_riem()` meet zijn
+     lichaam ermee, anders groeide zijn riem met 5 % mee omdat de doos hoger werd — hij werpt, hij groeit niet.
+   - **`heuppunt`**: de doos volgt zijn heup, niet zijn armen. Hij gaat 26 px breder, niet lager: voetgrond
+     blijft dek (638 → 641), en hij leunt naar achteren, dus zijn kroon zakt 12 px.
+   - **`GREEP = 0,35`**: `harpoen()` schuift de hele lijn van de speler zodat die door zijn vuist gaat op
+     35 % van de kont. Daarvoor stond de kont zélf op de vuist, alsof hij het ijzer aan het uiteinde vasthield.
+   - **`breed` van de harpoen volgt de art**: `maten.json` zegt 26 × 303, dus 24,9 px bij een staaf van
+     290 px. De handmaat 13 halveerde het ijzer, precies de fout van de uitgerekte riemen.
+   - **En nog een ouder gebrek, uit deze meting voortgekomen:** `art/harpoen.png` was 303 × 26 — liggend
+     gebouwd — terwijl `app.js` een riem-achtig stuk in een doos `breed × lengte` langs de as tekent
+     (`riem.png` is 49 × 1143, staand). Het ijzer werd daarmee een bruine lap van 25 bij 290 px dwars over
+     het dek. De art staat nu, net als de riem, met de kop naar +y.
 
 Fase per beeld, omdat een bemanning in de maat roeit en een beeld één moment toont: 1 vangen (de bladen
 vangen net het water), 2 en 3 doorhalen (door de golf, de walvis vlakbij), 4 doorhalen terwijl Queequeg
@@ -379,10 +399,14 @@ biedt de agent een plek voor en de speler kiest, als strijd. Plek en oordeel gaa
 een geweigerde goedkeuring mag geen verplaatsingen vernietigen. Nieuwe actie `extra` in het programma, om
 maten na te zetten zonder het onderdeel opnieuw te maken.
 
-Laatste meting: 11 unittests OK, 146 van 149 meetkundige controles groen. De drie die over zijn, staan in
+Laatste meting: 12 unittests OK, 144 van 149 meetkundige controles groen. De vijf die over zijn: vier in
 beeld 1 op stukken die de speler zelf verplaatst heeft (boot naar linksbeneden, bakboord verschansing
-buiten beeld) en gaan niet mee tegen zijn keuze in. Chromium-captures van beeld 1, 2, 3, 4, 6 en 7 zonder
-console-fouten, met 2× zoom op de handen: de schoft gaat door de vuisten.
+buiten beeld, twee dollen) en één in beeld 4 — `Queequeg heeft zijn riem in handen`, het ijzer, dat wacht
+op dezelfde klik als zijn doos. Nagebootst (de twee strijd-aanbiedingen toegepast op een kopie van het
+dok, niet weggeschreven) wordt beeld 4 dan 23 van 23 groen. Chromium-beeld 4 zonder console-fouten; de
+werparm staat er in de smalle doos, dus geknepen, totdat de speler kiest. De hang zelf is nagebootst in
+een PIL-composiet naar de regels van `app.js` (`.cache/s/werp-hang.png`): het ijzer gaat door de gemeten
+vuist, de riem rust in de dol.
 
 ## Keuze van de sloep — door de speler
 

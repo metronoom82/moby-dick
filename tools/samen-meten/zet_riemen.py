@@ -51,28 +51,100 @@ def binnen(p):
     return 0 <= p[0] <= sloep.B and 0 <= p[1] <= sloep.D
 
 
+GREEP = 0.35   # greep op de steel: vanaf hier begint het ijzer voorbij de vuist
+
+
+def werp_man(n, bestaand):
+    """Geef de staande Queequeg in beeld 4 zijn werparm. De tekening is van de agent (`plaatje`), de doos niet.
+
+    De nieuwe art is bredér — 118 px tegen 65 — omdat zijn arm omhoog gaat, niet omdat hij groter wordt:
+    kroon tot zool is dezelfde 177 px. De doos volgt daarom het ene punt van zijn lichaam dat geen houding
+    kent: de heup, in beide tekeningen gemeten (`heuppunt` in maten.json). Zijn voeten blijven op dek,
+    zijn kop staat 12 px lager omdat hij naar achteren leunt, en de vuist komt 90 px hoger dan hangend.
+
+    Het stuk staat op naam van de speler, dus de tool mag de doos niet verzetten: `zet` biedt een plek en
+    de speler kiest. Zolang die keuze openstaat, staat de art in de oude, smalle doos en is hij geknepen.
+
+    Alleen in beeld 4 — of op een stuk dat de werparm al draagt. In de roeiende beelden hangt zijn hand aan
+    zijn riem en hoort `hand` bij zijn zittende art; daar zou deze maat elke riem naar zijn vuist sleuren.
+    """
+    it = bestaand.get("queequeg")
+    h, maat = M.get("heuppunt", {}), M.get("bemanning", {}).get("queequeg-werp")
+    if not it or not maat or not h.get("queequeg-werp") or not h.get("queequeg-staat"):
+        return [], None
+    if n != 4 and it.get("beeld") != "queequeg-werp":
+        return [], None
+    hand = M.get("handpunt", {}).get("queequeg-werp")
+    akt = []
+    if it.get("beeld") != "queequeg-werp":
+        akt += _werp_doos(it, h["queequeg-staat"], h["queequeg-werp"], maat)
+    # het stuk zoals het eruitziet zodra de speler kiest: de tool hangt het ijzer aan die doos op, niet aan
+    # de doos van nu. Anders wijst de aanbieding zes px langs zijn vuist als hij "kies de agent" doet.
+    bied = [a["punten"] for a in akt if a["wat"] == "zet"]
+    nieuw = {"punten": (bied or [(it.get("strijd") or {}).get("punten", it["punten"])[0:2]])[0].copy(),
+             "beeld": "queequeg-werp", "extra": {**(it.get("extra") or {}), "hand": hand}}
+    if hand and (it.get("extra") or {}).get("hand") != hand:   # de controle meet aan deze breuk
+        akt.append({"wat": "extra", "id": "queequeg", "extra": {"hand": hand},
+                    "reden": "Zijn vuist is geen gok meer: gemeten uit de werparm, en het ijzer hangt ervan."})
+    return akt, nieuw
+
+
+def _werp_doos(it, a, b, maat):
+    """De plaatje- en zet-akties voor de werparm; de doos volgt zijn heup, niet zijn armen."""
+    (x0, y0), (x1, y1) = it["punten"]
+    hx, hy = x0 + a[0] * (x1 - x0), y0 + a[1] * (y1 - y0)
+    x, y = round(hx - b[0] * maat[0], 1), round(hy - b[1] * maat[1], 1)
+    return [{"wat": "plaatje", "id": "queequeg", "beeld": "queequeg-werp",
+             "reden": "Er is een werparm: hij gooit, dus hij staat niet met hangende armen. "
+                      "Kroon tot zool dezelfde 177 px, gemeten uit de gekozen kandidaat."},
+            {"wat": "zet", "id": "queequeg", "punten": [[x, y], [round(x + maat[0], 1), round(y + maat[1], 1)]],
+             "reden": "Zelfde heup, zelfde voetgrond — de doos is breder omdat zijn arm omhoog gaat. "
+                      "Klik op Queequeg en kies de agent, anders blijft hij in de smalle doos geknepen."}]
+
+
 def harpoen(bestaand, akkoord_=True):
-    """Zet de werpspieg in zijn rechterhand. De art-set is zonder attributen gemaakt: hij staat met
-    hangende armen, dus het ijzer kan niet hoger beginnen dan zijn vuist. Een opgeheven werparm is een
-    nieuw artstuk, geen maatwijziging."""
+    """Hang het werpspieg in zijn rechtervuist.
+
+    Het ijzer heeft geen eigen maat: de speler wijst er drie punten voor aan en de tool zet er één ding
+    op — de handpunt wint. Richting en lengte blijven de zijne, de lijf wordt verschoven tot de steel door
+    de vuist gaat, op GREEP van de kont af. Zonder die greep (kont = vuist) houdt hij het ijzer vast alsof
+    hij het aan een stok heft: geen kont meer achter de hand.
+
+    De handpunt hoort bij de art die hij draagt. `queequeg-staat` hangt de armen langs het lichaam en
+    kende geen werparm — vandaar een eigen stuk, `queequeg-werp`, uit `previews/whaleboat-werp-arm-v01/`
+    (kroon tot zool op zijn 177 px, vuist boven de kop). De armen-hangende maat van toen blijft in de
+    code zitten: een stuk zonder handpunt in `maten.json` levert geen actie, geen verzonnen punt.
+    """
     if "harpoen" not in bestaand or "queequeg" not in bestaand:
         return []
     (x0, y0), (x1, y1) = bestaand["queequeg"]["punten"]
-    hand = M.get("handpunt", {}).get("queequeg-staat")
+    hand = M.get("handpunt", {}).get(bestaand["queequeg"].get("beeld", "queequeg-staat"))
     if not hand:
         return []
     hx, hy = x0 + hand[0] * (x1 - x0), y0 + hand[1] * (y1 - y0)
     p = bestaand["harpoen"]["punten"]
-    ax, ay = p[2][0] - p[0][0], p[2][1] - p[1 - 1][1]
+    ax, ay = p[2][0] - p[0][0], p[2][1] - p[0][1]
     l = math.hypot(ax, ay) or 1
+    ux, uy = ax / l, ay / l
+    bx, by = hx - ux * GREEP * l, hy - uy * GREEP * l          # kont van de steel, achter de vuist
     akt = [{"wat": "zet", "id": "harpoen",
-            "punten": [[round(hx, 1), round(hy, 1)],
-                       [round(hx + ax / l * l / 2, 1), round(hy + ay / l * l / 2, 1)],
-                       [round(hx + ax, 1), round(hy + ay, 1)]],
-            "reden": "In zijn rechterhand, op de maat die `handpunt` in maten.json meet."}]
+            "punten": [[round(bx, 1), round(by, 1)],
+                       [round(bx + ux * l / 2, 1), round(by + uy * l / 2, 1)],
+                       [round(bx + ax, 1), round(by + ay, 1)]],
+            "reden": f"Door zijn rechtervuist op {int(GREEP * 100)} % van de kont, gemeten uit "
+                     f"`{bestaand['queequeg'].get('art')}`; richting en lengte van jouw drie punten."}]
+    # zijn breedte volgt de art, niet een gok: `harpoen.png` meet 26 x 303, [breed, lengte] zoals `riem`.
+    # Bij een staaf van 290 px hoort dan een doos van 24,9 px breed — anders wordt het ijzer halveerd
+    # getekend, precies zoals de verrekende riemen van de roeiers.
+    db, dl = (M.get("benodigd", {}).get("harpoen") or [26, 303])[:2]
+    breed = round(l * db / dl, 1)
+    if round((bestaand["harpoen"].get("extra") or {}).get("breed", 0), 1) != breed:
+        akt.insert(1, {"wat": "extra", "id": "harpoen", "extra": {"breed": breed},
+                       "reden": f"Breedte uit de art zelf: {db} px bij een lengte van {dl}, "
+                                f"op {l:.0f} px getekend is dat {breed} px."})
     if akkoord_:
         akt.append({"wat": "status", "id": "harpoen", "status": "akkoord",
-                    "status_reden": "Hand van de staande Queequeg, gemeten uit zijn art."})
+                    "status_reden": "Ijzer door de gemeten vuist van de werpende Queequeg."})
     return akt
 
 
@@ -113,8 +185,11 @@ def werp_riem(n, bestaand, akkoord_=True):
     d = bestaand["dol-queequeg"]["punten"]
     px, py = (d[0][0] + d[-1][0]) / 2, (d[0][1] + d[-1][1]) / 2
     ux, uy = math.cos(sloep.HOEK), math.sin(sloep.HOEK)
-    h = sloep.hoogte(bestaand["queequeg"]["punten"]) if hasattr(sloep, "hoogte") else \
-        (bestaand["queequeg"]["punten"][1][1] - bestaand["queequeg"]["punten"][0][1])
+    # zijn lichaam, niet zijn doos: bij de werparm steekt de arm 9 px boven de kroon uit, en anders groeide
+    # zijn riem mee met een houding. `bestaand["queequeg"]` is hier al het stuk zoals het er na een klik
+    # uitziet (zie `een`), dus deze doos en deze art horen bij elkaar, ook als hij nu nog geknepen staat.
+    q = bestaand["queequeg"]
+    h = (q["punten"][1][1] - q["punten"][0][1]) * (1 - M.get("kroon", {}).get(q.get("beeld", "queequeg-staat"), 0.0))
     lengte = 4.9 / 1.35 * h
     gx, gy = px - ux * lengte * 1.35 / 4.9, py - uy * lengte * 1.35 / 4.9
     s_ = min(lengte, max(lengte * .35, sloep.tot_rand(gx, gy, ux, uy)))
@@ -144,6 +219,10 @@ def een(n, doen, akkoord):
     buitenspel = {i for i in bestaand if i.startswith("dol-") and bestaand[i].get("herkomst") == "jij"
                   and not all(binnen(p) for p in bestaand[i]["punten"])}
     akt, gemist = [], []
+    man, nieuw = werp_man(n, bestaand)                          # de harpoen hangt aan de arm die hierna komt
+    akt += man
+    if nieuw:
+        bestaand["queequeg"] = {**bestaand["queequeg"], **nieuw}
     akt += werp_riem(n, bestaand, akkoord) + harpoen(bestaand, akkoord)
     for id_, a in bouw(n, bestaand).items():
         if not id_.startswith(RAAK) or id_ in OVERSLAAN.get(n, set()):

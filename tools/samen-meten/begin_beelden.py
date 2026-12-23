@@ -108,7 +108,7 @@ def bouw(n):
                           [[round(gx - 30 * ax, 1), round(gy - 30 * ay, 1)], [round(gx + 60 * ax, 1), round(gy + 60 * ay, 1)],
                            [round(gx + 260 * ax, 1), round(gy + 260 * ay, 1)]],
                           "Staat in de hand van Queequeg, punt richting de rug van de walvis. Staaf van 2,6 m, ijzer erop.", "voorstel", "harpoen",
-                          man="queequeg", breed=13))
+                          man="queequeg", breed=round(290 * B["harpoen"][0] / B["harpoen"][1], 1)))
         top = [[x, y] for x, y in zip(M["zee_rest"]["4"]["x"], M["zee_rest"]["4"]["top"])]
         groepen.insert(0, [nieuw("horizon", "Horizon", "Golven", "lijn", [[0, horizon], [1365, horizon]],
                                  "Zee-4.png heeft dezelfde horizon als de andere beelden.", "gemeten"),
