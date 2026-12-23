@@ -41,8 +41,9 @@ de tekeningen eraan. De nieuwe lagen staan in `art/` en zijn allemaal gemaakt ui
 | `golf-achter.png` | 1365 × 450 | Zee-2, alles boven de rand van de boot |
 | `golf-voor.png` | 1365 × 301 | Zee-2, alles onder de rand van de boot |
 | `regen.png` | 1365 × 768 | Verschil tussen beeld 4 met en zonder regen |
-| `boot-om.png` | 1376 × 521 | `previews/whaleboat-svga-states/capsized.png`, omtrek van het hout |
-| `*-water.png` | 58% van de zittende figuur | Bovenste deel van zijn eigen riem-art |
+| `omslag.png` | 1375 × 264 | **getekend**, niet geknipt: bocht van de kiel op de maten van `boot.png` (162 px/m, romp 1,63 m = 264 px), hout uit `weathered-oak-albedo.png`, seewering gemengd met de kleur van `zee-5.png` |
+| `boot-om.png` | 1376 × 521 | `capsized.png`, het oude stuk: een **volle** sloep met drie geschilderde mannen. Vervangen door `omslag.png`; het bestand blijft staan als bewijs van waarom die laag niet kon werken |
+| `*-water.png` | 66 × 100 tot 212 × 306 | Zijn eigen romp, armen en vuisten uit de rijfiguur, geknipt op 62% (`water_bouw` in `maten.json`), 2 px blokken zoals de bemanning, roze contour uit de kandidaten weggehaald |
 
 ## Bestanden
 

@@ -20,7 +20,7 @@ import sloep  # noqa: E402
 M = json.loads((Path(__file__).parent / "art/maten.json").read_text())
 B = M["benodigd"]
 NIEUW = {"groen-water", "spuit", "regen", "walvis-dicht", "queequeg-staat", "harpoen", "lantaarn",
-         "golf-voor", "golf-achter", "boot-om", "queequeg-water", "roeier-1-water", "roeier-2-water",
+         "golf-voor", "golf-achter", "omslag", "queequeg-water", "roeier-1-water", "roeier-2-water",
          "roeier-3-water"}
 KIES = 3 if "--teken" in sys.argv else 0
 BEELD = int(sys.argv[1]) if sys.argv[1:2] and sys.argv[1].isdigit() else 3
@@ -127,28 +127,35 @@ def bouw(n):
                                 "\"Stand up, and give it to him!\" De kreet komt in beeld, nog niet vast.",
                                 "voorstel")])
     elif n == 5:
-        ze = 640                                                # het water staat hier bij de boord van de omslag
-        w, h = B["boot-om"]
+        # De sloep ligt om. Maten: boot van beeld 1 is 1376 px voor 8,5 m, dus 162 px op de meter.
+        # Een rompdiepte van 1,63 m komt dan 264 px boven het water uit, en een man die drijft
+        # steekt 0,73 m uit: 118 px op de maat van de boot. Dichterbij schaalt mee met 1,15 per plaats.
+        ze = 520
+        w, h = B["omslag"]
         groepen = [[
-            houd(nieuw("boot-om", "Omlagende sloep", "Boot", "beeld", [[-5, 90], [-5 + w, 90 + h]],
-                       "De omslaande boot uit de bestaande art, als losse laag op een onrustige zee.", "voorstel", "boot-om")),
-            houd(nieuw("water-voor", "Water voor de boot", "Golven", "beeld", [[0, 467], [1365, 768]],
-                       "De voorkant van de golf, losgesneden op de rand van de boot in beeld 2.", "gemeten", "golf-voor")),
+            houd(nieuw("boot-om", "Omlagende sloep", "Boot", "beeld", [[-5, ze - h], [-5 + w, ze]],
+                       "Kiel boven, beide einden in het water. Getekend op deze maten, geen uitsnede uit oude art.",
+                       "gemeten", "omslag")),
+            houd(nieuw("water-voor", "Water voor de boot", "Golven", "beeld", [[0, 470], [1365, 771]],
+                       "De rand van het water ligt hier lager dan in beeld 2: we kijken over de golf heen op de romp.",
+                       "gemeten", "golf-voor")),
             houd(nieuw("regen", "Regen", "Golven", "beeld", [[0, 0], [1365, 768]],
                        "Zelfde regellaag als in beeld 4.", "voorstel", "regen")),
         ]]
-        voor = [("queequeg", 250, .9), ("roeier-1", 560, 1.0), ("roeier-2", 1000, 1.15), ("roeier-3", 1230, 1.4)]
+        voor = [("queequeg", 430, 505, 145), ("roeier-1", 660, 510, 167),
+                ("roeier-2", 900, 515, 192), ("roeier-3", 1170, 530, 222)]
         g = []
-        for id_, x, s in voor:
-            w, h = B[f"{id_}-water"]
-            w, h = round(w * s), round(h * s)
-            g.append(houd(nieuw(f"{id_}-water", f"{id_.replace('queequeg', 'Queequeg').replace('roeier', 'Roeier')} in het water",
-                                "Bemanning", "beeld", [[x - w // 2, ze - h], [x + w // 2, ze]],
-                                "Bovenste deel van zijn gewone figuur, 58% van de hoogte. Hij drijft.", "voorstel",
-                                f"{id_}-water")))
+        for id_, x, bodem, hoog in voor:
+            ar, a = B[f"{id_}-water"]
+            w = round(hoog * ar / a)                               # breedte volgt de tekening, geen rek
+            naam = id_.replace("queequeg", "Queequeg").replace("roeier", "Roeier")
+            g.append(houd(nieuw(f"{id_}-water", f"{naam} in het water", "Bemanning", "beeld",
+                                [[x - w // 2, bodem - hoog], [x + w // 2, bodem]],
+                                "Romp, armen en vuisten uit zijn eigen figuur, geknipt waar het water komt "
+                                "(water_bouw in maten.json). Hij houdt de romp vast.", "voorstel", f"{id_}-water")))
         groepen.append(g)
         groepen.append([nieuw("drijf-plek", "Bereik van de boot", "Boot", "vlak",
-                               [[40, ze - 60], [1320, ze - 60], [1320, 760], [40, 760]],
+                               [[40, ze - 50], [1320, ze - 50], [1320, 700], [40, 700]],
                                "Alles waar je je aan vast kunt houden. Beginwaarde, pas vast na het proefspelen.", "voorstel")])
     elif n == 6:
         groepen, dollen, _ = bak(-5, 430, .62, .86, "trek",

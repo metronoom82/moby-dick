@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 5,
+ "rev": 7,
  "items": [
   {
    "id": "boot-om",
@@ -15,23 +15,38 @@
    "punten": [
     [
      -5,
-     90
+     256
     ],
     [
-     1371,
-     611
+     1370,
+     520
     ]
    ],
-   "reden": "De omslaande boot uit de bestaande art, als losse laag op een onrustige zee.",
+   "reden": "Kiel boven, waterlijn op y=520, beide einden in het water.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 5
+    "agent": 6
    },
    "extra": {},
-   "beeld": "boot-om",
-   "status_reden": "Omslaande sloep uit de bestaande art, als losse laag. Tijdelijk: wordt nieuw getekend op deze maat."
+   "beeld": "omslag",
+   "status_reden": "De oude laag was een uitsnede uit capsized.png: een volle sloep met drie geschilderde mannen erin, die botsten met onze eigen bemanning. Nieuwe laag `omslag.png`, getekend op de maten van beeld 1: boot 1376 px = 8,5 m, 162 px op de meter, rompdiepte 1,63 m = 264 px boven het water.",
+   "vorig": {
+    "punten": [
+     [
+      -5,
+      90
+     ],
+     [
+      1371,
+      611
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "open",
+    "status_door": null
+   }
   },
   {
    "id": "water-voor",
@@ -41,23 +56,38 @@
    "punten": [
     [
      0,
-     467
+     470
     ],
     [
      1365,
-     768
+     771
     ]
    ],
-   "reden": "De voorkant van de golf, losgesneden op de rand van de boot in beeld 2.",
-   "herkomst": "gemeten",
+   "reden": "Het water voor de boot zakt: hier kijken we over de golf heen naar de omgeslagen sloep, de rand ligt nu op y=470.",
+   "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 5
+    "agent": 6
    },
    "extra": {},
    "beeld": "golf-voor",
-   "status_reden": "Op de gemeten plek gezet."
+   "status_reden": "Op de gemeten plek gezet.",
+   "vorig": {
+    "punten": [
+     [
+      0,
+      467
+     ],
+     [
+      1365,
+      768
+     ]
+    ],
+    "herkomst": "gemeten",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "regen",
@@ -92,12 +122,12 @@
    "soort": "beeld",
    "punten": [
     [
-     233,
-     571
+     382,
+     360
     ],
     [
-     267,
-     640
+     478,
+     505
     ]
    ],
    "reden": "Bovenste deel van zijn gewone figuur, 58% van de hoogte. Hij drijft.",
@@ -105,11 +135,26 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 5
+    "agent": 6
    },
    "extra": {},
    "beeld": "queequeg-water",
-   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld."
+   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld.",
+   "vorig": {
+    "punten": [
+     [
+      233,
+      571
+     ],
+     [
+      267,
+      640
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "roeier-1-water",
@@ -118,12 +163,12 @@
    "soort": "beeld",
    "punten": [
     [
-     534,
-     528
+     609,
+     343
     ],
     [
-     586,
-     640
+     711,
+     510
     ]
    ],
    "reden": "Bovenste deel van zijn gewone figuur, 58% van de hoogte. Hij drijft.",
@@ -131,11 +176,26 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 5
+    "agent": 6
    },
    "extra": {},
    "beeld": "roeier-1-water",
-   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld."
+   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld.",
+   "vorig": {
+    "punten": [
+     [
+      534,
+      528
+     ],
+     [
+      586,
+      640
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "roeier-2-water",
@@ -144,12 +204,12 @@
    "soort": "beeld",
    "punten": [
     [
-     951,
-     456
+     831,
+     323
     ],
     [
-     1049,
-     640
+     968,
+     515
     ]
    ],
    "reden": "Bovenste deel van zijn gewone figuur, 58% van de hoogte. Hij drijft.",
@@ -157,11 +217,26 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 5
+    "agent": 6
    },
    "extra": {},
    "beeld": "roeier-2-water",
-   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld."
+   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld.",
+   "vorig": {
+    "punten": [
+     [
+      951,
+      456
+     ],
+     [
+      1049,
+      640
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "roeier-3-water",
@@ -170,12 +245,12 @@
    "soort": "beeld",
    "punten": [
     [
-     1144,
-     312
+     1093,
+     308
     ],
     [
-     1316,
-     640
+     1247,
+     530
     ]
    ],
    "reden": "Bovenste deel van zijn gewone figuur, 58% van de hoogte. Hij drijft.",
@@ -183,11 +258,26 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 5
+    "agent": 6
    },
    "extra": {},
    "beeld": "roeier-3-water",
-   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld."
+   "status_reden": "Bovenste 58% van zijn eigen figuur, drijvend. Maat volgt de afstand in beeld.",
+   "vorig": {
+    "punten": [
+     [
+      1144,
+      312
+     ],
+     [
+      1316,
+      640
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "drijf-plek",
@@ -197,30 +287,53 @@
    "punten": [
     [
      40,
-     580
+     470
     ],
     [
      1320,
-     580
+     470
     ],
     [
      1320,
-     760
+     700
     ],
     [
      40,
-     760
+     700
     ]
    ],
-   "reden": "Alles waar je je aan vast kunt houden. Beginwaarde, pas vast na het proefspelen.",
+   "reden": "Het bereik volgt de nieuwe waterlijn: rond de romp van y=470 tot y=700.",
    "herkomst": "voorstel",
    "status": "later",
    "status_door": "agent",
    "versies": {
-    "agent": 5
+    "agent": 7
    },
    "extra": {},
-   "status_reden": "Wat bereikbaar is na de klap moet je in het spel voelen. Pas vast na het proefspelen."
+   "status_reden": "Bereik is een beginwaarde tot het proefspelen.",
+   "vorig": {
+    "punten": [
+     [
+      40,
+      580
+     ],
+     [
+      1320,
+      580
+     ],
+     [
+      1320,
+      760
+     ],
+     [
+      40,
+      760
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "later",
+    "status_door": "agent"
+   }
   }
  ],
  "log": [
@@ -258,6 +371,16 @@
    "wie": "agent",
    "tijd": "2026-12-23T00:55:34Z",
    "tekst": "Omlagende sloep: goedgekeurd (en 7 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T01:19:37Z",
+   "tekst": "Omlagende sloep: tekening erbij, opnieuw kijken (en 13 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T01:19:59Z",
+   "tekst": "Bereik van de boot: vastleggen na het proefspelen"
   }
  ]
 }

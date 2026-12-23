@@ -1020,24 +1020,46 @@
    768
   ],
   "queequeg-water": [
-   38,
-   77
+   107,
+   152
   ],
   "roeier-1-water": [
-   52,
-   112
+   147,
+   221
   ],
   "roeier-2-water": [
-   85,
-   160
+   245,
+   315
   ],
   "roeier-3-water": [
-   123,
-   234
+   342,
+   460
   ],
-  "boot-om": [
-   1376,
-   521
+  "water_bouw": {
+   "queequeg": {
+    "knip": 0.62,
+    "vuist": 0.74,
+    "spiegel": true
+   },
+   "roeier-1": {
+    "knip": 0.62,
+    "vuist": 0.74,
+    "spiegel": false
+   },
+   "roeier-2": {
+    "knip": 0.6,
+    "vuist": 0.7,
+    "spiegel": true
+   },
+   "roeier-3": {
+    "knip": 0.62,
+    "vuist": 0.74,
+    "spiegel": false
+   }
+  },
+  "omslag": [
+   1375,
+   264
   ]
  }
 }

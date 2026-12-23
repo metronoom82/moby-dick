@@ -285,9 +285,21 @@ op de maten die eerst in het programma gemeten zijn. Lijst met maten en bron: `t
 - Beeld 4: `walvis-dicht.png` (1729 bij 286 px, bodem op de waterlijn), `queequeg-staat.png` (177 px hoog,
   1,56 × zijn zittende maat, van achteren), `harpoen.png` (303 px, punt in zijn hand) en `regen.png`.
   Zijn riem ligt nu vast in de dol, blad uit het water, zoals in het boek.
-- Beeld 5: `boot-om.png` op een onrustige zee, vier mannen als `*-water.png` (bovenste 58% van hun figuur)
-  en `golf-voor.png` als water dat over je heen komt. **Tijdelijke art**: de omslaande boot wordt nieuw
-  getekend op deze maten, en de mannen in het water hebben dan armen die iets vasthouden.
+- Beeld 5 is opnieuw gebouwd. De oude `boot-om.png` was een uitsnede uit `capsized.png`: een **volle**
+  sloep met daarin drie geschilderde mannen. Daarmee dreven er in dit beeld zeven mensen rond, en geen
+  enkele hield iets vast. Dat is de redenen waarom het beeld nergens op sloeg. Nu:
+  - `omslag.png`: de kenterende romp, **getekend** op de maten van beeld 1. Boot 1376 px is 8,5 m,
+    dus 162 px op de meter. Een sloep die om is geslagen steekt zo hoog boven het water als hij breed
+    is: 1,63 m = 264 px. Beide einden in het water, de kiel als hoogste lijn, houtkleur uit
+    `weathered-oak-albedo.png`, seewering gemengd met de kleur van `zee-5.png`. Waterlijn op y = 520.
+  - vier nieuwe mannen in het water: romp, armen en vuisten uit hun eigen rijfiguur, geknipt op 62%
+    (`water_bouw` in `maten.json`), blokken van 2 px zoals de bemanning van beeld 1, de roze contour
+    uit de kandidaten weg, een foamkraag waar het water langs loopt en een donker lichaam dat eronder
+    verdwijnt. Zij zijn 145 tot 222 px hoog, niet 100 tot 430: een drijvende man steekt 0,73 m uit,
+    en 1,15 stap per plaats naar voren. De oude maten kwamen uit de *boot*, waar de man die achterin
+    zit dicht bij de camera is en die vooraan ver weg. In dit beeld staan ze allemaal naast de romp.
+  - `water-voor` zakt naar y = 470: we kijken hier over de golf heen op de romp, niet ertegenaan.
+  - `drijf-plek` volgt die waterlijn en blijft `later` tot het proefspelen.
 - Beeld 6: `lantaarn.png` bij de boeg, lichtcirkel van 520 px gemeten in het beeld.
 - Beeld 7: de Pequod als vlak uit de pixels, boot en bemanning als in beeld 1.
 - Overal open: de boot zelf. Dat is jouw keuze uit het programma.

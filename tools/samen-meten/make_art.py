@@ -242,6 +242,130 @@ def schaal_naar(rgb, a, hoog):
     return b[y0 - 1:y1, x0 - 1:x1], aa[y0 - 1:y1, x0 - 1:x1]
 
 
+# Mannen in het water, figuur per figuur gemeten in hun eigen rijfiguur.
+# knip = deel van de figuur dat boven het water uitkomt, vuist = hoe hoog zijn handen
+# zitten, als deel van dat stuk. Zonder die cijfers is het een ratie uit het hoofd.
+WATER = {
+    "queequeg": {"knip": .62, "vuist": .74, "spiegel": True},
+    "roeier-1": {"knip": .62, "vuist": .74, "spiegel": False},
+    "roeier-2": {"knip": .60, "vuist": .70, "spiegel": True},
+    "roeier-3": {"knip": .62, "vuist": .74, "spiegel": False},
+}
+
+
+def kwart(rgb, a):
+    """Op de halvende maat zetten en weer terug: dat geeft dezelfde 2 px blokken als de
+    bemanning van beeld 1, zodat een man in het water niet fijner is geschilderd dan een man in de boot."""
+    im = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), a * 255]).astype("uint8"), "RGBA")
+    im = im.resize((max(1, im.width // 2), max(1, im.height // 2)), Image.LANCZOS)
+    im = im.resize((im.width * 2, im.height * 2), Image.NEAREST)
+    px = np.asarray(im).astype(float)
+    return px[..., :3], px[..., 3] / 255
+
+
+def water_man(drive, hoog, wie, zaad=7):
+    """Nieuwe figuur voor in het water: zijn eigen romp, armen en vuisten, afgesneden waar
+    het water hem te grazen neemt. Geen benen, geen laarzen: die zie je onder water niet.
+
+    De oude laag was het bovenste deel van de rijfiguur, tot de dijen. Dat dreeft als een
+    personage zonder armen. Hier blijft de knip lager, zodat de armen en de vuisten in het
+    beeld blijven en hij iets vast kan houden.
+    """
+    e = WATER[wie]
+    vol = np.asarray(Image.open(CAND + drive + ".png").convert("RGBA")).astype(float)
+    laag_ = np.minimum(vol[..., 0], vol[..., 2])
+    roze = (vol[..., 0] > 115) & (vol[..., 2] > 85) & (vol[..., 1] < laag_ * .78)
+    m = (vol[..., 3] > 60) & ~roze        # de roze contourlijn uit de kandidaten is geen deel van de man
+    ys, xs = np.nonzero(m)
+    vol, m = vol[ys.min():ys.max() + 1, xs.min():xs.max() + 1], m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    rgb, a = schaal_naar(vol[..., :3], m.astype(float), hoog)   # zijn hele figuur op de maat van deze boot
+    cut = int(round(hoog * e["knip"]))                          # de rest komt onder water
+    rgb, a = rgb[:cut], a[:cut]
+    if e["spiegel"]:
+        rgb, a = rgb[:, ::-1].copy(), a[:, ::-1].copy()
+    n = sb.blocks(a.shape, zaad, 6, 5)
+    kor = np.arange(a.shape[0])[:, None] > (cut - 1 - int(hoog * .06) * (1 - n) * 1.9)
+    a = np.where(kor, 0.0, a)                                       # geen rechte kniplijn, het water vreet erin
+    zakt = np.clip((cut - np.arange(a.shape[0])[:, None]) / max(1, hoog * .20), 0, 1) ** 1.5
+    a = a * np.maximum(zakt, .12)                                   # zijn heupen verdwijnen in de golf
+    last = int(np.flatnonzero(a.max(1) > 0)[-1])
+    n2 = sb.blocks(a.shape, zaad + 4, 5, 4)
+    yy = np.arange(a.shape[0])[:, None]
+    sp = (yy > last - int(hoog * .04)) & (a > 0) & (n2 > .66)      # alleen hier schuimt het water op
+    rgb[sp] = rgb[sp] * .25 + np.array((212, 226, 228)) * .75
+    a = np.clip(a + ((yy > last - 2) & (n2 > .4) & (a.max(0)[None, :] > 0)) * .5, 0, 1)
+    wh = int(hoog * .14)                                            # zijn lichaam zakt weg in het donkere water
+    sub = np.zeros((wh, a.shape[1]))
+    b = np.arange(a.shape[1])
+    romp = np.flatnonzero((a > 0).sum(0) > .45 * (a > 0).sum(0).max())[[0, -1]]
+    for r in range(wh):
+        t = r / wh
+        sub[r] = ((b > romp[0] + wh * t * .55) & (b < romp[1] - wh * t * .55)) * max(0., 1 - t * 1.25)
+    canvas = np.zeros((a.shape[0] + wh, a.shape[1], 3))
+    cav = np.zeros((a.shape[0] + wh, a.shape[1]))
+    canvas[:a.shape[0]] = rgb
+    canvas[a.shape[0]:] = (22, 42, 50)
+    cav[:a.shape[0]] = a
+    cav[a.shape[0]:] = sub * .32
+    # kraag: het water rond hem schuimt, anders staat hij als een uitgeknipt personage op de zee
+    n3 = sb.blocks(cav.shape, zaad + 9, 6, 4)
+    yy2 = np.arange(cav.shape[0])[:, None]
+    breed = cav.max(0) > 0
+    kraag = (yy2 >= last - 3) & (yy2 <= last + int(hoog * .04)) & breed[None, :] & (n3 > .58)
+    canvas[kraag] = canvas[kraag] * .45 + np.array((196, 214, 218)) * .55
+    cav = np.clip(cav + kraag * .55, 0, 1)
+    canvas, cav = kwart(canvas, cav)                                # 2 px blokken, als de rest van de bemanning
+    # roze resten uit de kandidaten: door het halveren blijven ze staan als paarse vlekken op het water
+    r2, g2, b2 = canvas[..., 0], canvas[..., 1], canvas[..., 2]
+    roze2 = (cav > 0) & (r2 > 110) & (b2 > 85) & (g2 < np.minimum(r2, b2) * .85)
+    canvas[roze2] = np.array((150, 172, 178))
+    cav = np.clip(cav * ~roze2 + roze2 * .45, 0, 1)
+    return sb.tone(canvas, .86, .72, (.94, 1.0, 1.09), 1.08), cav
+
+
+def omslag():
+    """De sloep, kielboven, getekend op de maten van beeld 1. Geen uitsnede uit oude art.
+
+    De boot van beeld 1 is 1376 px, dat is 8,5 m: 162 px op de meter. Een sloep die om is
+    geslaan steekt zo hoog boven het water als hij breed is, en die breedte is 1,63 m:
+    264 px. De Curve is de bilgerand van een boomkomboot: vol in het midden, aan beide
+    einden in het water. Houtkleur en spanten staan in de gemeten maten van `boot.png`.
+    """
+    L, D, wat = 1376, 264, 300
+    x = np.arange(L)
+    t = np.abs(x - L / 2) / (L / 2)
+    hoog = D * (1 - t ** 1.8) ** .8
+    top = (wat - hoog).astype(int)
+    yy, xx = np.mgrid[:wat, :L]
+    romp = np.clip((yy - top[None, :]) / np.maximum(hoog[None, :], 1), 0, 1)
+    a = (yy >= top[None, :]) * 1.0
+    eik = np.asarray(Image.open("assets/whaleboat/textures/weathered-oak-albedo.png").convert("RGB")).astype(float)
+    donker, licht = np.median(eik[eik.mean(-1) < np.percentile(eik, 25)], 0), np.median(eik[eik.mean(-1) > np.percentile(eik, 75)], 0)
+    rgb = donker[None, None, :] + (licht - donker)[None, None, :] * (1 - romp)[..., None] * .85
+    kor = sb.blocks((wat, L), 21, 3, 3)
+    rgb = rgb * (.88 + .24 * kor[..., None])
+    for v in (.10, .26, .42, .58, .74, .88):                        # de gangen van de betimmering
+        band = (np.abs(romp - v) * hoog[None, :] < 2.2) & (a > 0)
+        rgb[band] = rgb[band] * .55
+    kiel = (romp < .045) & (a > 0)                                   # de kiel, het hoogste punt
+    rgb[kiel] = rgb[kiel] * 1.22 + 16
+    naad = (np.abs(romp - .045) * hoog[None, :] < 1.6) & (a > 0)
+    rgb[naad] = rgb[naad] * .45
+    zee = np.asarray(Image.open(OUT + "zee-5.png").convert("RGB")).astype(float)
+    groen = np.median(zee[520:640].reshape(-1, 3), 0)
+    bilge = (romp > .90) & (a > 0)
+    rgb[bilge] = rgb[bilge] * .55 + groen * .45
+    rand = (np.abs(yy - top[None, :]) < 3) & (a > 0)
+    rgb[rand] = rgb[rand] * .35
+    schuim = sb.blocks((wat, L), 8, 4, 3)
+    raak = (np.abs(yy - (wat - 1)) < 5) & (a > 0) & (schuim > .45)
+    rgb[raak] = rgb[raak] * .3 + np.array((214, 228, 230)) * .7
+    a = ni.binary_opening(a > 0, iterations=1).astype(float)
+    ys, xs = np.nonzero(a > 0)
+    s2, a2 = rgb[ys.min():ys.max() + 1, xs.min():xs.max() + 1], a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    return sb.tone(s2, .92, .82, (.95, 1.0, 1.06), 1.06), a2
+
+
 def lagen():
     """De art die nog niet bestond, gemaakt uit wat er wel is. Elk getal staat hieronder.
 
@@ -329,19 +453,13 @@ def lagen():
     save(regen, d.astype(float), "regen.png")
     out["regen"] = [d.shape[1], d.shape[0]]
     for who, (catch, drive, hoog) in CREW.items():
-        full = np.asarray(Image.open(CAND + drive + ".png").convert("RGBA")).astype(float)
-        m = full[..., 3] > 60
-        ys, xs = np.nonzero(m)
-        full, m = full[ys.min():ys.max() + 1, xs.min():xs.max() + 1], m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-        stuk, a = schaal_naar(full[..., :3], m.astype(float), hoog * km * .58)
-        H = int(a.shape[0])
-        save(sb.tone(stuk, .9, .8, (.97, 1, 1.05), 1.05), a, f"{who}-water.png")
+        r, a = water_man(drive, hoog * km, who)
+        save(r, a, f"{who}-water.png")
         out[f"{who}-water"] = [a.shape[1], a.shape[0]]
-    im, a = sb.cut_boat(STA + "capsized.png")
-    ys, xs = np.nonzero(a > 0)
-    k = (int(ys.min()), int(ys.max()) + 1, int(xs.min()), int(xs.max()) + 1)
-    save(im[k[0]:k[1], k[2]:k[3]], a[k[0]:k[1], k[2]:k[3]], "boot-om.png")
-    out["boot-om"] = [k[3] - k[2], k[1] - k[0]]
+    out["water_bouw"] = WATER
+    r, a = omslag()
+    save(r, a, "omslag.png")
+    out["omslag"] = [a.shape[1], a.shape[0]]
     return out
 
 
