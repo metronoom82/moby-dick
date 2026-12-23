@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 78,
+ "rev": 80,
  "items": [
   {
    "id": "horizon",
@@ -310,7 +310,7 @@
    "status_door": "jij",
    "versies": {
     "agent": 43,
-    "jij": 75
+    "jij": 79
    },
    "extra": {
     "man": "queequeg",
@@ -336,24 +336,6 @@
     "herkomst": "jij",
     "status": "open",
     "status_door": null
-   },
-   "strijd": {
-    "door": "agent",
-    "punten": [
-     [
-      616.9,
-      461.3
-     ],
-     [
-      757.6,
-      426.0
-     ],
-     [
-      898.2,
-      390.8
-     ]
-    ],
-    "reden": "Door zijn rechtervuist op 35 % van de kont, gemeten uit `None`; richting en lengte van jouw drie punten."
    }
   },
   {
@@ -519,7 +501,7 @@
    "status_door": "jij",
    "versies": {
     "agent": 32,
-    "jij": 76
+    "jij": 80
    },
    "extra": {
     "bij": "boot",
@@ -546,20 +528,6 @@
     "herkomst": "jij",
     "status": "open",
     "status_door": null
-   },
-   "strijd": {
-    "door": "agent",
-    "punten": [
-     [
-      591.8,
-      429.9
-     ],
-     [
-      761.8,
-      697.9
-     ]
-    ],
-    "reden": "Zelfde hoogte (268 px) en zelfde heup, maar de breedte volgt zijn tekening: 170.0 px bij 118/186. Verder schuif ik niets aan jouw stuk."
    }
   },
   {
@@ -1677,6 +1645,16 @@
    "wie": "agent",
    "tijd": "2026-12-23T18:33:01Z",
    "tekst": "Riem van Queequeg: goedgekeurd (en 10 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T20:13:01Z",
+   "tekst": "Harpoen: plek gekozen"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T20:13:02Z",
+   "tekst": "Queequeg: plek gekozen"
   }
  ]
 }
