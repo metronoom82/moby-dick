@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 54,
+ "rev": 60,
  "items": [
   {
    "id": "horizon",
@@ -292,16 +292,16 @@
    "soort": "riem",
    "punten": [
     [
-     614,
-     482.3
+     609.1,
+     481.7
     ],
     [
-     701.3,
-     460.4
+     696.4,
+     459.8
     ],
     [
-     895.3,
-     411.8
+     890.4,
+     411.2
     ]
    ],
    "reden": "Staat in de hand van Queequeg, punt richting de rug van de walvis. Staaf van 2,6 m, ijzer erop.",
@@ -310,7 +310,7 @@
    "status_door": "jij",
    "versies": {
     "agent": 43,
-    "jij": 52
+    "jij": 59
    },
    "extra": {
     "man": "queequeg",
@@ -321,16 +321,16 @@
    "vorig": {
     "punten": [
      [
-      620.6,
-      548.4
+      614,
+      482.3
      ],
      [
-      707.9,
-      526.5
+      701.3,
+      460.4
      ],
      [
-      901.9,
-      477.9
+      895.3,
+      411.8
      ]
     ],
     "herkomst": "jij",
@@ -341,16 +341,16 @@
     "door": "agent",
     "punten": [
      [
-      615.9,
-      480.1
+      607.9,
+      478.9
      ],
      [
-      756.6,
-      444.9
+      748.6,
+      443.7
      ],
      [
-      897.2,
-      409.6
+      889.2,
+      408.4
      ]
     ],
     "reden": "Door zijn rechtervuist op 35 % van de kont, gemeten uit `None`; richting en lengte van jouw drie punten."
@@ -505,12 +505,12 @@
    "soort": "beeld",
    "punten": [
     [
-     657.5,
-     455.6
+     649.5,
+     454.4
     ],
     [
-     722.5,
-     632.6
+     714.5,
+     631.4
     ]
    ],
    "reden": "Boek: hij zet zijn riem vast, keert half om en staat op met het ijzer in de hand.",
@@ -519,7 +519,7 @@
    "status_door": null,
    "versies": {
     "agent": 32,
-    "jij": 49
+    "jij": 57
    },
    "extra": {
     "bij": "boot",
@@ -535,28 +535,28 @@
    "vorig": {
     "punten": [
      [
-      650,
-      461.1
+      657.5,
+      455.6
      ],
      [
-      715,
-      638.1
+      722.5,
+      632.6
      ]
     ],
     "herkomst": "jij",
-    "status": "open",
-    "status_door": null
+    "status": "akkoord",
+    "status_door": "jij"
    },
    "strijd": {
     "door": "agent",
     "punten": [
      [
-      628.6,
-      450.8
+      620.6,
+      449.6
      ],
      [
-      746.6,
-      636.8
+      738.6,
+      635.6
      ]
     ],
     "reden": "Zelfde heup, zelfde voetgrond — de doos is breder omdat zijn arm omhoog gaat. Klik op Queequeg en kies de agent, anders blijft hij in de smalle doos geknepen."
@@ -1547,6 +1547,41 @@
    "wie": "agent",
    "tijd": "2026-12-23T04:02:08Z",
    "tekst": "Bank van Queequeg: goedgekeurd (en 9 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T04:07:42Z",
+   "tekst": "Harpoen: plek gekozen"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T04:07:43Z",
+   "tekst": "Queequeg: plek gekozen"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T04:36:29Z",
+   "tekst": "Queequeg: verplaatst"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T04:36:32Z",
+   "tekst": "Harpoen: verplaatst"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T04:36:35Z",
+   "tekst": "Harpoen: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T04:37:18Z",
+   "tekst": "Queequeg: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T04:37:18Z",
+   "tekst": "Harpoen: we zetten hem allebei ergens anders"
   }
  ]
 }
