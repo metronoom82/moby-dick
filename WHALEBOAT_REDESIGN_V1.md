@@ -438,13 +438,21 @@ schreef **"akoord"** (22-12-2026). Daarmee is de vraag gesloten en is de binding
 hangt de art van die fase aan elke man (`plaatje`) en meet hand, dol en riem in dezelfden art. Verandert de
 fase, dan bewegen tekening én metingen samen — nooit een van beide alleen.
 
-## Open: de doos van de werparm in beeld 4
+## De doos van de werparm in beeld 4 — aanbod staat, wachten op één klik
 
-Queequeg staat daar op **0,579 × de verhouding van zijn eigen tekening** (doos 65 × 177 bij een art van
-118 × 186): de speler klaagde beide aanbiedingen van de agent af en koos zijn eigen plek, en met die keuze
-kwam het vierkant van de hangende armen mee. Zijn ijzer hangt er wél goed in (0,5 px van de gemeten vuist,
-breedte 24,9 uit de art), dus het is alleen de vorm. Het aanbod staat opnieuw klaar: hij blijft staan waar
-hij staat, de doos wordt 118 × 186 rond dezelfde heup, en het ijzer schuift 2 px mee.
+Queequeg stond daar op **0,579 × de verhouding van zijn eigen tekening** (doos 65 × 177 bij een art van
+118 × 186). Niet omdat hij die plek koos, maar omdat zijn sleepactie het aanbod van de agent *opruiemde*:
+`zet` van `jij` popte `strijd` weg, dus de banner verdween zonder dat er iets gekozen was — drie keer om.
+Het programma houdt dat aanbod nu vast tot `kies` komt; een sleep is een plek, geen vonnis (test
+`test_slapen_van_de_speler_houdt_aanbod_van_de_agent`).
+
+De hele handeling is doorgespeeld op een **kopie van het werk** (poort 8199, art en gereedschap van de
+echte set), niet op jouw document: sleep `queequeg` → aanbod blijft staan, twee keer `kies: de agent` →
+doos 118 × 186 rond dezelfde heup, ijzer 605,480 → 886,410, **32 van 32 controles groen**, Chromium zonder
+console-fouten. Gekeken op 2 × zoom in het echte renderprogramma: hij staat recht, de schoft gaat door zijn
+opgeheven vuist en de bladzijde van zijn broek rolt zoals in de staande figuur. De kopie is weggegooid; in
+jouw document (beeld 4, rev 67) staan de twee aanbiedingen en is nog niets gekozen. Het ijzer hangt overigens
+al goed (0,5 px van de gemeten vuist, breedte 24,9 uit de art) — het is alleen de vorm.
 
 ## Maten van beeld 1
 

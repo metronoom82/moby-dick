@@ -70,6 +70,12 @@ de tekeningen eraan. De nieuwe lagen staan in `art/` en zijn allemaal gemaakt ui
 - De riem is 4,9 m, maar wordt niet langer getekend dan het beeld toelaat: `breed` volgt de brede/lange
   verhouding van `riem.png`, dus het blad rekkt niet mee.
 
+**Een sleep van de speler is een plek, geen keuze.** Zet hij een stuk neer waar de agent een andere plek
+voor bood, dan blijft dat aanbod staan — anders verdwijnt de keuze uit het beeld op het moment dat hij zijn
+molen laat draaien, en is er later niets meer te klikken. Alleen `kies` beslist, en een aanbod dat hij zélf
+deed vervalt uiteraard wanneer hij hem opnieuw verzet. Het log zegt het erbij: *"Queequeg: verplaatst
+(aanbod van de agent staat nog)"*.
+
 Een dol van de speler die buiten het beeld valt, kan niet: de riem heeft geen steun. Daar biedt de agent
 een plek, en die gaat als strijd naar de speler — de tool beslist niet over zijn hand heen.
 

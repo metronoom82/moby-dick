@@ -150,9 +150,17 @@ class Werk:
             if a.get("reden"):
                 it["reden"] = tekst(a["reden"])
             it["versies"][wie] = rev
-            it.pop("strijd", None)
+            # Een sleep van de speler is een plek, geen vonnis. Het aanbod van de agent blijft daarom
+            # staan — anders verdwijnt de keuze die hij net kreeg uit het beeld doordat de molen draaide,
+            # en is er niets meer te klikken. Alleen `kies` beslist, en een aanbod van de speler zelf
+            # vervalt uiteraard als hij hem elders zet.
+            if wie == "jij" and (it.get("strijd") or {}).get("door") == "agent":
+                tekst_ = f"{it['naam']}: verplaatst (aanbod van de agent staat nog)"
+            else:
+                it.pop("strijd", None)
+                tekst_ = f"{it['naam']}: verplaatst"
             it.pop("opmerking", None)
-            return f"{it['naam']}: verplaatst"
+            return tekst_
 
         if wat == "plaatje":
             if wie != "agent":

@@ -146,6 +146,30 @@ class Test(unittest.TestCase):
         with self.assertRaises(server.Fout):
             self.w.doe(1, [{"wat": "extra", "id": "r", "extra": {"man": 7}}], "agent")   # mag niet
 
+    def test_slapen_van_de_speler_houdt_aanbod_van_de_agent(self):
+        """Een sleepactie is een plek, geen keuze: het aanbod van de agent blijft staan."""
+        self.w.doe(1, [{"wat": "nieuw", "id": "j", "naam": "Stuk J", "laag": "Boot", "soort": "punt",
+                        "punten": [[3, 3]]}], "jij")
+        rev = self.w.doc(1)["rev"]
+        self.w.doe(1, [{"wat": "zet", "id": "j", "punten": [[9, 9]], "rev": rev}], "agent")
+        self.assertEqual(self.it("j")["strijd"]["door"], "agent")
+        rev = self.w.doc(1)["rev"]
+        d = self.w.doe(1, [{"wat": "zet", "id": "j", "punten": [[5, 5]], "rev": rev}], "jij")
+        self.assertEqual(self.it("j")["punten"], [[5, 5]])
+        self.assertEqual(self.it("j")["strijd"]["punten"], [[9, 9]])
+        self.assertIn("staat nog", d["log"][-1]["tekst"])
+        # een aanbod dat van de speler zélf kwam, vervalt wél als hij hem daarna verzet
+        self.w.doe(1, [{"wat": "nieuw", "id": "j2", "naam": "Stuk J2", "laag": "Boot", "soort": "punt",
+                        "punten": [[1, 1]]}], "agent")
+        oud = self.w.doc(1)["rev"]                       # de speler zag een oudere versie
+        self.w.doe(1, [{"wat": "zet", "id": "j2", "punten": [[2, 2]], "rev": oud}, {"wat": "status",
+                        "id": "j2", "status": "akkoord"}], "agent")
+        self.w.doe(1, [{"wat": "zet", "id": "j2", "punten": [[7, 7]], "rev": oud}], "jij")
+        self.assertEqual(self.it("j2")["strijd"]["door"], "jij")
+        rev = self.w.doc(1)["rev"]
+        self.w.doe(1, [{"wat": "zet", "id": "j2", "punten": [[4, 4]], "rev": rev}], "jij")
+        self.assertNotIn("strijd", self.it("j2"))
+
     def test_verhouding_van_de_tekening(self):
         """Een stuk dat in een andere verhouding staat dan zijn tekening meet, is uitgerekte art."""
         tek = server.tekeningen()
