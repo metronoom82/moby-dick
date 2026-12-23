@@ -112,12 +112,14 @@ def een(n, doen, akkoord):
             print(f"   {a['id']:16} {[list(map(round, q)) for q in a['punten']]}")
         elif a["wat"] == "extra":
             print(f"   {a['id']:16} extra {json.dumps(a['extra'], ensure_ascii=False)[:70]}")
-    if not doen or not akt:
+    if not doen or not [a for a in akt if a["wat"] != "status"]:
+        pass
+    if not doen:
         return
     # Eerst de plekken, daarna het oordeel: een batch die geweigerd wordt, schrijft niets. Zo blijven
     # stukken die op de speler wachten over in de log, in plaats van dat alles vervalt.
     plek = [a for a in akt if a["wat"] != "status"]
-    d = ag.doe(*plek)
+    d = ag.doe(*plek) if plek else doc
     print(f"   {len(plek)} plekken weggeschreven, rev {d['rev']}")
     vonnis = [a for a in akt if a["wat"] == "status"
               and a["id"] not in {i["id"] for i in d["items"] if i.get("strijd") or i.get("beslis")

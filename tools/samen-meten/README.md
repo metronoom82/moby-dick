@@ -60,7 +60,11 @@ de tekeningen eraan. De nieuwe lagen staan in `art/` en zijn allemaal gemaakt ui
   Precies op de aslijn schuift hij in dit perspectief volledig achter zijn voorman.
 - De dol ligt op zijn zij, op de verschansing boven zijn bank (`rand_lijn` in `maten.json`; twee van de
   vier staan ook echt in de tekening en wijken 17 px af).
-- De riem gaat door zijn vuisten en door zijn dol. De hoek die hij op het scherm maakt is 4 tot 7 graden;
+- De dol is de snijding van zijn riem met de verschansing, niet een punt erboven. De riem ligt op
+  8,8 graden — gemeten in de oude storyboardtekening aan de bladen buitenboords, beide kanten, 8,0 en
+  9,7 graden — en `raak()` zoekt waar die lijn de getraceerde rand snijdt. Zo gaat de riem per
+  constructie door zijn dol en liggen alle vier evenwijdig, zoals in de tekening. Twee dollen staan ook
+  echt in de tekening: die snijden op 6 tot 8 px na. De hoek die hij op het scherm maakt is 4 tot 7 graden;
   de oude storyboardtekening doet 8 graden, gemeten buiten de boot aan beide bladen.
 - De riem is 4,9 m, maar wordt niet langer getekend dan het beeld toelaat: `breed` volgt de brede/lange
   verhouding van `riem.png`, dus het blad rekkt niet mee.

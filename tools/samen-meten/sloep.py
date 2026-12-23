@@ -44,6 +44,31 @@ def rand_y(M, x):
     return p[-1][1]
 
 
+def raak(p, x, y, ux, uy, zij=1., minst=24):
+    """Waar een lijn vanaf (x, y) in richting (ux, uy) de verschansing snijdt.
+
+    De riem rust op zijn dol, en zijn dol ligt op de rand van de boot. Deze vindplaats is de
+    snijding van beide, dus de riem gaat er gegarandeerd doorheen en houdt de hoek van de
+    tekening. `zij` is de kant die hij roeit: -1 bakboord, 1 sterboord.
+    """
+    beste = None
+    for (x0, y0), (x1, y1) in zip(p, p[1:]):
+        dx, dy = x1 - x0, y1 - y0
+        det = ux * dy - uy * dx
+        if abs(det) < 1e-6:
+            continue
+        t = ((x0 - x) * dy - (y0 - y) * dx) / det      # afstand langs de riem
+        s = ((x0 - x) * uy - (y0 - y) * ux) / det      # afstand langs de rand
+        if t < 0 or not 0 <= s <= 1:
+            continue
+        px_, py_ = x + ux * t, y + uy * t
+        if (px_ - x) * zij < minst:
+            continue
+        if beste is None or t < beste[0]:
+            beste = (t, px_, py_)
+    return None if beste is None else (beste[1], beste[2])
+
+
 def bouwen(M, P, nieuw, KM, houding="trek", boot_rede=None, dol_klaar=None):
     """Geeft (groepen, dollen) terug. Eerst de boot, dan per man, dan de dolken.
 
@@ -52,20 +77,11 @@ def bouwen(M, P, nieuw, KM, houding="trek", boot_rede=None, dol_klaar=None):
     houding       één fase voor de hele bemanning, of een dict {art-id: fase} (sleutel "alle" als rest)
     dol_klaar     {sleutel: [punt, punt]} van dollen die al gemeten zijn; die blijven zoals ze staan
     """
-    # Dolken: op de rand van de boot, loodrecht boven zijn eigen bank. De rand is getraceerd uit
-    # de pixels van boot.png (`rand_lijn` in maten.json); twee van de vier staan ook echt in de
-    # tekening en die maten (M["dollen"]) zijn de controle: ze wijken er 17 px van af.
+    # Dolken: waar zijn riem de rand van de boot snijdt. De rand is getraceerd uit de pixels van
+    # boot.png (`rand_lijn` in maten.json) en de hoek van de riem is gemeten in de oude tekening.
+    # Twee van de vier dollen staan ook echt in de tekening: die snijden op 6 tot 8 px na.
+    rand_c = [P(x, y) for x, y in M["rand_lijn"]]
     dollen = {}
-    for id_, titel, k, zijde, dol, _hand, _ in MANNEN:
-        x0, t, x1, b = M["doften"][k]
-        px_ = x1 if zijde == "sterboord" else x0
-        # Een dol die de speler al gezet heeft, blijft staan: de riem past zich aan hem aan, niet
-        # andersom. Zonder zijn hand is het de rand van de boot boven zijn eigen bank.
-        if dol_klaar and dol in dol_klaar:
-            dollen[dol] = dol_klaar[dol]
-            continue
-        py_ = rand_y(M, px_) - 8                          # de dol ligt op de rand, iets binnenboord
-        dollen[dol] = [P(px_ - R, py_ - R), P(px_ + R, py_ + R)]
     naam_van = {"queequeg": "Queequeg", "bakboord-voor": "roeier 1", "stuurboord-achter": "roeier 2", "roeier-3": "roeier 3"}
 
     boot = [nieuw("boot", "Boot", "Boot", "beeld", [P(0, 0), P(1376, 768)],
@@ -94,14 +110,23 @@ def bouwen(M, P, nieuw, KM, houding="trek", boot_rede=None, dol_klaar=None):
                             reden, beeld=f"{id_}-{pose}", bij="boot", doft=f"doft-{k + 1}", heup=HEUP,
                             hand=list(hand)))
         hx, hy = mx - w / 2 + hand[0] * w, top + hand[1] * h
-        dx = (dollen[dol][0][0] + dollen[dol][1][0]) / 2
-        dy = (dollen[dol][0][1] + dollen[dol][1][1]) / 2
-        ax, ay = dx - hx, dy - hy
-        u = math.hypot(ax, ay) or 1
-        if 0 <= dx <= B and 0 <= dy <= D:                 # zijn dol ligt binnen het beeld
-            ux, uy = ax / u, ay / u                      # 4 tot 7 graden, de oude tekening doet 8
-        else:                                            # anders valt de riem niet door zijn dol
-            ux, uy = (1. if zijde == "sterboord" else -1.) * math.cos(HOEK), math.sin(HOEK)
+        zij = 1. if zijde == "sterboord" else -1.
+        ux, uy = zij * math.cos(HOEK), math.sin(HOEK)
+        klaar = (dol_klaar or {}).get(dol)
+        if klaar:                                        # een dol van de speler blijft, hoek volgt uit hem
+            ax, ay = (klaar[0][0] + klaar[1][0]) / 2, (klaar[0][1] + klaar[1][1]) / 2
+            if 0 <= ax <= B and 0 <= ay <= D:
+                l = math.hypot(ax - hx, ay - hy) or 1
+                ux, uy = (ax - hx) / l, (ay - hy) / l
+        p = rand_c if not klaar else None
+        v = raak(p, hx, hy, ux, uy, zij) if p else (ax, ay)
+        if v is None:                                    # geen snijding: dan de rand boven zijn eigen bank
+            px_ = x1 if zijde == "sterboord" else x0
+            v = P(px_, rand_y(M, px_) - 8)
+            l = math.hypot(v[0] - hx, v[1] - hy) or 1
+            ux, uy = (v[0] - hx) / l, (v[1] - hy) / l
+        dx, dy = v
+        dollen[dol] = [[round(dx - R, 1), round(dy - R, 1)], [round(dx + R, 1), round(dy + R, 1)]]
         # De greep eindigt net voor zijn vuisten: een duim greep achter de handen, niet meer. Loopt de
         # lijn verder door, dan ligt er een dwarslat over de boot en dat leest als een leuning.
         gx, gy = hx - ux * .05 * h, hy - uy * .05 * h

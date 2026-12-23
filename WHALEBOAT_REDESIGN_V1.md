@@ -345,6 +345,15 @@ De speler vond de roeiers in de boot knullig. Dat was terecht, en het zat op vie
 Een riem van 4,9 m past bij de dichtstbijzijnde man niet in beeld (2780 px). Dan wordt hij tot de rand
 getekend; het blad blijft zo zichtbaar, zoals in de oude tekening.
 
+5. **De hoek van de riem hing af van de handmaat in plaats van van de tekening.** Eerst lag de dol op de
+   rand boven het uiteinde van zijn bank en ging de riem van handen naar die dol — 0,4 tot 9,2 graden,
+   per man anders, dus vier riemen in een waaier. Nu is de hoek het uitgangspunt en de dol het gevolg:
+   `raak()` snijdt de riemlijn door de getraceerde rand en zet de dol op dat kruisingspunt. De hoek is
+   gemeten in de oude storyboardtekening, op het hout buitenboords aan beide kanten: 8,0 en 9,7 graden.
+   De twee dollen die ook echt in die tekening staan, liggen er 6 tot 8 px naast, dus de regel doet wat
+   de tekening doet. Nu lopen alle vier evenwijdig en zakken de bladen naar het water, in plaats van er
+   boven te zweven.
+
 Fase per beeld, omdat een bemanning in de maat roeit en een beeld één moment toont: 1 vangen (de bladen
 vangen net het water), 2 en 3 doorhalen (door de golf, de walvis vlakbij), 4 doorhalen terwijl Queequeg
 werpt, 6 doorhalen als de lijn uitloopt, 7 uitlopen met de bladen plat.
