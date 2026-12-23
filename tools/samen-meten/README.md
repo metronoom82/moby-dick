@@ -16,6 +16,13 @@ python3 -m unittest discover -s tools/samen-meten/tests
 - De agent mag goedkeuren, behalve als er een vraag of opmerking van de speler openstaat of een keuze op hem wacht.
 - Wie iets goedkeurde, wordt bewaard. Goedkeuren is geen opdracht om art te maken en geen toestemming voor de game.
 
+## Beelden
+
+Beeld 1 en 2 zijn gemeten. Beeld 3 tot en met 7 hebben nog alleen het storyboardbeeld als achtergrond.
+Beeld 5, de klap, houdt het storyboardbeeld: daar is geen losse art voor de omslaande boot.
+
+Draaien en bewegen tussen twee houdingen is nog niet gemacht. De boot staat nu overal recht.
+
 ## Bestanden
 
 | Pad | Wat |
@@ -23,7 +30,10 @@ python3 -m unittest discover -s tools/samen-meten/tests
 | `werk/beeld-N.json` | De metingen, één bestand per beeld |
 | `art/` | Losse lagen uit bestaande art, gemaakt door `make_art.py`. Meetmateriaal, geen productie-art |
 | `art/maten.json` | Wat uit de pixels is gelezen |
-| `begin_beeld_1.py` | De eerste voorstellen, uitgerekend vanaf de plek van de boot |
+| `sloep.py` | Boot, banken, dolken, mannen en riemen. Elke beeld bouwt hierop, dus alles past bij elkaar |
+| `begin_beeld_1.py` | Beeld 1, de achtervolging |
+| `begin_beeld_2.py` | Beeld 2, de golf boven je. Ligging van de boot en de golflijnen uit de pixels |
+| `art/zee-N.png` | Achtergrond van beeld N zonder boot, man en tekst. Bestaat die, dan gebruikt het programma die in plaats van het storyboardbeeld |
 
 `make_art.py` heeft pillow, numpy en scipy nodig; de rest alleen Python. De sleutel van de agent staat in `.cache/` en gaat niet mee in git.
 

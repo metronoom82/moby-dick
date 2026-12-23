@@ -82,6 +82,15 @@ class Test(unittest.TestCase):
         self.assertEqual(json.dumps(self.w.doc(1)), voor)
         self.assertEqual(server.Werk(self.t.name).doc(1), self.w.doc(1))
 
+    def test_golf_moet_boven_de_boot_uit_torenten(self):
+        doc = {"items": [{"id": "boot", "soort": "beeld", "punten": [[-5, 440], [1371, 916]], "extra": {"leeg_boven": .117}},
+                         {"id": "golf-top", "soort": "lijn", "punten": [[0, 300], [930, 63]]}]}
+        c = server.controles(doc)
+        self.assertIn("433 px", c[-1]["tekst"])
+        self.assertTrue(c[-1]["ok"])
+        doc["items"][1]["punten"] = [[0, 300], [930, 280]]
+        self.assertFalse(server.controles(doc)[-1]["ok"])
+
     def test_http(self):
         s = server.maak("127.0.0.1", 0, self.t.name + "/h", self.t.name + "/sleutel")
         threading.Thread(target=s.serve_forever, daemon=True).start()

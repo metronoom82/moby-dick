@@ -223,9 +223,22 @@ Alles bestaat uit losse lagen die we steeds hergebruiken. Zo zijn er geen losse 
 
 ---
 
+## Maten van beeld 2, de golf boven je
+
+Gemeten in `tools/samen-meten/art/zee-2.png`, de zee van dit beeld zonder boot:
+
+- De top van de golf komt tot y = 63. De horizon staat op y = 279, de rand van de boot op y = 496.
+- De golfmuur loopt van x = 360 tot x = 1350 en is 216 px hoger dan de horizon, 433 px hoger dan de boot.
+- De boot staat hier lager dan in beeld 1: bovenkant van de pak op y = 440, 35% van de hoogte.
+- De mannen staan in de rekker, niet in de trek. In dit beeld gaan de bladen net het water in.
+- De walvis is hier niet te zien. Er staat een punt op zijn plek, achter de golfmuur.
+- De donkerste band in de voorkant van de golf ligt 120 tot 330 px onder de rand. Dat is waar het water omhoog krult.
+
+Het programma rekent na: "De golf steekt 433 px boven de rand van de boot uit (grens 300 px)."
+
 ## Maten van beeld 1
 
-De plek van sloep, bemanning, riemen, walvis, golven, harpoen en lijn staat in `tools/samen-meten/werk/beeld-1.json`. Bekijken en verschuiven kan met `tools/samen-meten/`. Bij verschil met het storyboard gelden deze maten.
+De plek van sloep, bemanning, riemen, walvis, golven, harpoen en lijn staat in `tools/samen-meten/werk/beeld-1.json` en `werk/beeld-2.json`. Bekijken en verschuiven kan met `tools/samen-meten/`. Bij verschil met het storyboard gelden deze maten.
 
 - Zichtbaar zijn vier mannen: Queequeg en drie roeiers. Jij bent Ishmael en ziet jezelf niet.
 - De mannen zitten om en om, elk tegenover zijn eigen dol.

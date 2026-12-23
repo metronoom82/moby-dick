@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 31,
+ "rev": 35,
  "items": [
   {
    "id": "horizon",
@@ -541,25 +541,40 @@
    "soort": "beeld",
    "punten": [
     [
-     922,
-     545.2
+     922.0,
+     549.4
     ],
     [
-     944,
-     567.2
+     944.0,
+     563.1
     ]
    ],
-   "reden": "Ontbreekt in de tekening. Moet er op deze plek bij.",
+   "reden": "Dol meegeschaald met de boot, zodat de cirkel in beeld 1 en 2 even groot is.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 23
+    "agent": 33
    },
    "extra": {
     "bij": "boot"
    },
-   "status_reden": "Plek klopt met de riem. De dol zelf moet nog getekend worden."
+   "status_reden": "Plek klopt met de riem. De dol zelf moet nog getekend worden.",
+   "vorig": {
+    "punten": [
+     [
+      922,
+      545.2
+     ],
+     [
+      944,
+      567.2
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "dol-roeier-3",
@@ -568,25 +583,40 @@
    "soort": "beeld",
    "punten": [
     [
-     106,
-     689.1
+     106.0,
+     693.3
     ],
     [
-     128,
-     711.1
+     128.0,
+     706.9
     ]
    ],
-   "reden": "Ontbreekt in de tekening. Moet er op deze plek bij.",
+   "reden": "Dol meegeschaald met de boot, zodat de cirkel in beeld 1 en 2 even groot is.",
    "herkomst": "voorstel",
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 24
+    "agent": 35
    },
    "extra": {
     "bij": "boot"
    },
-   "status_reden": "Plek klopt met de riem. De dol zelf moet nog getekend worden."
+   "status_reden": "Plek klopt met de riem. De dol zelf moet nog getekend worden.",
+   "vorig": {
+    "punten": [
+     [
+      106,
+      689.1
+     ],
+     [
+      128,
+      711.1
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
   },
   {
    "id": "harpoenvork",
@@ -961,6 +991,26 @@
    "wie": "agent",
    "tijd": "2026-12-22T23:39:05Z",
    "tekst": "Boot: vraag voor jou"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Dol van Queequeg: verplaatst"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Dol van Queequeg: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Dol van roeier 3: verplaatst"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Dol van roeier 3: goedgekeurd"
   }
  ]
 }

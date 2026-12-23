@@ -244,6 +244,12 @@ def controles(doc):
         zicht = max(0, min(H, y1) - max(0, y0)) / H
         meld(x0 <= 0 and x1 >= B and y1 >= H, "boot", "De boot loopt door tot de randen van het beeld")
         meld(zicht <= .42, "boot", f"Van de punt tot onderaan is de boot {zicht * 100:.0f}% van de hoogte (grens 42%)")
+    rand = it.get("golf-top")
+    if boot and rand:                                   # in de storm moet een golf boven je uit torenten
+        (bx0, by0), (bx1, by1) = boot["punten"]
+        by0 += boot.get("extra", {}).get("leeg_boven", 0) * (by1 - by0)
+        hoogte = by0 - min(p[1] for p in rand["punten"])
+        meld(hoogte >= 300, "golf-top", f"De golf steekt {hoogte:.0f} px boven de rand van de boot uit (grens 300 px)")
     vorige = None
     for i in doc["items"]:
         e = i.get("extra", {})
@@ -307,9 +313,10 @@ class Balie(BaseHTTPRequestHandler):
                         return self.stuur(200, {"rev": doc["rev"], "zelfde": True})
                     return self.stuur(200, dict(doc, controles=controles(doc), scenes=SCENES))
             naam = u.path.lstrip("/") or "index.html"
-            m = re.fullmatch(r"frame/([2-7])\.png", naam)
+            m = re.fullmatch(r"frame/([1-7])\.png", naam)
             if m:
-                pad = FRAMES / f"frame-{m[1]}.png"
+                schoon = HIER / "art" / f"zee-{m[1]}.png"       # lay-out zonder boot, als die er is
+                pad = schoon if schoon.exists() else FRAMES / f"frame-{m[1]}.png"
             elif re.fullmatch(r"art/[a-z0-9-]+\.png", naam):
                 pad = HIER / naam
             elif re.fullmatch(r"(index\.html|app\.js|stijl\.css)", naam):

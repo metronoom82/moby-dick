@@ -119,6 +119,34 @@ def measure(im, a):
     return out
 
 
+def golf(x):
+    """De zee-oppervlakte van beeld 2, zoals die in het storyboard is opgebouwd."""
+    return 300 - 238 * np.exp(-((x - 930) / 400) ** 2) + 7 * np.sin(x / 47) + 4 * np.sin(x / 21)
+
+
+def gronden():
+    """Beeld 2: dezelfde zee met de golf, maar zonder boot, en de oppervlakte uit de pixels meten.
+
+    De golf is er in `heave` in geschoven, dus het verschil met de zee zonder golf is precies het water.
+    """
+    base = sb.tone(sb.background(), .84, .8, (.96, 1.02, 1.0), 1.08)
+    raw = base.copy()
+    im = sb.heave(base, golf, 1.1)
+    Image.fromarray(np.clip(im, 0, 255).astype("uint8")).save(OUT + "zee-2.png", optimize=True)
+    d = np.abs(im - raw).mean(-1) > 6
+    lum = im.mean(-1)
+    xs = list(range(0, 1366, 30))
+    top, hol = [], []
+    for x in xs:
+        t = int(np.flatnonzero(d[:, x]).min())
+        top.append(t)
+        hol.append(t + 120 + int(np.argmin(lum[t + 120:min(t + 330, 768), x])))
+    hor = int(250 + np.argmax(-np.diff(raw.mean(-1)[250:320].mean(1))) + 1)
+    breed = [x for x, t in zip(xs, top) if t < hor]
+    return {"x": xs, "top": top, "holte": hol, "horizon_2": hor,
+            "muur": [min(breed), max(breed), min(top), int(golf(930))], "rand": [int(golf(60)), int(golf(1300))]}
+
+
 DOFT_X = [(540, 838), (460, 916), (360, 1016), (228, 1152)]      # ends of the thwarts, read off the drawing
 
 
@@ -131,7 +159,7 @@ if __name__ == "__main__":
     m["doften"] = [[x0, t, x1, b + 1] for (x0, x1), (t, b) in zip(DOFT_X, m["doften"])]
     for k, (x0, t, x1, b) in enumerate(m["doften"], 1):
         save(im[t:b, x0:x1], np.ones((b - t, x1 - x0)), f"doft-{k}.png")
-    m.update(walvis=whale_box, bemanning=crew())
+    m.update(walvis=whale_box, bemanning=crew(), zee_2=gronden())
     with open(OUT + "maten.json", "w") as f:
         json.dump(m, f, indent=1)
     print(json.dumps(m))

@@ -45,7 +45,7 @@ const item = id => doc && doc.items.find(i => i.id === id);
 const kleinste = p => [Math.min(...p.map(q => q[0])), Math.min(...p.map(q => q[1]))];
 function tekenKunst() {
   kpen.clearRect(0, 0, B, H);
-  const bg = plaatje(n === 1 ? 'art/zee-1.png' : `frame/${n}.png`);
+  const bg = plaatje(`frame/${n}.png`);
   if (bg.klaar) kpen.drawImage(bg.img, 0, 0);
   kpen.imageSmoothingQuality = 'high';
   for (const i of doc.items) {
