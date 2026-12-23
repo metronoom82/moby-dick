@@ -354,6 +354,18 @@ getekend; het blad blijft zo zichtbaar, zoals in de oude tekening.
    de tekening doet. Nu lopen alle vier evenwijdig en zakken de bladen naar het water, in plaats van er
    boven te zweven.
 
+6. **De werpspiegel zat los van zijn hand.** In beeld 4 begint `harpoen` op (623, 505) terwijl de staande
+   Queequeg daar niet is: de spelende hand had hem verplaatst. `harpoen()` zet het ijzer nu op zijn
+   rechtervuist, gemeten met dezelfde `vuisten()`-regel — bij een staande figuur hangen de armen, dus is
+   zijn band .40-.66 in plaats van .26-.52, en de meting landt op de knokkels van beide handen (0,165 en
+   0,763 van de breedte), in de zoom nagekeken.
+
+Daarnaast is er iets dat meten niet oplost: **er is geen werparm.** De bemanning is expres zonder attributen
+geknipt — `PROMPTS-v04.md` zegt "no boat, bench, oar, rope, harpoon, props" — en `queequeg-staat.png` is een
+figuur van achteren met hangende armen. Het ijzer start nu op zijn vuist en wijst opwaarts naar de walvis,
+wat leest als "gereed", niet als "werpend". Een werpende Queequeg is een **nieuw artstuk**: een prompt, een
+kandidaat, en jouw goedkeuring. Geen maat die ik in de bestaande cel kan zetten.
+
 Fase per beeld, omdat een bemanning in de maat roeit en een beeld één moment toont: 1 vangen (de bladen
 vangen net het water), 2 en 3 doorhalen (door de golf, de walvis vlakbij), 4 doorhalen terwijl Queequeg
 werpt, 6 doorhalen als de lijn uitloopt, 7 uitlopen met de bladen plat.

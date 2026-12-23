@@ -185,6 +185,8 @@ class Werk:
                         raise Fout("Maat moet een getal zijn")
                 elif k not in ("doft", "man", "dol", "bij"):
                     raise Fout("Maat klopt niet")
+                elif w is None:
+                    pass                                  # geen verwijzing: een riem in de dol hoort bij geen hand
                 elif not isinstance(w, str) or not ID.fullmatch(w):
                     raise Fout("Verwijzing klopt niet")
             it["extra"] = {**it.get("extra", {}), **v}

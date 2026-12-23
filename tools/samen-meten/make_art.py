@@ -58,7 +58,7 @@ CREW = {
 FASEN = {"vooruit": 0, "trek": 1, "einde": 3}   # 'herstel' is in het spel een alias van 'vooruit', geen eigen pose
 
 
-def vuisten(im):
+def vuisten(im, zij=None, band=(.26, .52)):
     """Middelpunt van de vuisten, uit de pixels van de tekening zelf.
 
     Huid is het enige spoor. De armen hangen van de schouders naar de greep, dus liggen de
@@ -76,12 +76,17 @@ def vuisten(im):
         return None
     d = r[y, x] > np.quantile(r[y, x], .55)
     x, y = x[d], y[d]
-    band = (y / h >= .26) & (y / h <= .52)
-    x, y = x[band], y[band]
+    r, g = band
+    inband = (y / h >= r) & (y / h <= g)       # zittend hangt zijn hand op .26-.52, staand op .40-.66
+    x, y = x[inband], y[inband]
     if len(x) < 12:
         return None
     greep = (y / h) >= np.quantile(y / h, .70)
-    return [round(float(x[greep].mean()) / w, 3), round(float(y[greep].mean()) / h, 3)]
+    x, y = x[greep], y[greep]
+    if zij:                                   # één hand: van een figuur van achteren is rechts zijn rechts
+        v = x >= np.quantile(x, .66) if zij > 0 else x <= np.quantile(x, .34)
+        x, y = x[v], y[v]
+    return [round(float(x.mean()) / w, 3), round(float(y.mean()) / h, 3)]
 
 
 def crew():
@@ -578,6 +583,8 @@ if __name__ == "__main__":
         save(im[t:b, x0:x1], np.ones((b - t, x1 - x0)), f"doft-{k}.png")
     twee, rest = gronden()
     maten, handpunt = crew()
+    handpunt["queequeg-staat"] = vuisten(Image.open(OUT + "queequeg-staat.png").convert("RGBA"),
+                                         zij=1, band=(.40, .66))
     m.update(walvis=whale_box, bemanning=maten, handpunt=handpunt, zee_2=twee, zee_rest=rest, benodigd=lagen())
     with open(OUT + "maten.json", "w") as f:
         json.dump(m, f, indent=1)

@@ -135,6 +135,17 @@ class Test(unittest.TestCase):
         doc["items"][1]["punten"] = [[700, 100], [780, 300]]            # hij zit aan de outside van zijn dol
         self.assertFalse(dolcheck()[0]["ok"])
 
+    def test_extra_wisst_een_verwijzing(self):
+        # een riem die in de dol rust, hoort bij geen hand: `man` mag weg
+        self.w.doe(1, [{"wat": "nieuw", "id": "r", "naam": "Riem", "laag": "Riemen", "soort": "riem",
+                        "punten": [[10, 10], [20, 20], [30, 30]], "beeld": "riem", "extra": {"man": "a"}}],
+                   "agent")
+        rev = self.w.doc(1)["rev"]
+        self.w.doe(1, [{"wat": "extra", "id": "r", "extra": {"man": None}, "rev": rev}], "agent")
+        self.assertIsNone(self.it("r")["extra"]["man"])
+        with self.assertRaises(server.Fout):
+            self.w.doe(1, [{"wat": "extra", "id": "r", "extra": {"man": 7}}], "agent")   # mag niet
+
     def test_http(self):
         s = server.maak("127.0.0.1", 0, self.t.name + "/h", self.t.name + "/sleutel")
         threading.Thread(target=s.serve_forever, daemon=True).start()

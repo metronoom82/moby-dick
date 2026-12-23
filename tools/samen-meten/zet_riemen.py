@@ -14,6 +14,7 @@ Beeld 5 overslaat dit script: daar ligt de sloep om. In beeld 4 staan de roeiers
 Queequeg op en werpt; zijn bank, dol en riem zijn daar apart gemeten en blijven zoals ze zijn.
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -37,7 +38,7 @@ ANKER = {  # beeld: (maat van de bemanning, houding)
 }
 RAAK = ("doft-", "queequeg", "roeier-", "riem-", "dol-")
 # In beeld 4 staat Queequeg op en werpt; zijn bank, dol en riem zijn daar apart voor gemeten.
-OVERSLAAN = {4: {"queequeg", "riem-queequeg", "dol-queequeg"}}
+OVERSLAAN = {4: {"queequeg", "riem-queequeg", "dol-queequeg"}}   # riem-queequeg: zie werp_riem()
 REDEN = "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank."
 
 
@@ -48,6 +49,31 @@ def nieuw(id_, naam, laag, soort, punten, reden, herkomst="voorstel", beeld=None
 
 def binnen(p):
     return 0 <= p[0] <= sloep.B and 0 <= p[1] <= sloep.D
+
+
+def harpoen(bestaand, akkoord_=True):
+    """Zet de werpspieg in zijn rechterhand. De art-set is zonder attributen gemaakt: hij staat met
+    hangende armen, dus het ijzer kan niet hoger beginnen dan zijn vuist. Een opgeheven werparm is een
+    nieuw artstuk, geen maatwijziging."""
+    if "harpoen" not in bestaand or "queequeg" not in bestaand:
+        return []
+    (x0, y0), (x1, y1) = bestaand["queequeg"]["punten"]
+    hand = M.get("handpunt", {}).get("queequeg-staat")
+    if not hand:
+        return []
+    hx, hy = x0 + hand[0] * (x1 - x0), y0 + hand[1] * (y1 - y0)
+    p = bestaand["harpoen"]["punten"]
+    ax, ay = p[2][0] - p[0][0], p[2][1] - p[1 - 1][1]
+    l = math.hypot(ax, ay) or 1
+    akt = [{"wat": "zet", "id": "harpoen",
+            "punten": [[round(hx, 1), round(hy, 1)],
+                       [round(hx + ax / l * l / 2, 1), round(hy + ay / l * l / 2, 1)],
+                       [round(hx + ax, 1), round(hy + ay, 1)]],
+            "reden": "In zijn rechterhand, op de maat die `handpunt` in maten.json meet."}]
+    if akkoord_:
+        akt.append({"wat": "status", "id": "harpoen", "status": "akkoord",
+                    "status_reden": "Hand van de staande Queequeg, gemeten uit zijn art."})
+    return akt
 
 
 def bouw(n, bestaand):
@@ -75,6 +101,40 @@ def bouw(n, bestaand):
     return {a["id"]: a for g in groepen for a in g}
 
 
+def werp_riem(n, bestaand, akkoord_=True):
+    """In beeld 4 staat Queequeg op en werpt: zijn riem rust in zijn dol, zijn handen zijn vrij.
+
+    De boeking van het boek is dat de voorman bij de werpslag zijn riem in de dol laat liggen. De
+    riem houdt dezelfde 8,8 graden als de anderen en valt door zijn dol — anders staat er een los
+    hout in beeld en klopt de controle niet — maar hij houdt hem niet vast. Daarom gaat `man` eraf.
+    """
+    if n != 4 or "riem-queequeg" not in bestaand or "dol-queequeg" not in bestaand:
+        return [] if "harpoen" not in bestaand else harpoen(bestaand)
+    d = bestaand["dol-queequeg"]["punten"]
+    px, py = (d[0][0] + d[-1][0]) / 2, (d[0][1] + d[-1][1]) / 2
+    ux, uy = math.cos(sloep.HOEK), math.sin(sloep.HOEK)
+    h = sloep.hoogte(bestaand["queequeg"]["punten"]) if hasattr(sloep, "hoogte") else \
+        (bestaand["queequeg"]["punten"][1][1] - bestaand["queequeg"]["punten"][0][1])
+    lengte = 4.9 / 1.35 * h
+    gx, gy = px - ux * lengte * 1.35 / 4.9, py - uy * lengte * 1.35 / 4.9
+    s_ = min(lengte, max(lengte * .35, sloep.tot_rand(gx, gy, ux, uy)))
+    ar, ah = M["riem"]
+    it = bestaand["riem-queequeg"]
+    pun = [[round(gx, 1), round(gy, 1)], [round(px, 1), round(py, 1)],
+           [round(gx + ux * s_, 1), round(gy + uy * s_, 1)]]
+    akt = []
+    if [[round(v) for v in q] for q in pun] != [[round(v) for v in q] for q in it["punten"]]:
+        akt.append({"wat": "zet", "id": "riem-queequeg", "punten": pun,
+                    "reden": "Rust in zijn dol: hij staat en werpt, dus hij houdt hem niet vast."})
+    ex = {"man": None, "breed": round(s_ * ar / ah, 1)}
+    if any((it.get("extra") or {}).get(k) != v for k, v in ex.items()):
+        akt.append({"wat": "extra", "id": "riem-queequeg", "extra": ex})
+    if akkoord_ and akt:
+        akt.append({"wat": "status", "id": "riem-queequeg", "status": "akkoord",
+                    "status_reden": "Riem in de dol, handen vrij: de werpslag."})
+    return akt
+
+
 def een(n, doen, akkoord):
     ag = Agent(n=n)
     doc = ag.lees()
@@ -84,6 +144,7 @@ def een(n, doen, akkoord):
     buitenspel = {i for i in bestaand if i.startswith("dol-") and bestaand[i].get("herkomst") == "jij"
                   and not all(binnen(p) for p in bestaand[i]["punten"])}
     akt, gemist = [], []
+    akt += werp_riem(n, bestaand, akkoord) + harpoen(bestaand, akkoord)
     for id_, a in bouw(n, bestaand).items():
         if not id_.startswith(RAAK) or id_ in OVERSLAAN.get(n, set()):
             continue
