@@ -14,6 +14,8 @@ nav button{background:none;border-color:transparent;color:var(--zacht)}
 nav button[aria-current=true]{color:var(--tekst);border-color:var(--lijn);background:var(--vlak)}
 button[aria-pressed=true]{border-color:var(--tekst)}
 button.hoofd{background:var(--jij);border-color:var(--jij);color:#07131d}
+#proef{color:var(--zacht);font-size:12px;white-space:nowrap;text-decoration:none;border:1px solid transparent;padding:4px 7px}
+#proef:hover,#proef:focus-visible{color:var(--tekst);border-color:var(--lijn)}
 #verbinding{color:var(--zacht);font-size:14px;white-space:nowrap}
 #verbinding.weg{color:var(--fout)}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}

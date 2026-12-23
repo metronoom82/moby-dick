@@ -102,6 +102,65 @@ class Test(unittest.TestCase):
 
 
 
+    def test_cyclus_draait_op_de_boot_van_de_speler(self):
+        """De drie houdingen van de slag, op zijn box: zijn maat blijft, elke fase past erin."""
+        doc = {"beeld": 1, "items": [
+            {"id": "boot", "soort": "beeld", "laag": "Boot", "status": "akkoord", "beeld": "boot",
+             "punten": [[-7.9, 452], [1368.1, 928.2]], "extra": {}},
+            {"id": "horizon", "soort": "lijn", "laag": "Golven", "status": "akkoord", "punten": [[0, 279], [1365, 279]]},
+            {"id": "golf-hoogste", "soort": "lijn", "laag": "Golven", "status": "later", "punten": [[0, 170], [1365, 150]]},
+        ]}
+        c = z.cyclus(doc)
+        self.assertEqual([f["houding"] for f in c["fasen"]], list(z.FASEN))
+        self.assertEqual([set(f["stukken"]) for f in c["fasen"]], [set(c["fasen"][0]["stukken"])] * 3)
+        self.assertEqual({k: v["status"] for k, v in c["lijnen"].items()}, {"horizon": "akkoord", "golf-hoogste": "later"})
+        for f in c["fasen"]:
+            s = f["stukken"]
+            self.assertEqual(s["boot"]["punten"], doc["items"][0]["punten"], "zijn boot blijft de zijne")
+            for id_, _, _, _, dol, _, _ in z.sloep.MANNEN:
+                man, riem = s[id_], s[f"riem-{id_}"]
+                self.assertEqual(man["beeld"], f"{id_}-{f['houding']}")
+                p = s[f"dol-{dol}"]["punten"]
+                self.assertLess(math.hypot(riem["punten"][1][0] - (p[0][0] + p[-1][0]) / 2,
+                                           riem["punten"][1][1] - (p[0][1] + p[-1][1]) / 2), 16,
+                                f"de riem van {id_} ligt niet in zijn dol in {f['houding']}")
+                (x0, y0), (x1, y1) = man["punten"]
+                h = y1 - y0
+                hand = man["extra"]["hand"]
+                hx, hy = x0 + hand[0] * (x1 - x0), y0 + hand[1] * (y1 - y0)
+                (gx, gy), (dx, dy) = riem["punten"][0], riem["punten"][1]
+                t = max(0, min(1, ((hx - gx) * (dx - gx) + (hy - gy) * (dy - gy)) / max(1, (dx - gx) ** 2 + (dy - gy) ** 2)))
+                self.assertLess(math.hypot(gx + t * (dx - gx) - hx, gy + t * (dy - gy) - hy) / h, .06,
+                                f"{id_} houdt zijn riem niet in {f['houding']}")
+
+    def test_cyclus_roeit_niet_waar_de_sloep_omligt(self):
+        boot = {"id": "boot", "soort": "beeld", "laag": "Boot", "beeld": "boot",
+                "punten": [[0, 400], [1365, 876]], "extra": {}}
+        with self.assertRaises(KeyError):
+            z.cyclus({"beeld": 5, "items": [boot]})
+        with self.assertRaises(KeyError):
+            z.cyclus({"beeld": 1, "items": []})
+
+    def test_cyclus_werp_rolt_niet_terug_in_zijn_riem(self):
+        """Beeld 4: Queequeg staat en werpt. De slag bouwt de anderen; zijn stukken blijven zoals ze staan."""
+        doc = {"beeld": 4, "items": [
+            {"id": "boot", "soort": "beeld", "laag": "Boot", "beeld": "boot", "status": "akkoord",
+             "punten": [[-5, 470], [1371, 946.2]], "extra": {}},
+            {"id": "queequeg", "soort": "beeld", "laag": "Bemanning", "beeld": "queequeg-werp", "status": "akkoord",
+             "punten": [[630.8, 429.9], [729.3, 697.9]], "extra": {"hand": [0.727, 0.025]}},
+            {"id": "riem-queequeg", "soort": "riem", "laag": "Riemen", "beeld": "riem", "status": "akkoord",
+             "punten": [[763.3, 619.2], [1014.4, 654.5], [1325.0, 698.1]], "extra": {"man": None, "breed": 24.3}},
+            {"id": "dol-queequeg", "soort": "beeld", "laag": "Riemen", "status": "akkoord",
+             "punten": [[1003.4, 647.6], [1025.4, 661.3]], "extra": {}},
+        ]}
+        c = z.cyclus(doc)
+        for f in c["fasen"]:
+            self.assertNotIn("queequeg", f["stukken"], "de werpende man mag niet terug de riem in")
+            self.assertIn("roeier-1", f["stukken"])
+        self.assertEqual(set(c["meer"]), {"queequeg", "riem-queequeg", "dol-queequeg"})
+        self.assertEqual(c["meer"]["queequeg"]["beeld"], "queequeg-werp")
+        self.assertEqual(c["meer"]["riem-queequeg"]["punten"], doc["items"][2]["punten"])
+
     def test_een_verzette_boot_biedt_zijn_dollen_aan(self):
         """De dol van de speler die in beeld staat blijft staan — maar als de boot verzet is en de
         bouw eist hem meer dan 60 px op, dan krijgt hij een aanbod op de nieuwe rand (geen stilzwijgende

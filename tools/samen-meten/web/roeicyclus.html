@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proefspelen: roeien over de deining</title>
+<style>
+  :root { color-scheme: dark; --inkt: #e7e2d5; --dof: #99a6a3; --lijn: rgba(224,218,199,.16);
+          --goed: #67d08a; --warn: #f0c649; --fout: #ef6a5e; --blauw: #62b4ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10181b; color: var(--inkt); font: 14px/1.5 Georgia, 'Times New Roman', serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; padding: 14px 18px 10px; border-bottom: 1px solid var(--lijn); }
+  h1 { margin: 0; font-size: 19px; font-weight: 400; letter-spacing: -.01em; }
+  header p { margin: 0; color: var(--dof); font-size: 12px; }
+  main { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 16px; padding: 16px 18px 26px; align-items: start; }
+  figure { margin: 0; min-width: 0; }
+  .kader { position: relative; border: 1px solid var(--lijn); background: #1d282c; overflow: hidden; }
+  canvas { display: block; width: 100%; height: auto; }
+  aside { display: grid; gap: 14px; }
+  .blok { border: 1px solid var(--lijn); background: rgba(20,29,33,.9); padding: 12px 13px 13px; }
+  .blok h2 { margin: 0 0 9px; font-size: 11px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: #c0ad7d; }
+  .knoppen { display: flex; flex-wrap: wrap; gap: 5px; }
+  button { font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; padding: 7px 9px; border: 1px solid var(--lijn);
+           background: #1b282c; color: #c5ceca; cursor: pointer; }
+  button:hover, button:focus-visible { border-color: rgba(198,181,141,.65); color: #f0e9d7; outline: none; }
+  button[aria-pressed=true] { border-color: #a9976c; background: #30372f; color: #efe4c6; }
+  label { display: block; margin: 9px 0 0; color: var(--dof); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+          letter-spacing: .06em; text-transform: uppercase; }
+  label span { color: var(--inkt); }
+  input[type=range] { width: 100%; margin: 4px 0 0; accent-color: #b6a072; }
+  table { width: 100%; border-collapse: collapse; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  th, td { text-align: left; padding: 3px 0; border-bottom: 1px solid rgba(224,218,199,.08); }
+  th { color: var(--dof); font-weight: 400; text-transform: uppercase; letter-spacing: .08em; font-size: 9px; }
+  td.a { text-align: right; }
+  .goed { color: var(--goed); } .warn { color: var(--warn); } .fout { color: var(--fout); }
+  .oordeel { margin: 0; font-size: 13px; }
+  .uitleg { margin: 8px 0 0; color: var(--dof); font-size: 12px; }
+  a { color: #cbb88b; }
+  .verborgen { display: none; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Proefspelen: roeien over de deining</h1>
+  <p>Beweging met de gemeten maten, in eenvoudige vormen. <a href="/">terug naar Samen Meten</a></p>
+</header>
+<main>
+  <figure>
+    <div class="kader"><canvas id="doek" width="1365" height="768"></canvas></div>
+    <p class="uitleg" id="status">laden…</p>
+  </figure>
+  <aside>
+    <div class="blok">
+      <h2>Beeld</h2>
+      <div class="knoppen" id="beelden"></div>
+      <p class="uitleg">Beeld 5 staat over: daar ligt de sloep om, dus roeit niemand.</p>
+    </div>
+    <div class="blok">
+      <h2>De slag</h2>
+      <div class="knoppen">
+        <button id="speel" aria-pressed="true">pauze</button>
+        <button id="spoor" aria-pressed="false">spoor van het blad</button>
+        <button id="lijnen" aria-pressed="true">meetlijnen</button>
+      </div>
+      <label>tempo <span id="tempo-waarde"></span></label>
+      <input type="range" id="tempo" min="14" max="44" step="1" value="24">
+      <label>trappen per slag <span id="trappen-waarde"></span></label>
+      <input type="range" id="trappen" min="1" max="6" step="1" value="1">
+      <label>fase <span id="fase-waarde"></span></label>
+      <input type="range" id="fase" min="0" max="1000" step="1" value="0">
+    </div>
+    <div class="blok">
+      <h2>Deining</h2>
+      <label>hoogte <span id="golf-waarde"></span></label>
+      <input type="range" id="golf" min="0" max="240" step="10" value="40">
+      <label>lengte <span id="golf-l-waarde"></span></label>
+      <input type="range" id="golf-l" min="1400" max="6000" step="100" value="2600">
+      <label>snelheid <span id="stroom-waarde"></span></label>
+      <input type="range" id="stroom" min="0" max="300" step="10" value="120">
+      <p class="uitleg" id="golf-maat"></p>
+      <p class="uitleg" id="golf-hoek"></p>
+    </div>
+    <div class="blok">
+      <h2>Meting per riem</h2>
+      <table><thead><tr><th>roeier</th><th class="a">greep → hand</th><th class="a">blad</th></tr></thead>
+        <tbody id="meter"></tbody></table>
+      <p class="oordeel" id="oordeel"></p>
+    </div>
+  </aside>
+</main>
+<script src="roeicyclus.js"></script>
+</body>
+</html>

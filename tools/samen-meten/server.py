@@ -11,6 +11,7 @@ import math
 import os
 import re
 import secrets
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -397,6 +398,25 @@ def controles(doc):
     return uit
 
 
+def roeicyclus(doc):
+    """De slag in beweging, voor het proefspelen: drie houdingen op de maten van dit beeld.
+
+    Zelfde regel als hierboven: de maten komen uit het werk, de geometrek uit `zet_riemen`. Deze route
+    schrijft niets — wat er op het scherm staat, is wat de tool zou zetten als hij mocht, en de speler
+    beslist nog steeds per stuk.
+    """
+    if str(HIER) not in sys.path:
+        sys.path.insert(0, str(HIER))
+    try:
+        import zet_riemen
+    except ImportError as f:                       # de tool is er, maar draait niet (onvolledige installatie)
+        raise Fout(f"De bouwer ontbreekt: {f}") from f
+    try:
+        return zet_riemen.cyclus(doc)
+    except KeyError as f:
+        raise Fout(f.args[0] if f.args else str(f)) from f
+
+
 class Balie(BaseHTTPRequestHandler):
     werk = None
     sleutel = ""
@@ -426,6 +446,10 @@ class Balie(BaseHTTPRequestHandler):
                     if q.get("rev", [""])[0] == str(doc["rev"]):
                         return self.stuur(200, {"rev": doc["rev"], "zelfde": True})
                     return self.stuur(200, dict(doc, controles=controles(doc), scenes=SCENES))
+            if u.path == "/api/roeicyclus":
+                q = parse_qs(u.query)
+                with self.werk.slot:
+                    return self.stuur(200, roeicyclus(self.werk.doc(int(q.get("n", ["1"])[0]))))
             naam = u.path.lstrip("/") or "index.html"
             m = re.fullmatch(r"frame/([1-7])\.png", naam)
             if m:
@@ -433,7 +457,7 @@ class Balie(BaseHTTPRequestHandler):
                 pad = schoon if schoon.exists() else FRAMES / f"frame-{m[1]}.png"
             elif re.fullmatch(r"art/[a-z0-9-]+\.png", naam):
                 pad = HIER / naam
-            elif re.fullmatch(r"(index\.html|app\.js|stijl\.css)", naam):
+            elif re.fullmatch(r"(index\.html|roeicyclus\.html|app\.js|roeicyclus\.js|stijl\.css)", naam):
                 pad = HIER / "web" / naam
             else:
                 return self.stuur(404, {"fout": "Niet gevonden"})

@@ -275,6 +275,8 @@ HOUDEN = werkt en past. AANPASSEN = idee blijft, waarden of vorm veranderen. VER
 2. Nieuwe productie-art op de gemeten maten: omslaande boot met grijpende armen, mannelijke armen die riemen vastzetten, de staande worp, de mist, de stormlucht.
 3. De vergelijking hierboven doorlopen en akkoord: wat blijft, wat verandert er.
 4. Proefspelen van roeien over golven met eenvoudige vormen, dan pas de definitieve art in de game.
+   **Er staat een proef: `tools/samen-meten/web/roeicyclus.html`** — de slag in drie houdingen over een
+   deining, met de meting ernaast. Bewegen, kijken, en dan beslissen wat er verandert.
 
 # Nieuwe lagen, eerst gemeten, toen getekend
 
@@ -516,6 +518,39 @@ De plek van sloep, bemanning, riemen, walvis, golven, harpoen en lijn staat in `
 - Twee dollen moeten er nog bij getekend worden: die van Queequeg en van roeier 3.
 
 ---
+
+# Proefspelen: de slag gaat bewegen
+
+Het vierde punt hierboven — proefspelen met eenvoudige vormen — vraagt beweging, en beweging kun je
+niet meten door te staan. `tools/samen-meten/web/roeicyclus.html` (knop rechtsboven in het programma)
+haalt de drie houdingen van één slag uit `zet_riemen.bouw()`, precies zoals die naar het werk zouden
+gaan, en laat de boot erover stuiten. De route `GET /api/roeicyclus` **leest alleen**; het revisienummer
+van het beeld blijft wat het is, en de test houdt dat tegen.
+
+Wat de eerste ronde zegt, met 40 px deining over 2600 px golflengte:
+
+Beeld 5 ontbreekt: daar ligt de sloep om, dus roeit niemand. Queequeg telt in beeld 4 niet mee — hij
+staat en werpt, en zijn doos blijft zoals de speler hem gezet heeft.
+
+| Beeld | Blad boven water | Diepst droog |
+|---|---|---|
+| 1, De achtervolging | roeier 3: 10 % van de tijd | 13 px |
+| 2, Golf boven je | roeier 3: 10 % | 14 px |
+| 3, Stilte | roeier 3: 10 % | 14 px |
+| 4, De walvis komt boven | roeier 3: 10 %, roeier 1: 3 % | 14 px, 1 px |
+| 6, Lantaarn | Queequeg: 25 % | 6 px |
+| 7, De Pequod | Queequeg: 25 % | 6 px |
+
+De boot kantelt overal 2,8° — die hangt alleen aan hoogte en lengte van de golf, niet aan het beeld.
+
+Twee dingen vallen op. Roeier 3, de man die het dichtst bij jou zit, is in de vier roeiende beelden de
+zwakste: zijn riem loopt door tot de beeldrand, dus zijn blad staat het verst van de as en de deining
+tilt het eerst uit het water. En in beeld 6 en 7 is het Queequeg, want daar roeit hij aan de andere
+kant en langer. De gemeten golflijnen van een beeld zijn overigens de muur van een brekende golf — geen
+deining waar je op stut. Die twee lopen niet door elkaar: de hoogte op de knop is altijd een proefwaarde.
+
+Of 10 % droog speelt als knullig, of juist als het ademen van de boot, is kijken en spelen — geen
+rekensom. Dat is jouw beurt: `roeicyclus.html`, beeld 1, en dan de hoogte optrekken tot het blad loslaat.
 
 # Voor later
 

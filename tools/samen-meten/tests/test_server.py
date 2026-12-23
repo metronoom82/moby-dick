@@ -242,8 +242,7 @@ class Test(unittest.TestCase):
                 with urllib.request.urlopen(rq, timeout=5) as r:
                     return r.status, r.headers, r.read()
             except urllib.error.HTTPError as f:
-                f.read()
-                return f.code, f.headers, b""
+                return f.code, f.headers, f.read()
         self.assertIsNone(vraag("/")[1]["X-Frame-Options"])
         self.assertEqual(vraag("/art/../server.py")[0], 404)
         self.assertEqual(vraag("/api/beeld?n=8")[0], 400)
@@ -252,6 +251,13 @@ class Test(unittest.TestCase):
         self.assertEqual(vraag("/api/doe", nieuw, **{"Content-Type": "application/json", "X-Agent-Sleutel": "fout"})[0], 403)
         self.assertEqual(vraag("/api/doe", nieuw, **{"Content-Type": "application/json"})[0], 200)
         self.assertEqual(json.loads(vraag("/api/beeld?n=1")[2])["items"][0]["herkomst"], "jij")
+        # het proefspelen: de pagina wordt geleverd, en een beeld zonder boot geeft een reden, geen ramp
+        self.assertEqual(vraag("/roeicyclus.html")[0], 200)
+        self.assertEqual(vraag("/roeicyclus.js")[0], 200)
+        voor = json.loads(vraag("/api/beeld?n=1")[2])["rev"]
+        code, _, lijf = vraag("/api/roeicyclus?n=1")
+        self.assertEqual((code, json.loads(lijf)["fout"]), (400, "Er staat geen boot in dit beeld"))
+        self.assertEqual(json.loads(vraag("/api/beeld?n=1")[2])["rev"], voor, "proefspelen schrijft niets in het werk")
 
 
 if __name__ == "__main__":

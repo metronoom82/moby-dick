@@ -127,6 +127,34 @@ zegt letterlijk *"aanbod van de agent aanvaard, op verzoek van de speler in de c
 - De doos en de tekening gaan allebei naar de speler als strijd — `plaatje` is van de agent, `zet` op een
   stuk van `jij` niet. Tot die klik staat de werparm in de smalle doos en is hij geknepen.
 
+## Proefspelen van de slag over de deining
+
+Stilstaan beantwort de vraag niet. Roeien over golven is beweging: blijft in elke houding de greep in
+zijn handen, gaat het blad onder de waterspiegel, en houdt de dol het uit als de boot op een swell
+stut? Daarom is er `/roeicyclus.html` — bereikbaar via de knop rechtsboven in het meetprogramma.
+
+- `GET /api/roeicyclus?n=N` geeft de drie houdingen van één slag (`vooruit`, `trek`, `einde`), gebouwd
+  door dezelfde `bouw()` die de beelden schrijft. **De route leest alleen**: het revisienummer van het
+  werk verandert niet (`test_http` bewaakt het), dus wat hier te zien is, is wat de tool zou zetten als
+  hij mocht — de klik blijft van de speler.
+- De deining is een kunstmatige swell met drie knoppen (hoogte, lengte, snelheid). De gemeten
+  golflijnen van een beeld zijn de *muur* van een brekende golf, niet het water waar de sloep op stut;
+  die twee lopen niet door elkaar. De hoogte staat daarom altijd op een proefwaarde van 40 px.
+- De waterlijn ankert op het hoogste blad van dit beeld, min 8 px. Zet de deining op nul en elk blad is
+  nat; verhoog en het eerste blad dat loskomt is de zwakste plek van die tekening.
+- De meting die op het scherm staat is dezelfde als die van het programma: greep binnen 6 % van de
+  zittende figuur, blad binnen 16 px van zijn dol. `test_cyclus_draait_op_de_boot_van_de_speler`
+  eist beide in elke houding, dus de animatie kan niet stilletjes anders rekenen dan het beeld.
+- Beeld 4 roeit met drie man: Queequeg staat en werpt. `OVERSLAAN` haalt hem uit de poses en `meer`
+  geeft zijn eigen doos en art terug, zodat hij mee over de golven gaat zonder terug de riem in te rollen.
+- Beeld 5 heeft geen cyclus: daar ligt de sloep om. De pagina zegt dat, de knop staat uit.
+
+Het eerste antwoord, bij 40 px deining over 2600 px golflengte (slag én golfplaats doorgetheren): het
+blad van roeier 3 — de man die het dichtst bij jou zit, wiens riem tot de beeldrand doorloopt — ligt in
+beeld 1, 2, 3 en 4 zo'n 10 % van de tijd boven water, tot 14 px diep. In beeld 6 en 7 is het Queequeg,
+25 % van de tijd, 6 px. De boot kantelt overal 2,8°.
+Of dat het gevoel van roeien draagt, is kijken en spelen, geen rekensom.
+
 ## Bestanden
 
 | Pad | Wat |
@@ -138,6 +166,7 @@ zegt letterlijk *"aanbod van de agent aanvaard, op verzoek van de speler in de c
 | `begin_beeld_1.py` | Beeld 1, de achtervolging |
 | `begin_beeld_2.py` | Beeld 2, de golf boven je. Ligging van de boot en de golflijnen uit de pixels |
 | `art/zee-N.png` | Achtergrond van beeld N zonder boot, man en tekst. Bestaat die, dan gebruikt het programma die in plaats van het storyboardbeeld |
+| `web/roeicyclus.html`, `web/roeicyclus.js` | Het proefspelen: de slag in beweging over een deining, met de meting ernaast |
 
 `make_art.py` heeft pillow, numpy en scipy nodig; de rest alleen Python. De sleutel van de agent staat in `.cache/` en gaat niet mee in git.
 

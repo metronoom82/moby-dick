@@ -187,15 +187,22 @@ def harpoen(bestaand, akkoord_=True):
     return akt
 
 
-def bouw(n, bestaand):
+FASEN = ("vooruit", "trek", "einde")     # de drie houdingen van één slag, zoals de art ze tekent
+
+
+def bouw(n, bestaand, houding=None):
     """Bouwt de bemanning van dit beeld, op de boot en de dollen zoals ze nu in het werk staan.
 
     De maten komen uit de `boot`-item zelf, niet uit een tabel: verplaatst of schaalt de speler de
     boot, dan loopt de bemanning mee. Een dol die de speler gezet heeft, blijft staan en de riem krijgt
     zijn hoek; valt die dol buiten het beeld, dan is er geen riem mogelijk en mag de agent een plek
     bieden — de speler beslist. ANKER houdt alleen nog de factor per beeld.
+
+    `houding` zet een fase naar keuze, voor het proefspelen; zonder die regel doet het beeld zelf mee
+    (ANKER) en schrijft dit script de riemen in zoals het verhaal ze vraagt.
     """
     km, houd = ANKER[n]
+    houd = houding or houd
     (bx, by), (x1, y1) = bestaand["boot"]["punten"]
     sx, sy = (x1 - bx) / 1376, (y1 - by) / 768
 
@@ -210,6 +217,47 @@ def bouw(n, bestaand):
             klaar[k] = [list(map(float, q)) for q in it["punten"]]
     groepen, _, _ = sloep.bouwen(M, P, nieuw, km * sy / .62, houding=houd, dol_klaar=klaar)
     return {a["id"]: a for g in groepen for a in g}
+
+
+def cyclus(doc):
+    """De drie houdingen van één slag, op de maten van dit beeld. Leest alleen, schrijft niets.
+
+    Roeien over golven is een vraag over beweging: blijft in elke fase de greep in zijn handen, gaat
+    het blad onder de waterspiegel, en houdt de dol het uit als de boot op de deining gaat? Daar geef
+    je geen antwoord op door stil te staan, dus dit laat precies zien wat `bouw` per fase zou zetten —
+    zonder dat er één regel in het werk verandert. De speler houdt dus zijn eigen stukken.
+    """
+    n, bestaand = doc["beeld"], {i["id"]: i for i in doc["items"]}
+    if n not in ANKER:
+        raise KeyError("In dit beeld roeit niemand: de sloep ligt om")
+    if "boot" not in bestaand:
+        raise KeyError("Er staat geen boot in dit beeld")
+    fasen = []
+    meer = {}
+    for f in FASEN:
+        stukken = {}
+        for id_, a in bouw(n, bestaand, houding=f).items():
+            # de boot hoort mee: hij is het anker van de slag en hij moet met de deining meegaan
+            if id_ in OVERSLAAN.get(n, set()):
+                # wie er niet roeit (beeld 4: de staande werp) blijft zoals de speler hem gezet heeft
+                it = bestaand.get(id_)
+                if it:
+                    meer[id_] = {"soort": it["soort"], "laag": it["laag"], "beeld": it.get("beeld"),
+                                 "punten": it["punten"], "extra": it.get("extra") or {}}
+                continue
+            if id_ == "boot" or id_.startswith(RAAK):
+                stukken[id_] = {"soort": a["soort"], "laag": a["laag"], "beeld": a.get("beeld"),
+                                "punten": a["punten"], "extra": a["extra"]}
+        fasen.append({"houding": f, "stukken": stukken})
+    vast = {id_: {"soort": it["soort"], "laag": it["laag"], "beeld": it.get("beeld"),
+                  "punten": it["punten"], "extra": it.get("extra") or {}}
+            for id_, it in bestaand.items()
+            if it.get("beeld") and (id_ == "walvis" or id_.startswith(("water-", "golf-")))}
+    # De golven zoals ze in dit beeld gemeten zijn (of nog niet): de pagina raadpleegt niets bij.
+    lijnen = {id_: {"punten": it["punten"], "soort": it["soort"], "status": it["status"]}
+              for id_, it in bestaand.items() if it["laag"] in ("Golven", "Walvis") and it["soort"] in ("lijn", "vlak")}
+    return {"beeld": n, "naam": doc.get("naam"), "maat": [sloep.B, sloep.D], "fasen": fasen,
+            "vast": vast, "meer": meer, "lijnen": lijnen, "anker": list(ANKER[n])}
 
 
 def werp_riem(n, bestaand, akkoord_=True):
