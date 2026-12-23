@@ -1,0 +1,1218 @@
+{
+ "beeld": 2,
+ "naam": "Golf boven je",
+ "maat": [
+  1365,
+  768
+ ],
+ "rev": 30,
+ "items": [
+  {
+   "id": "golf-top",
+   "naam": "Rand van de golf",
+   "laag": "Golven",
+   "soort": "lijn",
+   "punten": [
+    [
+     0,
+     300
+    ],
+    [
+     30,
+     306
+    ],
+    [
+     60,
+     306
+    ],
+    [
+     90,
+     300
+    ],
+    [
+     120,
+     297
+    ],
+    [
+     150,
+     297
+    ],
+    [
+     180,
+     291
+    ],
+    [
+     210,
+     282
+    ],
+    [
+     240,
+     279
+    ],
+    [
+     270,
+     282
+    ],
+    [
+     300,
+     285
+    ],
+    [
+     330,
+     279
+    ],
+    [
+     360,
+     273
+    ],
+    [
+     390,
+     267
+    ],
+    [
+     420,
+     261
+    ],
+    [
+     450,
+     246
+    ],
+    [
+     480,
+     225
+    ],
+    [
+     510,
+     210
+    ],
+    [
+     540,
+     204
+    ],
+    [
+     570,
+     195
+    ],
+    [
+     600,
+     180
+    ],
+    [
+     630,
+     167
+    ],
+    [
+     660,
+     159
+    ],
+    [
+     690,
+     144
+    ],
+    [
+     720,
+     123
+    ],
+    [
+     750,
+     99
+    ],
+    [
+     780,
+     87
+    ],
+    [
+     810,
+     78
+    ],
+    [
+     840,
+     72
+    ],
+    [
+     870,
+     63
+    ],
+    [
+     900,
+     63
+    ],
+    [
+     930,
+     69
+    ],
+    [
+     960,
+     75
+    ],
+    [
+     990,
+     72
+    ],
+    [
+     1020,
+     72
+    ],
+    [
+     1050,
+     78
+    ],
+    [
+     1080,
+     90
+    ],
+    [
+     1110,
+     102
+    ],
+    [
+     1140,
+     111
+    ],
+    [
+     1170,
+     129
+    ],
+    [
+     1200,
+     153
+    ],
+    [
+     1230,
+     174
+    ],
+    [
+     1260,
+     186
+    ],
+    [
+     1290,
+     195
+    ],
+    [
+     1320,
+     210
+    ],
+    [
+     1350,
+     222
+    ]
+   ],
+   "reden": "Witter dan wit schuim boven op de watermassa, punt voor punt gelezen uit de pixels van zee-2.png.",
+   "herkomst": "gemeten",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 8
+   },
+   "extra": {},
+   "status_reden": "Regelrecht uit de pixels van de achtergrond gehaald, met het oog nagelopen."
+  },
+  {
+   "id": "golf-holte",
+   "naam": "Donkere band in de golf",
+   "laag": "Golven",
+   "soort": "lijn",
+   "punten": [
+    [
+     0,
+     713
+    ],
+    [
+     30,
+     697
+    ],
+    [
+     60,
+     610
+    ],
+    [
+     90,
+     631
+    ],
+    [
+     120,
+     598
+    ],
+    [
+     150,
+     693
+    ],
+    [
+     180,
+     645
+    ],
+    [
+     210,
+     698
+    ],
+    [
+     240,
+     654
+    ],
+    [
+     270,
+     612
+    ],
+    [
+     300,
+     696
+    ],
+    [
+     330,
+     510
+    ],
+    [
+     360,
+     575
+    ],
+    [
+     390,
+     581
+    ],
+    [
+     420,
+     605
+    ],
+    [
+     450,
+     671
+    ],
+    [
+     480,
+     606
+    ],
+    [
+     510,
+     608
+    ],
+    [
+     540,
+     599
+    ],
+    [
+     570,
+     619
+    ],
+    [
+     600,
+     562
+    ],
+    [
+     630,
+     476
+    ],
+    [
+     660,
+     493
+    ],
+    [
+     690,
+     322
+    ],
+    [
+     720,
+     460
+    ],
+    [
+     750,
+     449
+    ],
+    [
+     780,
+     498
+    ],
+    [
+     810,
+     410
+    ],
+    [
+     840,
+     405
+    ],
+    [
+     870,
+     393
+    ],
+    [
+     900,
+     396
+    ],
+    [
+     930,
+     410
+    ],
+    [
+     960,
+     504
+    ],
+    [
+     990,
+     451
+    ],
+    [
+     1020,
+     496
+    ],
+    [
+     1050,
+     426
+    ],
+    [
+     1080,
+     480
+    ],
+    [
+     1110,
+     477
+    ],
+    [
+     1140,
+     489
+    ],
+    [
+     1170,
+     544
+    ],
+    [
+     1200,
+     556
+    ],
+    [
+     1230,
+     501
+    ],
+    [
+     1260,
+     504
+    ],
+    [
+     1290,
+     507
+    ],
+    [
+     1320,
+     514
+    ],
+    [
+     1350,
+     632
+    ]
+   ],
+   "reden": "De donkerste strook in de voorkant van de golf, gelezen uit de pixels. Laat zien waar het water omhoog krult.",
+   "herkomst": "gemeten",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 9
+   },
+   "extra": {},
+   "status_reden": "Regelrecht uit de pixels van de achtergrond gehaald, met het oog nagelopen."
+  },
+  {
+   "id": "golf-muur",
+   "naam": "Muur van de golf",
+   "laag": "Golven",
+   "soort": "vlak",
+   "punten": [
+    [
+     360,
+     63
+    ],
+    [
+     1350,
+     63
+    ],
+    [
+     1350,
+     279
+    ],
+    [
+     360,
+     279
+    ]
+   ],
+   "reden": "Het deel van de golf dat boven de horizon uitkomt: 990 px breed, 216 px hoog. Dit is de maat die je in dit beeld moet voelen.",
+   "herkomst": "gemeten",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 10
+   },
+   "extra": {},
+   "status_reden": "Regelrecht uit de pixels van de achtergrond gehaald, met het oog nagelopen."
+  },
+  {
+   "id": "horizon",
+   "naam": "Horizon",
+   "laag": "Golven",
+   "soort": "lijn",
+   "punten": [
+    [
+     0,
+     279
+    ],
+    [
+     1365,
+     279
+    ]
+   ],
+   "reden": "Zelfde horizon als in beeld 1. De golf steekt er hier bovenuit.",
+   "herkomst": "gemeten",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 11
+   },
+   "extra": {},
+   "status_reden": "Regelrecht uit de pixels van de achtergrond gehaald, met het oog nagelopen."
+  },
+  {
+   "id": "zicht",
+   "naam": "Zicht op de walvis",
+   "laag": "Walvis",
+   "soort": "punt",
+   "punten": [
+    [
+     1000.0,
+     150.0
+    ]
+   ],
+   "reden": "De walvis staat rechts van de boeg, maar achter de golfmuur. Deze punt markeert waar hij is.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 30
+   },
+   "extra": {},
+   "status_reden": "Boek: als de zee om je heen stijgt zie je de walvis niet meer. Dit moment is stilte en afwachten.",
+   "vorig": {
+    "punten": [
+     [
+      390,
+      83
+     ]
+    ],
+    "herkomst": "voorstel",
+    "status": "akkoord",
+    "status_door": "agent"
+   }
+  },
+  {
+   "id": "boot",
+   "naam": "Boot",
+   "laag": "Boot",
+   "soort": "beeld",
+   "punten": [
+    [
+     -5,
+     440.0
+    ],
+    [
+     1371,
+     916.2
+    ]
+   ],
+   "reden": "De sloep uit beeld 1, hier lager gezet. De golf moet er bovenuit torenten.",
+   "herkomst": "voorstel",
+   "status": "open",
+   "status_door": null,
+   "versies": {
+    "agent": 2
+   },
+   "beeld": "boot",
+   "extra": {
+    "leeg_boven": 0.117
+   }
+  },
+  {
+   "id": "doft-1",
+   "naam": "Bank van Queequeg",
+   "laag": "Boot",
+   "soort": "beeld",
+   "punten": [
+    [
+     535,
+     580.1
+    ],
+    [
+     833,
+     591.3
+    ]
+   ],
+   "reden": "Voorste bank, gemeten in de tekening.",
+   "herkomst": "gemeten",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 13
+   },
+   "beeld": "doft-1",
+   "extra": {
+    "bij": "boot"
+   },
+   "status_reden": "Bank gemeten in de tekening, hier lager gezet met de boot mee."
+  },
+  {
+   "id": "queequeg",
+   "naam": "Queequeg",
+   "laag": "Bemanning",
+   "soort": "beeld",
+   "punten": [
+    [
+     599.6,
+     510.0
+    ],
+    [
+     680.4,
+     644.2
+    ]
+   ],
+   "reden": "Boek: de harpoenier trekt de voorste riem, vlak bij de boeg, met zijn rug naar de walvis.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 17
+   },
+   "beeld": "queequeg-vooruit",
+   "extra": {
+    "bij": "boot",
+    "doft": "doft-1",
+    "heup": 0.56,
+    "hand": [
+     0.5,
+     0.37
+    ]
+   },
+   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter)."
+  },
+  {
+   "id": "riem-queequeg",
+   "naam": "Riem van Queequeg",
+   "laag": "Riemen",
+   "soort": "riem",
+   "punten": [
+    [
+     626.7,
+     558.0
+    ],
+    [
+     933.0,
+     596.2
+    ],
+    [
+     1109.9,
+     618.3
+    ]
+   ],
+   "reden": "Lengte berekend: 4,9 meter naast een zittende man van 1,35 meter.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 21
+   },
+   "beeld": "riem",
+   "extra": {
+    "bij": "boot",
+    "man": "queequeg",
+    "dol": "dol-queequeg",
+    "breed": 17.4
+   },
+   "status_reden": "Recht, in de handen en in de dol."
+  },
+  {
+   "id": "doft-2",
+   "naam": "Bank van roeier 1",
+   "laag": "Boot",
+   "soort": "beeld",
+   "punten": [
+    [
+     455,
+     614.8
+    ],
+    [
+     911,
+     627.9
+    ]
+   ],
+   "reden": "Gemeten in de tekening. Ligt voor de benen van de man erachter.",
+   "herkomst": "gemeten",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 14
+   },
+   "beeld": "doft-2",
+   "extra": {
+    "bij": "boot"
+   },
+   "status_reden": "Zelfde bank als in beeld 1."
+  },
+  {
+   "id": "roeier-1",
+   "naam": "Roeier 1",
+   "laag": "Bemanning",
+   "soort": "beeld",
+   "punten": [
+    [
+     736.4,
+     511.9
+    ],
+    [
+     827.6,
+     706.2
+    ]
+   ],
+   "reden": "Tweede van voren. Riem aan bakboord.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 18
+   },
+   "beeld": "roeier-1-vooruit",
+   "extra": {
+    "bij": "boot",
+    "doft": "doft-2",
+    "heup": 0.56,
+    "hand": [
+     0.5,
+     0.45
+    ]
+   },
+   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter)."
+  },
+  {
+   "id": "riem-roeier-1",
+   "naam": "Riem van roeier 1",
+   "laag": "Riemen",
+   "soort": "riem",
+   "punten": [
+    [
+     801.4,
+     598.1
+    ],
+    [
+     349.5,
+     625.7
+    ],
+    [
+     97.3,
+     641.1
+    ]
+   ],
+   "reden": "Lengte berekend: 4,9 meter naast een zittende man van 1,35 meter.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 22
+   },
+   "beeld": "riem",
+   "extra": {
+    "bij": "boot",
+    "man": "roeier-1",
+    "dol": "dol-bakboord-voor",
+    "breed": 25.3
+   },
+   "status_reden": "Recht, in de handen en in de dol."
+  },
+  {
+   "id": "doft-3",
+   "naam": "Bank van roeier 2",
+   "laag": "Boot",
+   "soort": "beeld",
+   "punten": [
+    [
+     355,
+     662.0
+    ],
+    [
+     1011,
+     681.8
+    ]
+   ],
+   "reden": "Gemeten in de tekening. Ligt voor de benen van de man erachter.",
+   "herkomst": "gemeten",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 15
+   },
+   "beeld": "doft-3",
+   "extra": {
+    "bij": "boot"
+   },
+   "status_reden": "Zelfde bank als in beeld 1."
+  },
+  {
+   "id": "roeier-2",
+   "naam": "Roeier 2",
+   "laag": "Bemanning",
+   "soort": "beeld",
+   "punten": [
+    [
+     491.2,
+     515.8
+    ],
+    [
+     628.8,
+     792.8
+    ]
+   ],
+   "reden": "Derde van voren. Riem aan stuurboord.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 19
+   },
+   "beeld": "roeier-2-vooruit",
+   "extra": {
+    "bij": "boot",
+    "doft": "doft-3",
+    "heup": 0.56,
+    "hand": [
+     0.41,
+     0.36
+    ]
+   },
+   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter)."
+  },
+  {
+   "id": "riem-roeier-2",
+   "naam": "Riem van roeier 2",
+   "laag": "Riemen",
+   "soort": "riem",
+   "punten": [
+    [
+     520.0,
+     613.2
+    ],
+    [
+     1093.0,
+     661.0
+    ],
+    [
+     1521.7,
+     696.8
+    ]
+   ],
+   "reden": "Lengte berekend: 4,9 meter naast een zittende man van 1,35 meter.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 23
+   },
+   "beeld": "riem",
+   "extra": {
+    "bij": "boot",
+    "man": "roeier-2",
+    "dol": "dol-stuurboord-achter",
+    "breed": 36.0
+   },
+   "status_reden": "Recht, in de handen en in de dol."
+  },
+  {
+   "id": "doft-4",
+   "naam": "Bank van roeier 3",
+   "laag": "Boot",
+   "soort": "beeld",
+   "punten": [
+    [
+     223,
+     732.0
+    ],
+    [
+     1147,
+     763.0
+    ]
+   ],
+   "reden": "Gemeten in de tekening. Ligt voor de benen van de man erachter.",
+   "herkomst": "gemeten",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 16
+   },
+   "beeld": "doft-4",
+   "extra": {
+    "bij": "boot"
+   },
+   "status_reden": "Zelfde bank als in beeld 1."
+  },
+  {
+   "id": "roeier-3",
+   "naam": "Roeier 3",
+   "laag": "Bemanning",
+   "soort": "beeld",
+   "punten": [
+    [
+     831.8,
+     519.6
+    ],
+    [
+     1038.2,
+     923.8
+    ]
+   ],
+   "reden": "Het dichtst bij jou. Riem aan bakboord.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 20
+   },
+   "beeld": "roeier-3-vooruit",
+   "extra": {
+    "bij": "boot",
+    "doft": "doft-4",
+    "heup": 0.56,
+    "hand": [
+     0.48,
+     0.36
+    ]
+   },
+   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter)."
+  },
+  {
+   "id": "riem-roeier-3",
+   "naam": "Riem van roeier 3",
+   "laag": "Riemen",
+   "soort": "riem",
+   "punten": [
+    [
+     971.1,
+     661.4
+    ],
+    [
+     117.0,
+     740.1
+    ],
+    [
+     -489.8,
+     796.0
+    ]
+   ],
+   "reden": "Lengte berekend: 4,9 meter naast een zittende man van 1,35 meter.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 24
+   },
+   "beeld": "riem",
+   "extra": {
+    "bij": "boot",
+    "man": "roeier-3",
+    "dol": "dol-roeier-3",
+    "breed": 52.5
+   },
+   "status_reden": "Recht, in de handen en in de dol."
+  },
+  {
+   "id": "dol-bakboord-voor",
+   "naam": "Dol van roeier 1",
+   "laag": "Riemen",
+   "soort": "beeld",
+   "punten": [
+    [
+     331,
+     613.0
+    ],
+    [
+     368,
+     638.4
+    ]
+   ],
+   "reden": "Staat al in de tekening.",
+   "herkomst": "gemeten",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 25
+   },
+   "extra": {
+    "bij": "boot"
+   },
+   "status_reden": "Gemeten in de tekening."
+  },
+  {
+   "id": "dol-stuurboord-achter",
+   "naam": "Dol van roeier 2",
+   "laag": "Riemen",
+   "soort": "beeld",
+   "punten": [
+    [
+     1073,
+     646.5
+    ],
+    [
+     1113,
+     675.6
+    ]
+   ],
+   "reden": "Staat al in de tekening.",
+   "herkomst": "gemeten",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 26
+   },
+   "extra": {
+    "bij": "boot"
+   },
+   "status_reden": "Gemeten in de tekening."
+  },
+  {
+   "id": "dol-queequeg",
+   "naam": "Dol van Queequeg",
+   "laag": "Riemen",
+   "soort": "beeld",
+   "punten": [
+    [
+     922,
+     589.4
+    ],
+    [
+     944,
+     603.1
+    ]
+   ],
+   "reden": "Ontbreekt in de tekening. Moet er op deze plek bij.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 27
+   },
+   "extra": {
+    "bij": "boot"
+   },
+   "status_reden": "Zelfde plek als in beeld 1. Moet nog getekend worden."
+  },
+  {
+   "id": "dol-roeier-3",
+   "naam": "Dol van roeier 3",
+   "laag": "Riemen",
+   "soort": "beeld",
+   "punten": [
+    [
+     106,
+     733.3
+    ],
+    [
+     128,
+     746.9
+    ]
+   ],
+   "reden": "Ontbreekt in de tekening. Moet er op deze plek bij.",
+   "herkomst": "voorstel",
+   "status": "akkoord",
+   "status_door": "agent",
+   "versies": {
+    "agent": 28
+   },
+   "extra": {
+    "bij": "boot"
+   },
+   "status_reden": "Zelfde plek als in beeld 1. Moet nog getekend worden."
+  }
+ ],
+ "log": [
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Rand van de golf: neergezet (en 4 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Boot: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Bank van Queequeg: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Queequeg: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Riem van Queequeg: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Bank van roeier 1: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Roeier 1: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Riem van roeier 1: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Bank van roeier 2: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Roeier 2: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Riem van roeier 2: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Bank van roeier 3: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Roeier 3: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Riem van roeier 3: neergezet"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:27Z",
+   "tekst": "Dol van roeier 1: neergezet (en 3 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:41Z",
+   "tekst": "Rand van de golf: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Donkere band in de golf: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Muur van de golf: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Horizon: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Zicht op de walvis: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Bank van Queequeg: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Bank van roeier 1: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Bank van roeier 2: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Bank van roeier 3: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Queequeg: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Roeier 1: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Roeier 2: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Roeier 3: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Riem van Queequeg: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Riem van roeier 1: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Riem van roeier 2: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:42Z",
+   "tekst": "Riem van roeier 3: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:43Z",
+   "tekst": "Dol van roeier 1: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:43Z",
+   "tekst": "Dol van roeier 2: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:43Z",
+   "tekst": "Dol van Queequeg: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:28:43Z",
+   "tekst": "Dol van roeier 3: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:29:04Z",
+   "tekst": "Zicht op de walvis: verplaatst"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:29:04Z",
+   "tekst": "Zicht op de walvis: goedgekeurd"
+  }
+ ]
+}

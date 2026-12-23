@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samen meten: de sloep</title>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<header>
+  <h1>Samen meten</h1>
+  <nav id="scenes" aria-label="Beelden"></nav>
+  <span id="verbinding" role="status">Laden</span>
+</header>
+<main>
+  <section id="werkvlak">
+    <canvas id="doek" tabindex="0" aria-label="Het beeld met alle onderdelen"></canvas>
+    <p id="wenk"></p>
+    <div id="balk">
+      <button id="lijnen" aria-pressed="true">Lijnen</button>
+      <button id="stel" aria-pressed="false">Vraag stellen</button>
+      <button id="terug" disabled>Ongedaan maken</button>
+      <span class="vul"></span>
+      <button id="uit" aria-label="Uitzoomen">−</button>
+      <button id="passend">Passend</button>
+      <button id="in" aria-label="Inzoomen">+</button>
+    </div>
+  </section>
+  <aside>
+    <section id="jouw" aria-live="polite"></section>
+    <section id="detail"></section>
+    <section><h2>Onderdelen</h2>
+      <ul id="legenda"><li class="gemeten">gemeten</li><li class="voorstel">mijn voorstel</li><li class="jij">van jou</li></ul>
+      <div id="lijst"></div></section>
+    <section><h2>Controles</h2><ul id="controles"></ul></section>
+    <section><h2>Wat er gebeurde</h2><ol id="log"></ol></section>
+  </aside>
+</main>
+<p id="melding" role="alert" hidden></p>
+<script src="app.js"></script>
+</body>
+</html>

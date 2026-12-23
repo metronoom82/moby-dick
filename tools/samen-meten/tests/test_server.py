@@ -1,0 +1,120 @@
+import json
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import server  # noqa: E402
+
+
+class Test(unittest.TestCase):
+    def setUp(self):
+        self.t = tempfile.TemporaryDirectory()
+        self.addCleanup(self.t.cleanup)
+        self.w = server.Werk(self.t.name)
+        for i in ("a", "b"):
+            self.w.doe(1, [{"wat": "nieuw", "id": i, "naam": i, "laag": "Boot", "soort": "punt", "punten": [[1, 1]]}], "agent")
+
+    def it(self, i):
+        return next(x for x in self.w.doc(1)["items"] if x["id"] == i)
+
+    def zet(self, wie, i, p, rev):
+        return self.w.doe(1, [{"wat": "zet", "id": i, "punten": [[p, p]], "rev": rev}], wie)
+
+    def test_verschillende_onderdelen_gaan_samen(self):
+        rev = self.w.doc(1)["rev"]
+        self.zet("agent", "a", 5, rev)
+        self.zet("jij", "b", 6, rev)
+        self.assertEqual((self.it("a")["punten"], self.it("b")["punten"]), ([[5, 5]], [[6, 6]]))
+        self.assertNotIn("strijd", self.it("b"))
+        self.assertEqual(self.it("b")["herkomst"], "jij")
+
+    def test_zelfde_onderdeel_kiest_de_speler(self):
+        rev = self.w.doc(1)["rev"]
+        self.zet("agent", "a", 5, rev)
+        self.zet("jij", "a", 6, rev)
+        self.assertEqual(self.it("a")["punten"], [[5, 5]])
+        self.assertEqual(self.it("a")["strijd"]["punten"], [[6, 6]])
+        with self.assertRaises(server.Fout):
+            self.w.doe(1, [{"wat": "status", "id": "a", "status": "akkoord"}], "agent")
+        with self.assertRaises(server.Fout):
+            self.w.doe(1, [{"wat": "kies", "id": "a", "keuze": "ander"}], "agent")
+        self.w.doe(1, [{"wat": "kies", "id": "a", "keuze": "ander"}], "jij")
+        self.assertEqual((self.it("a")["punten"], self.it("a")["status_door"]), ([[6, 6]], "jij"))
+
+    def test_agent_schrijft_nooit_over_de_speler(self):
+        self.zet("jij", "a", 6, self.w.doc(1)["rev"])
+        self.zet("agent", "a", 9, self.w.doc(1)["rev"])
+        self.assertEqual(self.it("a")["punten"], [[6, 6]])
+        self.assertEqual(self.it("a")["strijd"]["door"], "agent")
+
+    def test_meeschuiven_en_ongedaan_maken_houden_het_oordeel(self):
+        self.w.doe(1, [{"wat": "status", "id": i, "status": "akkoord"} for i in "ab"], "agent")
+        rev = self.w.doc(1)["rev"]
+        self.w.doe(1, [{"wat": "zet", "id": "a", "punten": [[4, 4]], "rev": rev},
+                       {"wat": "zet", "id": "b", "punten": [[4, 4]], "rev": rev, "mee": True}], "jij")
+        self.assertEqual((self.it("a")["herkomst"], self.it("a")["status"]), ("jij", "open"))
+        self.assertEqual((self.it("b")["herkomst"], self.it("b")["status"]), ("voorstel", "akkoord"))
+        self.zet("jij", "a", 1, self.w.doc(1)["rev"])
+        self.assertEqual((self.it("a")["herkomst"], self.it("a")["status_door"]), ("voorstel", "agent"))
+
+    def test_akkoord_van_de_agent(self):
+        self.w.doe(1, [{"wat": "status", "id": "a", "status": "akkoord"}], "agent")
+        self.assertEqual(self.it("a")["status_door"], "agent")
+        self.zet("agent", "a", 3, self.w.doc(1)["rev"])
+        self.assertEqual(self.it("a")["status"], "open")
+        self.w.doe(1, [{"wat": "beslis", "id": "a", "tekst": "?", "opties": ["ja", "nee"]}], "agent")
+        for wat in ({"wat": "status", "id": "a", "status": "akkoord"}, {"wat": "antwoord", "id": "a", "keuze": 0}):
+            with self.assertRaises(server.Fout):
+                self.w.doe(1, [wat], "agent")
+        self.w.doe(1, [{"wat": "antwoord", "id": "a", "keuze": 1}], "jij")
+        self.assertEqual(self.it("a")["besloten"]["antwoord"], "nee")
+
+    def test_foute_actie_verandert_niets_en_werk_blijft_bewaard(self):
+        voor = json.dumps(self.w.doc(1))
+        with self.assertRaises(server.Fout):
+            self.w.doe(1, [{"wat": "zet", "id": "a", "punten": [[7, 7]], "rev": 99}, {"wat": "zet", "id": "weg", "punten": [[1, 1]], "rev": 9}], "jij")
+        self.assertEqual(json.dumps(self.w.doc(1)), voor)
+        self.assertEqual(server.Werk(self.t.name).doc(1), self.w.doc(1))
+
+    def test_golf_moet_boven_de_boot_uit_torenten(self):
+        doc = {"items": [{"id": "boot", "soort": "beeld", "punten": [[-5, 440], [1371, 916]], "extra": {"leeg_boven": .117}},
+                         {"id": "golf-top", "soort": "lijn", "punten": [[0, 300], [930, 63]]}]}
+        c = server.controles(doc)
+        self.assertIn("433 px", c[-1]["tekst"])
+        self.assertTrue(c[-1]["ok"])
+        doc["items"][1]["punten"] = [[0, 300], [930, 280]]
+        self.assertFalse(server.controles(doc)[-1]["ok"])
+
+    def test_http(self):
+        s = server.maak("127.0.0.1", 0, self.t.name + "/h", self.t.name + "/sleutel")
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+        self.addCleanup(s.server_close)
+        self.addCleanup(s.shutdown)
+        url = f"http://127.0.0.1:{s.server_port}"
+
+        def vraag(pad, body=None, **kop):
+            rq = urllib.request.Request(url + pad, None if body is None else json.dumps(body).encode(), kop)
+            try:
+                with urllib.request.urlopen(rq, timeout=5) as r:
+                    return r.status, r.headers, r.read()
+            except urllib.error.HTTPError as f:
+                f.read()
+                return f.code, f.headers, b""
+        self.assertIsNone(vraag("/")[1]["X-Frame-Options"])
+        self.assertEqual(vraag("/art/../server.py")[0], 404)
+        self.assertEqual(vraag("/api/beeld?n=8")[0], 400)
+        nieuw = {"n": 1, "acties": [{"wat": "nieuw", "id": "v", "naam": "Vraag", "laag": "Vragen", "soort": "punt", "punten": [[1, 2]], "reden": "x"}]}
+        self.assertEqual(vraag("/api/doe", nieuw, **{"Content-Type": "text/plain"})[0], 404)
+        self.assertEqual(vraag("/api/doe", nieuw, **{"Content-Type": "application/json", "X-Agent-Sleutel": "fout"})[0], 403)
+        self.assertEqual(vraag("/api/doe", nieuw, **{"Content-Type": "application/json"})[0], 200)
+        self.assertEqual(json.loads(vraag("/api/beeld?n=1")[2])["items"][0]["herkomst"], "jij")
+
+
+if __name__ == "__main__":
+    unittest.main()
