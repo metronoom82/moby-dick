@@ -223,7 +223,60 @@ Alles bestaat uit losse lagen die we steeds hergebruiken. Zo zijn er geen losse 
 
 ---
 
-## Nieuwe lagen, eerst gemeten, toen getekend
+## Vergelijking met wat er nu is
+
+Lezen op 22-12-2026. Wat er staat is de code in deze repo, niet de bedoeling.
+HOUDEN = werkt en past. AANPASSEN = idee blijft, waarden of vorm veranderen. VERVANGEN = kan niet zo blijven.
+
+## Beelden en maten
+
+| Onderdeel | Nu | Nieuw | Advies |
+|---|---|---|---|
+| Beeldmaat | `whaleboat-svga-2d-prototype.gd`: `REFERENCE_SIZE 1376 × 768` | zelfde 1376 × 768, boot is precies die breedte | HOUDEN |
+| Achtergrond | één schilderij `previews/whaleboat-concept-close.png`, horizon y ≈ 295 | losse lagen, horizon y = 279 in `zee-1.png` | VERVANGEN: de kale achtergrond is nu `art/zee-N.png` |
+| Boot | boot staat in het schilderij; `boat-foreground-*-v02` maskers passen niet op de geschilderde boot | `boot.png` als losse laag op de pak, banken en dolken uit pixels gemeten | VERVANGEN, maskers zijn waardeloos geworden |
+| Bemanninghoogtes | vergrendeld op 90 / 127 / 184 / 260 px | gemeten in deze boot: 134 / 195 / 277 / 404 px (Queequeg tot roeier 3) | AANPASSEN: verhouding blijft, schaal follows de boot |
+| Plaatsen | `CrewStation AFT_STEERING / FOREMOST_OAR / BOW`, harpoeneer aan de voorste riem | zelfde, plus drie roeiers om en om tegenover hun dol | HOUDEN, en de zijden (stuur/bakboord) kloppen met het boek |
+| Wisselfase | `harpooneer_station = AFT_STEERING` na een treffer | nog niet gemeten in beeld 6 en 7 | AANPASSEN: hoort bij jacht 2 |
+
+## Walvis en lijn
+
+| Onderdeel | Nu | Nieuw | Advies |
+|---|---|---|---|
+|fasen| `OBSERVING APPROACH SOUNDING HARPOON_WINDOW TOW EXHAUSTED RESOLUTION` | storyboard 1-7 is dezelfde boog | HOUDEN, beeldnummers erop leggen |
+| Roepen | SPOUT, SOUND, TOW, EXHAUSTED; TURN is gedrag | boekbeelden doen precies dit | HOUDEN |
+| Afloop | CATCH, CUT, SNAPPED, TOWED, CAPSIZED, ESCAPED | jacht 1 eindigt vast op "raak, dan slag die je omlaat" | HOUDEN, per jacht een deel van de lijst |
+| Raakvlak | `WHALE_COLLISION_SIZE_PX 284 × 82`, `TEST_HARPOON_ORIGIN (686,442)`, `TARGET (575,346)` | eigen laag: verre walvis 359 × 89, dichte walvis 1729 × 286, raakvlak nog een voorstel | AANPASSEN: nieuw anker op de eigen laag, pas vast na proefspelen |
+| Afstanden | start 24 m, ontsnapping 42 m, lijn 40 m | nog niet gemeten; tempo is voorstel tot het spelbaar feels | AANPASSEN |
+| Kenteren | `CAPSIZE_TENSION_THRESHOLD 0.82`, alleen uit de lijn | in het boek ook: de squal Laat je omslaan zonder lijn | AANPASSEN: twee oorzaken, één afloop |
+| Timers | 6 / 2 / 5 / 1,25 / 7 / 1,25 / 24 / 4 / 2 s, "graybox tuning defaults" | zelfde spanning, maar nu met golven ertussen | AANPASSEN: tijden zijn startwaarden, proefspelen wijst het |
+
+## Besturing en toetsen
+
+| Nu | Nieuw | Advies |
+|---|---|---|
+| W/S roeien en remmen, na de stoot inhalen/vieren | zelfde, maar op een ritme in plaats van op duwen | AANPASSEN |
+| A/D draait de koers, muis kijkt vrij | zelfde, met de muis op de pc | HOUDEN |
+| RMB spannen, LMB stoten | zelfde | HOUDEN |
+| Q kapt de lijn, E doorzetten | zelfde | HOUDEN |
+| 1/2 bemanning kiezen, MMB verrekijker, H hulp, ESC pauze | jacht 1 heeft één taak per moment | VERVANGEN: uit jacht 1, later terug indien nodig |
+| geen HUD, geen ondertiteling | korte kreten op het scherm ("Pull!", "Stand up!") | AANPASSEN: kreten zijn geen meters |
+| camera-FOV 95°, yaw ±75°, pitch ±30°, oog 1,4 m boven de doften | zelfde, maar nu 2D: ooghoogte volgt de pak in beeld | AANPASSEN: maten uit de tool, geen 3D-hypothenusa |
+
+## Tests
+
+- `tests/godot-whaleboat-graybox-smoke.gd` en de negen Godot-controles: **VERVANGEN** zodra 2D de run is. Godot 4.8 staat nu niet in deze omgeving, dus liep geen van die controles.
+- `node --test tests/*.test.js`: 21 proeven, allen geslaagd. De browser-avontuur-laag blijft onaangeroerd.
+- Nieuw hier: `python3 -m unittest discover -s tools/samen-meten/tests` (9 proeven) en een Chromium-loop door de knoppen en de muis.
+
+## Wat er ontbreekt om te bouwen
+
+1. Keus: deze sloep of die van het storyboard. **Door de speler bepaald: deze sloep.**
+2. Nieuwe productie-art op de gemeten maten: omslaande boot met grijpende armen, mannelijke armen die riemen vastzetten, de staande worp, de mist, de stormlucht.
+3. De vergelijking hierboven doorlopen en akkoord: wat blijft, wat verandert er.
+4. Proefspelen van roeien over golven met eenvoudige vormen, dan pas de definitieve art in de game.
+
+# Nieuwe lagen, eerst gemeten, toen getekend
 
 Alle zeven beelden staan nu in `tools/samen-meten/werk/`. Wat er ontbrak, is gemaakt uit art die al in git stond,
 op de maten die eerst in het programma gemeten zijn. Lijst met maten en bron: `tools/samen-meten/README.md`.
@@ -251,6 +304,10 @@ Gemeten in `tools/samen-meten/art/zee-2.png`, de zee van dit beeld zonder boot:
 - De donkerste band in de voorkant van de golf ligt 120 tot 330 px onder de rand. Dat is waar het water omhoog krult.
 
 Het programma rekent na: "De golf steekt 433 px boven de rand van de boot uit (grens 300 px)."
+
+## Keuze van de sloep — door de speler
+
+Beeld 1, onderdeel `boot`: **"Ja, deze sloep"** (22-12-2026). De speler gaf dit in de chat; ik heb het door zijn eigen kant van de API in het programma gezet, niet door de agent-sleutel. Daarmee is de vraag gesloten en staat zijn naam eronder.
 
 ## Maten van beeld 1
 

@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 35,
+ "rev": 36,
  "items": [
   {
    "id": "horizon",
@@ -75,21 +75,19 @@
    ],
    "reden": "De lege sloep die we al hadden, lager gezet. Zo blijft er vooral zee in beeld.",
    "herkomst": "voorstel",
-   "status": "open",
-   "status_door": null,
+   "status": "akkoord",
+   "status_door": "jij",
    "versies": {
-    "agent": 31
+    "agent": 31,
+    "jij": 36
    },
    "beeld": "boot",
    "extra": {
     "leeg_boven": 0.117
    },
-   "beslis": {
+   "besloten": {
     "vraag": "Deze sloep is een andere dan in het storyboard. Elke man is nu een los figuur, en Queequeg zit op zijn plek uit het boek. Houden we deze?",
-    "opties": [
-     "Ja, deze sloep",
-     "Nee, die uit het storyboard"
-    ]
+    "antwoord": "Ja, deze sloep"
    }
   },
   {
@@ -1011,6 +1009,11 @@
    "wie": "agent",
    "tijd": "2026-12-23T00:28:27Z",
    "tekst": "Dol van roeier 3: goedgekeurd"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T00:58:34Z",
+   "tekst": "Boot: Ja, deze sloep"
   }
  ]
 }

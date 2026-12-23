@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 30,
+ "rev": 31,
  "items": [
   {
    "id": "golf-top",
@@ -516,15 +516,16 @@
    ],
    "reden": "De sloep uit beeld 1, hier lager gezet. De golf moet er bovenuit torenten.",
    "herkomst": "voorstel",
-   "status": "open",
-   "status_door": null,
+   "status": "akkoord",
+   "status_door": "agent",
    "versies": {
-    "agent": 2
+    "agent": 31
    },
    "beeld": "boot",
    "extra": {
     "leeg_boven": 0.117
-   }
+   },
+   "status_reden": "Sloep is door de speler gekozen in beeld 1. Maat en plek hier zijn van mij: gemeten aan de banken, 35 tot 40% van de hoogte."
   },
   {
    "id": "doft-1",
@@ -1213,6 +1214,11 @@
    "wie": "agent",
    "tijd": "2026-12-23T00:29:04Z",
    "tekst": "Zicht op de walvis: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:58:41Z",
+   "tekst": "Boot: goedgekeurd"
   }
  ]
 }

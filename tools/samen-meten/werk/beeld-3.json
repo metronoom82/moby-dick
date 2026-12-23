@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 11,
+ "rev": 12,
  "items": [
   {
    "id": "horizon",
@@ -174,15 +174,16 @@
    ],
    "reden": "De sloep van beeld 1, hier op de kalme zee. De mannen kijken naar het groene water.",
    "herkomst": "voorstel",
-   "status": "open",
-   "status_door": null,
+   "status": "akkoord",
+   "status_door": "agent",
    "versies": {
-    "agent": 2
+    "agent": 12
    },
    "beeld": "boot",
    "extra": {
     "leeg_boven": 0.117
-   }
+   },
+   "status_reden": "Sloep is door de speler gekozen in beeld 1. Maat en plek hier zijn van mij: gemeten aan de banken, 35 tot 40% van de hoogte."
   },
   {
    "id": "doft-1",
@@ -781,6 +782,11 @@
    "wie": "agent",
    "tijd": "2026-12-23T00:55:34Z",
    "tekst": "Dol van roeier 3: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:58:41Z",
+   "tekst": "Boot: goedgekeurd"
   }
  ]
 }

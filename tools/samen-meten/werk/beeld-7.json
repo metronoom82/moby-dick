@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 9,
+ "rev": 10,
  "items": [
   {
    "id": "horizon",
@@ -82,15 +82,16 @@
    ],
    "reden": "De sloep van beeld 1. De ochtend is kalm en de Pequod komt uit de mist.",
    "herkomst": "voorstel",
-   "status": "open",
-   "status_door": null,
+   "status": "akkoord",
+   "status_door": "agent",
    "versies": {
-    "agent": 2
+    "agent": 10
    },
    "beeld": "boot",
    "extra": {
     "leeg_boven": 0.117
-   }
+   },
+   "status_reden": "Sloep is door de speler gekozen in beeld 1. Maat en plek hier zijn van mij: gemeten aan de banken, 35 tot 40% van de hoogte."
   },
   {
    "id": "doft-1",
@@ -679,6 +680,11 @@
    "wie": "agent",
    "tijd": "2026-12-23T00:55:34Z",
    "tekst": "Riem van roeier 2: goedgekeurd (en 7 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:58:42Z",
+   "tekst": "Boot: goedgekeurd"
   }
  ]
 }

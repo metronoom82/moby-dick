@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 10,
+ "rev": 11,
  "items": [
   {
    "id": "horizon",
@@ -110,15 +110,16 @@
    ],
    "reden": "De sloep van beeld 1, in de nacht. De mannen roeien langzaam, ze horen je.",
    "herkomst": "voorstel",
-   "status": "open",
-   "status_door": null,
+   "status": "akkoord",
+   "status_door": "agent",
    "versies": {
-    "agent": 2
+    "agent": 11
    },
    "beeld": "boot",
    "extra": {
     "leeg_boven": 0.117
-   }
+   },
+   "status_reden": "Sloep is door de speler gekozen in beeld 1. Maat en plek hier zijn van mij: gemeten aan de banken, 35 tot 40% van de hoogte."
   },
   {
    "id": "doft-1",
@@ -717,6 +718,11 @@
    "wie": "agent",
    "tijd": "2026-12-23T00:55:34Z",
    "tekst": "Roeier 2: goedgekeurd (en 8 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T00:58:42Z",
+   "tekst": "Boot: goedgekeurd"
   }
  ]
 }
