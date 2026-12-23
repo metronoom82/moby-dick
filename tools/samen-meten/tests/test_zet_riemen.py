@@ -101,5 +101,21 @@ class Test(unittest.TestCase):
             z.M = m
 
 
+
+    def test_een_verzette_boot_biedt_zijn_dollen_aan(self):
+        """De dol van de speler die in beeld staat blijft staan — maar als de boot verzet is en de
+        bouw eist hem meer dan 60 px op, dan krijgt hij een aanbod op de nieuwe rand (geen stilzwijgende
+        verplaatsing en geen overgeslagen rood)."""
+        it = {"id": "dol-queequeg", "punten": [[601.4, 628.6], [623.4, 642.2]]}
+        a = {"id": "dol-queequeg", "punten": [[1007.1, 628.6], [1029.1, 642.2]]}
+        self.assertGreater(z.verschoven(it, a), 60)
+        b = {"id": "dol-queequeg", "punten": [[609.9, 632.0], [615.0, 639.0]]}
+        self.assertLessEqual(z.verschoven(it, b), 60)
+
+    def test_middelpunt_van_punt_en_doos(self):
+        self.assertEqual(z.middelpunt([[10.0, 20.0]]), (10.0, 20.0))
+        self.assertEqual(z.middelpunt([[0, 0], [4, 0], [4, 4]]), (8 / 3, 4 / 3))
+
+
 if __name__ == "__main__":
     unittest.main()

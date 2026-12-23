@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 53,
+ "rev": 56,
  "items": [
   {
    "id": "horizon",
@@ -103,6 +103,20 @@
     "herkomst": "jij",
     "status": "open",
     "status_door": null
+   },
+   "strijd": {
+    "door": "agent",
+    "punten": [
+     [
+      -5.0,
+      452.9
+     ],
+     [
+      1371.0,
+      929.1
+     ]
+    ],
+    "reden": "Beeld 7 kent deze boot gecentreerd [-5,1371]: bij een doos van 1376 px kan 'doorlopen' alleen midships — links en rechts loopt hij dan over de rand weg, zoals in de tekening. Hoogte en maat blijven de jouwe; alleen x schuift 406 px naar rechts."
    }
   },
   {
@@ -125,7 +139,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "doft-1",
@@ -169,7 +183,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "queequeg-vooruit",
@@ -223,7 +237,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "riem",
@@ -274,7 +288,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "doft-2",
@@ -318,7 +332,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "roeier-1-vooruit",
@@ -372,7 +386,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "riem",
@@ -423,7 +437,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "doft-3",
@@ -467,7 +481,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "roeier-2-vooruit",
@@ -521,7 +535,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "riem",
@@ -572,7 +586,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "doft-4",
@@ -616,7 +630,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "roeier-3-vooruit",
@@ -670,7 +684,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 53,
+    "agent": 55,
     "jij": 44
    },
    "beeld": "riem",
@@ -747,15 +761,15 @@
     "door": "agent",
     "punten": [
      [
-      -111.4,
-      651.3
+      337.9,
+      626.4
      ],
      [
-      -89.4,
-      673.3
+      359.9,
+      640.1
      ]
     ],
-    "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank."
+    "reden": "De boot schuift: deze dol blijft dezelfde plek op de rand, nu hij weer in beeld staat."
    }
   },
   {
@@ -799,6 +813,20 @@
     "herkomst": "voorstel",
     "status": "akkoord",
     "status_door": "agent"
+   },
+   "strijd": {
+    "door": "agent",
+    "punten": [
+     [
+      1084.9,
+      665
+     ],
+     [
+      1106.9,
+      678.6
+     ]
+    ],
+    "reden": "De boot schuift: deze dol blijft dezelfde plek op de rand, nu hij weer in beeld staat."
    }
   },
   {
@@ -842,6 +870,20 @@
     "herkomst": "voorstel",
     "status": "akkoord",
     "status_door": "agent"
+   },
+   "strijd": {
+    "door": "agent",
+    "punten": [
+     [
+      1007.1,
+      628.6
+     ],
+     [
+      1029.1,
+      642.2
+     ]
+    ],
+    "reden": "De boot schuift: deze dol blijft dezelfde plek op de rand, nu hij weer in beeld staat."
    }
   },
   {
@@ -890,15 +932,15 @@
     "door": "agent",
     "punten": [
      [
-      -289.6,
-      738.3
+      256.4,
+      661
      ],
      [
-      -267.6,
-      760.3
+      278.4,
+      674.6
      ]
     ],
-    "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank."
+    "reden": "De boot schuift: deze dol blijft dezelfde plek op de rand, nu hij weer in beeld staat."
    }
   },
   {
@@ -1428,6 +1470,26 @@
    "wie": "agent",
    "tijd": "2026-12-23T04:02:08Z",
    "tekst": "Bank van Queequeg: goedgekeurd (en 11 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T18:50:31Z",
+   "tekst": "Dol van roeier 1: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T18:50:31Z",
+   "tekst": "Dol van roeier 3: we zetten hem allebei ergens anders"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T18:50:31Z",
+   "tekst": "Bank van Queequeg: goedgekeurd (en 11 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T18:59:58Z",
+   "tekst": "Boot: we zetten hem allebei ergens anders (en 4 onderdelen die erbij horen)"
   }
  ]
 }

@@ -107,6 +107,9 @@ In beeld 4 hangt het ijzer aan zijn **werparm** (`queequeg-werp.png`), niet aan 
   `werp_riem()` haalt zijn lichaam uit `doos × (1 − kroon)`, anders werd zijn riem 5 % langer omdat hij
   zijn arm opsteekt.
 - `heuppunt` verplaatst die doos: hij gaat breder, niet lager. Voetgrond blijft dek.
+- `--url http://127.0.0.1:8199` praat tegen een kopie in plaats van tegen het echte programma; zo wordt
+  een hele klik-reeks nagespeeld zonder dat er één byte in `werk/` verandert. Eén schrijver per map:
+  of de server, of `Werk()` in een script — nooit allebei, want beide cachen hun eigen geheugen.
 - `_werp_vorm()` rechtzet alleen de **vorm**: zelfde hoogte, zelfde heup, breedte uit de art. Maat is van
   de speler — hij zette Queequeg onlangs op 98 × 268 (0,58 × knijp, dezelfde als voorheen maar hoger);
   de corretie geeft 170 × 268. Een figuur groter maken is zijn besluit, een tekening scheef tekenen niet.

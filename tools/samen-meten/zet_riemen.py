@@ -42,6 +42,17 @@ OVERSLAAN = {4: {"queequeg", "riem-queequeg", "dol-queequeg"}}   # riem-queequeg
 REDEN = "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank."
 
 
+def middelpunt(punten):
+    """Het gemiddelde van de punten van een stuk: bij een doos is dat het hart, bij een punt dat punt."""
+    return tuple(sum(q[k] for q in punten) / len(punten) for k in (0, 1))
+
+
+def verschoven(it, a):
+    """De afstand tussen waar een stuk staat en waar de bouw het hebben wil (middelpunt-middelpunt)."""
+    c0, c1 = middelpunt(it["punten"]), middelpunt(a["punten"])
+    return math.hypot(c1[0] - c0[0], c1[1] - c0[1])
+
+
 def nieuw(id_, naam, laag, soort, punten, reden, herkomst="voorstel", beeld=None, **extra):
     return {"wat": "nieuw", "id": id_, "naam": naam, "laag": laag, "soort": soort, "punten": punten,
             "reden": reden, "herkomst": herkomst, "beeld": beeld, "extra": extra}
@@ -238,8 +249,8 @@ def werp_riem(n, bestaand, akkoord_=True):
     return akt
 
 
-def een(n, doen, akkoord):
-    ag = Agent(n=n)
+def een(n, doen, akkoord, url=None):
+    ag = Agent(n=n) if url is None else Agent(url=url, n=n)
     doc = ag.lees()
     bestaand = {i["id"]: i for i in doc["items"]}
     # Een dol van de speler die buiten het beeld valt, kan niet: daar mag de agent een plek voor bieden
@@ -260,6 +271,14 @@ def een(n, doen, akkoord):
             gemist.append(id_)
             continue
         if it.get("herkomst") == "jij" and id_ not in buitenspel:
+            if id_.startswith("dol-") and verschoven(it, a) > 60:
+                # de boot is verzet: zijn dol staat dan op de oude rand. Verplaatsen mag niet van de
+                # agent — maar aanbieden op de nieuwe rand, met zijn eigen afmeting, moet wel.
+                akt.append({"wat": "zet", "id": id_, "punten": a["punten"], "mee": True, "rev": doc["rev"],
+                            "reden": "De boot staat nu anders: deze dol volgt zijn eigen rand mee. Verder"
+                                     " hoef je niets te meten — het is dezelfde vierkante dol."})
+                gemist.append(f"{id_} (aanbod)")
+                continue
             for x in [x for x in akt if x["id"] == id_]:        # de speler heeft hier aan gezeten
                 akt.remove(x)
             gemist.append(f"{id_} (eigen)")
@@ -317,8 +336,11 @@ if __name__ == "__main__":
     doen = "--doen" in sys.argv
     akkoord = "--akkoord" in sys.argv
     ns = [int(v) for v in sys.argv[1:] if v.isdigit()]
+    url = None
+    if "--url" in sys.argv:
+        url = sys.argv[sys.argv.index("--url") + 1]
     for n in ns or [1]:
         if n not in ANKER:
             print(f"beeld {n}: overgeslagen (daar staat of ligt de boot anders)")
             continue
-        een(n, doen, akkoord)
+        een(n, doen, akkoord, url)

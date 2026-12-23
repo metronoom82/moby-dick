@@ -438,6 +438,41 @@ schreef **"akoord"** (22-12-2026). Daarmee is de vraag gesloten en is de binding
 hangt de art van die fase aan elke man (`plaatje`) en meet hand, dol en riem in dezelfden art. Verandert de
 fase, dan bewegen tekening én metingen samen — nooit een van beide alleen.
 
+## Beeld 1: de boot is een verschoven kopie van beeld 7 — vijf aanbiedingen staan
+
+De vier rode lijnen in beeld 1 leken losse gebreken; samen zijn het één oorzaak. De hele assemblage
+(boot, banken, mannen, lijn, harpoenvork) staat op precies hetzelfde onderlinge verband als beeld 7,
+met als verschil een zuivere verschuiving van **405,7 px naar links** (de `boot`-doos is in beide
+beelden 1376 × 476 px). Maar de art is 1376 px breed op een beeld van 1365: *doorlopen tot de randen*
+kan deze doos alleen midships, en die controle is in beeld 1 dus noodzakelijkerwijs rood. De twee
+dollen links vielen daardoor helemaal buiten beeld (onbereikbaar om te klikken) en `sloep.bouwen()`
+klemde het blad van roeier 1 op de beeldrand vóór zijn eigen dol — vandaar de 180°-knik die geen enkele
+klik kon opruimen.
+
+Het aanbod staat in vijf delen, want de boot en de vier dollen zijn stukken van de speler:
+
+- `boot` → `[[-5, 452,9], [1371, 929,1]]`: zijn eigen maat en hoogte, alleen x terugschuifend naar het
+  midden, net als beeld 7.
+- `dol-queequeg`, `dol-stuurboord-achter`, `dol-bakboord-voor`, `dol-roeier-3` → **+405,7 px in x**, dezelfde
+  vierkante dol op dezelfde plek op de rand; de twee linker dollen komen daarmee terug in beeld.
+
+Bewezen op een verse wegwerpkopie van het werk (8199, één schrijver, echte art en gereedschap): batch
+als agent → vijf kliks "de agent" → `zet_riemen.py 1 --doen --akkoord` → de bemanning herbouwt op de
+gecentreerde boot, de knik verdwijnt (rieem-roeier-1 636,7 → 305,3 → 40,0, breed 25,8 uit de art van
+49 × 1143), het gereedschap biedt de twee rechter dollen nog 60–130 px naderhand op de getraceerde rand
+aan → twee kliks extra → **33 / 33, rood [], banners []**. Chromium-screenshot van die eindstand: de
+boot vult de onderkant rand-tot-rand, beide gijpen stromen weg, alle vier de bladen zijn te zien, de
+walvis spoot vrij rechts, `fouten []`.
+
+Voor jou zijn het dus **zeven kliks** in plaats van vijf: eerst de vijf die nu staan, dan zeg je "door"
+en herbouw ik de bemanning; de twee kleine dol-aanbiedingen die daarna opdoemen zijn bijstellingen van
+mijn hand op de boot-rand en klik je weg. De volgorde maakt niet uit — elk aanbod blijft staan.
+
+Nieuw in `zet_riemen.py`: `--url` (het gereedschap kan tegen een wegwerpkopie praten) en de regel dat
+een **in beeld staande dol van de speler** die door een bootverzet meer dan 60 px van de nieuwe rand
+af komt te staan een aanbod krijgt in plaats van overgeslagen te worden. Test: `test_zet_riemen.py`
+(9 stuks, oa `test_een_verzette_boot_biedt_zijn_dollen_aan`).
+
 ## De skaal van de werparm in beeld 4 — aanbod staat, wachten op één klik
 
 De speler sjouwde Queequeg na die aanboden naar **98 × 268 px** — hij koos dus een veel groter lichaam dan
