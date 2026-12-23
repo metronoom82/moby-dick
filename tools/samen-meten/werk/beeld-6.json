@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 17,
+ "rev": 18,
  "items": [
   {
    "id": "horizon",
@@ -141,7 +141,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "doft-1",
    "extra": {
@@ -169,7 +169,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "queequeg-trek",
    "extra": {
@@ -222,7 +222,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "riem",
    "extra": {
@@ -272,7 +272,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "doft-2",
    "extra": {
@@ -315,7 +315,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "roeier-1-trek",
    "extra": {
@@ -368,7 +368,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "riem",
    "extra": {
@@ -418,7 +418,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "doft-3",
    "extra": {
@@ -446,7 +446,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "roeier-2-trek",
    "extra": {
@@ -499,7 +499,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "riem",
    "extra": {
@@ -549,7 +549,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "doft-4",
    "extra": {
@@ -577,7 +577,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "roeier-3-trek",
    "extra": {
@@ -630,7 +630,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "beeld": "riem",
    "extra": {
@@ -680,7 +680,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "extra": {
     "bij": "boot"
@@ -722,7 +722,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "extra": {
     "bij": "boot"
@@ -764,7 +764,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "extra": {
     "bij": "boot"
@@ -806,7 +806,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 18
    },
    "extra": {
     "bij": "boot"
@@ -963,6 +963,11 @@
   {
    "wie": "agent",
    "tijd": "2026-12-23T02:56:55Z",
+   "tekst": "Bank van Queequeg: goedgekeurd (en 15 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T04:02:08Z",
    "tekst": "Bank van Queequeg: goedgekeurd (en 15 onderdelen die erbij horen)"
   }
  ]

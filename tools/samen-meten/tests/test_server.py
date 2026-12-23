@@ -146,6 +146,44 @@ class Test(unittest.TestCase):
         with self.assertRaises(server.Fout):
             self.w.doe(1, [{"wat": "extra", "id": "r", "extra": {"man": 7}}], "agent")   # mag niet
 
+    def test_verhouding_van_de_tekening(self):
+        """Een stuk dat in een andere verhouding staat dan zijn tekening meet, is uitgerekte art."""
+        tek = server.tekeningen()
+        naam = next((k for k in ("queequeg-werp", "queequeg-staat", "riem") if k in tek), None)
+        if not naam:
+            self.skipTest("art/maten.json meet geen figuur")
+        w, h = tek[naam]
+        van = [{"wat": "nieuw", "id": "q", "naam": "Queequeg", "laag": "Bemanning", "soort": "beeld",
+                "punten": [[10, 10], [10 + w, 10 + h]], "reden": "x", "beeld": naam}]
+        self.w.doe(1, van, "agent")
+        c = [x for x in server.controles(self.w.doc(1)) if x["id"] == "q" and "verhouding" in x["tekst"]]
+        self.assertEqual(len(c), 1)
+        self.assertTrue(c[0]["ok"])
+        # dezelfde tekening in het vierkant van de hangende armen: 0,55 × zijn eigen breedte
+        self.w.doe(1, [{"wat": "zet", "id": "q", "punten": [[10, 10], [10 + round(w * .55), 10 + h]],
+                        "rev": self.w.doc(1)["rev"]}], "jij")
+        c = [x for x in server.controles(self.w.doc(1)) if x["id"] == "q" and "verhouding" in x["tekst"]]
+        self.assertFalse(c[0]["ok"])
+        self.assertIn("0.55", c[0]["tekst"])
+
+    def test_breedte_van_een_riem_volgt_zijn_tekening(self):
+        """Een riem-achtig stuk meet zijn breedte aan de lengte, anders halveert het ijzer."""
+        tek = server.tekeningen()
+        if "riem" not in tek:
+            self.skipTest("art/maten.json meet geen riem")
+        w, h = tek["riem"]
+        l = 600
+        goed = round(l * w / h, 1)
+        self.w.doe(1, [{"wat": "nieuw", "id": "riem-x", "naam": "Riem X", "laag": "Riemen",
+                              "soort": "riem", "punten": [[100, 100], [100, 100 + l / 2], [100, 100 + l]],
+                              "reden": "x", "beeld": "riem", "extra": {"breed": goed}}], "agent")
+        c = [x for x in server.controles(self.w.doc(1)) if x["id"] == "riem-x" and "verhouding" in x["tekst"]]
+        self.assertEqual(len(c), 1)
+        self.assertTrue(c[0]["ok"])
+        self.w.doe(1, [{"wat": "extra", "id": "riem-x", "extra": {"breed": round(goed / 2, 1)}}], "agent")
+        c = [x for x in server.controles(self.w.doc(1)) if x["id"] == "riem-x" and "verhouding" in x["tekst"]]
+        self.assertFalse(c[0]["ok"])
+
     def test_http(self):
         s = server.maak("127.0.0.1", 0, self.t.name + "/h", self.t.name + "/sleutel")
         threading.Thread(target=s.serve_forever, daemon=True).start()

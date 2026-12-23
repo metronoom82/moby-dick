@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 48,
+ "rev": 54,
  "items": [
   {
    "id": "horizon",
@@ -292,25 +292,25 @@
    "soort": "riem",
    "punten": [
     [
-     620.6,
-     548.4
+     614,
+     482.3
     ],
     [
-     707.9,
-     526.5
+     701.3,
+     460.4
     ],
     [
-     901.9,
-     477.9
+     895.3,
+     411.8
     ]
    ],
    "reden": "Staat in de hand van Queequeg, punt richting de rug van de walvis. Staaf van 2,6 m, ijzer erop.",
    "herkomst": "jij",
-   "status": "open",
-   "status_door": null,
+   "status": "akkoord",
+   "status_door": "jij",
    "versies": {
     "agent": 43,
-    "jij": 26
+    "jij": 52
    },
    "extra": {
     "man": "queequeg",
@@ -321,36 +321,36 @@
    "vorig": {
     "punten": [
      [
-      623.0,
-      504.7
+      620.6,
+      548.4
      ],
      [
-      710.3,
-      482.8
+      707.9,
+      526.5
      ],
      [
-      904.3,
-      434.2
+      901.9,
+      477.9
      ]
     ],
-    "herkomst": "voorstel",
+    "herkomst": "jij",
     "status": "akkoord",
-    "status_door": "agent"
+    "status_door": "jij"
    },
    "strijd": {
     "door": "agent",
     "punten": [
      [
-      604.8,
-      484.6
+      615.9,
+      480.1
      ],
      [
-      745.5,
-      449.4
+      756.6,
+      444.9
      ],
      [
-      886.1,
-      414.1
+      897.2,
+      409.6
      ]
     ],
     "reden": "Door zijn rechtervuist op 35 % van de kont, gemeten uit `None`; richting en lengte van jouw drie punten."
@@ -490,7 +490,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 48
+    "agent": 54
    },
    "beeld": "doft-1",
    "extra": {
@@ -505,12 +505,12 @@
    "soort": "beeld",
    "punten": [
     [
-     650,
-     461.1
+     657.5,
+     455.6
     ],
     [
-     715,
-     638.1
+     722.5,
+     632.6
     ]
    ],
    "reden": "Boek: hij zet zijn riem vast, keert half om en staat op met het ijzer in de hand.",
@@ -519,7 +519,7 @@
    "status_door": null,
    "versies": {
     "agent": 32,
-    "jij": 24
+    "jij": 49
    },
    "extra": {
     "bij": "boot",
@@ -535,28 +535,28 @@
    "vorig": {
     "punten": [
      [
-      604,
-      444.3
+      650,
+      461.1
      ],
      [
-      669,
-      621.3
+      715,
+      638.1
      ]
     ],
-    "herkomst": "voorstel",
-    "status": "akkoord",
-    "status_door": "agent"
+    "herkomst": "jij",
+    "status": "open",
+    "status_door": null
    },
    "strijd": {
     "door": "agent",
     "punten": [
      [
-      617.5,
-      455.3
+      628.6,
+      450.8
      ],
      [
-      735.5,
-      641.3
+      746.6,
+      636.8
      ]
     ],
     "reden": "Zelfde heup, zelfde voetgrond — de doos is breder omdat zijn arm omhoog gaat. Klik op Queequeg en kies de agent, anders blijft hij in de smalle doos geknepen."
@@ -636,7 +636,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 48
+    "agent": 54
    },
    "beeld": "doft-2",
    "extra": {
@@ -679,9 +679,9 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 48
+    "agent": 54
    },
-   "beeld": "roeier-1-vooruit",
+   "beeld": "roeier-1-trek",
    "extra": {
     "bij": "boot",
     "doft": "doft-2",
@@ -691,7 +691,7 @@
      0.461
     ]
    },
-   "status_reden": "Zit op zijn bank, tegenover zijn dol.",
+   "status_reden": "Zijn tekening volgt de fase van beeld 4 (trek): anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen.",
    "vorig": {
     "punten": [
      [
@@ -732,7 +732,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 48
+    "agent": 54
    },
    "beeld": "riem",
    "extra": {
@@ -782,7 +782,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 48
+    "agent": 54
    },
    "beeld": "doft-3",
    "extra": {
@@ -810,9 +810,9 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 48
+    "agent": 54
    },
-   "beeld": "roeier-2-vooruit",
+   "beeld": "roeier-2-trek",
    "extra": {
     "bij": "boot",
     "doft": "doft-3",
@@ -822,7 +822,7 @@
      0.386
     ]
    },
-   "status_reden": "Zit op zijn bank, tegenover zijn dol.",
+   "status_reden": "Zijn tekening volgt de fase van beeld 4 (trek): anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen.",
    "vorig": {
     "punten": [
      [
@@ -863,7 +863,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 48
+    "agent": 54
    },
    "beeld": "riem",
    "extra": {
@@ -913,7 +913,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 48
+    "agent": 54
    },
    "beeld": "doft-4",
    "extra": {
@@ -941,9 +941,9 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 48
+    "agent": 54
    },
-   "beeld": "roeier-3-vooruit",
+   "beeld": "roeier-3-trek",
    "extra": {
     "bij": "boot",
     "doft": "doft-4",
@@ -953,7 +953,7 @@
      0.367
     ]
    },
-   "status_reden": "Zit op zijn bank, tegenover zijn dol.",
+   "status_reden": "Zijn tekening volgt de fase van beeld 4 (trek): anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen.",
    "vorig": {
     "punten": [
      [
@@ -994,7 +994,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 48
+    "agent": 54
    },
    "beeld": "riem",
    "extra": {
@@ -1516,6 +1516,36 @@
   {
    "wie": "agent",
    "tijd": "2026-12-23T03:52:42Z",
+   "tekst": "Bank van Queequeg: goedgekeurd (en 9 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T03:56:46Z",
+   "tekst": "Queequeg: verplaatst"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T03:56:51Z",
+   "tekst": "Harpoen: plek gekozen"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T03:57:10Z",
+   "tekst": "Harpoen: verplaatst"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T03:57:11Z",
+   "tekst": "Harpoen: goedgekeurd"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T04:02:08Z",
+   "tekst": "Queequeg: we zetten hem allebei ergens anders (en 4 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T04:02:08Z",
    "tekst": "Bank van Queequeg: goedgekeurd (en 9 onderdelen die erbij horen)"
   }
  ]

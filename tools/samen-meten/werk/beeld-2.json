@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 41,
+ "rev": 43,
  "items": [
   {
    "id": "golf-top",
@@ -739,7 +739,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
    "beeld": "doft-1",
    "extra": {
@@ -767,9 +767,9 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
-   "beeld": "queequeg-vooruit",
+   "beeld": "queequeg-trek",
    "extra": {
     "bij": "boot",
     "doft": "doft-1",
@@ -779,7 +779,7 @@
      0.457
     ]
    },
-   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter).",
+   "status_reden": "Zijn tekening volgt de fase van beeld 2 (trek): anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen.",
    "vorig": {
     "punten": [
      [
@@ -820,7 +820,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
    "beeld": "riem",
    "extra": {
@@ -870,7 +870,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
    "beeld": "doft-2",
    "extra": {
@@ -913,9 +913,9 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
-   "beeld": "roeier-1-vooruit",
+   "beeld": "roeier-1-trek",
    "extra": {
     "bij": "boot",
     "doft": "doft-2",
@@ -925,7 +925,7 @@
      0.461
     ]
    },
-   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter).",
+   "status_reden": "Zijn tekening volgt de fase van beeld 2 (trek): anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen.",
    "vorig": {
     "punten": [
      [
@@ -966,7 +966,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
    "beeld": "riem",
    "extra": {
@@ -1016,7 +1016,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
    "beeld": "doft-3",
    "extra": {
@@ -1044,9 +1044,9 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
-   "beeld": "roeier-2-vooruit",
+   "beeld": "roeier-2-trek",
    "extra": {
     "bij": "boot",
     "doft": "doft-3",
@@ -1056,7 +1056,7 @@
      0.386
     ]
    },
-   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter).",
+   "status_reden": "Zijn tekening volgt de fase van beeld 2 (trek): anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen.",
    "vorig": {
     "punten": [
      [
@@ -1097,7 +1097,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
    "beeld": "riem",
    "extra": {
@@ -1147,7 +1147,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
    "beeld": "doft-4",
    "extra": {
@@ -1175,9 +1175,9 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
-   "beeld": "roeier-3-vooruit",
+   "beeld": "roeier-3-trek",
    "extra": {
     "bij": "boot",
     "doft": "doft-4",
@@ -1187,7 +1187,7 @@
      0.367
     ]
    },
-   "status_reden": "Man in de rekker, zoals in het proefbeeld van de roeicyclus (02-blades-enter).",
+   "status_reden": "Zijn tekening volgt de fase van beeld 2 (trek): anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen.",
    "vorig": {
     "punten": [
      [
@@ -1228,7 +1228,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 41
+    "agent": 43
    },
    "beeld": "riem",
    "extra": {
@@ -1675,6 +1675,16 @@
   {
    "wie": "agent",
    "tijd": "2026-12-23T02:56:55Z",
+   "tekst": "Bank van Queequeg: goedgekeurd (en 11 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T04:02:08Z",
+   "tekst": "Queequeg: tekening erbij, opnieuw kijken (en 3 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T04:02:08Z",
    "tekst": "Bank van Queequeg: goedgekeurd (en 11 onderdelen die erbij horen)"
   }
  ]

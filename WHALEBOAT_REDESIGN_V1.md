@@ -386,7 +386,24 @@ getekend; het blad blijft zo zichtbaar, zoals in de oude tekening.
      (`riem.png` is 49 × 1143, staand). Het ijzer werd daarmee een bruine lap van 25 bij 290 px dwars over
      het dek. De art staat nu, net als de riem, met de kop naar +y.
 
-Fase per beeld, omdat een bemanning in de maat roeit en een beeld één moment toont: 1 vangen (de bladen
+8. **De tekening stond in een andere slag dan de meting.** `ANKER` koos per beeld een fase en de maten
+   (`handpunt`, `bemanning`) komen uit die fase — maar het veld `beeld` van een stuk is bij het *aanzetten*
+   bepaald, en die fase is daarna drie keer gewijzigd. Het resultaat: in beeld 1, 2, 4 en 7 droegen alle
+   vier mannen een art van de verkeerde slag: een doos die 0,829 (Queequeg, beeld 2) tot 1,204
+   (Queequeg, beeld 1 en 7) × hun eigen verhouding was, en een armenstand die niet bij hun handen
+   paste. `bouw()`-resultaten hangen nu met `plaatje` de art van de fase aan (beeld 3 en 6 zaten al goed,
+   dus die deden niets). Daarmee is het "knullig" van de roeiers voor een deel verklaard: niet alleen de
+   riem was verrekt, de man zelf stond in de verkeerde slag.
+
+9. **Het programma meet het nu zelf.** Nieuwe controle in `controles()`: *X staat in de verhouding van
+   zijn tekening*, `breed/hoog` van de doos tegen `breed/hoog` van de art uit `art/maten.json`, 3 %
+   toegepast, voor de lagen Bemanning, Riemen en Harpoen; bij een riem-achtig stuk tegen `extra.breed`.
+   Daarmee is een uitgerekte figuur geen smaakvraag meer maar een rode regel in het beeld. 53 controles
+   erbij, 52 groen: de ene rode is Queequeg in beeld 4, die op 0,58 × staat omdat zijn doos nog het
+   vierkant van de hangende armen is — één klik van de speler.
+
+
+ 1 vangen (de bladen
 vangen net het water), 2 en 3 doorhalen (door de golf, de walvis vlakbij), 4 doorhalen terwijl Queequeg
 werpt, 6 doorhalen als de lijn uitloopt, 7 uitlopen met de bladen plat.
 
@@ -399,7 +416,7 @@ biedt de agent een plek voor en de speler kiest, als strijd. Plek en oordeel gaa
 een geweigerde goedkeuring mag geen verplaatsingen vernietigen. Nieuwe actie `extra` in het programma, om
 maten na te zetten zonder het onderdeel opnieuw te maken.
 
-Laatste meting: 12 unittests OK, 144 van 149 meetkundige controles groen. De vijf die over zijn: vier in
+Laatste meting: 14 unittests OK, 197 van 202 meetkundige controles groen. De vijf die over zijn: vier in
 beeld 1 op stukken die de speler zelf verplaatst heeft (boot naar linksbeneden, bakboord verschansing
 buiten beeld, twee dollen) en één in beeld 4 — `Queequeg heeft zijn riem in handen`, het ijzer, dat wacht
 op dezelfde klik als zijn doos. Nagebootst (de twee strijd-aanbiedingen toegepast op een kopie van het

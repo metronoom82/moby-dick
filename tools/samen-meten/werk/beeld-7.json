@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 17,
+ "rev": 19,
  "items": [
   {
    "id": "horizon",
@@ -113,7 +113,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "beeld": "doft-1",
    "extra": {
@@ -141,9 +141,9 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
-   "beeld": "queequeg-trek",
+   "beeld": "queequeg-vooruit",
    "extra": {
     "bij": "boot",
     "doft": "doft-1",
@@ -153,7 +153,7 @@
      0.47
     ]
    },
-   "status_reden": "Staand, van achteren, 177 px hoog: 1,56 keer zijn zittende maat uit dezelfden art.",
+   "status_reden": "Zijn tekening volgt de fase van beeld 7 (vooruit): anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen.",
    "vorig": {
     "punten": [
      [
@@ -194,7 +194,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "beeld": "riem",
    "extra": {
@@ -244,7 +244,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "beeld": "doft-2",
    "extra": {
@@ -287,9 +287,9 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
-   "beeld": "roeier-1-trek",
+   "beeld": "roeier-1-vooruit",
    "extra": {
     "bij": "boot",
     "doft": "doft-2",
@@ -299,7 +299,7 @@
      0.475
     ]
    },
-   "status_reden": "Zit op zijn bank, tegenover zijn dol.",
+   "status_reden": "Zijn tekening volgt de fase van beeld 7 (vooruit): anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen.",
    "vorig": {
     "punten": [
      [
@@ -340,7 +340,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "beeld": "riem",
    "extra": {
@@ -390,7 +390,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "beeld": "doft-3",
    "extra": {
@@ -418,9 +418,9 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
-   "beeld": "roeier-2-trek",
+   "beeld": "roeier-2-vooruit",
    "extra": {
     "bij": "boot",
     "doft": "doft-3",
@@ -430,7 +430,7 @@
      0.399
     ]
    },
-   "status_reden": "Zit op zijn bank, tegenover zijn dol.",
+   "status_reden": "Zijn tekening volgt de fase van beeld 7 (vooruit): anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen.",
    "vorig": {
     "punten": [
      [
@@ -471,7 +471,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "beeld": "riem",
    "extra": {
@@ -521,7 +521,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "beeld": "doft-4",
    "extra": {
@@ -549,9 +549,9 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
-   "beeld": "roeier-3-trek",
+   "beeld": "roeier-3-vooruit",
    "extra": {
     "bij": "boot",
     "doft": "doft-4",
@@ -561,7 +561,7 @@
      0.379
     ]
    },
-   "status_reden": "Zit op zijn bank, tegenover zijn dol.",
+   "status_reden": "Zijn tekening volgt de fase van beeld 7 (vooruit): anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen.",
    "vorig": {
     "punten": [
      [
@@ -602,7 +602,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "beeld": "riem",
    "extra": {
@@ -652,7 +652,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "extra": {
     "bij": "boot"
@@ -694,7 +694,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "extra": {
     "bij": "boot"
@@ -736,7 +736,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "extra": {
     "bij": "boot"
@@ -778,7 +778,7 @@
    "status": "akkoord",
    "status_door": "agent",
    "versies": {
-    "agent": 17
+    "agent": 19
    },
    "extra": {
     "bij": "boot"
@@ -930,6 +930,16 @@
   {
    "wie": "agent",
    "tijd": "2026-12-23T02:56:55Z",
+   "tekst": "Bank van Queequeg: goedgekeurd (en 15 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T04:02:08Z",
+   "tekst": "Queequeg: tekening erbij, opnieuw kijken (en 3 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "agent",
+   "tijd": "2026-12-23T04:02:08Z",
    "tekst": "Bank van Queequeg: goedgekeurd (en 15 onderdelen die erbij horen)"
   }
  ]

@@ -54,6 +54,14 @@ def binnen(p):
 GREEP = 0.35   # greep op de steel: vanaf hier begint het ijzer voorbij de vuist
 
 
+def knijpt(p, maat, grens=.03):
+    """Staat een doos in de verhouding van zijn tekening? Dezelfde regel als het programma meet."""
+    (x0, y0), (x1, y1) = p
+    if not (x1 - x0) or not (y1 - y0):
+        return True
+    return abs(((x1 - x0) / (y1 - y0)) / (maat[0] / maat[1]) - 1) > grens
+
+
 def werp_man(n, bestaand):
     """Geef de staande Queequeg in beeld 4 zijn werparm. De tekening is van de agent (`plaatje`), de doos niet.
 
@@ -78,6 +86,10 @@ def werp_man(n, bestaand):
     akt = []
     if it.get("beeld") != "queequeg-werp":
         akt += _werp_doos(it, h["queequeg-staat"], h["queequeg-werp"], maat)
+    elif knijpt(it["punten"], maat):
+        # hij draagt de arm al, maar de doos is van de vorige tekening — de speler koos zijn plek en nam
+        # het oude vierkant mee, dus hij staat op 0,58 × zijn eigen breedte. Alleen de vorm hoeft terug.
+        akt += _werp_doos(it, h["queequeg-werp"], h["queequeg-werp"], maat, tekening=False)
     # het stuk zoals het eruitziet zodra de speler kiest: de tool hangt het ijzer aan die doos op, niet aan
     # de doos van nu. Anders wijst de aanbieding zes px langs zijn vuist als hij "kies de agent" doet.
     bied = [a["punten"] for a in akt if a["wat"] == "zet"]
@@ -89,17 +101,19 @@ def werp_man(n, bestaand):
     return akt, nieuw
 
 
-def _werp_doos(it, a, b, maat):
+def _werp_doos(it, a, b, maat, tekening=True):
     """De plaatje- en zet-akties voor de werparm; de doos volgt zijn heup, niet zijn armen."""
     (x0, y0), (x1, y1) = it["punten"]
     hx, hy = x0 + a[0] * (x1 - x0), y0 + a[1] * (y1 - y0)
     x, y = round(hx - b[0] * maat[0], 1), round(hy - b[1] * maat[1], 1)
-    return [{"wat": "plaatje", "id": "queequeg", "beeld": "queequeg-werp",
+    doos = {"wat": "zet", "id": "queequeg", "punten": [[x, y], [round(x + maat[0], 1), round(y + maat[1], 1)]],
+            "reden": "Zelfde heup, zelfde voetgrond — de doos is breder omdat zijn arm omhoog gaat. "
+                     "Klik op Queequeg en kies de agent, anders blijft hij in de smalle doos geknepen."}
+    # (niet `[] if not tekening else [...] + [doos]` — die voorwaarde slurpt de som en geeft dan niets)
+    return ([doos] if not tekening else
+            [{"wat": "plaatje", "id": "queequeg", "beeld": "queequeg-werp",
              "reden": "Er is een werparm: hij gooit, dus hij staat niet met hangende armen. "
-                      "Kroon tot zool dezelfde 177 px, gemeten uit de gekozen kandidaat."},
-            {"wat": "zet", "id": "queequeg", "punten": [[x, y], [round(x + maat[0], 1), round(y + maat[1], 1)]],
-             "reden": "Zelfde heup, zelfde voetgrond — de doos is breder omdat zijn arm omhoog gaat. "
-                      "Klik op Queequeg en kies de agent, anders blijft hij in de smalle doos geknepen."}]
+                      "Kroon tot zool dezelfde 177 px, gemeten uit de gekozen kandidaat."}] + [doos])
 
 
 def harpoen(bestaand, akkoord_=True):
@@ -240,6 +254,14 @@ def een(n, doen, akkoord):
                                                                             for q in it["punten"]]
         if anders:
             akt.append({"wat": "zet", "id": id_, "punten": a["punten"], "reden": REDEN, "rev": doc["rev"]})
+        # zijn tekening volgt zijn fase. `ANKER` koos de slag per beeld en de maten komen uit diezelfde
+        # fase, maar de `beeld` van een stuk is bij het aanzetten bepaald — veranderde later de fase, dan
+        # tekende de man in een andere slag dan zijn handen en zijn riem meetten, en stond hij op 0,83
+        # tot 1,20 × zijn eigen verhouding. Een tekening wisselen mag van de agent; de plek is van jou.
+        if a.get("beeld") and it.get("beeld") != a["beeld"]:
+            akt.append({"wat": "plaatje", "id": id_, "beeld": a["beeld"],
+                        "reden": f"Zijn tekening volgt de fase van beeld {n} ({(ANKER[n][1] if not isinstance(ANKER[n][1], dict) else ANKER[n][1].get(id_, ANKER[n][1].get('alle')))}): "
+                                 "anders is hij geknepen of gerekt ten opzichte van zijn eigen metingen."})
         ex = {k: v for k, v in (a.get("extra") or {}).items()
               if k in ("hand", "heup", "breed") and (it.get("extra") or {}).get(k) != v}
         if ex:
@@ -252,6 +274,8 @@ def een(n, doen, akkoord):
             print(f"   {a['id']:16} {[list(map(round, q)) for q in a['punten']]}")
         elif a["wat"] == "extra":
             print(f"   {a['id']:16} extra {json.dumps(a['extra'], ensure_ascii=False)[:70]}")
+        elif a["wat"] == "plaatje":
+            print(f"   {a['id']:16} tekening {a['beeld']}")
     if not doen or not [a for a in akt if a["wat"] != "status"]:
         pass
     if not doen:

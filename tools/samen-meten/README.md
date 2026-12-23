@@ -73,6 +73,21 @@ de tekeningen eraan. De nieuwe lagen staan in `art/` en zijn allemaal gemaakt ui
 Een dol van de speler die buiten het beeld valt, kan niet: de riem heeft geen steun. Daar biedt de agent
 een plek, en die gaat als strijd naar de speler — de tool beslist niet over zijn hand heen.
 
+**Elk stuk staat in de verhouding van zijn eigen tekening.** Het programma meet `breed/hoog` van de doos
+tegen `breed/hoog` van de art zelf (`art/maten.json`: `bemanning`, `benodigd`, `riem`), 3 % toegepast, en
+3 % toegepast (`grens` in `knijpt()`, dezelfde grens in de tool). Dat is geen smaak maar rekenwerk: een
+figuur die in een andere verhouding staat dan hij tekent, is uitgerekt
+of ingeknepen. Voor `riem`-achtige stukken (riem, harpoen) geldt dezelfde regel, met `breed` uit `extra`
+tegen de getekende lengte van greep→punt — de handmaat 13 halveerde het ijzer. 52 van de 53 controles die
+deze regel toevoegt staan op groen; de ene rode is Queequeg in beeld 4, nog op 0,58 ×, want zijn doos is
+van de speler en wacht op een klik.
+
+Daarbij hoort de regel dat **de tekening de fase volgt**, niet andersom: `zet_riemen.py` hangt per beeld
+met `plaatje` de art van de gekozen slag (`{id}-{fase}`) aan elke man, en de maten (`handpunt`,
+`bemanning`) komen uit dezelfden art. Doe je dat niet, dan tekende de man in een andere slag dan zijn
+handen en zijn riem meetten — hij stond op 0,829 tot 1,204 × zijn eigen verhouding. Een tekening wisselen
+mag van de agent, een plek niet.
+
 De boot van het beeld is de `boot`-item zelf: verplaatst of schaalt de speler die, dan loopt de bemanning
 mee. Een dol die de speler gezet heeft, blijft staan en de riem krijgt zijn hoek; een dol die buiten beeld
 valt, krijgt de hoek van de tekening (8 graden) en laat zijn riem bij de rand.

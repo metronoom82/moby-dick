@@ -273,6 +273,33 @@ class Werk:
         raise Fout("Onbekende actie")
 
 
+_TEKEN = {"stamp": None, "maten": {}}
+
+
+def tekeningen():
+    """Wat de tekeningen zelf meten: [breed, hoog] per art, uit `art/maten.json`. Eén keer gelezen,
+    en opnieuw als het bestand is herbouwd — `make_art.py` schrijft het elke keer weer anders."""
+    pad = HIER / "art" / "maten.json"
+    try:
+        st = pad.stat().st_mtime
+    except OSError:
+        return {}
+    if _TEKEN["stamp"] != st:
+        try:
+            m = json.loads(pad.read_text("utf-8"))
+        except (OSError, ValueError):
+            return _TEKEN["maten"]
+        uit = {}
+        for blok in ("bemanning", "benodigd"):
+            for k, v in (m.get(blok) or {}).items():
+                if isinstance(v, list) and len(v) >= 2 and v[0] and v[1]:
+                    uit[k] = [v[0], v[1]]
+        if isinstance(m.get("riem"), list) and len(m["riem"]) >= 2:
+            uit["riem"] = m["riem"][:2]
+        _TEKEN.update(stamp=st, maten=uit)
+    return _TEKEN["maten"]
+
+
 def controles(doc):
     """Meetkundige controles. Zeggen niets over smaak; dat blijft kijken."""
     uit, it = [], {i["id"]: i for i in doc["items"]}
@@ -322,6 +349,26 @@ def controles(doc):
                 p = dol["punten"]
                 cx, cy = (p[0][0] + p[-1][0]) / 2, (p[0][1] + p[-1][1]) / 2
                 meld(math.hypot(px - cx, py - cy) < 16, i["id"], f"{i['naam']} ligt in zijn dol")
+    # Een tekening die in een andere verhouding staat dan hij zelf meet, is uitgerekte of ingeknepen
+    # art — hetzelfde gebrek waaraan de roeiers knullig uitzien. De figuur tekent in een andere slag
+    # dan zijn handen en zijn riem meten, en een ijzer halveert tot een dunne lijn.
+    tek = tekeningen()
+    for i in doc["items"]:
+        b, laag = i.get("beeld"), i.get("laag")
+        if not b or b not in tek or laag not in ("Bemanning", "Riemen", "Harpoen"):
+            continue
+        if i["soort"] == "riem":
+            (gx, gy), _, (ex, ey) = i["punten"]
+            h, w = math.hypot(ex - gx, ey - gy), (i.get("extra") or {}).get("breed") or 0
+        else:
+            xs = [q[0] for q in i["punten"]]
+            ys = [q[1] for q in i["punten"]]
+            w, h = max(xs) - min(xs), max(ys) - min(ys)
+        if not w or not h:
+            continue
+        f = (w / h) / (tek[b][0] / tek[b][1])
+        meld(abs(f - 1) < .03, i["id"],
+             f"{i['naam']} staat in de verhouding van zijn tekening ({f:.2f} ×)")
     return uit
 
 
