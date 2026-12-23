@@ -5,7 +5,7 @@
   1365,
   768
  ],
- "rev": 64,
+ "rev": 65,
  "items": [
   {
    "id": "horizon",
@@ -355,25 +355,25 @@
    "soort": "riem",
    "punten": [
     [
-     633.9,
-     615.7
+     632.1,
+     611.2
     ],
     [
-     346.0,
-     632.4
+     344.2,
+     627.9
     ],
     [
-     40.0,
-     650.1
+     38.2,
+     645.6
     ]
    ],
    "reden": "Nieuwe riem, nieuwe plek: greep in zijn handen, blad in het water, man op zijn bank.",
-   "herkomst": "voorstel",
-   "status": "akkoord",
-   "status_door": "agent",
+   "herkomst": "jij",
+   "status": "open",
+   "status_door": null,
    "versies": {
     "agent": 64,
-    "jij": 57
+    "jij": 65
    },
    "beeld": "riem",
    "extra": {
@@ -386,16 +386,16 @@
    "vorig": {
     "punten": [
      [
-      633.8,
-      614.9
+      633.9,
+      615.7
      ],
      [
-      302.4,
-      661.4
+      346.0,
+      632.4
      ],
      [
-      389.3,
-      649.2
+      40.0,
+      650.1
      ]
     ],
     "herkomst": "voorstel",
@@ -1460,6 +1460,11 @@
    "wie": "agent",
    "tijd": "2026-12-23T20:10:27Z",
    "tekst": "Bank van Queequeg: goedgekeurd (en 11 onderdelen die erbij horen)"
+  },
+  {
+   "wie": "jij",
+   "tijd": "2026-12-23T20:58:29Z",
+   "tekst": "Riem van roeier 1: verplaatst"
   }
  ]
 }
