@@ -87,9 +87,12 @@ def werp_man(n, bestaand):
     if it.get("beeld") != "queequeg-werp":
         akt += _werp_doos(it, h["queequeg-staat"], h["queequeg-werp"], maat)
     elif knijpt(it["punten"], maat):
-        # hij draagt de arm al, maar de doos is van de vorige tekening — de speler koos zijn plek en nam
-        # het oude vierkant mee, dus hij staat op 0,58 × zijn eigen breedte. Alleen de vorm hoeft terug.
-        akt += _werp_doos(it, h["queequeg-werp"], h["queequeg-werp"], maat, tekening=False)
+        # hij draagt de arm al, maar de doos is van de vorige tekening: 0,58 × zijn eigen breedte. Alleen
+        # de vorm hoeft terug — zijn maat is van de speler. Hij sjouwde hem onlangs naar 98 x 268, dus de
+        # corretie houdt zijn hoogte en zijn heup aan en rekent alleen de breedte uit de art: 268 x 118/186
+        # = 170 px. `tekening=False`: de art staat er al, een tweede `plaatje` zou hem onnodig op open
+        # zetten. Of zijn hoogte klopt met de vergrendelde skaal van de bemanning is zijn besluit, niet dit.
+        akt += _werp_vorm(it, maat, h["queequeg-werp"])
     # het stuk zoals het eruitziet zodra de speler kiest: de tool hangt het ijzer aan die doos op, niet aan
     # de doos van nu. Anders wijst de aanbieding zes px langs zijn vuist als hij "kies de agent" doet.
     bied = [a["punten"] for a in akt if a["wat"] == "zet"]
@@ -114,6 +117,17 @@ def _werp_doos(it, a, b, maat, tekening=True):
             [{"wat": "plaatje", "id": "queequeg", "beeld": "queequeg-werp",
              "reden": "Er is een werparm: hij gooit, dus hij staat niet met hangende armen. "
                       "Kroon tot zool dezelfde 177 px, gemeten uit de gekozen kandidaat."}] + [doos])
+
+
+def _werp_vorm(it, maat, heup):
+    """De doos rechtzetten zonder zijn maat aan te raken: zelfde hoogte, zelfde heup, breedte uit de art."""
+    (x0, y0), (x1, y1) = it["punten"]
+    hh, ww = y1 - y0, round((y1 - y0) * maat[0] / maat[1], 1)
+    hx = x0 + heup[0] * (x1 - x0)
+    return [{"wat": "zet", "id": "queequeg", "punten": [[round(hx - heup[0] * ww, 1), round(y0, 1)],
+                                                        [round(hx - heup[0] * ww + ww, 1), round(y1, 1)]],
+             "reden": f"Zelfde hoogte ({round(hh)} px) en zelfde heup, maar de breedte volgt zijn tekening: "
+                      f"{ww} px bij 118/186. Verder schuif ik niets aan jouw stuk."}]
 
 
 def harpoen(bestaand, akkoord_=True):

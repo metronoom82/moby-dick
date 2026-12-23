@@ -438,7 +438,25 @@ schreef **"akoord"** (22-12-2026). Daarmee is de vraag gesloten en is de binding
 hangt de art van die fase aan elke man (`plaatje`) en meet hand, dol en riem in dezelfden art. Verandert de
 fase, dan bewegen tekening én metingen samen — nooit een van beide alleen.
 
-## De doos van de werparm in beeld 4 — aanbod staat, wachten op één klik
+## De skaal van de werparm in beeld 4 — aanbod staat, wachten op één klik
+
+De speler sjouwde Queequeg na die aanboden naar **98 × 268 px** — hij koos dus een veel groter lichaam dan
+de vergrendelde maat van deze boot (staand 177 px; zijn zittende doos is 134 px, de naaste roeier 277 px).
+De verhouding bleef tóch scheef: 98/268 = 0,366 tegen 118/186 = 0,634, dus **0,58 ×** — dezelfde knijp,
+alleen hoger. Daarom biedt `werp_man()` nu twee dingen niet meer aan, maar één: `_werp_vorm()` houdt
+**zijn hoogte en zijn heup** aan en rekent alleen de breedte uit de art (268 × 118/186 = **170 px**). Een
+figuur van de speler groter of kleiner maken is zijn besluit; een tekening in de verkeerde verhouding
+tekenen is een meetfout.
+
+Op een wegwerpkopie van het werk (poort 8199, art en gereedschap van de echte set) zijn beide kliks
+doorgespeeld: doos 170 × 268, ijzer 617,461 → 898,391 — **32 van 32 controles groen**, `banners: []`,
+Chromium `fouten []`. Gekeken op native grootte: hij staat recht, de schoft gaat door zijn opgeheven vuist
+en de kop van het ijzer wijst naar de walvis. Wat de kopie wél laat zien is dat hij op 268 px bijna net
+zoo groot is als de voorste roeier (277 px), terwijl hij het verst weg staat — de dieptewerking van dit
+beeld rust op 134 / 195 / 277 / 404. Beide keuzes staan open — zijn maat van 268 px, of de vergrendelde
+177 px — en de tool biedt alleen de vorm aan, nooit zijn maat.
+
+## Hoe de aanboden verdwenen — en nu blijven staan
 
 Queequeg stond daar op **0,579 × de verhouding van zijn eigen tekening** (doos 65 × 177 bij een art van
 118 × 186). Niet omdat hij die plek koos, maar omdat zijn sleepactie het aanbod van de agent *opruiemde*:

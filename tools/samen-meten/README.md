@@ -107,6 +107,9 @@ In beeld 4 hangt het ijzer aan zijn **werparm** (`queequeg-werp.png`), niet aan 
   `werp_riem()` haalt zijn lichaam uit `doos × (1 − kroon)`, anders werd zijn riem 5 % langer omdat hij
   zijn arm opsteekt.
 - `heuppunt` verplaatst die doos: hij gaat breder, niet lager. Voetgrond blijft dek.
+- `_werp_vorm()` rechtzet alleen de **vorm**: zelfde hoogte, zelfde heup, breedte uit de art. Maat is van
+  de speler — hij zette Queequeg onlangs op 98 × 268 (0,58 × knijp, dezelfde als voorheen maar hoger);
+  de corretie geeft 170 × 268. Een figuur groter maken is zijn besluit, een tekening scheef tekenen niet.
 - `harpoen()` schuift de lijn van de speler (richting en lengte blijven de zijne) zodat hij door de vuist
   gaat op `GREEP = 0,35` van de kont, en zet `breed` uit de art zelf: 26/303 × de getekende lengte.
 - De doos en de tekening gaan allebei naar de speler als strijd — `plaatje` is van de agent, `zet` op een
