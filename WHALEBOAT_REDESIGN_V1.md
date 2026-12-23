@@ -336,11 +336,24 @@ De speler vond de roeiers in de boot knullig. Dat was terecht, en het zat op dri
 Een riem van 4,9 m past bij de dichtstbijzijnde man niet in beeld (2780 px). Dan wordt hij tot de rand
 getekend; het blad blijft zo zichtbaar, zoals in de oude tekening.
 
+4. **De handen raakten de schoft niet, want ze waren geraden in plaats van gemeten.** `hand` was met de
+   oog geschat (`.36` tot `.45` van de doos) en ging mee bij een wijziging van de pose. `make_art.py`
+   meet nu per fase waar de vuisten in de cel zitten — huid tussen schouder en heup, het laagste deel
+   daarvan, kleding en laarzen vallen af omdat die donkerder zijn dan de huid van dezelfde man — en zet
+   dat in `handpunt`. Zitting, dol en riem rekenen vanaf dat punt. Daarmee is ook de fase per beeld vrij
+   te kiezen: de ripen van `art/roeier-N-{vooruit,trek,einde}.png` zijn dezelfde kandidaten uit de
+   review-batch, nu in drie fases in plaats van twee. De greep eindigt bovendien 5 % vóór zijn handen in
+   plaats van 10 %: de vorige greep liep door en zette een dwarslat over de boot, dat leest als een leuning.
+
 Controles bijgezet: `zit tegenover zijn dol` is `zit binnenboord van zijn dol` (abs. afstand tot de aslijn),
 want een roeier die in het midden zit, voldeed aan de oude teken niet. De regel geldt alleen voor riemen, niet voor de
-werpspieg van Queequeg. Nieuwe actie `extra` in het programma, om maten na te zetten zonder het onderdeel
-opnieuw te maken. 11 unittests, 149 van 149 meetkundige controles groen, Chromium-capture van beeld 1, 2,
-4 zonder console-fouten.
+werpspieg van Queequeg. `zet_riemen.py` volgt de boot en de dollen van de speler: maten komen uit de
+`boot`-item, een dol van `jij` blijft staan en de riem krijgt zijn hoek;items van de speler worden
+niet overschreven. Nieuwe actie `extra` in het programma, om maten na te zetten zonder het onderdeel
+opnieuw te maken. 11 unittests, 145 van 148 meetkundige controles groen — de drie die over zijn, staan in beeld 1 op
+items die de speler zelf verplaatst heeft (boot naar linksbeneden, twee dollen buiten beeld) en gaan dus
+niet mee tegen zijn keuze. Chromium-captures van beeld 1, 2, 3, 4, 6 en 7 zonder console-fouten, met
+uitvergrote zoom op de handen.
 
 ## Keuze van de sloep — door de speler
 

@@ -52,6 +52,10 @@ de tekeningen eraan. De nieuwe lagen staan in `art/` en zijn allemaal gemaakt ui
 
 `sloep.py` zet bank, man, dol en riem uit `art/maten.json`. De regels:
 
+- De fase van de slag staat per beeld (`ANKER` in `zet_riemen.py`). De maten van de man komen uit zijn
+  eigen tekening: `vuisten()` in `make_art.py` meet waar zijn handen in de cel zitten (huid tussen
+  schouder en heup, het laagste deel daarvan) en schrijft dat als `handpunt` in `maten.json`. Zitting,
+  dol en riem rekenen vanaf dat punt, dus de schoft gaat door zijn vuisten en niet onder zijn ellebogen.
 - Een roeier zit in het midden van zijn eigen bank en leunt 0,55 × zijn breedte naar de kant waar hij trekt.
   Precies op de aslijn schuift hij in dit perspectief volledig achter zijn voorman.
 - De dol ligt op zijn zij, op de verschansing boven zijn bank (`rand_lijn` in `maten.json`; twee van de
@@ -60,6 +64,10 @@ de tekeningen eraan. De nieuwe lagen staan in `art/` en zijn allemaal gemaakt ui
   de oude storyboardtekening doet 8 graden, gemeten buiten de boot aan beide bladen.
 - De riem is 4,9 m, maar wordt niet langer getekend dan het beeld toelaat: `breed` volgt de brede/lange
   verhouding van `riem.png`, dus het blad rekkt niet mee.
+
+De boot van het beeld is de `boot`-item zelf: verplaatst of schaalt de speler die, dan loopt de bemanning
+mee. Een dol die de speler gezet heeft, blijft staan en de riem krijgt zijn hoek; een dol die buiten beeld
+valt, krijgt de hoek van de tekening (8 graden) en laat zijn riem bij de rand.
 
 Waar deze maten achteraf veranderden: `python3 tools/samen-meten/zet_riemen.py 1 2 3 4 6 7 --doen --akkoord`.
 Beeld 4 slaat Queequeg over, want daar staat hij op en werpt. Beeld 5 slaat over: daar ligt de boot om.

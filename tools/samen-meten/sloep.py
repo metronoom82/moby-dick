@@ -28,6 +28,10 @@ def tot_rand(x, y, ux, uy, marge=40):
         k.append(((D - marge) - y) / uy if uy > 0 else (marge - y) / uy)
     return min(k) if k else 1e9
 HEUP = .56                     # heup op deel van de zittende figuur, met het oog bepaald
+# De hoek die een riem op het scherm maakt in de oude storyboardtekening: 8 graden, gemeten aan de
+# bladen buiten de boot, aan beide kanten. Valgt een dol buiten het beeld, dan is dit de enige hoek
+# die nog klopt met de tekening.
+HOEK = math.radians(8)
 R = 11                         # straal van een dol die nog getekend moet worden
 
 
@@ -40,11 +44,13 @@ def rand_y(M, x):
     return p[-1][1]
 
 
-def bouwen(M, P, nieuw, KM, houding="trek", boot_rede=None):
+def bouwen(M, P, nieuw, KM, houding="trek", boot_rede=None, dol_klaar=None):
     """Geeft (groepen, dollen) terug. Eerst de boot, dan per man, dan de dolken.
 
-    P(x, y)    zet een punt in de boot van 1376 bij 768 om naar een punt in het beeld
-    nieuw(...) maakt een item, zoals in begin_beeld_N.py
+    P(x, y)       zet een punt in de boot van 1376 bij 768 om naar een punt in het beeld
+    nieuw(...)    maakt een item, zoals in begin_beeld_N.py
+    houding       één fase voor de hele bemanning, of een dict {art-id: fase} (sleutel "alle" als rest)
+    dol_klaar     {sleutel: [punt, punt]} van dollen die al gemeten zijn; die blijven zoals ze staan
     """
     # Dolken: op de rand van de boot, loodrecht boven zijn eigen bank. De rand is getraceerd uit
     # de pixels van boot.png (`rand_lijn` in maten.json); twee van de vier staan ook echt in de
@@ -53,6 +59,11 @@ def bouwen(M, P, nieuw, KM, houding="trek", boot_rede=None):
     for id_, titel, k, zijde, dol, _hand, _ in MANNEN:
         x0, t, x1, b = M["doften"][k]
         px_ = x1 if zijde == "sterboord" else x0
+        # Een dol die de speler al gezet heeft, blijft staan: de riem past zich aan hem aan, niet
+        # andersom. Zonder zijn hand is het de rand van de boot boven zijn eigen bank.
+        if dol_klaar and dol in dol_klaar:
+            dollen[dol] = dol_klaar[dol]
+            continue
         py_ = rand_y(M, px_) - 8                          # de dol ligt op de rand, iets binnenboord
         dollen[dol] = [P(px_ - R, py_ - R), P(px_ + R, py_ + R)]
     naam_van = {"queequeg": "Queequeg", "bakboord-voor": "roeier 1", "stuurboord-achter": "roeier 2", "roeier-3": "roeier 3"}
@@ -69,22 +80,31 @@ def bouwen(M, P, nieuw, KM, houding="trek", boot_rede=None):
                             "Voorste bank, gemeten in de tekening." if not k else
                             "Gemeten in de tekening. Ligt voor de benen van de man erachter.",
                             "gemeten", f"doft-{k + 1}", bij="boot"))
-        w, h = (v * KM for v in M["bemanning"][f"{id_}-{houding}"])
+        pose = houding.get(id_, houding.get("alle", "vooruit")) if isinstance(houding, dict) else houding
+        # Waar zijn vuisten in zijn eigen tekening zitten, is gemeten (`handpunt` in maten.json) en niet
+        # geraad: de fase bepaalt het, en de riem moet door dat punt. Zonder meting blijft de ouderwetse.
+        hand = M.get("handpunt", {}).get(f"{id_}-{pose}") or hand
+        w, h = (v * KM for v in M["bemanning"][f"{id_}-{pose}"])
         # Een roeier zit in het midden van zijn bank en leunt naar de kant waar hij trekt. Zet je hem
         # precies op de aslijn, dan schuift hij in dit perspectief volledig achter zijn voorman.
         mx = round((p0[0] + p1[0]) / 2 + (.55 * w if zijde == "sterboord" else -.55 * w), 1)
         top = p0[1] + (p1[1] - p0[1]) * .45 - HEUP * h
         mensen.append(nieuw(id_, titel, "Bemanning", "beeld", [[round(mx - w / 2, 1), round(top, 1)],
                                                               [round(mx + w / 2, 1), round(top + h, 1)]],
-                            reden, beeld=f"{id_}-{houding}", bij="boot", doft=f"doft-{k + 1}", heup=HEUP,
+                            reden, beeld=f"{id_}-{pose}", bij="boot", doft=f"doft-{k + 1}", heup=HEUP,
                             hand=list(hand)))
         hx, hy = mx - w / 2 + hand[0] * w, top + hand[1] * h
         dx = (dollen[dol][0][0] + dollen[dol][1][0]) / 2
         dy = (dollen[dol][0][1] + dollen[dol][1][1]) / 2
         ax, ay = dx - hx, dy - hy
         u = math.hypot(ax, ay) or 1
-        ux, uy = ax / u, ay / u                          # 4 tot 7 graden, de hoek van de oude tekening is 8
-        gx, gy = hx - ux * .10 * h, hy - uy * .10 * h     # greep iets voor de handen, zoals in de rijcyclus
+        if 0 <= dx <= B and 0 <= dy <= D:                 # zijn dol ligt binnen het beeld
+            ux, uy = ax / u, ay / u                      # 4 tot 7 graden, de oude tekening doet 8
+        else:                                            # anders valt de riem niet door zijn dol
+            ux, uy = (1. if zijde == "sterboord" else -1.) * math.cos(HOEK), math.sin(HOEK)
+        # De greep eindigt net voor zijn vuisten: een duim greep achter de handen, niet meer. Loopt de
+        # lijn verder door, dan ligt er een dwarslat over de boot en dat leest als een leuning.
+        gx, gy = hx - ux * .05 * h, hy - uy * .05 * h
         # Riem van 4,9 m naast een zittende man van 1,35 m. Past die niet in het beeld, dan loopt hij
         # tot aan de rand: het blad moet te zien blijven, zoals in de oude storyboardtekening.
         lengte = 4.9 / 1.35 * h

@@ -119,12 +119,20 @@
    78,
    156
   ],
+  "queequeg-einde": [
+   72,
+   156
+  ],
   "roeier-1-vooruit": [
    106,
    226
   ],
   "roeier-1-trek": [
    106,
+   226
+  ],
+  "roeier-1-einde": [
+   102,
    226
   ],
   "roeier-2-vooruit": [
@@ -135,6 +143,10 @@
    172,
    322
   ],
+  "roeier-2-einde": [
+   152,
+   322
+  ],
   "roeier-3-vooruit": [
    240,
    470
@@ -142,6 +154,60 @@
   "roeier-3-trek": [
    246,
    470
+  ],
+  "roeier-3-einde": [
+   232,
+   470
+  ]
+ },
+ "handpunt": {
+  "queequeg-vooruit": [
+   0.337,
+   0.47
+  ],
+  "queequeg-trek": [
+   0.494,
+   0.457
+  ],
+  "queequeg-einde": [
+   0.498,
+   0.464
+  ],
+  "roeier-1-vooruit": [
+   0.436,
+   0.475
+  ],
+  "roeier-1-trek": [
+   0.445,
+   0.461
+  ],
+  "roeier-1-einde": [
+   0.478,
+   0.515
+  ],
+  "roeier-2-vooruit": [
+   0.384,
+   0.399
+  ],
+  "roeier-2-trek": [
+   0.526,
+   0.386
+  ],
+  "roeier-2-einde": [
+   0.391,
+   0.497
+  ],
+  "roeier-3-vooruit": [
+   0.541,
+   0.379
+  ],
+  "roeier-3-trek": [
+   0.497,
+   0.367
+  ],
+  "roeier-3-einde": [
+   0.477,
+   0.478
   ]
  },
  "zee_2": {

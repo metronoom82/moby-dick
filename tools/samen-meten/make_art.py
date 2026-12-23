@@ -48,18 +48,53 @@ def boat():
     return im, a
 
 
+# volgorde: vangen (arms out) , trek (drive) , hoogte , einde (finish)
 CREW = {
-    "queequeg": ("queequeg-rowing-front-v01-alpha", "queequeg-cycle-drive-v02-alpha", 156),
-    "roeier-1": ("unnamed-rower-01-rowing-front-v01-alpha", "unnamed-rower-01-cycle-drive-v03-alpha", 226),
-    "roeier-2": ("unnamed-rower-02-rowing-front-v02-alpha", "unnamed-rower-02-cycle-drive-v04-alpha", 322),
-    "roeier-3": ("unnamed-rower-03-rowing-front-v01-alpha", "unnamed-rower-03-cycle-drive-v02-alpha", 470),
+    "queequeg": ("queequeg-rowing-front-v01-alpha", "queequeg-cycle-drive-v02-alpha", 156, "queequeg-cycle-finish-v02-alpha"),
+    "roeier-1": ("unnamed-rower-01-rowing-front-v01-alpha", "unnamed-rower-01-cycle-drive-v03-alpha", 226, "unnamed-rower-01-cycle-finish-v03-alpha"),
+    "roeier-2": ("unnamed-rower-02-rowing-front-v02-alpha", "unnamed-rower-02-cycle-drive-v04-alpha", 322, "unnamed-rower-02-cycle-finish-v02-alpha"),
+    "roeier-3": ("unnamed-rower-03-rowing-front-v01-alpha", "unnamed-rower-03-cycle-drive-v02-alpha", 470, "unnamed-rower-03-cycle-finish-v01-alpha"),
 }
+FASEN = {"vooruit": 0, "trek": 1, "einde": 3}   # 'herstel' is in het spel een alias van 'vooruit', geen eigen pose
+
+
+def vuisten(im):
+    """Middelpunt van de vuisten, uit de pixels van de tekening zelf.
+
+    Huid is het enige spoor. De armen hangen van de schouders naar de greep, dus liggen de
+    vuisten aan het onderste eind van het huidvlak tussen schouder en heup: boven .26 valt het
+    hoofd af, onder .52 vallen dijen en laarzen af. Kleding is donkerder dan huid van dezelfde
+    man, dus de helft donkerste warmte-pixels valt af. Het laagste deel van de rest is de greep.
+    Fracties van de doos, precies zoals `hand` in maten.json die gebruikt.
+    """
+    px = np.asarray(im).astype(float)
+    r, g, b, a = (px[..., i] for i in range(4))
+    h, w = a.shape
+    warm = (a > 110) & (r > g + 12) & (g > b) & (r - b > 22)
+    y, x = np.nonzero(warm)
+    if len(x) < 20:
+        return None
+    d = r[y, x] > np.quantile(r[y, x], .55)
+    x, y = x[d], y[d]
+    band = (y / h >= .26) & (y / h <= .52)
+    x, y = x[band], y[band]
+    if len(x) < 12:
+        return None
+    greep = (y / h) >= np.quantile(y / h, .70)
+    return [round(float(x[greep].mean()) / w, 3), round(float(y[greep].mean()) / h, 3)]
 
 
 def crew():
-    sizes = {}
-    for who, (catch, drive, height) in CREW.items():
-        for phase, f in (("vooruit", catch), ("trek", drive)):
+    """De vier phases van de slag, per man, op zijn maat en in de blokken van de game.
+
+    Geeft (maten, handpunt): de doos van elke tekening en waar zijn vuisten darin zitten.
+    """
+    sizes, handen = {}, {}
+    for who, regel in CREW.items():
+        for phase, i in sorted(FASEN.items(), key=lambda kv: kv[1]):
+            if i >= len(regel):
+                continue
+            f, height = regel[i], regel[2]
             im = Image.open(CAND + f + ".png").convert("RGBA")
             im = im.crop(im.getchannel("A").point(lambda v: 255 * (v > 40)).getbbox())
             # 2 px blocks: figures are finer than the 3 px scenery everywhere in the game
@@ -72,7 +107,8 @@ def crew():
             im = Image.fromarray(out, "RGBA").resize((hw[0] * 2, hw[1] * 2), Image.NEAREST)
             im.save(f"{OUT}{who}-{phase}.png", optimize=True)
             sizes[f"{who}-{phase}"] = im.size
-    return sizes
+            handen[f"{who}-{phase}"] = vuisten(im)
+    return sizes, handen
 
 
 def scenery():
@@ -515,7 +551,7 @@ def lagen():
     d = np.abs(regen - base4).mean(-1) > 8
     save(regen, d.astype(float), "regen.png")
     out["regen"] = [d.shape[1], d.shape[0]]
-    for who, (catch, drive, hoog) in CREW.items():
+    for who, (catch, drive, hoog, *_s) in CREW.items():
         r, a = water_man(drive, hoog * km, who)
         save(r, a, f"{who}-water.png")
         out[f"{who}-water"] = [a.shape[1], a.shape[0]]
@@ -541,7 +577,8 @@ if __name__ == "__main__":
     for k, (x0, t, x1, b) in enumerate(m["doften"], 1):
         save(im[t:b, x0:x1], np.ones((b - t, x1 - x0)), f"doft-{k}.png")
     twee, rest = gronden()
-    m.update(walvis=whale_box, bemanning=crew(), zee_2=twee, zee_rest=rest, benodigd=lagen())
+    maten, handpunt = crew()
+    m.update(walvis=whale_box, bemanning=maten, handpunt=handpunt, zee_2=twee, zee_rest=rest, benodigd=lagen())
     with open(OUT + "maten.json", "w") as f:
         json.dump(m, f, indent=1)
     print(json.dumps(m))

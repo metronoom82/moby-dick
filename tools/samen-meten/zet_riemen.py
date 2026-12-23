@@ -10,7 +10,8 @@ zonder de rest van het werk aan te raken: alleen `punten` en `extra` gaan mee.
     python3 tools/samen-meten/zet_riemen.py 1 2 3 6 7 --doen   in het programma zetten
     python3 tools/samen-meten/zet_riemen.py 1 --doen --akkoord daarna ook goedkeuren
 
-Beeld 4 en 5 overslaan: daar staat Queequeg op en ligt de sloep om.
+Beeld 5 overslaat dit script: daar ligt de sloep om. In beeld 4 staan de roeiers wel, maar staat
+Queequeg op en werpt; zijn bank, dol en riem zijn daar apart gemeten en blijven zoals ze zijn.
 """
 import json
 import sys
@@ -22,13 +23,17 @@ from agent import Agent  # noqa: E402
 import sloep  # noqa: E402
 
 M = json.loads((Path(__file__).parent / "art/maten.json").read_text())
-ANKER = {  # beeld: (boot x, boot y, hoogte-maat, maat van de bemanning, houding)
-    1: (-5, 400, .62, .86, "trek"),
-    2: (-5, 440, .62, .86, "vooruit"),
-    3: (-5, 420, .62, .86, "trek"),
-    4: (-5, 470, .62, .86, "vooruit"),
-    6: (-5, 430, .62, .86, "trek"),
-    7: (-5, 440, .62, .86, "trek"),
+# Het beeld geeft de boot zelf: zijn box staat in de `boot`-item. Overig alleen de maat van de
+# bemanning t.o.v. de referentie-boot van 476 px hoog, en de fase van de slag in dit beeld.
+ANKER = {  # beeld: (maat van de bemanning, houding)
+    # Houding per beeld, naar wat er in het verhaal gebeurt. Een bemanning roeit in de maat, dus
+    # staat een beeld overal op dezelfde fase; een dict per man kan, voor een golf van posities.
+    1: (.86, "vooruit"),       # uitvaren: de bladen vangen net het water
+    2: (.86, "trek"),          # door de golf: volle slag
+    3: (.86, "trek"),          # de walvis vlakbij: doorhalen
+    4: (.86, "trek"),          # Queequeg werpt, de anderen houden de vaart erin
+    6: (.86, "trek"),
+    7: (.86, "vooruit"),       # de walvis is gezonken: de bladen liggen plat, de boot glijdt uit
 }
 RAAK = ("doft-", "queequeg", "roeier-", "riem-", "dol-")
 # In beeld 4 staat Queequeg op en werpt; zijn bank, dol en riem zijn daar apart voor gemeten.
@@ -41,13 +46,24 @@ def nieuw(id_, naam, laag, soort, punten, reden, herkomst="voorstel", beeld=None
             "reden": reden, "herkomst": herkomst, "beeld": beeld, "extra": extra}
 
 
-def bouw(n):
-    bx, by, ky, km, houd = ANKER[n]
+def bouw(n, bestaand):
+    """Bouwt de bemanning van dit beeld, op de boot en de dollen zoals ze nu in het werk staan.
+
+    De maten komen uit de `boot`-item zelf, niet uit een tabel: verplaatst of schaalt de speler de
+    boot, dan loopt de bemanning mee. Een dol die de speler gezet heeft, blijft staan en de riem
+    krijgt zijn hoek. ANKER houdt alleen nog de factor per beeld.
+    """
+    km, houd = ANKER[n]
+    (bx, by), (x1, y1) = bestaand["boot"]["punten"]
+    sx, sy = (x1 - bx) / 1376, (y1 - by) / 768
 
     def P(x, y):
-        return [round(bx + x, 1), round(by + ky * y, 1)]
+        return [round(bx + sx * x, 1), round(by + sy * y, 1)]
 
-    groepen, _, _ = sloep.bouwen(M, P, nieuw, km, houding=houd)
+    klaar = {k: [list(map(float, q)) for q in bestaand[f"dol-{k}"]["punten"]]
+             for k in ("queequeg", "bakboord-voor", "stuurboord-achter", "roeier-3")
+             if f"dol-{k}" in bestaand and bestaand[f"dol-{k}"].get("herkomst") == "jij"}
+    groepen, _, _ = sloep.bouwen(M, P, nieuw, km * sy / .62, houding=houd, dol_klaar=klaar)
     return {a["id"]: a for g in groepen for a in g}
 
 
@@ -56,12 +72,18 @@ def een(n, doen, akkoord):
     doc = ag.lees()
     bestaand = {i["id"]: i for i in doc["items"]}
     akt, gemist = [], []
-    for id_, a in bouw(n).items():
+    for id_, a in bouw(n, bestaand).items():
         if not id_.startswith(RAAK) or id_ in OVERSLAAN.get(n, set()):
             continue
         it = bestaand.get(id_)
         if not it:
             gemist.append(id_)
+            continue
+        if it.get("herkomst") == "jij":       # de speler heeft hier aan gezeten: met rust laten
+            over = [x for x in akt if x["id"] == id_]
+            for x in over:
+                akt.remove(x)
+            gemist.append(f"{id_} (eigen)")
             continue
         anders = [[round(q[0], 1), round(q[1], 1)] for q in a["punten"]] != [[round(q[0], 1), round(q[1], 1)]
                                                                             for q in it["punten"]]
