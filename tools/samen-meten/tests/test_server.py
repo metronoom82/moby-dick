@@ -170,6 +170,27 @@ class Test(unittest.TestCase):
         self.w.doe(1, [{"wat": "zet", "id": "j2", "punten": [[4, 4]], "rev": rev}], "jij")
         self.assertNotIn("strijd", self.it("j2"))
 
+    def test_delegeren_vraagt_om_een_chatopdracht(self):
+        """Een aanbod van de agent mag de agent overnemen als de speler dat in de chat vraagt —
+        het log zegt dan dat het verzoek uit de chat kwam, en alleen de agent heeft die actie."""
+        rev = self.w.doc(1)["rev"]
+        d = self.w.doe(1, [{"wat": "nieuw", "id": "j", "naam": "j", "laag": "Boot", "soort": "beeld",
+                            "punten": [[10, 10], [20, 20]]}], "jij")
+        basis = d["rev"]
+        self.w.doe(1, [{"wat": "zet", "id": "j", "punten": [[30, 30], [40, 40]], "rev": basis}], "agent")
+        d = self.w.doe(1, [{"wat": "delegeer", "id": "j", "rev": basis}], "agent")
+        self.assertEqual(self.it("j")["punten"], [[30, 30], [40, 40]])
+        self.assertEqual((self.it("j")["status"], self.it("j")["status_door"]), ("akkoord", "agent"))
+        self.assertEqual(self.it("j")["herkomst"], "voorstel")   # de plek komt van de agent, ook voor het gereedschap
+        self.assertEqual(d["log"][-1]["wie"], "agent")
+        self.assertTrue("in de chat" in d["log"][-1]["tekst"])
+        with self.assertRaises(server.Fout):          # de speler delegeert niet, die klikt
+            self.w.doe(1, [{"wat": "delegeer", "id": "j", "rev": d["rev"]}], "jij")
+        # een aanbod van de speler zelf laat de agent staan
+        d2 = self.w.doe(1, [{"wat": "zet", "id": "j", "punten": [[5, 5], [15, 15]], "rev": d["rev"]}], "jij")
+        with self.assertRaises(server.Fout):
+            self.w.doe(1, [{"wat": "delegeer", "id": "j", "rev": d2["rev"]}], "agent")
+
     def test_verhouding_van_de_tekening(self):
         """Een stuk dat in een andere verhouding staat dan zijn tekening meet, is uitgerekte art."""
         tek = server.tekeningen()

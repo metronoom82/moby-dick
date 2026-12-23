@@ -107,6 +107,15 @@ In beeld 4 hangt het ijzer aan zijn **werparm** (`queequeg-werp.png`), niet aan 
   `werp_riem()` haalt zijn lichaam uit `doos × (1 − kroon)`, anders werd zijn riem 5 % langer omdat hij
   zijn arm opsteekt.
 - `heuppunt` verplaatst die doos: hij gaat breder, niet lager. Voetgrond blijft dek.
+## Een aanbod overnemen uit de chat
+
+`kies` is alleen van de speler — de agent mag zijn eigen aanbod niet met een muisknop vergulden. Zegt de
+speler in de chat *"neem je aanbod over"*, dan bestaat er voor die opdracht één eerlijke actie:
+`delegeer`. Ze doet precies wat een klik op "de agent" doet (punten overnemen, akkoord, aanbod weg),
+maar het stuk wordt `voorstel` zodat het gereedschap in dezelfde bouwronde verder mag, en de logregel
+zegt letterlijk *"aanbod van de agent aanvaard, op verzoek van de speler in de chat"*. De speler kan een
+`delegeer` niet doen (die is van de agent) en de agent kan een aanbod van de speler nooit overnemen.
+
 - `--url http://127.0.0.1:8199` praat tegen een kopie in plaats van tegen het echte programma; zo wordt
   een hele klik-reeks nagespeeld zonder dat er één byte in `werk/` verandert. Eén schrijver per map:
   of de server, of `Werk()` in een script — nooit allebei, want beide cachen hun eigen geheugen.

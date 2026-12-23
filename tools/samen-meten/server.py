@@ -271,6 +271,23 @@ class Werk:
             it["versies"][wie] = rev
             return f"{it['naam']}: plek gekozen"
 
+        if wat == "delegeer":
+            # De speler mag in de chat zeggen "neem je aanbod over". Dan doet de agent precies wat
+            # kies doet — maar het log onthoudt dat de opdracht uit de chat kwam, niet uit een klik.
+            if wie != "agent":
+                raise Fout("Alleen de agent kan een aanbod overnemen, op verzoek van de speler")
+            s = it.get("strijd")
+            if not s:
+                raise Fout("Er staat geen aanbod")
+            if s["door"] != "agent":
+                raise Fout("Dat aanbod is van de speler; alleen hij wijst het aan")
+            it.pop("strijd")
+            it["punten"] = s["punten"]              # de plek is van de agent, ook in herkomst: zo mag
+            it["herkomst"] = "voorstel"             # het gereedschap in één bouwronde verder
+            it.update(status="akkoord", status_door="agent")
+            it["versies"][wie] = rev
+            return f"{it['naam']}: aanbod van de agent aanvaard, op verzoek van de speler in de chat"
+
         if wat == "weg":
             if wie == "jij" and it["laag"] != "Vragen":
                 raise Fout("Alleen je eigen vragen kun je weghalen")
