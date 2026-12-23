@@ -456,17 +456,16 @@ Het aanbod staat in vijf delen, want de boot en de vier dollen zijn stukken van 
 - `dol-queequeg`, `dol-stuurboord-achter`, `dol-bakboord-voor`, `dol-roeier-3` → **+405,7 px in x**, dezelfde
   vierkante dol op dezelfde plek op de rand; de twee linker dollen komen daarmee terug in beeld.
 
-Bewezen op een verse wegwerpkopie van het werk (8199, één schrijver, echte art en gereedschap): batch
-als agent → vijf kliks "de agent" → `zet_riemen.py 1 --doen --akkoord` → de bemanning herbouwt op de
-gecentreerde boot, de knik verdwijnt (riem-roeier-1 636,7 → 305,3 → 40,0, breed 25,8 uit de art van
-49 × 1143), het gereedschap biedt de twee rechter dollen nog 60–130 px naderhand op de getraceerde rand
-aan → twee kliks extra → **33 / 33, rood [], banners []**. Chromium-screenshot van die eindstand: de
-boot vult de onderkant rand-tot-rand, beide gijpen stromen weg, alle vier de bladen zijn te zien, de
-walvis spoot vrij rechts, `fouten []`.
+Bewezen op een verse wegwerpkopie van het werk (8199, één schrijver, echte art en gereedschap): vijf
+kliks "de agent" → `zet_riemen.py 1 --doen --akkoord` → **33 / 33, rood [], banners []**. De herbouw
+schrijft de vier dollen meteen op de getraceerde rand (`doft-4`, `roeier-3` en de riemen mee), de knik
+van roeier 1 verdwijnt: 636,7 → 305,3 → 40,0 met breed 25,8 uit de art van 49 × 1143. Chromium-screenshot
+van die eindstand: de boot vult de onderkant rand-tot-rand, beide gijpen stromen weg, alle vier de bladen
+zijn te zien, de walvis spoot vrij rechts, `fouten []`.
 
-Voor jou zijn het dus **zeven kliks** in plaats van vijf: eerst de vijf die nu staan, dan zeg je "door"
-en herbouw ik de bemanning; de twee kleine dol-aanbiedingen die daarna opdoemen zijn bijstellingen van
-mijn hand op de boot-rand en klik je weg. De volgorde maakt niet uit — elk aanbod blijft staan.
+Voor jou zijn het dus **vijf kliks**, niet meer: de vier dol-aanbiedingen die bij de herbouw opdoemen,
+hoef je niet te kiezen, want de agent mag eigen stukken schrijven en de dollen zijn op dat moment geen
+eigen stukken meer. De volgorde maakt niet uit — elk aanbod blijft staan tot je klikt.
 
 Nieuw in `zet_riemen.py`: `--url` (het gereedschap kan tegen een wegwerpkopie praten) en de regel dat
 een **in beeld staande dol van de speler** die door een bootverzet meer dan 60 px van de nieuwe rand
