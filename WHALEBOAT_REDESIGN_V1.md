@@ -458,7 +458,7 @@ Het aanbod staat in vijf delen, want de boot en de vier dollen zijn stukken van 
 
 Bewezen op een verse wegwerpkopie van het werk (8199, één schrijver, echte art en gereedschap): batch
 als agent → vijf kliks "de agent" → `zet_riemen.py 1 --doen --akkoord` → de bemanning herbouwt op de
-gecentreerde boot, de knik verdwijnt (rieem-roeier-1 636,7 → 305,3 → 40,0, breed 25,8 uit de art van
+gecentreerde boot, de knik verdwijnt (riem-roeier-1 636,7 → 305,3 → 40,0, breed 25,8 uit de art van
 49 × 1143), het gereedschap biedt de twee rechter dollen nog 60–130 px naderhand op de getraceerde rand
 aan → twee kliks extra → **33 / 33, rood [], banners []**. Chromium-screenshot van die eindstand: de
 boot vult de onderkant rand-tot-rand, beide gijpen stromen weg, alle vier de bladen zijn te zien, de
