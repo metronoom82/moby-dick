@@ -65,6 +65,9 @@ de tekeningen eraan. De nieuwe lagen staan in `art/` en zijn allemaal gemaakt ui
 - De riem is 4,9 m, maar wordt niet langer getekend dan het beeld toelaat: `breed` volgt de brede/lange
   verhouding van `riem.png`, dus het blad rekkt niet mee.
 
+Een dol van de speler die buiten het beeld valt, kan niet: de riem heeft geen steun. Daar biedt de agent
+een plek, en die gaat als strijd naar de speler — de tool beslist niet over zijn hand heen.
+
 De boot van het beeld is de `boot`-item zelf: verplaatst of schaalt de speler die, dan loopt de bemanning
 mee. Een dol die de speler gezet heeft, blijft staan en de riem krijgt zijn hoek; een dol die buiten beeld
 valt, krijgt de hoek van de tekening (8 graden) en laat zijn riem bij de rand.
@@ -76,7 +79,7 @@ Beeld 4 slaat Queequeg over, want daar staat hij op en werpt. Beeld 5 slaat over
 
 | Pad | Wat |
 |---|---|
-| `werk/beeld-N.json` | De metingen, één bestand per beeld |
+| | `werk/beeld-N.json` | De metingen, één bestand per beeld |
 | `art/` | Losse lagen uit bestaande art, gemaakt door `make_art.py`. Meetmateriaal, geen productie-art |
 | `art/maten.json` | Wat uit de pixels is gelezen |
 | `sloep.py` | Boot, banken, dolken, mannen en riemen. Elke beeld bouwt hierop, dus alles past bij elkaar |

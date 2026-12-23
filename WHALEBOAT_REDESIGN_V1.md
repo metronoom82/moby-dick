@@ -317,43 +317,51 @@ Gemeten in `tools/samen-meten/art/zee-2.png`, de zee van dit beeld zonder boot:
 
 Het programma rekent na: "De golf steekt 433 px boven de rand van de boot uit (grens 300 px)."
 
-# De roeiers in de ongeschonden boot, opnieuw gezet
+## De roeiers in de ongeschonden boot, opnieuw gezet
 
-De speler vond de roeiers in de boot knullig. Dat was terecht, en het zat op drie plekken:
+De speler vond de roeiers in de boot knullig. Dat was terecht, en het zat op vier plekken:
 
 1. **Het blad was opgerekt.** `riem.png` was een detail uit het storyboard: blad plus een stuk schacht.
    Die als riem van 4,9 m over de hele lijn uitrekken gaf een plat roeispaan van 300 px, en een schoft
    van 4 px breed. `riem.png` is nu getekend op echte maten (4,9 m, blad 0,85 × 0,20 m, schacht 0,05 m,
    238 px op de meter), met de as in het midden en de onderste helft van het blad in het water.
 2. **De maten van de riem werden los van de tekening gezet.** `breed` was `.13 × hoogte`, een gok. Nu volgt
-   de breedte de verhouding van de tekening zelf, dus niets rekkt meer.
+   de breedte de verhouding van de tekening zelf, dus niets rekkt meer: schoft 13 tot 15 px, blad 49 px
+   op de tekening, en in beeld 10 en 36 px bij een man van 404 px hoog.
 3. **De mannen stonden verspreid en hun handen raakten de schoft niet.** Ze kregen plaatsen uit het oude
    storyboard (x 560 tot 935), terwijl dolken aan de overkant stonden: de schoft liep dwars door de boot
    en 850 px buiten beeld. Nu: bank, man, dol en riem uit dezelfden meting. De man zit in het midden van
    zijn bank, leunt 0,55 × zijn breedte naar zijn eigen kant, en de riem loopt door zijn vuisten door zijn
    dol, 4 tot 7 graden naar beneden — de oude tekening doet 8 graden, gemeten aan beide bladen buiten de boot.
+4. **De handmaat was niet gemeten, maar geraden.** `hand` was met het oog geschat (`.36` tot `.45` van de
+   doos) en ging mee bij een wijziging van de fase, terwijl elke fase zijn eigen handen heeft.
+   `make_art.py` meet nu per fase waar de vuisten in de cel zitten: huid tussen schouder en heup, de
+   donkerste helft daarvan weg (dat zijn broek en laars), en van de rest het laagste deel. Dat staat in
+   `handpunt` in `maten.json`, en zitting, dol en riem rekenen ervan af. Daarmee is ook de fase per beeld
+   vrij te kiezen: `art/roeier-N-{vooruit,trek,einde}.png` zijn dezelfde kandidaten uit de review-batch,
+   nu in drie fases in plaats van twee. De greep eindigt bovendien 5 % vóór zijn handen in plaats van
+   10 %: de vorige greep liep door en zette een dwarslat over de boot, dat leest als een leuning.
 
 Een riem van 4,9 m past bij de dichtstbijzijnde man niet in beeld (2780 px). Dan wordt hij tot de rand
 getekend; het blad blijft zo zichtbaar, zoals in de oude tekening.
 
-4. **De handen raakten de schoft niet, want ze waren geraden in plaats van gemeten.** `hand` was met de
-   oog geschat (`.36` tot `.45` van de doos) en ging mee bij een wijziging van de pose. `make_art.py`
-   meet nu per fase waar de vuisten in de cel zitten — huid tussen schouder en heup, het laagste deel
-   daarvan, kleding en laarzen vallen af omdat die donkerder zijn dan de huid van dezelfde man — en zet
-   dat in `handpunt`. Zitting, dol en riem rekenen vanaf dat punt. Daarmee is ook de fase per beeld vrij
-   te kiezen: de ripen van `art/roeier-N-{vooruit,trek,einde}.png` zijn dezelfde kandidaten uit de
-   review-batch, nu in drie fases in plaats van twee. De greep eindigt bovendien 5 % vóór zijn handen in
-   plaats van 10 %: de vorige greep liep door en zette een dwarslat over de boot, dat leest als een leuning.
+Fase per beeld, omdat een bemanning in de maat roeit en een beeld één moment toont: 1 vangen (de bladen
+vangen net het water), 2 en 3 doorhalen (door de golf, de walvis vlakbij), 4 doorhalen terwijl Queequeg
+werpt, 6 doorhalen als de lijn uitloopt, 7 uitlopen met de bladen plat.
 
-Controles bijgezet: `zit tegenover zijn dol` is `zit binnenboord van zijn dol` (abs. afstand tot de aslijn),
-want een roeier die in het midden zit, voldeed aan de oude teken niet. De regel geldt alleen voor riemen, niet voor de
-werpspieg van Queequeg. `zet_riemen.py` volgt de boot en de dollen van de speler: maten komen uit de
-`boot`-item, een dol van `jij` blijft staan en de riem krijgt zijn hoek;items van de speler worden
-niet overschreven. Nieuwe actie `extra` in het programma, om maten na te zetten zonder het onderdeel
-opnieuw te maken. 11 unittests, 145 van 148 meetkundige controles groen — de drie die over zijn, staan in beeld 1 op
-items die de speler zelf verplaatst heeft (boot naar linksbeneden, twee dollen buiten beeld) en gaan dus
-niet mee tegen zijn keuze. Chromium-captures van beeld 1, 2, 3, 4, 6 en 7 zonder console-fouten, met
-uitvergrote zoom op de handen.
+Controles bijgezet: `zit tegenover zijn dol` is `zit binnenboord van zijn dol` (absolute afstand tot de
+aslijn), want een roeier die in het midden van zijn bank zit, voldeed aan de oude teken niet. De regel
+geldt alleen voor riemen, niet voor de werpspieg van Queequeg. `zet_riemen.py` volgt de boot en de dollen
+van de speler: de maten komen uit de `boot`-item, een dol van `jij` blijft staan en de riem krijgt zijn
+hoek; stukken van de speler worden niet overschreven, behalve een dol die buiten het beeld valt — daar
+biedt de agent een plek voor en de speler kiest, als strijd. Plek en oordeel gaan in twee baten weg, want
+een geweigerde goedkeuring mag geen verplaatsingen vernietigen. Nieuwe actie `extra` in het programma, om
+maten na te zetten zonder het onderdeel opnieuw te maken.
+
+Laatste meting: 11 unittests OK, 146 van 149 meetkundige controles groen. De drie die over zijn, staan in
+beeld 1 op stukken die de speler zelf verplaatst heeft (boot naar linksbeneden, bakboord verschansing
+buiten beeld) en gaan niet mee tegen zijn keuze in. Chromium-captures van beeld 1, 2, 3, 4, 6 en 7 zonder
+console-fouten, met 2× zoom op de handen: de schoft gaat door de vuisten.
 
 ## Keuze van de sloep — door de speler
 
