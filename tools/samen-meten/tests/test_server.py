@@ -271,14 +271,20 @@ class Test(unittest.TestCase):
         self.addCleanup(s.shutdown)
         url = f"http://127.0.0.1:{s.server_port}"
 
-        def vraag(pad, body=None, **kop):
-            rq = urllib.request.Request(url + pad, None if body is None else json.dumps(body).encode(), kop)
+        def vraag(pad, body=None, methode=None, **kop):
+            rq = urllib.request.Request(url + pad, None if body is None else json.dumps(body).encode(), kop,
+                                        method=methode or ("POST" if body is not None else "GET"))
             try:
                 with urllib.request.urlopen(rq, timeout=5) as r:
                     return r.status, r.headers, r.read()
             except urllib.error.HTTPError as f:
                 return f.code, f.headers, f.read()
         self.assertIsNone(vraag("/")[1]["X-Frame-Options"])
+        # een hoofd alleen: de previewomgeving polt de haven zo, en mag geen 501 zien
+        for pad in ("/", "/roeicyclus.html", "/api/beeld?n=1"):
+            code, kop, lijf = vraag(pad, methode="HEAD")
+            self.assertEqual((code, lijf), (200, b""), f"HEAD {pad}")
+            self.assertEqual(int(kop["Content-Length"]) > 0, True, f"HEAD {pad}: lengte ontbreekt")
         self.assertEqual(vraag("/art/../server.py")[0], 404)
         self.assertEqual(vraag("/api/beeld?n=8")[0], 400)
         nieuw = {"n": 1, "acties": [{"wat": "nieuw", "id": "v", "naam": "Vraag", "laag": "Vragen", "soort": "punt", "punten": [[1, 2]], "reden": "x"}]}

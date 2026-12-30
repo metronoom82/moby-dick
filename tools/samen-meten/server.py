@@ -434,7 +434,13 @@ class Balie(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":                                  # mag vragen: kop alleen, geen lijf
+            self.wfile.write(body)
+
+    def do_HEAD(self):
+        """De previewomgeving polt de haven vaak met een hoofd — zonder dit antwoord geeft ze 501 en
+        staat het levende voorbeeld op dood. Zelfde weg als `do_GET`, zelfde koppen, lege body."""
+        self.do_GET()
 
     def do_GET(self):
         u = urlparse(self.path)
