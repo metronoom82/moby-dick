@@ -72,7 +72,7 @@ De tijden zijn startwaarden om te testen; een geslaagde poging duurt ongeveer vi
    is die voorsprong weg.
 4. De storm in — 90 s. Drie walvissen vluchten met de wind mee, het zeil gaat op, de mist sluit
    zich, de andere boten verdwijnen. Harder roeien, zwaarder sturen, minder zien; je volgt het
-   witte water en Starbucks stem. Achter je komt de bui dichterbij — je kunt er nog net op tijd
+   witte water en de stem van Starbuck. Achter je komt de bui dichterbij — je kunt er nog net op tijd
    onderdoor. Haalt de bui je in, dan ontsnapt de walvis.
 5. "Stand up!" — 20 s. Starbuck fluistert, Queequeg springt op, een geluid alsof vijftig
    olifanten zich omdraaien. Richten en gooien terwijl de boot danst; je beste kans is op de top van
@@ -145,9 +145,9 @@ VASTE KEUZES VAN DE SPELER — bindend, niet opnieuw voorstellen
 - Eén taak per moment: roeien, dan gooien, later de lijn. Roeien op ritme.
 - Voorraad: twee harpoenen en één reservelijn. Het boek volgen. Twee jachten met hetzelfde
   systeem. Einde van jacht 1 staat vast, zoals in het boek.
-- In beeld staat alleen Starbucks korte kreten ("Pull!", "Stand up!"). Voor dit niveau vervangt
+- In beeld staan alleen de korte kreten van Starbuck ("Pull!", "Stand up!"). Voor dit niveau vervangt
   dat de oude regel *geen ondertiteling*.
-- Beide concepten blijven behouden; de jachtgedrag en routes uit de bestaande game veranderen
+- Beide concepten blijven behouden; het jachtgedrag en de routes uit de bestaande game veranderen
   niet; de bloederigheid en de dood van de walvis worden pas bij jacht 2 beslist; een
   gamecontroller komt pas als het met toetsenbord en muis goed speelt.
 - Twee rode tellers in beeld 4 zijn zijn eigen besluit en blijven staan: de riem in zijn handen
