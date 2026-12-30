@@ -10,8 +10,8 @@ en `SCENE_LAYOUT_AGENT_PROMPT.md` (werkwijze per scène).
 ```text
 DE WALVISJACHT — bedoeling
 
-Je zit achterin een kleine sloep, roeit op het ritme van Starbucks gefluister door steeds hogere
-golven op een walvis af, en hebt één goed moment om te gooien. Dat is het hele niveau. Alles
+Je zit achterin een kleine sloep, roeit op het ritme van het gefluister van Starbuck, door steeds
+hogere golven op een walvis af, en hebt één goed moment om te gooien. Dat is het hele niveau. Alles
 hieronder dient die zin.
 
 HET GEVOEL DAT HET MOET GEVEN
@@ -51,7 +51,7 @@ HET KIJKPUNT
   je, dan schuift alles mee: verre lagen langzaam, dichte golven snel. Diepte zonder 3D.
 
 WAT JE ZIET, VAN DICHTBIJ NAAR VER
-  de bootrand en je eigen riem, onderin beeld, bewegende mee met elke golf
+  de bootrand en je eigen riem, onderin beeld, meebewegend met elke golf
   drie roeiers met het gezicht naar je toe
   Queequeg voorin, roeiend, later staand met de harpoen
   golven die groter worden en je zicht soms helemaal wegnemen
