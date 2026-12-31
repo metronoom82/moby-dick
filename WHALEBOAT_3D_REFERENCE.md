@@ -137,7 +137,7 @@ stijlbrief, op ons doek, zonder GPU:
 
 | Wet | Hoe hij hier is toegepast |
 |---|---|
-| blokken van ±3 schermpixels | Rekente op 455 × 256, nearest-opgeschaald ×3 naar 1365 × 768 |
+| blokken van ±3 schermpixels | berekend op 455 × 256, nearest opgeschaald ×3 naar 1365 × 768 |
 | schaduw in vlakke stappen | Lambert helderheid in 4 stappen, geen verloop |
 | donkere omlijning | Randen die maar bij één vlak horen (silhouet) in `(38, 27, 22)` |
 | gedempt palet | 24 kleuren, afgelezen uit `art/boot.png` + `art/zee-1.png`, zonder dithering |
@@ -163,7 +163,7 @@ vlak. Verklaard door hun maten — projecteer ik hun 11 m-romp door drie lenzen 
 | hetzelfde, 90° | 4762 × 1748 px | 2,72 |
 
 Onze **doos (2,89) klopt** voor het kijkpunt dat wij kozen: laag, van binnenuit, over de mannen heen.
-Onze **tekening (2,03) niet**: die is geschilderd vanaf een hoger, verder af liggend standpunt — meer op
+Onze **tekening (2,03) niet**: die is geschilderd vanaf een hoger, ver af liggend standpunt — meer op
 hun 3,2 m helm dan op onze 0,95 m oog. De knijp is dus geen slordigheid maar een lapmiddel: een
 verkeerd standpunt wordt weggeknepen, en dáárom lijken de banken in beeld 1 op planken en de boeg op een
 punt. De keus die hij moet maken — de boot opnieuw laten schilderen vanuit 0,95 m, of de doos naar 2,03
