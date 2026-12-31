@@ -129,3 +129,44 @@ De zips staan alleen in de Drive; de uithaalkopies in `.cache/m3/` zijn genegeer
 sandbox. Wil je ze bewaren, zet ze dan in de repo of in de handoff-map — anders is dit onderzoek bij een
 nieuwe sandbox opnieuw te doen. De regels en getallen hierboven staan wél in dit bestand, zodat het
 antwoord blijft staan.
+
+## Onze artstijl over hun 3D-romp — de proef
+
+`tools/samen-meten/stijlproef_3d.py` haalt hun gefreesde romp door de vier stijlwetten van onzes eigen
+stijlbrief, op ons doek, zonder GPU:
+
+| Wet | Hoe hij hier is toegepast |
+|---|---|
+| blokken van ±3 schermpixels | Rekente op 455 × 256, nearest-opgeschaald ×3 naar 1365 × 768 |
+| schaduw in vlakke stappen | Lambert helderheid in 4 stappen, geen verloop |
+| donkere omlijning | Randen die maar bij één vlak horen (silhouet) in `(38, 27, 22)` |
+| gedempt palet | 24 kleuren, afgelezen uit `art/boot.png` + `art/zee-1.png`, zonder dithering |
+| personen fijner dan de achtergrond | Bemanning en riemen op native pixelmaat, als losse laag eroverheen |
+
+Resultaat (`.cache/s/stijlproef-3d-in-svga.png`): de *wetten* werken, de *uitkomst* is nog niet onze stijl.
+Het leest als een vlakke vector-uitknipping: geen penseelclusters, geen waterlijn, geen schuim, en mijn
+camera stond buiten de boot terwijl ons kijkpunt erin is. Conclusie: 3D deugt als **onderleg en maat**,
+niet als eindbeeld. De stijlbrief zegt dat ook letterlijk — "geen primitieve 3D-geometry als vervanging
+voor de geschilderde look".
+
+### Wat de proef wél opleverde: een meetfout die wij zelf niet zagen
+
+`boot.png` is 1376 × 768 en de boot staat in alle zes roeiende beelden in een doos van **1376 × 476**:
+`drawImage(img, x0, y0, x1 - x0, y1 - y0)` perst de héle tekening, dus **0,62 × zo hoog**, 1,42 × te
+vlak. Verklaard door hun maten — projecteer ik hun 11 m-romp door drie lenzen op ons doek:
+
+| Camera | Romp op het doek | Aspect |
+|---|---|---|
+| helm uit de demo: 6,4 m achter het rompmidde, 3,2 m hoog, 63° | 2144 × 1916 px | 1,12 |
+| zittend op de achterbank, 1,15 m hoog, 63° | 7771 × 2853 px | 2,72 |
+| oog van Ishmael, 0,95 m hoog, 63° | 4400 × 1423 px | **3,09** |
+| hetzelfde, 90° | 4762 × 1748 px | 2,72 |
+
+Onze **doos (2,89) klopt** voor het kijkpunt dat wij kozen: laag, van binnenuit, over de mannen heen.
+Onze **tekening (2,03) niet**: die is geschilderd vanaf een hoger, verder af liggend standpunt — meer op
+hun 3,2 m helm dan op onze 0,95 m oog. De knijp is dus geen slordigheid maar een lapmiddel: een
+verkeerd standpunt wordt weggeknepen, en dáárom lijken de banken in beeld 1 op planken en de boeg op een
+punt. De keus die hij moet maken — de boot opnieuw laten schilderen vanuit 0,95 m, of de doos naar 2,03
+zetten en het kijkpunt verlaten — is een beeldbesluit, geen meetfout. Ik verzet niets zolang hij niet
+koos; de getallen staan hier, en `.cache/s/boot-vervorming.png` toont boven de vervormde boot, in het
+midden de tekening in eigen verhouding, onder het storyboardframe.
