@@ -168,7 +168,7 @@ hoofde; wat hieronder staat is wél gemeten.
 | die banken opgelost op hun rompdata (`modellen.ts`: z −2,8 / −1,0 / +0,9 / +2,7 m, 2×halfboord 2,60 / 2,96 / 2,96 / 2,60 m), vier vrije parameters | **brandpunt 1220 px = verticale fov 34,9° · knik naar beneden 0,0° · oog 1,05 m boven de banklijn · kijker op z = 5,7 m (op het achterschip)** |
 | rest over 8 meetpunten | 8 % gemiddeld; bankposities tot 17 px ernaast, breedtes binnen 3 % |
 
-Drie dingen vallen hierin. **(1)** De plaat is geen stijlingreep zonder lens: hij is naaldgat-consistent,
+Drie dingen vallen hierin. **(1)** De plaat is geen stijlingreep zonder lens: hij is naaldgatconsistent,
 met een rechte (ongeknikte) ooglijn. **(2)** Het brandpunt dat onze tekening vraagt is **35°, niet hun
 63°** — elke projectietabel die hierboven met 63° is gerekend, dus ook de rij "oog van Ishmael → 3,09",
 moet voor onze plaat door een 35°-lens. **(3)** De absolute maten (oog 1,05 m, kijker op z 5,7 m) gelden
@@ -192,8 +192,8 @@ op `y0 + 83 × schaal`:
 | 7 | 440 | 0,620 | 491,5 | 212,5 px |
 
 In géén enkel beeld komt de tekening op de horizon van haar eigen frame te liggen; overal 190–240 px te
-laag. dáárom lezen de banken als losse planken die boven het water hangen: de boot kijkt 224 px lager dan
-de zee waar hij in drijft. Twee losse ingrepen, beide单纯:
+laag. Daarom lezen de banken als losse planken die boven het water hangen: de boot kijkt 224 px lager dan
+de zee waar hij in drijft. Twee losse ingrepen, beide zuiver:
 
 1. **Plaatsen** (raakt geen pixel van de art): `y0 = 279 − 83 × schaal` → bij de huidige 0,620 een
    doos-top op **228** in beeld 1, dus 224 px omhoog. De 18 onderdelen die aan de boot hangen (banken,
@@ -202,7 +202,7 @@ de zee waar hij in drijft. Twee losse ingrepen, beide单纯:
 2. **Gelijk schalen**: de huidige x 1,00 / y 0,620 is een anamorfische klem — die vermenigvuldigt het
    oog van de plaat (1,05 → 0,65 m) en zet de fov op 52° in de hoogte, terwijl de breedte op 35° blijft.
    Gelijk op 0,620 (853 px breed) of 1:1 op de plaat en dus doos 1376 × 768, dan top op **196**. De
-   overdrachtspocs in de Drive noemen 1376 × 768 het native canvas voor whaleboat-/SVGA-platen én zetten
+   overdrachtsdocs in de Drive noemen 1376 × 768 het native canvas voor whaleboat-/SVGA-platen én zetten
    "herhaaldelijk schalen/trimmen zonder vaste canvas- en alpha-contracten" op de lijst van
    mislukkingen; de doos van 476 px gaat dus in tegen hun eigen geschreven conventie.
 
@@ -223,16 +223,16 @@ dat we aan de streek hoeven te zitten.
 
 Onze stijlwetten (vlakke schaduwtrappen, paletkwantisering, silhouetrand) werken op om het even welke
 geometrie en zijn er zonder three.js en zonder GPU doorheen gegaan — maar de *streek* is niet te lenen:
-de proef las als een vlakke vectoruitknipping zonder penseelclusters, waterlijn of schuim. Eindood: onzes.
+de proef las als een vlakke vectoruitknipping zonder penseelclusters, waterlijn of schuim. Eindbeeld: onzes.
 Meetinstrument en onderleg: hun 3D. En de boot-romp zelf: 35°, niet 63°.
 
-### Resten die we nog niet gemeteld hebben
+### Resten die we nog niet gemeten hebben
 
 | wat | staat |
 |---|---|
 | detailverlies door tekenwegen, RMSE op `art/boot.png` | knijp 1376→476 bilinear **3,0** ·nearest zelfde doos 6,2 · eigen verhouding 0,0 · integer ÷2 (688 × 384) 4,9 |
 | paletkost van de art | 24 kleuren RMSE 5,8 · 12: 8,9 · 48: 4,1 · 96: 3,1 |
 | hun riem 3,85 m verankerd op onze mens | 1037 px, onzes 1143 px (binnen 10 %) |
-| diepte-verloop vier banken | hun lens 1 : 1,243 : 1,673 : 2,486, onze plaat 1 : 1,401 : 1,929 : 2,849 |
+| diepte-verloop vier banken | hun lens 1 : 1,243 : 1,673 : 2,486, onze plaat 1 : 1,407 : 1,992 : 2,867 |
 | `blokmaat()` in de stijlproef-tool | **deugt niet** — mediane blok 1,00 px in de art-zelf en in elke gerekte versie; "onze art hield niet in 3 px blokken" is nooit gemeten |
 | browserfilter | `app.js:100` zet `imageSmoothingEnabled = schaal < 1`; bij 1:1 en opschalen blijft alles scherp, dus "smoothing staat nergens uit" was onjuist |
