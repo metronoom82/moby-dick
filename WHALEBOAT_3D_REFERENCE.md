@@ -170,3 +170,22 @@ punt. De keus die hij moet maken — de boot opnieuw laten schilderen vanuit 0,9
 zetten en het kijkpunt verlaten — is een beeldbesluit, geen meetfout. Ik verzet niets zolang hij niet
 koos; de getallen staan hier, en `.cache/s/boot-vervorming.png` toont boven de vervormde boot, in het
 midden de tekening in eigen verhouding, onder het storyboardframe.
+
+## Omgekeerde richting: onze art door hun pipeline
+
+Getest met de cijfers van onzes eigen tekenweg (`art/boot.png`, 1376 × 768):
+
+| wat | detailverlies (RMSE) |
+|---|---|
+| nu: geperst in 1376 × 476, bilinear (zoals `imageSmoothingQuality 'high'`) | **3,0** |
+| dezelfde doos met nearest in plaats van bilinear | 6,2 |
+| geen knijp: 1376 × 768 in eigen verhouding | 0,0 |
+| integer ÷2: 688 × 384 | 4,9 |
+| palet van 24 SVGA-kleuren op de art | 5,8 (12 kleuren: 8,9 · 48: 4,1 · 96: 3,1) |
+
+Twee conclusies. **Een gladder filter is geen bug:** op een niet-integer verticale schaal (0,620) is
+bilinear billijker dan nearest (3,0 tegen 6,2). En onze **geschilderde lagen dragen hun eigen kijkpunt**:
+`boot.png` is geschilderd met aspect 2,03, terwijl een 11 m-romp vanuit het oog van Ishmael (0,95 m, 63°)
+een aspect van 3,09 vraagt. Dat verschil kun je niet rechtprullen door er een 3D-camera onder te leggen —
+dan moet de tekening zelf opnieuw. 3D als **lens en maat**: ja. 3D als **drager van onze art**: nee, want
+onze art ís al een projectie.
