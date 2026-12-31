@@ -149,43 +149,90 @@ camera stond buiten de boot terwijl ons kijkpunt erin is. Conclusie: 3D deugt al
 niet als eindbeeld. De stijlbrief zegt dat ook letterlijk — "geen primitieve 3D-geometry als vervanging
 voor de geschilderde look".
 
-### Wat de proef wél opleverde: een meetfout die wij zelf niet zagen
+### Terugneming: de "aspect 2,03"-redenering was onjuist
 
-`boot.png` is 1376 × 768 en de boot staat in alle zes roeiende beelden in een doos van **1376 × 476**:
-`drawImage(img, x0, y0, x1 - x0, y1 - y0)` perst de héle tekening, dus **0,62 × zo hoog**, 1,42 × te
-vlak. Verklaard door hun maten — projecteer ik hun 11 m-romp door drie lenzen op ons doek:
+In commits `a592c3c`–`d92ce32` stond dat `boot.png` "aspect 2,03 heeft tegen de doos 2,89, want de
+tekening is een zijaanzicht vanaf een te hoog standpunt". **Dat klopt niet.** `boot.png` is geen
+zijaanzicht maar een kijkpunt *vanuit het schip*: een een-puntsperspectief-binnenboord, boorden die
+naar voren samenkomen, vier banken in verkorting, vloerplanken, kroling en klos op de vloer. De 678 px
+hoge alpha-bbox was geen bootmaat — de onderste 183 rijen zijn over de volle breedte ondoorzichtig en
+vallen in elk beeld buiten de doos (doos-onderkant y 928 op een canvas van 768). Zet die alinea uit
+hoofde; wat hieronder staat is wél gemeten.
 
-| Camera | Romp op het doek | Aspect |
-|---|---|---|
-| helm uit de demo: 6,4 m achter het rompmidde, 3,2 m hoog, 63° | 2144 × 1916 px | 1,12 |
-| zittend op de achterbank, 1,15 m hoog, 63° | 7771 × 2853 px | 2,72 |
-| oog van Ishmael, 0,95 m hoog, 63° | 4400 × 1423 px | **3,09** |
-| hetzelfde, 90° | 4762 × 1748 px | 2,72 |
+### De plaat draagt een eigen camera, en die is consistent
 
-Onze **doos (2,89) klopt** voor het kijkpunt dat wij kozen: laag, van binnenuit, over de mannen heen.
-Onze **tekening (2,03) niet**: die is geschilderd vanaf een hoger, ver af liggend standpunt — meer op
-hun 3,2 m helm dan op onze 0,95 m oog. De knijp is dus geen slordigheid maar een lapmiddel: een
-verkeerd standpunt wordt weggeknepen, en dáárom lijken de banken in beeld 1 op planken en de boeg op een
-punt. De keus die hij moet maken — de boot opnieuw laten schilderen vanuit 0,95 m, of de doos naar 2,03
-zetten en het kijkpunt verlaten — is een beeldbesluit, geen meetfout. Ik verzet niets zolang hij niet
-koos; de getallen staan hier, en `.cache/s/boot-vervorming.png` toont boven de vervormde boot, in het
-midden de tekening in eigen verhouding, onder het storyboardframe.
-
-## Omgekeerde richting: onze art door hun pipeline
-
-Getest met de cijfers van onzes eigen tekenweg (`art/boot.png`, 1376 × 768):
-
-| wat | detailverlies (RMSE) |
+| meetpunt | waarde |
 |---|---|
-| nu: geperst in 1376 × 476, bilinear (zoals `imageSmoothingQuality 'high'`) | **3,0** |
-| dezelfde doos met nearest in plaats van bilinear | 6,2 |
-| geen knijp: 1376 × 768 in eigen verhouding | 0,0 |
-| integer ÷2: 688 × 384 | 4,9 |
-| palet van 24 SVGA-kleuren op de art | 5,8 (12 kleuren: 8,9 · 48: 4,1 · 96: 3,1) |
+| boordlijnen gefit (rijen 100–584), links helling −1,407, rechts +1,404, resten ±15 en ±12 px | snijden in **x 684, y 83** — 49,7 % van de breedte, 10,9 % van de hoogte |
+| vier banken gedetecteerd op plaat-r 234 / 291 / 372 / 494, breedtes 376 / 529 / 749 / 1078 px | verhouding breedte : hoogte-t-o-v.-de-horizon = 2,489 / 2,547 / 2,590 / 2,623 → spreiding **2,2 %** |
+| die banken opgelost op hun rompdata (`modellen.ts`: z −2,8 / −1,0 / +0,9 / +2,7 m, 2×halfboord 2,60 / 2,96 / 2,96 / 2,60 m), vier vrije parameters | **brandpunt 1220 px = verticale fov 34,9° · knik naar beneden 0,0° · oog 1,05 m boven de banklijn · kijker op z = 5,7 m (op het achterschip)** |
+| rest over 8 meetpunten | 8 % gemiddeld; bankposities tot 17 px ernaast, breedtes binnen 3 % |
 
-Twee conclusies. **Een gladder filter is geen bug:** op een niet-integer verticale schaal (0,620) is
-bilinear billijker dan nearest (3,0 tegen 6,2). En onze **geschilderde lagen dragen hun eigen kijkpunt**:
-`boot.png` is geschilderd met aspect 2,03, terwijl een 11 m-romp vanuit het oog van Ishmael (0,95 m, 63°)
-een aspect van 3,09 vraagt. Dat verschil kun je niet rechtprullen door er een 3D-camera onder te leggen —
-dan moet de tekening zelf opnieuw. 3D als **lens en maat**: ja. 3D als **drager van onze art**: nee, want
-onze art ís al een projectie.
+Drie dingen vallen hierin. **(1)** De plaat is geen stijlingreep zonder lens: hij is naaldgat-consistent,
+met een rechte (ongeknikte) ooglijn. **(2)** Het brandpunt dat onze tekening vraagt is **35°, niet hun
+63°** — elke projectietabel die hierboven met 63° is gerekend, dus ook de rij "oog van Ishmael → 3,09",
+moet voor onze plaat door een 35°-lens. **(3)** De absolute maten (oog 1,05 m, kijker op z 5,7 m) gelden
+alleen zódanig dat hun 11 m-romp de onzes is; fov en knik zijn maatloos en gelden altijd. Merk op dat de
+plaat de vier banken behandelt alsof het schip overal dezelfde boordbreedte heeft, terwijl hun romp 14 %
+varieert — vandaar de 17 px rest.
+
+### De echte fout zit in de plaatsing, niet in de schaal
+
+Voor een rechtstreekse blik moet de horizon van een binnenboord-plaat samenvallen met de `Horizon` van
+het frame. Die staat in alle zeven beelden op **y 279** (groen gemeten meetpunt). De plaat-horizon landt
+op `y0 + 83 × schaal`:
+
+| beeld | doos-top | y-schaal | plaat-horizon | te laag |
+|---|---|---|---|---|
+| 1 | 452 | 0,620 | 503,5 | **224,5 px** |
+| 2 | 440 | 0,620 | 491,5 | 212,5 px |
+| 3 | 420 | 0,620 | 471,5 | 192,5 px |
+| 4 | 470 | 0,620 | 521,5 | 242,5 px |
+| 6 | 430 | 0,620 | 481,5 | 202,5 px |
+| 7 | 440 | 0,620 | 491,5 | 212,5 px |
+
+In géén enkel beeld komt de tekening op de horizon van haar eigen frame te liggen; overal 190–240 px te
+laag. dáárom lezen de banken als losse planken die boven het water hangen: de boot kijkt 224 px lager dan
+de zee waar hij in drijft. Twee losse ingrepen, beide单纯:
+
+1. **Plaatsen** (raakt geen pixel van de art): `y0 = 279 − 83 × schaal` → bij de huidige 0,620 een
+   doos-top op **228** in beeld 1, dus 224 px omhoog. De 18 onderdelen die aan de boot hangen (banken,
+   bemanning, dollen, riemen) verplaatsen mee — dat kan de tool al, het logboek kent "Boot: verplaatst
+   (en 18 onderdelen die erbij horen)".
+2. **Gelijk schalen**: de huidige x 1,00 / y 0,620 is een anamorfische klem — die vermenigvuldigt het
+   oog van de plaat (1,05 → 0,65 m) en zet de fov op 52° in de hoogte, terwijl de breedte op 35° blijft.
+   Gelijk op 0,620 (853 px breed) of 1:1 op de plaat en dus doos 1376 × 768, dan top op **196**. De
+   overdrachtspocs in de Drive noemen 1376 × 768 het native canvas voor whaleboat-/SVGA-platen én zetten
+   "herhaaldelijk schalen/trimmen zonder vaste canvas- en alpha-contracten" op de lijst van
+   mislukkingen; de doos van 476 px gaat dus in tegen hun eigen geschreven conventie.
+
+Bewijsbeeld: `previews/whaleboat-3d-stijlproef/plaat-camera.png` — boven de stand van zaken, onder het
+1:1-voorstel met de horizons in één lijn en de banken van hun romp (gele balkjes) door de teruggewonnen
+lens eroverheen gelegd. Ik verzet en skaal niets zonder zijn woord: boot-art en vergrendelde stations
+staan in dezelfde docs als beschermd genoemd.
+
+## Wat dit voor de vraag "kunnen wij onze artstijl hiermee gebruiken" betekent
+
+De richting is omgekeerd aan wat ik eerst stelde. Niet onze art onder hun camera leggen, maar **hun
+camera op onze lens zetten**: fov 34,9°, oog 1,05 m boven de banklijn, kijker op het achterschip, en de
+horizon van de render op y 279 van het frame. Daarmee wordt de 3D-demo een maatlat die onze plaat
+bevestigt in plaats van ontkracht: zijn romp past door onze fov, zijn bankstations (24,5 / 40,9 / 58,2 /
+74,5 % van de lengte) vallen op de plekken die onze tekening al toont, en zijn golfveld
+(`getOceanHeight`, vier sinussen, één schaal voor boot, riem, spatten en camera) kan eronder door zonder
+dat we aan de streek hoeven te zitten.
+
+Onze stijlwetten (vlakke schaduwtrappen, paletkwantisering, silhouetrand) werken op om het even welke
+geometrie en zijn er zonder three.js en zonder GPU doorheen gegaan — maar de *streek* is niet te lenen:
+de proef las als een vlakke vectoruitknipping zonder penseelclusters, waterlijn of schuim. Eindood: onzes.
+Meetinstrument en onderleg: hun 3D. En de boot-romp zelf: 35°, niet 63°.
+
+### Resten die we nog niet gemeteld hebben
+
+| wat | staat |
+|---|---|
+| detailverlies door tekenwegen, RMSE op `art/boot.png` | knijp 1376→476 bilinear **3,0** ·nearest zelfde doos 6,2 · eigen verhouding 0,0 · integer ÷2 (688 × 384) 4,9 |
+| paletkost van de art | 24 kleuren RMSE 5,8 · 12: 8,9 · 48: 4,1 · 96: 3,1 |
+| hun riem 3,85 m verankerd op onze mens | 1037 px, onzes 1143 px (binnen 10 %) |
+| diepte-verloop vier banken | hun lens 1 : 1,243 : 1,673 : 2,486, onze plaat 1 : 1,401 : 1,929 : 2,849 |
+| `blokmaat()` in de stijlproef-tool | **deugt niet** — mediane blok 1,00 px in de art-zelf en in elke gerekte versie; "onze art hield niet in 3 px blokken" is nooit gemeten |
+| browserfilter | `app.js:100` zet `imageSmoothingEnabled = schaal < 1`; bij 1:1 en opschalen blijft alles scherp, dus "smoothing staat nergens uit" was onjuist |
